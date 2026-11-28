@@ -33,11 +33,8 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
    given: GitHub → Settings → Secrets and variables → Actions → Variables →
    `EMAIL_MODE` → pencil → `live`. After that, run the job once by hand and read
    the log (see "Emails").
-3. **Migration 015 maybe not run.** She said "i think that one is run". Check:
-   Supabase SQL Editor, `select public.delete_unconfirmed_accounts(7);` should
-   return a number, not "function does not exist". If missing, give her the raw
-   link to `015_signup_name_and_cleanup.sql`. The nightly clean-up needs the
-   `pg_cron` extension (Database → Extensions).
+3. **Migration 015: run and confirmed 28 Nov** (`delete_unconfirmed_accounts(7)` returned 0).
+   The nightly clean-up still needs `pg_cron` on (Database → Extensions); not checked.
 4. **Bangla rework IN PROGRESS (19 Nov)**: rules in `docs/translation/BANGLA-VOICE.md`
    (read it first). Home page done.
    Older note: **Bangla: UNBLOCKED 18 Nov.** Owner's decisions: style like Prothom Alo sports
