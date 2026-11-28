@@ -34,7 +34,7 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
    `EMAIL_MODE` → pencil → `live`. After that, run the job once by hand and read
    the log (see "Emails").
 3. **Migration 015: run and confirmed 28 Nov** (`delete_unconfirmed_accounts(7)` returned 0).
-   The nightly clean-up still needs `pg_cron` on (Database → Extensions); not checked.
+   Nightly clean-up job `oc-delete-unconfirmed` (03:17 UTC) exists: checked 28 Nov.
 4. **Bangla rework IN PROGRESS (19 Nov)**: rules in `docs/translation/BANGLA-VOICE.md`
    (read it first). Home page done.
    Older note: **Bangla: UNBLOCKED 18 Nov.** Owner's decisions: style like Prothom Alo sports
@@ -195,7 +195,7 @@ What exists:
   and reset-password messages; custom SMTP is ON (checked 28 Nov): smtp.gmail.com,
   sender "Obsidian Cup" <obsidiancup.official>. Gmail allows about 500 emails a
   day. Supabase's own warning about Gmail being a personal sender is expected.
-  Next: Authentication → Rate Limits, emails per hour (asked to set 100).
+  Rate limit for sending emails set to 100 an hour (28 Nov).
 
 ## Security
 
