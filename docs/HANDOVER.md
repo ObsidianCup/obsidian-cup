@@ -192,8 +192,10 @@ What exists:
   deletion_cancelled, account_deleted (016 fixed the last three being thrown
   away, and a code change after an expired welcome sending nothing).
 - Emails older than 7 days are never sent. Supabase itself sends confirm-email
-  and reset-password messages; its built-in sender has low hourly limits (not
-  checked: Authentication → Emails → SMTP Settings).
+  and reset-password messages; custom SMTP is ON (checked 28 Nov): smtp.gmail.com,
+  sender "Obsidian Cup" <obsidiancup.official>. Gmail allows about 500 emails a
+  day. Supabase's own warning about Gmail being a personal sender is expected.
+  Next: Authentication → Rate Limits, emails per hour (asked to set 100).
 
 ## Security
 
