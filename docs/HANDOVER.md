@@ -15,7 +15,31 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
-## Where we stopped (18 Nov, 02:00)
+## Start here: where we stopped (28 Nov)
+
+Done 28 Nov: all tests pass (site, accounts, 218 database, 30 email);
+migration 015 run; Supabase sends sign-up emails through Gmail (custom SMTP on),
+email rate limit 100/hour; nightly clean-up moved to 03:17 Dhaka. Hosting:
+Cloudflare Worker copy built and working (see "Hosting"); live site still on
+Vercel until the domain is bought.
+
+**Launch waits for all of these (owner, 28 Nov), one task at a time:**
+1. **Domain (29 Nov):** she buys it on Cloudflare (Domain Registration). Guide her
+   step by step BEFORE she pays. Then `python3 scripts/move_site.py https://DOMAIN`,
+   attach the domain to the Worker (Settings → Domains & Routes), and part 3 of
+   `docs/MOVING-HOSTS.md` (Supabase URLs, Google origins, Turnstile hostname,
+   Edge Function, email templates, test together). Then retire Vercel.
+2. **Design, she chose A + C and wants very nice animations:** A = more "wow",
+   sports-brand feel (Nike/Adidas): big photos, bold headings, her line drawings
+   used more. C = My account as a game-style player profile: big player card,
+   stats and badges up front. Start from the Google-style sample (branch
+   `account-google-sample`: side menu with icons, profile rows; she said "good
+   but I want it better"). Samples first (screenshots), live only after her yes.
+   Then the animations sample for the public pages, then the other pages.
+3. **Bangla on every page** (home done), after the design work, per
+   `docs/translation/BANGLA-VOICE.md`, then `python3 scripts/build_bn.py`.
+
+## Older notes (18 Nov, 02:00)
 
 1. **Opening photo and "Glimpse of us": LIVE since 18 Nov.** She chose "Cinema":
    full-screen spike photo (original `hero-spike.jpg` / `-tall.jpg`, only 1280 wide,
