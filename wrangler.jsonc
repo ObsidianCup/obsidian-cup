@@ -1,0 +1,20 @@
+// Cloudflare Workers settings (the site moved here from Vercel, Nov 2026).
+// The repo is published as plain files: no build step, no Worker code.
+// Files that are not part of the website are listed in .assetsignore.
+// Redirects and security headers come from _redirects and _headers,
+// which scripts/build_host_files.py makes from vercel.json.
+{
+  "name": "obsidian-cup",
+  "compatibility_date": "2026-11-01",
+  // the free address obsidian-cup.obsidiancup-official.workers.dev
+  "workers_dev": true,
+  // each branch also gets its own preview address (for design samples)
+  "preview_urls": true,
+  "assets": {
+    "directory": ".",
+    // keep addresses exactly as they are (/pages/account.html): login links,
+    // Supabase settings and the menu all use them
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

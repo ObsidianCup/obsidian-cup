@@ -1,0 +1,16 @@
+# Not part of the website: never published on Cloudflare
+.git
+.github
+.gitignore
+.assetsignore
+.htaccess
+.ux-profile.md
+node_modules
+docs
+scripts
+supabase
+CLAUDE.md
+README.md
+vercel.json
+wrangler.jsonc
+site.json

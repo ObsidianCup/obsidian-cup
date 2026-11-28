@@ -51,6 +51,9 @@ def redirects_file(redirects):
         if re.search(r"[()*:]", r["source"] + r["destination"]):
             raise SystemExit(f"build_host_files: cannot translate redirect {r['source']!r}; add a rule for it")
         out.append(f"{r['source']} {r['destination']} {301 if r.get('permanent') else 302}")
+    # Cloudflare Workers (wrangler.jsonc, html_handling "none") keeps addresses
+    # ending in .html as they are; this line lets the bare address show the home page.
+    out.append("/ /index.html 200")
     return "\n".join(out) + "\n"
 
 
