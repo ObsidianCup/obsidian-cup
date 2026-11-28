@@ -90,7 +90,7 @@
 .br .br-pagehead-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(0.8) contrast(1.1) brightness(0.72); }
 .br .br-pagehead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--glass) 0%, rgba(11, 16, 18, 0.7) 38%, rgba(11, 16, 18, 0.2) 75%, rgba(11, 16, 18, 0.55) 100%); }
 .br .br-pagehead .br-art { z-index: -1; color: var(--ice); opacity: 0.22; height: 82%; right: var(--gutter); bottom: 6%; }
-.br .br-pagehead h1 { font-size: clamp(3.5rem, 12vw, 12rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 600; }
+.br .br-pagehead h1 { font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 600; }
 .br .br-pagehead .g-lead { max-width: 52ch; margin-top: var(--s6); color: var(--bone); }
 .br .br-pagehead .br-stats { margin-top: var(--s12); }
 @media (max-width: 700px) { .br .br-pagehead .br-art { height: 46%; top: 96px; bottom: auto; opacity: 0.16; } }
@@ -139,3 +139,11 @@
   .br .br-champs .g-champ:hover, .br .g-event .g-champ:hover, .br .br-award:hover, .br .br-sport:hover { transform: none; }
   .br .br-sport:hover .br-sport-photo, .br .br-award:hover::before { transform: none; }
 }
+
+/* ---------- inner pages without a photo: big heading with a drawing ---------- */
+.br .br-pagehead-plain { min-height: 0; padding-top: clamp(120px, 14vw, 200px); margin-bottom: var(--s12); }
+.br .br-pagehead-plain::before { background: radial-gradient(70% 90% at 85% 30%, rgba(215, 233, 236, 0.07), rgba(215, 233, 236, 0) 70%); }
+.br .br-pagehead-plain h1 { font-size: clamp(2.75rem, 8vw, 7.5rem); }
+.br .br-pagehead-plain .br-art { opacity: 0.14; height: 120%; bottom: -10%; }
+.br .br-pagehead-plain .br-art-fb { height: auto; width: min(52%, 640px); bottom: 0; }
+@media (max-width: 700px) { .br .br-pagehead-plain .br-art { height: 70%; top: 72px; opacity: 0.1; } .br .br-pagehead-plain .br-art-fb { width: 80%; height: auto; } }

@@ -103,7 +103,7 @@ body.pp .pp-hero > .pp-side { grid-column: 2; grid-row: 1; }
 }
 
 /* ---------- the drawing as a background, away from the photo (owner, 28 Nov) ---------- */
-.pp #playerCard .acctx-art { left: auto; right: -30%; top: auto; bottom: -8%; width: 95%; max-width: none; transform: rotate(-10deg); opacity: 0.09; }
+.pp #playerCard .acctx-art { left: auto; right: -38%; top: auto; bottom: -12%; width: 115%; max-width: none; transform: rotate(-10deg); opacity: 0.13; }
 .pp #playerCard .acctx-art-fb, .pp #playerCard .acctx-art-both { right: -20%; bottom: 2%; width: 110%; }
 .pp #playerCard .acct-pc-photo { position: relative; z-index: 1; }
 
