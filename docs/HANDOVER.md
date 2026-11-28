@@ -34,7 +34,8 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
    `EMAIL_MODE` → pencil → `live`. After that, run the job once by hand and read
    the log (see "Emails").
 3. **Migration 015: run and confirmed 28 Nov** (`delete_unconfirmed_accounts(7)` returned 0).
-   Nightly clean-up job `oc-delete-unconfirmed` (03:17 UTC) exists: checked 28 Nov.
+   Nightly clean-up job `oc-delete-unconfirmed` exists (checked 28 Nov); moved to
+   21:17 UTC = 03:17 Dhaka (015 updated; she was given the one line to run).
 4. **Bangla rework IN PROGRESS (19 Nov)**: rules in `docs/translation/BANGLA-VOICE.md`
    (read it first). Home page done.
    Older note: **Bangla: UNBLOCKED 18 Nov.** Owner's decisions: style like Prothom Alo sports
@@ -229,8 +230,7 @@ https://obsidian-cup.obsidiancup-official.workers.dev (checked: home, account,
 404 for docs). This session's network cannot open workers.dev; check with
 Firecrawl. Next: final address (own domain or workers.dev), then
 `move_site.py` and part 3 of `docs/MOVING-HOSTS.md`.
-Also to do: nightly clean-up runs 03:17 UTC = 09:17 Dhaka; she wants it at night
-in Dhaka (e.g. 21:17 UTC = 03:17 Dhaka): update 015 and give her the one line.
+She buys a domain on 29 Nov (Cloudflare Domain Registration), then the move.
 The site moves easily: `docs/MOVING-HOSTS.md`, `site.json`,
 `scripts/move_site.py`, `scripts/build_host_files.py`. A new host's address
 must also be added in Supabase → Authentication → URL Configuration.

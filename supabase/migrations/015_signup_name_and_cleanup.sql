@@ -54,7 +54,7 @@ do $$ begin
   end if;
 end $$;
 
--- Every night at 03:17 (UTC). Needs Supabase's "pg_cron" extension; if it is
+-- Every night at 03:17 Dhaka time (21:17 UTC). Needs Supabase's "pg_cron" extension; if it is
 -- not switched on, this part says so in the results and changes nothing:
 -- Database → Extensions → pg_cron → enable, then run this file again.
 do $$
@@ -69,7 +69,7 @@ begin
       return;
     end;
   end;
-  execute $cron$select cron.schedule('oc-delete-unconfirmed', '17 3 * * *', 'select public.delete_unconfirmed_accounts(7)')$cron$;
+  execute $cron$select cron.schedule('oc-delete-unconfirmed', '17 21 * * *', 'select public.delete_unconfirmed_accounts(7)')$cron$;
   raise notice 'Nightly clean-up scheduled.';
 exception when others then
   raise notice 'Nightly clean-up not scheduled: %', sqlerrm;
