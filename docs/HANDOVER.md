@@ -76,7 +76,10 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
    - Google-style account SAMPLE made 28 Nov (branch `account-google-sample`,
      `css/account-google-sample.css`, CSS only, added on top of the page): side
      menu with icons on laptops, active item as a pill, rounder cards, Profile as
-     label|value rows. Waiting for her answer. Not done yet: tap-to-edit rows (JS).
+     label|value rows. Her answer 28 Nov: "good but I want it
+     better". Before going public she wants: (1) a better account design, (2)
+     Bangla fixed on all pages, (3) the whole site looking better, with real
+     animations. Launch waits for all three. Domain is bought first. Not done yet: tap-to-edit rows (JS).
      Animations sample not started (session limit).
    - NEXT (her request 18 Nov 16:50): make My account look and work like Google's
      account settings page (left side menu with icons on laptop, rows you tap to
