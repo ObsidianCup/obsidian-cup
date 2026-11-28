@@ -1,6 +1,6 @@
 # Obsidian Cup — handover for a new Claude chat
 
-Last updated 18 Nov 2026, 02:00 (Helsinki time). Attach this file to a new chat,
+Last updated 28 Nov 2026 (Helsinki time). Attach this file to a new chat,
 or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 
 ## How to start the new chat
@@ -57,8 +57,9 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
      both = both; login wallpaper `wall.svg`. Player code in the display face.
      Menu bar shows the player's initial when logged in (`ocHeaderInitial` in
      components.js, letter saved as `oc_initial`). New texts EN+BN in OC_TEXT.
-     Note: `scripts/site-tests/account-flows.js` now stalls (expects the form
-     visible on load; it is in the Profile section): update that test.
+     Tests updated 28 Nov: `account-flows.js` and `more-checks.js` open the
+     #profile / #settings / #privacy tab first. Write their output to a file
+     (`> log 2>&1`): piping into `tail` under `timeout` loses it.
    - 18 Nov fixes done from docs/WEBSITE-AUDIT-2026-11.md: OFC/OVC abbreviations
      gone in English, Season 5 text says accounts are open + "Create your player
      account" link, Player stories kicker, sign-up says one email per player.
@@ -244,11 +245,13 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
 - Host decision. Season 5 dates, venue, fee, slots.
 - Rules page: slot order and forfeit timing disagree; no futsal rules yet.
 
-## Tests (all passing 17 Nov)
+## Tests (all passing 28 Nov)
 
 - `supabase/tests/rls_test.mjs`: 218 database checks (PGlite; run
   `node rls_test.mjs <repo path>` from a folder with `@electric-sql/pglite`).
-- `scripts/email/sender_test.mjs` (30).
+- `scripts/email/sender_test.mjs` (30). Both Node tests find packages from
+  their own folder: copy the test into a scratch folder with `pglite` /
+  `nodemailer` installed and run it there.
 - `scripts/site-tests/` (serve the site on localhost:8765 first):
   `full-audit.js`, `account-flows.js`, `more-checks.js`, `motion-checks.js`,
   `signup-checks.js`. Test browser: `NODE_PATH=/opt/npm-tools/node_modules`.

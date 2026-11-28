@@ -29,7 +29,7 @@ ok(true,'accounts-on crawl finished (failures listed above, if any)');
  await p.click('.g-menu-btn');await p.waitForTimeout(100);ok(await p.$eval('#gMenu',e=>getComputedStyle(e).visibility==='visible'&&e.getBoundingClientRect().left<375),'reduced motion: menu opens');
  await p.keyboard.press('Escape');await p.waitForTimeout(100);ok(await p.$eval('#gMenu',e=>getComputedStyle(e).visibility==='hidden'),'reduced motion: menu closes at once');
  const dur=await p.evaluate(()=>getComputedStyle(document.querySelector('main')).animationName);ok(dur==='none','reduced motion: no page fade',dur);
- await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('#deleteOpen',{state:'visible'});await p.click('#deleteOpen');
+ await p.goto('http://localhost:8765/pages/account.html#privacy');await p.waitForSelector('#deleteOpen',{state:'visible'});await p.click('#deleteOpen');
  ok(await p.$eval('#deleteDialog',e=>e.open&&getComputedStyle(e).animationName==='none'),'reduced motion: delete box opens without animation');await c.close();}
 // menu: links work, body scroll locked and released
 {const c=await ctx(b,{w:375});const p=await c.newPage();await p.goto('http://localhost:8765/');await p.waitForTimeout(400);await p.click('.g-menu-btn');await p.waitForTimeout(350);

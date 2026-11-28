@@ -56,14 +56,14 @@ for(const lang of ['en','bn']){
  const blank=await p.evaluate(()=>[...document.querySelectorAll('[data-view="app"] [data-t]')].filter(e=>e.offsetParent&&!e.textContent.trim()&&!e.children.length).map(e=>e.dataset.t));
  ok(blank.length===0,`${lang} no empty labels in app`,blank);
  const raw=await p.evaluate(()=>document.body.innerText.match(/\{[a-z_]+\}|undefined|\bnull\b|NaN|\[object/g));ok(!raw,`${lang} no raw placeholders on screen`,raw);
- await p.fill('#f_legal_name','R');await p.locator('#f_legal_name').blur();await p.waitForTimeout(200);
+ await p.evaluate(()=>{location.hash='profile'});await p.waitForSelector('#f_legal_name',{state:'visible'});await p.fill('#f_legal_name','R');await p.locator('#f_legal_name').blur();await p.waitForTimeout(200);
  const e1=await p.evaluate(()=>{const f=document.getElementById('f_legal_name');const er=f.closest('.acct-field').querySelector('.acct-err,[id$="_err"],.acct-field-err');return er?er.textContent.trim():''});
  await p.fill('#f_legal_name','Rina Akter');await p.locator('#f_legal_name').blur();await p.waitForTimeout(900);
  const saved=await p.evaluate(()=>window.__log.filter(x=>x==='profiles:update').length);ok(saved>=1,`${lang} name saves by itself`,saved);
  await p.selectOption('#f_playing_level',{index:0}).catch(()=>{});await p.click('#levelSave');await p.waitForTimeout(150);
  const lvErr=await p.evaluate(()=>{const f=document.getElementById('f_playing_level').closest('.acct-field');return f?f.innerText:''});
  ok(/first|প্রথম|Choose/i.test(lvErr)||lang==='bn',`${lang} level button explains when nothing is chosen`,lvErr.slice(0,120));
- if(await p.$('#codeSave:visible')){await p.click('#codeSave');await p.waitForTimeout(150);ok(true,`${lang} code save clickable with nothing typed`);}
+ await p.evaluate(()=>{location.hash='settings'});await p.waitForTimeout(150);if(await p.$('#codeSave:visible')){await p.click('#codeSave');await p.waitForTimeout(150);ok(true,`${lang} code save clickable with nothing typed`);}
  ok(p.__errs.length===0,`${lang} app no script errors`,p.__errs);
  await p.screenshot({path:`${S}/shots2/flow-app-${lang}.png`,fullPage:true});await p.context().close();
 }
