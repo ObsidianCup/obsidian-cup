@@ -220,8 +220,10 @@ English letters for names and terms), plus আপনি or তুমি. **No an
 
 ## Hosting
 
-Vercel says the free plan is not allowed for this site. Her plan: Vercel Pro
-only in registration and tournament months, or Hostinger; **no decision yet**.
+Vercel says the free plan is not allowed for this site. **Decided 28 Nov: move to
+Cloudflare Pages (free).** Move in progress (follow `docs/MOVING-HOSTS.md`).
+Also to do: nightly clean-up runs 03:17 UTC = 09:17 Dhaka; she wants it at night
+in Dhaka (e.g. 21:17 UTC = 03:17 Dhaka): update 015 and give her the one line.
 The site moves easily: `docs/MOVING-HOSTS.md`, `site.json`,
 `scripts/move_site.py`, `scripts/build_host_files.py`. A new host's address
 must also be added in Supabase → Authentication → URL Configuration.
