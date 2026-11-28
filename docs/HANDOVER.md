@@ -221,7 +221,14 @@ English letters for names and terms), plus আপনি or তুমি. **No an
 ## Hosting
 
 Vercel says the free plan is not allowed for this site. **Decided 28 Nov: move to
-Cloudflare Pages (free).** Move in progress (follow `docs/MOVING-HOSTS.md`).
+Cloudflare (free).** Built 28 Nov as a Cloudflare **Worker** with static assets
+(not Pages): `wrangler.jsonc` (html_handling none, keeps .html addresses),
+`.assetsignore` (docs, scripts, supabase not published), `_redirects` ends with
+`/ /index.html 200`. Builds itself on every push to main. Copy works at
+https://obsidian-cup.obsidiancup-official.workers.dev (checked: home, account,
+404 for docs). This session's network cannot open workers.dev; check with
+Firecrawl. Next: final address (own domain or workers.dev), then
+`move_site.py` and part 3 of `docs/MOVING-HOSTS.md`.
 Also to do: nightly clean-up runs 03:17 UTC = 09:17 Dhaka; she wants it at night
 in Dhaka (e.g. 21:17 UTC = 03:17 Dhaka): update 015 and give her the one line.
 The site moves easily: `docs/MOVING-HOSTS.md`, `site.json`,
