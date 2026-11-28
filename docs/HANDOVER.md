@@ -34,6 +34,14 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
 - Fixed a live bug: card said "Jersey" without the number (`cardJersey` was defined
   twice in `js/oc-accounts.js`).
 - New account texts have empty Bangla (keys `pp*` in OC_TEXT).
+- Later the same evening (her feedback): the floating stone shapes behind every page are
+  GONE (she said they didn't match). Background is now deep black, a fine grain
+  (`body.br::after`, `body.pp::after`) and a soft light at the top. The "Were you there?"
+  photo was blurry (file only 827 wide): now a collage of 4 sharp photos.
+- Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
+  them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
+  the home Futsal panel. The boy with the POTM award: ask which tournament (futsal S1 was
+  girls only). Upscale if needed before use.
 - Not done: home page Bangla for the new lines (stats row, sport panels), animations
   beyond hover (she said screenshots are enough for now). Ask her what she thinks.
 

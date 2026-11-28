@@ -86,31 +86,8 @@
 
   // ---------- Background facets and the progress line ----------
   function facets() {
-    var NS = 'http://www.w3.org/2000/svg';
-    var shapes = [
-      { l: 58, t: -10, w: 52, h: 70, p: '0,20 100,0 80,100 30,70', r: 0.05, k: 10 },
-      { l: -12, t: 35, w: 40, h: 60, p: '0,0 100,30 60,100 10,80', r: -0.035, k: -14 },
-      { l: 55, t: 62, w: 50, h: 55, p: '20,0 100,25 90,100 0,80', r: 0.08, k: 18 },
-      { l: 8, t: -8, w: 26, h: 34, p: '0,30 70,0 100,60 40,100', r: -0.06, k: -8 },
-      { l: 30, t: 22, w: 36, h: 70, p: '50,0 100,50 50,100 0,45', r: 0.025, k: 6 }
-    ];
-    var layer = document.createElement('div');
-    layer.className = 'm-facets';
-    layer.setAttribute('aria-hidden', 'true');
-    var parts = shapes.map(function (s) {
-      var svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('class', 'm-facet');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.style.left = s.l + 'vw'; svg.style.top = s.t + 'vh'; svg.style.width = s.w + 'vw'; svg.style.height = s.h + 'vh';
-      var poly = document.createElementNS(NS, 'polygon');
-      poly.setAttribute('points', s.p);
-      svg.appendChild(poly);
-      layer.appendChild(svg);
-      return { el: svg, r: s.r, k: s.k };
-    });
-    document.body.insertBefore(layer, document.body.firstChild);
-
+    // No floating shapes behind the page any more (owner, 28 Nov 2026): plain
+    // deep black with a fine grain (css/brand.css). Only the progress line stays.
     var bar = null;
     if (document.documentElement.scrollHeight > window.innerHeight * 1.8) {
       bar = document.createElement('div');
@@ -119,28 +96,17 @@
       document.body.appendChild(bar);
     }
 
-    var px = 0, py = 0, queued = false;
+    var queued = false;
     function frame() {
       queued = false;
       var y = window.scrollY;
-      if (!lite) parts.forEach(function (f) {
-        f.el.style.transform = 'translate3d(' + (px * f.k).toFixed(1) + 'px,' + (-y * f.r + py * f.k).toFixed(1) + 'px,0)';
-      });
       if (bar) {
         var room = document.documentElement.scrollHeight - window.innerHeight;
         bar.style.transform = 'scaleX(' + (room > 0 ? Math.min(1, y / room) : 0).toFixed(4) + ')';
       }
     }
     function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-    if (!lite || bar) window.addEventListener('scroll', ask, { passive: true });
-    if (!lite && window.matchMedia('(pointer: fine)').matches) {
-      layer.classList.add('m-smooth');
-      window.addEventListener('pointermove', function (e) {
-        px = e.clientX / window.innerWidth - 0.5;
-        py = e.clientY / window.innerHeight - 0.5;
-        ask();
-      }, { passive: true });
-    }
+    if (bar) window.addEventListener('scroll', ask, { passive: true });
     frame();
   }
 

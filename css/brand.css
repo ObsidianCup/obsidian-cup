@@ -78,9 +78,36 @@
 
 /* ---------- closing: a full photo band ---------- */
 .br .br-close { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(120px, 16vw, 220px) !important; margin-top: clamp(32px, 6vw, 96px); }
-.br .br-close-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(0.75) contrast(1.1) brightness(0.62); }
-.br .br-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 7, 8, 0.92) 0%, rgba(5, 7, 8, 0.55) 55%, rgba(5, 7, 8, 0.25) 100%); }
-.br .br-close .g-h2 { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.92; letter-spacing: -0.035em; max-width: 10ch; }
+/* a collage of sharp photos (each shown no bigger than the file), text on the left */
+.br .br-close { padding-block: clamp(72px, 10vw, 140px) !important; border-block: 1px solid var(--line);
+  background: radial-gradient(50% 70% at 78% 50%, rgba(215, 233, 236, 0.07), rgba(215, 233, 236, 0) 70%), #080c0d; }
+.br .br-close .g-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
+.br .br-close .g-wrap { grid-template-rows: 1fr auto auto auto 1fr; }
+.br .br-close .g-wrap > .g-h2 { grid-column: 1; grid-row: 2; }
+.br .br-close .g-wrap > .g-lead { grid-column: 1; grid-row: 3; }
+.br .br-close .g-wrap > .g-actions { grid-column: 1; grid-row: 4; }
+.br .br-collage { grid-column: 2; grid-row: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(150px, 15vw, 220px)); gap: 12px; }
+.br .br-collage li { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid rgba(215, 233, 236, 0.12); background: var(--facet);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease-out, box-shadow 300ms ease-out; }
+.br .br-collage .br-c-tall { grid-row: span 2; }
+.br .br-collage .br-c-wide { grid-column: span 2; }
+.br .br-collage img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.05); transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .br-collage .br-c-tall img { object-position: 50% 30%; }
+.br .br-collage li:hover { transform: translateY(-4px); border-color: rgba(215, 233, 236, 0.42); box-shadow: 0 18px 50px -18px rgba(215, 233, 236, 0.28); }
+.br .br-collage li:hover img { transform: scale(1.04); }
+@media (max-width: 900px) {
+  .br .br-close .g-wrap { grid-template-columns: 1fr; grid-template-rows: none; }
+  .br .br-close .g-wrap > * { grid-row: auto !important; }
+  .br .br-collage { grid-column: 1; grid-row: auto; margin-top: var(--s12); grid-template-rows: repeat(2, 140px); }
+}
+@media (prefers-reduced-motion: reduce) { .br .br-collage li:hover, .br .br-collage li:hover img { transform: none; } }
+
+/* ---------- whole page: deep black, a fine film grain, soft light at the top (no floating shapes) ---------- */
+body.br { background: radial-gradient(90% 60% at 70% -10%, rgba(215, 233, 236, 0.06), rgba(215, 233, 236, 0) 60%) no-repeat, #0a0e10; }
+body.br::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none;
+  background-image: url("../assets/photos/grain.png"); background-size: 128px 128px; opacity: 0.05; mix-blend-mode: overlay; }
+.br .br-close .g-h2 { font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: 0.92; letter-spacing: -0.035em; max-width: 8ch; }
 .br .br-close .g-lead { margin-top: var(--s6); color: var(--bone); }
 .br .br-close .g-actions { margin-top: var(--s8); }
 

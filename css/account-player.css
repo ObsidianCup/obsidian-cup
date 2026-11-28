@@ -123,3 +123,8 @@ body.pp .pp-hero > .pp-side { grid-column: 2; grid-row: 1; }
   .pp #playerCard, .pp .pp-block, .pp .pp-badge, .pp .pp-stats .acct-pc-stats div { transition: none; }
   .pp #playerCard:hover, .pp .pp-badge:hover, .pp .pp-stats .acct-pc-stats div:hover { transform: none; }
 }
+
+/* same deep black and fine grain as the public pages */
+body.pp { background: radial-gradient(90% 60% at 70% -10%, rgba(215, 233, 236, 0.05), rgba(215, 233, 236, 0) 60%) no-repeat, #0a0e10; }
+body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none;
+  background-image: url("../assets/photos/grain.png"); background-size: 128px 128px; opacity: 0.05; mix-blend-mode: overlay; }
