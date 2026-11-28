@@ -73,6 +73,11 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
      Still needs HER decisions (ask one at a time): futsal rules text, refund rules confirmed, Silhoutte
      spelling. Photos decided 19 Nov: cover EVERYONE at the venue (FAQ updated EN+BN,
      venue sign text in SEASON-5-LAUNCH-PLAN.md); player Media Consent unchanged.
+   - Google-style account SAMPLE made 28 Nov (branch `account-google-sample`,
+     `css/account-google-sample.css`, CSS only, added on top of the page): side
+     menu with icons on laptops, active item as a pill, rounder cards, Profile as
+     label|value rows. Waiting for her answer. Not done yet: tap-to-edit rows (JS).
+     Animations sample not started (session limit).
    - NEXT (her request 18 Nov 16:50): make My account look and work like Google's
      account settings page (left side menu with icons on laptop, rows you tap to
      edit, clean cards), sample first; UI must be perfect before launch. Team
