@@ -257,3 +257,63 @@ html.m-on .br .g-pagehead::after { background: var(--fade-line); }
 .br .br-strip li:hover img { transform: scale(1.04); }
 @media (max-width: 800px) { .br .br-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .br .br-strip li:hover, .br .br-strip li:hover img { transform: none; } }
+
+/* =====================================================================
+   29 Nov 2026 (owner): opening screen shows who we are at a glance,
+   awards by row, smoother photo wall, small polish everywhere.
+   ===================================================================== */
+
+/* ---------- opening: headline beside the spiker, everything on the first screen ---------- */
+.br.hd .g-hero-full { min-height: min(100svh, 980px); padding-top: clamp(96px, 12vh, 160px); }
+.br.hd .g-hero-full h1 { grid-column: 1; font-size: clamp(2.5rem, 5vw, 5.75rem); line-height: 0.95; max-width: 12ch; margin-bottom: var(--s6); text-wrap: balance; }
+.br.hd .g-hero-full .g-next2 { grid-row: 1 / span 3; }
+.br.hd .g-herobg img { object-position: 74% 6%; }          /* keep the spiker's head and arm in view */
+.br .br-stats { margin-top: clamp(32px, 5vh, 56px); }
+@media (max-width: 900px) { .br.hd .g-hero-full .g-next2 { grid-row: auto; } .br.hd .g-hero-full h1 { font-size: clamp(2.5rem, 10vw, 4rem); } }
+@media (max-width: 700px) { .br.hd .g-herobg img { object-position: 22% 38%; } }
+
+/* ---------- photo wall: smooth, steady motion ---------- */
+.br .br-wall-track { transform: translate3d(0, 0, 0); backface-visibility: hidden; animation-timing-function: linear; }
+@keyframes br-wall-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-50% - 7px), 0); } }
+.br .br-wall img { backface-visibility: hidden; background: var(--facet); }
+.br .br-wall-track { animation-play-state: running; transition: none; }
+.br .br-wall:hover .br-wall-track { animation-play-state: running; }   /* no sudden stop under the pointer */
+
+/* ---------- individual awards: one row per award, the drawing shown once ---------- */
+.br .br-arows { display: grid; gap: 12px; }
+.br .br-arow { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(180px, 1.1fr) repeat(var(--cats, 3), minmax(0, 1fr)); align-items: center; gap: var(--s4);
+  padding: var(--s4) var(--s6) var(--s4) var(--s4); border-radius: 16px; border: 1px solid rgba(215, 233, 236, 0.12); background: rgba(21, 28, 31, 0.5);
+  transition: border-color 300ms ease-out, box-shadow 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .br-arow:hover { border-color: rgba(215, 233, 236, 0.42); transform: translateY(-3px); box-shadow: 0 18px 50px -18px rgba(215, 233, 236, 0.25); }
+.br .br-ahead { display: flex; align-items: center; gap: var(--s4); }
+.br .br-aart { flex: 0 0 auto; width: 64px; height: 80px; background: var(--ice); opacity: 0.55;
+  -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; transition: opacity 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .br-arow:hover .br-aart { opacity: 0.9; transform: scale(1.06); }
+.br .br-arow.br-award-mvp .br-aart { width: 96px;
+  -webkit-mask: url("../assets/lineart/set.svg") left bottom / auto 74% no-repeat, url("../assets/lineart/jump.svg") center top / auto 100% no-repeat, url("../assets/lineart/dig.svg") right bottom / auto 74% no-repeat;
+          mask: url("../assets/lineart/set.svg") left bottom / auto 74% no-repeat, url("../assets/lineart/jump.svg") center top / auto 100% no-repeat, url("../assets/lineart/dig.svg") right bottom / auto 74% no-repeat; }
+.br .br-arow.br-award-mvp { border-color: rgba(215, 233, 236, 0.28); background: linear-gradient(90deg, rgba(215, 233, 236, 0.07), rgba(21, 28, 31, 0.5) 45%); }
+.br .br-atitle { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; line-height: 1.2; }
+.br .br-acell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.br .br-acat { font-size: 0.75rem; color: var(--mist); }
+.br .br-aname { font-weight: 500; color: var(--bone); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .br .br-arow { grid-template-columns: 1fr; gap: var(--s3); padding: var(--s4); }
+  .br .br-ahead { padding-bottom: var(--s3); border-bottom: 1px solid; border-image: var(--fade-line) 1; }
+  .br .br-acell { flex-direction: row; justify-content: space-between; align-items: baseline; gap: var(--s4); }
+  .br .br-aname { text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) { .br .br-arow:hover, .br .br-arow:hover .br-aart { transform: none; } }
+
+/* ---------- small things that add up ---------- */
+.br ::selection { background: rgba(215, 233, 236, 0.85); color: #0b1012; }
+.br .g-h2, .br h1, .br h2, .br h3 { text-wrap: balance; }
+.br p, .br .g-lead, .br .g-prose { text-wrap: pretty; }
+.br .g-link, .br p a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+.br .g-btn { transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .g-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -12px rgba(215, 233, 236, 0.35); }
+.br .g-btn:active { transform: translateY(0); box-shadow: none; }
+.br .g-header { background: rgba(10, 14, 16, 0.92); }
+html:has(body.br) { scrollbar-color: #2a3337 #0a0e10; }
+@media (prefers-reduced-motion: no-preference) { html:has(body.br) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .br .g-btn:hover { transform: none; } }

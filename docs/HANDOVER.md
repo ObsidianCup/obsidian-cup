@@ -44,6 +44,12 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   that fades out at the edges (`.br-wall`, duplicated by js/page-home.js); "Amateur" fits
   its tile. Futsal photos added (`futsal-*.webp`): Futsal page header + strip of 4, home
   Futsal panel, photo wall.
+- 29 Nov (00:30): opening screen fixed (headline smaller, beside the spiker; buttons,
+  Next up and numbers on the first screen). Individual awards are now one row per award
+  (`js/brand.js` rebuilds them from the page's columns; drawing shown once per row).
+  Photo wall no longer stops under the pointer. Login wallpaper = her sketches spread
+  evenly (`assets/lineart/pattern.svg`, built from her six drawings). Small polish:
+  balanced headings, selection colour, button lift, smooth scrolling, dark scrollbar.
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from

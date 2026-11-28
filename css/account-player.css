@@ -135,3 +135,12 @@ body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-ev
 /* lines on the account page fade at the ends too */
 .pp .acct-pc-facts, .pp #playerCard .acct-pc-facts { border-image: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.22) 20%, rgba(215, 233, 236, 0.22) 80%, rgba(215, 233, 236, 0)) 1; }
 .pp .acct-list li, .pp .acct-later li, .pp .pp-stats .acct-pc-sport { border-image: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.16) 15%, rgba(215, 233, 236, 0.16) 85%, rgba(215, 233, 236, 0)) 1; }
+
+/* ---------- log in: a wallpaper of the owner's sketches, evenly spread ---------- */
+.acctx #main:has(> [data-view="auth"]:not([hidden]), > [data-view="forgot"]:not([hidden]), > [data-view="newpass"]:not([hidden]), > [data-view="checkemail"]:not([hidden]))::before {
+  background: url("../assets/lineart/pattern.svg") center top / 720px auto repeat; opacity: 0.07;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0.25) 30%, #000 75%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0.25) 30%, #000 75%); }
+@media (max-width: 700px) { .acctx #main::before { background-size: 520px auto !important; } }
+.acctx [data-view="auth"] .acct-card { box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(215, 233, 236, 0.06); }
+.acctx ::selection { background: rgba(215, 233, 236, 0.85); color: #0b1012; }
