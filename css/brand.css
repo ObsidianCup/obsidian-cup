@@ -174,3 +174,86 @@ body.br::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-ev
 .br .br-pagehead-plain .br-art { opacity: 0.14; height: 120%; bottom: -10%; }
 .br .br-pagehead-plain .br-art-fb { height: auto; width: min(52%, 640px); bottom: 0; }
 @media (max-width: 700px) { .br .br-pagehead-plain .br-art { height: 70%; top: 72px; opacity: 0.1; } .br .br-pagehead-plain .br-art-fb { width: 80%; height: auto; } }
+
+/* =====================================================================
+   Owner feedback, 28 Nov 2026 (night): every straight line fades out at its
+   ends, soft gradients (not overdone), a more dramatic "Glimpse of us", a
+   moving photo wall for "Were you there?", futsal photos.
+   ===================================================================== */
+:root { --fade-line: linear-gradient(90deg, rgba(215, 233, 236, 0) 0%, rgba(215, 233, 236, 0.2) 18%, rgba(215, 233, 236, 0.2) 82%, rgba(215, 233, 236, 0) 100%); }
+
+/* ---------- lines that fade out at both ends ---------- */
+.br .g-header, .br .g-champ-runner, .br .g-partner, .br .g-footer, .br .g-faq, .br .g-faq details, .br .g-rules li,
+.br .g-event-head, .br .g-awards, .br .g-facts, .br .g-facts li, .br .br-stats, .br .g-menu li a, .br .g-footer-bottom,
+.br .g-seasons .g-season a, .br .g-story, .br .g-section-head { border-image: var(--fade-line) 1; }
+.br .g-flow li { border-image: var(--fade-line) 1; }
+.br .g-flow li:first-child { border-image: linear-gradient(90deg, rgba(215, 233, 236, 0), var(--ice) 25%, var(--ice) 75%, rgba(215, 233, 236, 0)) 1; }
+/* the line between the opening text and "Next up" fades top and bottom */
+.br .g-hero-full .g-next2 { border-image: linear-gradient(180deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.3) 30%, rgba(215, 233, 236, 0.3) 70%, rgba(215, 233, 236, 0)) 1; }
+/* inner page headings: the drawn line fades too */
+html.m-on .br .g-pagehead::after { background: var(--fade-line); }
+
+/* ---------- no hard edges between sections: everything melts into the page ---------- */
+.br.hd .g-hero-full { background: #0a0e10; }
+.br.hd .g-hero-full::before { background:
+    linear-gradient(to top, #0a0e10 0%, rgba(10, 14, 16, 0.85) 18%, rgba(10, 14, 16, 0.25) 55%, rgba(10, 14, 16, 0.1) 78%, rgba(10, 14, 16, 0.5) 100%),
+    linear-gradient(90deg, rgba(10, 14, 16, 0.7) 0%, rgba(10, 14, 16, 0.15) 52%, rgba(10, 14, 16, 0) 72%); }
+.br.sc .g-gallery { border: 0; background: linear-gradient(180deg, rgba(5, 7, 8, 0) 0%, #050708 18%, #050708 82%, rgba(5, 7, 8, 0) 100%); }
+.br .br-close { border: 0 !important; background: linear-gradient(180deg, rgba(5, 7, 8, 0) 0%, #060809 20%, #060809 80%, rgba(5, 7, 8, 0) 100%) !important; }
+.br .br-pagehead-photo { -webkit-mask-image: linear-gradient(180deg, #000 70%, rgba(0, 0, 0, 0)); mask-image: linear-gradient(180deg, #000 70%, rgba(0, 0, 0, 0)); }
+
+/* ---------- soft gradients ---------- */
+/* big headings: light at the top, a touch cooler at the bottom */
+.br .g-h2, .br .br-pagehead h1, .br.hd .g-hero-full h1, .br .br-sport-name, .br .g-event-head h2 {
+  background: linear-gradient(180deg, #f6f3ec 35%, #b9c6c9 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.br.hd .g-hero-full h1 { text-shadow: none; filter: drop-shadow(0 2px 24px rgba(5, 7, 8, 0.5)); }
+/* a quiet pool of light behind the champions and the seasons */
+.br .g-section:has(.br-champs), .br .g-section:has(.br-seasons) { background: radial-gradient(55% 60% at 20% 30%, rgba(215, 233, 236, 0.05), rgba(215, 233, 236, 0) 70%); }
+.br .br-sports-sec { background: radial-gradient(60% 70% at 80% 60%, rgba(215, 233, 236, 0.05), rgba(215, 233, 236, 0) 70%); }
+
+/* ---------- "Glimpse of us": no counter, a huge heading the photos float in front of ---------- */
+.br #galleryCount { display: none; }
+.br.sc .g-gallery .g-section-head { position: relative; justify-content: center; margin-bottom: calc(-1 * clamp(32px, 5vw, 80px)); }
+.br.sc .g-gallery .g-h2 { font-size: clamp(3rem, 10.4vw, 11rem); line-height: 0.9; letter-spacing: -0.045em; text-align: center; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(246, 243, 236, 0.95) 10%, rgba(185, 198, 201, 0.35) 60%, rgba(185, 198, 201, 0) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.br.sc .g-gallery { position: relative; padding-bottom: 104px; }
+.br.sc .g-gallery .g-wrap, .br.sc .g-gallery .g-section-head { position: static; }
+.br.sc .g-gallery .g-gallery-tools { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 2; }
+.br .g-gallery-time { background: transparent; -webkit-mask-image: var(--fade-line); mask-image: var(--fade-line); }
+.br .g-gallery-time::before { content: ""; position: absolute; inset: 0; background: var(--line); }
+.br .g-gallery-time { position: relative; }
+.br .g-gallery-time span { position: relative; }
+.br.sc .g-gallery .g-gallery-track { position: relative; z-index: 1; }
+@media (max-width: 700px) { .br.sc .g-gallery .g-section-head { margin-bottom: -12px; } .br.sc .g-gallery .g-h2 { font-size: 11vw; } .br.sc .g-gallery { padding-bottom: var(--s12); } }
+
+/* ---------- "Were you there?": a slowly moving wall of photos that fades into the dark ---------- */
+@media (min-width: 901px) { .br .br-close .g-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.br .br-wall { grid-column: 2; grid-row: 1 / -1; position: relative; height: clamp(420px, 44vw, 600px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+  transform: rotate(-6deg) scale(1.08); overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 40%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 40%, rgba(0, 0, 0, 0) 100%); }
+.br .br-wall-col { overflow: hidden; }
+.br .br-wall-track { display: flex; flex-direction: column; gap: 14px; animation: br-wall-up 46s linear infinite; will-change: transform; }
+.br .br-wall-c2 .br-wall-track { animation-duration: 58s; animation-direction: reverse; }
+.br .br-wall-c3 .br-wall-track { animation-duration: 40s; }
+.br .br-wall-c4 .br-wall-track { animation-duration: 64s; animation-direction: reverse; }
+.br .br-wall img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; filter: saturate(0.85) contrast(1.05) brightness(0.92); }
+.br .br-wall-c2 img, .br .br-wall-c4 img { aspect-ratio: 4 / 5; }
+@keyframes br-wall-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 7px)); } }
+.br .br-wall:hover .br-wall-track { animation-play-state: paused; }
+@media (max-width: 900px) {
+  .br .br-wall { grid-column: 1; grid-row: auto; height: 380px; margin-top: var(--s12); grid-template-columns: repeat(3, minmax(0, 1fr)); transform: rotate(-6deg) scale(1.15); }
+  .br .br-wall-c4 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .br .br-wall-track { animation: none; } }
+
+/* ---------- futsal photos ---------- */
+.br .br-sport-fb .br-art { opacity: 0.28; width: 92%; right: -10%; top: 4%; }
+.br .br-pos-team { object-position: 50% 45%; }
+.br .br-strip { list-style: none; margin: var(--s12) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.br .br-strip li { overflow: hidden; border-radius: 16px; border: 1px solid rgba(215, 233, 236, 0.12); aspect-ratio: 4 / 5;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease-out, box-shadow 300ms ease-out; }
+.br .br-strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .br-strip li:hover { transform: translateY(-4px); border-color: rgba(215, 233, 236, 0.42); box-shadow: 0 18px 50px -18px rgba(215, 233, 236, 0.28); }
+.br .br-strip li:hover img { transform: scale(1.04); }
+@media (max-width: 800px) { .br .br-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .br .br-strip li:hover, .br .br-strip li:hover img { transform: none; } }

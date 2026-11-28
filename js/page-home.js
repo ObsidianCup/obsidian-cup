@@ -6,6 +6,10 @@
       document.querySelectorAll('[data-needs-accounts]').forEach(el => { el.hidden = false; });
     }
 
+    // "Were you there?" photo wall: each column holds its photos twice, so the
+    // slow upward drift (css/brand.css) can loop without a jump.
+    document.querySelectorAll('.br-wall-track').forEach(t => { t.innerHTML += t.innerHTML; });
+
     const list = document.querySelector('.g-tabs');
     if (!list) return;
     const tabs = Array.from(list.querySelectorAll('[role="tab"]'));

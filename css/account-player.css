@@ -128,3 +128,10 @@ body.pp .pp-hero > .pp-side { grid-column: 2; grid-row: 1; }
 body.pp { background: radial-gradient(90% 60% at 70% -10%, rgba(215, 233, 236, 0.05), rgba(215, 233, 236, 0) 60%) no-repeat, #0a0e10; }
 body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none;
   background-image: url("../assets/photos/grain.png"); background-size: 128px 128px; opacity: 0.05; mix-blend-mode: overlay; }
+
+/* long words like "Amateur" or "Club team" always fit their tile */
+.pp .pp-stats .acct-pc-stats div { container-type: inline-size; min-width: 0; }
+.pp .pp-stats .acct-pc-stats dd { font-size: clamp(1rem, 13cqi, 1.5rem); overflow-wrap: anywhere; hyphens: auto; }
+/* lines on the account page fade at the ends too */
+.pp .acct-pc-facts, .pp #playerCard .acct-pc-facts { border-image: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.22) 20%, rgba(215, 233, 236, 0.22) 80%, rgba(215, 233, 236, 0)) 1; }
+.pp .acct-list li, .pp .acct-later li, .pp .pp-stats .acct-pc-sport { border-image: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.16) 15%, rgba(215, 233, 236, 0.16) 85%, rgba(215, 233, 236, 0)) 1; }

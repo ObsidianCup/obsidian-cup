@@ -38,10 +38,16 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   GONE (she said they didn't match). Background is now deep black, a fine grain
   (`body.br::after`, `body.pp::after`) and a soft light at the top. The "Were you there?"
   photo was blurry (file only 827 wide): now a collage of 4 sharp photos.
-- Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
+- Night update: every straight line fades at its ends (`--fade-line` border-image), soft
+  gradients on big headings and sections, "Glimpse of us" = huge fading heading with no
+  counter, arrows under the photos; "Were you there?" = slowly moving, tilted photo wall
+  that fades out at the edges (`.br-wall`, duplicated by js/page-home.js); "Amateur" fits
+  its tile. Futsal photos added (`futsal-*.webp`): Futsal page header + strip of 4, home
+  Futsal panel, photo wall.
+- (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
-  the home Futsal panel. The boy with the POTM award: ask which tournament (futsal S1 was
-  girls only). Upscale if needed before use.
+  the home Futsal panel. The player with the POTM (player of the match) award is a girl from
+  Futsal Season 1 (`futsal-potm.webp`). Never guess gender from a photo. Upscale if needed before use.
 - Not done: home page Bangla for the new lines (stats row, sport panels), animations
   beyond hover (she said screenshots are enough for now). Ask her what she thinks.
 
