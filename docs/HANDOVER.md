@@ -15,7 +15,29 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
-## Start here: where we stopped (28 Nov)
+## Start here: design went live (28 Nov, evening)
+
+Owner said build the design for the WHOLE site, screenshots only (no recordings), then
+"confirm it in the main and run it" (= put it live). Live now:
+- `css/brand.css` on every public page (body class `br`): huge headings, big numbers
+  row on the home photo (5 tournaments, 48 teams, 575+ players, 2 sports), champion
+  tiles with her drawings (jump / set / dig), two big sport panels (replaced the
+  Volleyball/Futsal tabs; `more-checks.js` updated), big season numbers, photo band
+  "Were you there?", photo headers on Volleyball, Past seasons, About, Player stories;
+  drawing headers on Futsal, Questions, Rules, Fixtures. Individual awards are cards
+  with the right drawing (setter=set, receiver=dig, spiker=jump, MVP=all three).
+  Cards are slightly see-through and glow in Ice on hover/touch (her wish).
+- My account: `css/account-player.css` + `js/account-player.js`: side menu with icons
+  (from the Google sample), big player card (drawing as background, away from the
+  photo), "Your numbers" tiles, badges (Player account, Profile complete, Face on
+  the card, ID checked, First tournament) worked out from the page, never invented.
+- Fixed a live bug: card said "Jersey" without the number (`cardJersey` was defined
+  twice in `js/oc-accounts.js`).
+- New account texts have empty Bangla (keys `pp*` in OC_TEXT).
+- Not done: home page Bangla for the new lines (stats row, sport panels), animations
+  beyond hover (she said screenshots are enough for now). Ask her what she thinks.
+
+## Earlier: where we stopped (28 Nov)
 
 Done 28 Nov: all tests pass (site, accounts, 218 database, 30 email);
 migration 015 run; Supabase sends sign-up emails through Gmail (custom SMTP on),
