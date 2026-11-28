@@ -33,6 +33,23 @@ const OC_OLD_POSITIONS = {
 // missing falls back to English automatically.
 const OC_TEXT = {
   en: {
+    // player profile, game style (sample 28 Nov 2026)
+    ppStats: "Your numbers",
+    ppStatsEmpty: "Add your height, reach and jump in Profile and they show up here, big.",
+    ppStatsGo: "Add my numbers",
+    ppBadges: "Badges",
+    ppBadgesNote: "Earned from real things you do. Locked ones say how to get them.",
+    ppLocked: "Locked",
+    ppBJoined: "Player account",
+    ppBJoinedHow: "Create your account.",
+    ppBProfile: "Profile complete",
+    ppBProfileHow: "Fill in every part of your profile.",
+    ppBPhoto: "Face on the card",
+    ppBPhotoHow: "Add a photo of your face.",
+    ppBId: "ID checked",
+    ppBIdHow: "Organisers check your ID at your first event.",
+    ppBTeam: "First tournament",
+    ppBTeamHow: "Join a team for a tournament.",
     // account sections (18 Nov 2026)
     signupOwnEmail: "Each player needs their own email address, so brothers and sisters cannot share one account.",
     secOverview: "Overview",
@@ -425,6 +442,9 @@ const OC_TEXT = {
     deleteCancelled: "Welcome back. You logged in, so your account will not be deleted.",
   },
   bn: {
+    ppStats: "", ppStatsEmpty: "", ppStatsGo: "", ppBadges: "", ppBadgesNote: "", ppLocked: "",
+    ppBJoined: "", ppBJoinedHow: "", ppBProfile: "", ppBProfileHow: "", ppBPhoto: "", ppBPhotoHow: "",
+    ppBId: "", ppBIdHow: "", ppBTeam: "", ppBTeamHow: "",
     // account sections (18 Nov 2026)
     signupOwnEmail: "প্রত্যেক খেলোয়াড়ের জন্য আলাদা ইমেইল ঠিকানা লাগবে, তাই ভাইবোনেরা একটি অ্যাকাউন্ট ভাগাভাগি করতে পারবেন না।",
     secOverview: "সারসংক্ষেপ",

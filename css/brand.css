@@ -1,0 +1,103 @@
+/* SAMPLE (28 Nov 2026): bolder sports-brand look for the public pages.
+   Body class .br switches it on. Big headings, big photos, the owner's own
+   line drawings as large graphics, numbers you can read from across a room.
+   Same colours, fonts and weights as "Obsidian Glass" (.ux-profile.md). */
+
+/* ---------- shared: the owner's drawings as line art ---------- */
+.br .br-art { position: absolute; pointer-events: none; background: currentColor;
+  -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+.br .br-art-jump { --art: url("../assets/lineart/jump.svg"); aspect-ratio: 1407 / 2040; }
+.br .br-art-fb { --art: url("../assets/lineart/fb-strike.svg"); aspect-ratio: 6 / 5; }
+.br .br-art-set { --art: url("../assets/lineart/set.svg"); aspect-ratio: 3 / 4; }
+.br .br-art-dig { --art: url("../assets/lineart/dig.svg"); aspect-ratio: 4 / 3; }
+
+/* ---------- headings: much bigger, tighter ---------- */
+.br .g-h2 { font-size: clamp(2.25rem, 5.6vw, 4.75rem); line-height: 1; letter-spacing: -0.025em; font-weight: 600; }
+.br .g-section, .br .g-section + .g-section { padding-block: clamp(48px, 6vw, 88px); }
+.br .sc .g-gallery, .br.sc .g-gallery { padding-block: clamp(56px, 7vw, 96px) var(--s12); }
+.br .g-section-head { margin-bottom: clamp(32px, 4vw, 56px); align-items: end; }
+.br .g-section-head .g-meta { max-width: 36ch; }
+
+/* ---------- opening: bigger headline, numbers along the bottom ---------- */
+.br.hd .g-hero-full { min-height: min(100svh, 1040px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--s8); }
+.br.hd .g-hero-full h1 { font-size: clamp(3rem, 8.4vw, 9.5rem); line-height: 0.92; letter-spacing: -0.035em; font-weight: 600; max-width: 13ch; margin-bottom: var(--s8); }
+.br .br-stats { list-style: none; margin: clamp(40px, 6vw, 80px) 0 0; padding: var(--s6) 0 0; border-top: 1px solid rgba(238, 234, 227, 0.22);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6); }
+.br .br-stats li { display: flex; flex-direction: column; gap: var(--s1); }
+.br .br-stats b { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
+.br .br-stats span { color: var(--soft); font-size: 0.875rem; }
+@media (max-width: 700px) { .br .br-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s8); } }
+
+/* ---------- champions: three big tiles with the jump drawing ---------- */
+.br .br-champs { border: 0; gap: var(--s4); }
+.br .br-champs .g-champ, .br .br-champs .g-champ + .g-champ { position: relative; overflow: hidden; isolation: isolate; min-height: 360px;
+  padding: var(--s8); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, #151c1f 0%, #0e1416 100%); justify-content: flex-end; }
+.br .br-champs .br-art { z-index: -1; color: var(--ice); opacity: 0.11; height: 118%; right: -14%; top: -4%; }
+.br .br-champs .g-champ-cat { position: absolute; top: var(--s8); left: var(--s8); font-size: 0.875rem; color: var(--bone);
+  padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; }
+.br .br-champs .g-champ-name { font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; margin-top: var(--s2); }
+.br .br-champs .g-champ-label { font-size: 0.875rem; }
+.br .br-champs .g-champ-runner { margin-top: var(--s6); }
+@media (max-width: 900px) { .br .br-champs { grid-template-columns: 1fr; } .br .br-champs .g-champ { min-height: 260px; } }
+
+/* ---------- two sports: two big panels you can tap ---------- */
+.br .br-sports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.br .br-sport { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3);
+  min-height: clamp(440px, 46vw, 620px); padding: clamp(24px, 3vw, 48px); border-radius: 24px; border: 1px solid var(--line);
+  background: #0f1517; text-decoration: none; color: var(--bone); }
+.br .br-sport-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) contrast(1.08) brightness(0.8);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .br-sport::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(5, 7, 8, 0.96) 8%, rgba(5, 7, 8, 0.55) 46%, rgba(5, 7, 8, 0.1) 100%); }
+.br .br-sport .br-art { z-index: -1; color: var(--ice); }
+.br .br-sport:not(.br-sport-fb) .br-art { opacity: 0.32; height: 88%; right: 4%; top: 4%; }
+.br .br-sport-fb .br-art { opacity: 0.16; width: 108%; right: -16%; top: 2%; }
+.br .br-sport-kicker { color: var(--soft); font-size: 0.875rem; }
+.br .br-sport-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 6.8vw, 6.5rem); line-height: 0.92; letter-spacing: -0.035em; }
+.br .br-sport-text { color: var(--soft); max-width: 40ch; }
+.br .br-sport-go { margin-top: var(--s3); display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 500; color: var(--ice); }
+.br .br-sport-go span { transition: transform 150ms ease-out; }
+.br .br-sport:hover { color: var(--bone); border-color: var(--line-strong); }
+.br .br-sport:hover .br-sport-photo { transform: scale(1.04); }
+.br .br-sport:hover .br-sport-go span { transform: translateX(4px); }
+@media (max-width: 800px) { .br .br-sports { grid-template-columns: 1fr; } }
+
+/* ---------- every season: big numbers down the side ---------- */
+.br .br-seasons .g-season a { padding-inline: var(--s8) !important; grid-template-columns: 7rem minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, 3fr) auto; align-items: center; padding: var(--s8) 0; }
+.br .br-num { font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px var(--line-strong); transition: color 200ms ease-out, -webkit-text-stroke-color 200ms ease-out; }
+.br .br-seasons .g-season a:hover .br-num { color: var(--ice); -webkit-text-stroke-color: var(--ice); }
+.br .br-seasons .g-season-name { font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 600; }
+.br .br-seasons .g-season-go { color: var(--ice); }
+@media (max-width: 900px) {
+  .br .br-seasons .g-season a { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s6); row-gap: var(--s2); }
+  .br .br-num { grid-row: span 4; align-self: start; font-size: 3rem; }
+}
+
+/* ---------- partners and the 3 steps: a touch bigger ---------- */
+.br .g-flow b { font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 600; letter-spacing: -0.04em; }
+
+/* ---------- closing: a full photo band ---------- */
+.br .br-close { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(120px, 16vw, 220px) !important; margin-top: clamp(32px, 6vw, 96px); }
+.br .br-close-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(0.75) contrast(1.1) brightness(0.62); }
+.br .br-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 7, 8, 0.92) 0%, rgba(5, 7, 8, 0.55) 55%, rgba(5, 7, 8, 0.25) 100%); }
+.br .br-close .g-h2 { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.92; letter-spacing: -0.035em; max-width: 10ch; }
+.br .br-close .g-lead { margin-top: var(--s6); color: var(--bone); }
+.br .br-close .g-actions { margin-top: var(--s8); }
+
+/* ---------- inner pages: big photo heading ---------- */
+.br .br-pagehead { position: relative; isolation: isolate; overflow: hidden; margin: 0 calc(-1 * var(--gutter)) var(--s16); padding: clamp(160px, 22vw, 300px) var(--gutter) clamp(40px, 5vw, 72px);
+  border-bottom: 0; min-height: min(80svh, 760px); display: flex; flex-direction: column; justify-content: flex-end; }
+.br .br-pagehead-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(0.8) contrast(1.1) brightness(0.72); }
+.br .br-pagehead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--glass) 0%, rgba(11, 16, 18, 0.7) 38%, rgba(11, 16, 18, 0.2) 75%, rgba(11, 16, 18, 0.55) 100%); }
+.br .br-pagehead .br-art { z-index: -1; color: var(--ice); opacity: 0.22; height: 82%; right: var(--gutter); bottom: 6%; }
+.br .br-pagehead h1 { font-size: clamp(3.5rem, 12vw, 12rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 600; }
+.br .br-pagehead .g-lead { max-width: 52ch; margin-top: var(--s6); color: var(--bone); }
+.br .br-pagehead .br-stats { margin-top: var(--s12); }
+@media (max-width: 700px) { .br .br-pagehead .br-art { height: 46%; top: 96px; bottom: auto; opacity: 0.16; } }
+
+/* season blocks on the sport pages */
+.br .g-event { position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; padding: clamp(24px, 3.4vw, 48px); }
+.br .g-event-head h2 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 0.95; letter-spacing: -0.035em; font-weight: 600; }
+.br .g-event .g-event-name { font-size: 1.125rem; color: var(--bone); margin-top: var(--s2); }
+.br .g-event .br-num { position: absolute; z-index: -1; right: clamp(16px, 3vw, 40px); top: clamp(8px, 1.6vw, 24px); font-size: clamp(6rem, 16vw, 15rem); -webkit-text-stroke-color: rgba(215, 233, 236, 0.08); }
+.br .g-event .g-champ-name { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }

@@ -1,0 +1,97 @@
+/* SAMPLE (28 Nov 2026): My account overview as a game-style player profile.
+   Body class .pp is set by js/account-player.js. A big player card on the
+   left, big numbers and badges on the right; profile rows like Google's
+   account page. Calm page: no motion beyond short hover changes. */
+
+/* ---------- layout ---------- */
+.pp .pp-hero { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: stretch; margin-bottom: 24px; }
+.pp .pp-hero > #playerCard { margin: 0; }
+.pp .pp-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.pp .pp-block { border: 1px solid #2a3337; border-radius: 16px; background: #11171a; padding: 24px; margin: 0; }
+.pp .pp-h { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; line-height: 1.25; color: var(--bone); margin: 0 0 16px; }
+@media (max-width: 860px) { .pp .pp-hero { grid-template-columns: 1fr; } }
+
+/* ---------- the card ---------- */
+.pp #playerCard { display: flex; flex-direction: column; min-height: 540px; padding: 28px; border-radius: 24px !important; border: 1px solid rgba(215, 233, 236, 0.4) !important;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(215, 233, 236, 0.16), rgba(215, 233, 236, 0) 70%),
+    linear-gradient(180deg, #1a2326 0%, #0e1416 70%) !important;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), inset 0 0 0 6px rgba(11, 16, 18, 0.6) !important; }
+.pp #playerCard .acctx-art { left: 50%; right: auto; top: 12px; width: 82%; max-width: none; transform: translateX(-50%); opacity: 0.16; }
+.pp #playerCard .acct-pc-id { flex-direction: column; text-align: center; gap: 16px; margin-top: 56px; }
+.pp #playerCard .acct-pc-photo { width: 148px; height: 148px; box-shadow: 0 0 0 2px rgba(215, 233, 236, 0.6), 0 0 0 10px rgba(215, 233, 236, 0.07); background: #0b1012; }
+.pp #playerCard .acct-pc-photo span { font-size: 3.5rem; font-weight: 600; }
+.pp #playerCard .acct-pc-who { flex: 0 0 auto; width: 100%; }
+.pp #playerCard .acct-pc-name { font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+.pp #playerCard .acct-pc-code { justify-content: center; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.06em; color: var(--ice); margin-top: 12px; }
+.pp #playerCard .acct-pc-jersey { position: absolute; top: 24px; left: 24px; border: 0; padding: 0; font-size: 0.875rem; color: var(--soft); letter-spacing: 0; }
+.pp #playerCard .acct-pc-facts { grid-template-columns: 1fr 1fr; gap: 0; margin: auto 0 0; padding-top: 24px; border-top: 1px solid rgba(215, 233, 236, 0.16); text-align: center; }
+.pp #playerCard .acct-pc-facts > div { align-items: center; padding: 0 8px; }
+.pp #playerCard .acct-pc-facts > div + div { border-left: 1px solid rgba(215, 233, 236, 0.16); }
+.pp #playerCard .acct-pc-photoctl { justify-content: center; }
+.pp #playerCard > .acct-hint { text-align: center; font-size: 0.75rem; }
+
+/* ---------- big numbers ---------- */
+.pp .pp-stats .acct-pc-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin: 0; }
+.pp .pp-stats .acct-pc-stats div { border: 1px solid #2a3337; border-radius: 12px; padding: 16px; background: #0d1315; gap: 8px; }
+.pp .pp-stats .acct-pc-stats dt { font-size: 0.875rem; color: var(--mist); }
+.pp .pp-stats .acct-pc-stats dd { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1; letter-spacing: -0.02em; color: var(--bone); }
+.pp .pp-stats .acct-pc-sport { margin-top: 20px; }
+.pp .pp-stats .acct-pc-sport .acct-pc-sub { font-size: 0.875rem; color: var(--bone); font-weight: 500; }
+.pp .pp-stats .acct-pc-pos { display: inline-flex; margin: 0 0 12px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.875rem; }
+.pp .pp-stats-go { margin-top: 16px; }
+.pp .acct-pc-now .acct-pc-sub { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; color: var(--bone); margin-bottom: 8px; }
+
+/* ---------- badges ---------- */
+.pp .pp-badges { margin-bottom: 24px; }
+.pp .pp-badges-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
+.pp .pp-badges-head .pp-h { margin: 0; }
+.pp .pp-badge-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.pp .pp-badge { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 20px 12px; border-radius: 12px; border: 1px dashed #3d484c; color: var(--mist); }
+.pp .pp-badge-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px dashed #3d484c; }
+.pp .pp-badge-name { font-weight: 500; color: var(--soft); }
+.pp .pp-badge-how { font-size: 0.875rem; line-height: 1.4; }
+.pp .pp-badge-lock { order: -1; font-size: 0.75rem; }
+.pp .pp-badge.is-earned { border: 1px solid rgba(215, 233, 236, 0.4); background: rgba(215, 233, 236, 0.06); color: var(--ice); }
+.pp .pp-badge.is-earned .pp-badge-ic { border: 2px solid var(--ice); background: rgba(215, 233, 236, 0.1); box-shadow: 0 0 0 6px rgba(215, 233, 236, 0.06); }
+.pp .pp-badge.is-earned .pp-badge-name { color: var(--bone); }
+.pp .pp-badge.is-earned .pp-badge-how, .pp .pp-badge.is-earned .pp-badge-lock { display: none; }
+@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pp .pp-badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- checklist and "before your first tournament" side by side ---------- */
+@media (min-width: 1024px) {
+  .pp #p-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .pp #p-overview > * { grid-column: 1 / -1; }
+  .pp #p-overview > #checklistCard { grid-column: 1; }
+  .pp #p-overview > #laterCard { grid-column: 2; }
+  .pp #p-overview > #checklistCard[hidden] + #laterCard { grid-column: 1 / -1; }
+}
+/* side menu with icons on laptops (from the Google-style sample she liked) */
+.acctx-tabs a::before{content:"";width:20px;height:20px;flex:0 0 20px;background:currentColor;-webkit-mask:var(--ic) center/20px no-repeat;mask:var(--ic) center/20px no-repeat}
+.acctx-tabs a[data-section=overview]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E")}
+.acctx-tabs a[data-section=profile]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E")}
+.acctx-tabs a[data-section=team]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 14.5c3 0 6 1.5 6 4.5'/%3E%3C/svg%3E")}
+.acctx-tabs a[data-section=settings]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E")}
+.acctx-tabs a[data-section=privacy]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+.acct-card{border-radius:16px!important;border-color:#2a3337!important;background:#11171a!important;box-shadow:none!important}
+@media (min-width:1024px){
+ [data-view="app"]:not([hidden]){display:grid!important;grid-template-columns:240px minmax(0,1fr)!important;column-gap:48px!important;align-items:start}
+ [data-view="app"]>*,[data-view="app"]>:first-child,#appMsg{grid-column:2!important}
+ [data-view="app"]>.acctx-tabs{grid-column:1!important;grid-row:1/span 4;position:sticky;top:96px;flex-direction:column;border:0;margin:8px 0 0;gap:4px;overflow:visible}
+ .acctx .acctx-tabs a{min-height:48px;padding:0 20px;border-radius:24px;gap:16px;color:#c9cfd0}
+ .acctx .acctx-tabs a[aria-current="page"]{background:rgba(215,233,236,.12);color:#d7e9ec}
+ .acctx .acctx-tabs a[aria-current="page"]::after{display:none}
+ .acctx .acctx-tabs a .acctx-soon{margin-left:auto}
+ #welcomeTitle{font-size:2.25rem!important}
+ /* profile as rows */
+ #profileForm{padding:0!important;overflow:hidden}
+ #profileForm>h2,#profileForm h3{padding:24px 32px 8px;margin:0!important}
+ #profileForm h3{font-size:1rem;color:#a7b0b2;border-top:1px solid #2a3337;padding-top:24px}
+ #profileForm .acct-row{display:block!important}
+ #profileForm .acct-field{display:grid!important;grid-template-columns:200px minmax(0,1fr);align-items:center;column-gap:24px;padding:12px 32px;margin:0!important;border-top:1px solid #1d2528;min-height:64px}
+ #profileForm .acct-field:hover{background:rgba(215,233,236,.03)}
+ #profileForm .acct-field>label{margin:0!important;color:#a7b0b2;font-size:.875rem}
+ #profileForm .acct-field>:not(label){grid-column:2}
+ #profileForm .acctx-jump,#profileForm #lockedNote{margin:0 32px 16px!important}
+}
