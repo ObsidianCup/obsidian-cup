@@ -68,7 +68,8 @@
 
     function update() {
       BADGES.forEach(function (b) { var li = list.querySelector('[data-badge="' + b.id + '"]'); li.classList.toggle('is-earned', b.earned()); });
-      go.hidden = !!empty.hidden;
+      // only touch an attribute when it changes, or the observer below would wake itself forever
+      if (go.hidden !== !!empty.hidden) go.hidden = !!empty.hidden;
     }
     update();
     new MutationObserver(update).observe($('[data-view="app"]'), { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class'] });

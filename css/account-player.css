@@ -59,14 +59,20 @@
 @media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pp .pp-badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---------- checklist and "before your first tournament" side by side ---------- */
-@media (min-width: 1024px) {
-  .pp #p-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
-  .pp #p-overview > * { grid-column: 1 / -1; }
-  .pp #p-overview > #checklistCard { grid-column: 1; }
-  .pp #p-overview > #laterCard { grid-column: 2; }
-  .pp #p-overview > #checklistCard[hidden] + #laterCard { grid-column: 1 / -1; }
+/* ---------- overview order: card + numbers, badges, then checklist and "before" side by side ---------- */
+body.pp #p-overview:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; align-items: start; }
+body.pp #p-overview > *, body.pp #p-overview > * + * { grid-column: 1 / -1; grid-row: auto; position: static; order: 0; margin-top: 0; }
+body.pp #p-overview > #playerCard { position: static; }
+@media (min-width: 1000px) {
+  body.pp #p-overview:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.pp #p-overview > #checklistCard { grid-column: 1; }
+  body.pp #p-overview > #laterCard { grid-column: 2; }
+  body.pp #p-overview > #checklistCard[hidden] + #laterCard { grid-column: 1 / -1; }
 }
+body.pp .pp-hero > #playerCard { position: relative; top: auto !important; /* js/account.js sets a sticky top; not wanted here */ grid-column: 1; grid-row: 1; }
+body.pp .pp-hero > .pp-side { grid-column: 2; grid-row: 1; }
+@media (max-width: 860px) { body.pp .pp-hero > .pp-side { grid-column: 1; grid-row: 2; } }
+
 /* side menu with icons on laptops (from the Google-style sample she liked) */
 .acctx-tabs a::before{content:"";width:20px;height:20px;flex:0 0 20px;background:currentColor;-webkit-mask:var(--ic) center/20px no-repeat;mask:var(--ic) center/20px no-repeat}
 .acctx-tabs a[data-section=overview]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E")}
@@ -94,4 +100,26 @@
  #profileForm .acct-field>label{margin:0!important;color:#a7b0b2;font-size:.875rem}
  #profileForm .acct-field>:not(label){grid-column:2}
  #profileForm .acctx-jump,#profileForm #lockedNote{margin:0 32px 16px!important}
+}
+
+/* ---------- the drawing as a background, away from the photo (owner, 28 Nov) ---------- */
+.pp #playerCard .acctx-art { left: auto; right: -30%; top: auto; bottom: -8%; width: 95%; max-width: none; transform: rotate(-10deg); opacity: 0.09; }
+.pp #playerCard .acctx-art-fb, .pp #playerCard .acctx-art-both { right: -20%; bottom: 2%; width: 110%; }
+.pp #playerCard .acct-pc-photo { position: relative; z-index: 1; }
+
+/* ---------- see-through cards that glow when touched ---------- */
+.pp .pp-block, .pp #checklistCard, .pp #laterCard, .pp .pp-stats .acct-pc-stats div, .pp .pp-badge {
+  background-color: rgba(21, 28, 31, 0.5) !important; border-color: rgba(215, 233, 236, 0.12) !important;
+  transition: border-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out; }
+.pp .pp-stats .acct-pc-stats div { background-color: rgba(11, 16, 18, 0.45) !important; }
+.pp #playerCard { transition: box-shadow 300ms ease-out, border-color 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pp #playerCard:hover, .pp #playerCard:active { border-color: rgba(215, 233, 236, 0.6) !important; transform: translateY(-3px);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(215, 233, 236, 0.35), inset 0 0 0 6px rgba(11, 16, 18, 0.6) !important; }
+.pp .pp-stats .acct-pc-stats div:hover, .pp .pp-badge:hover, .pp .pp-stats .acct-pc-stats div:active, .pp .pp-badge:active {
+  border-color: rgba(215, 233, 236, 0.38) !important; box-shadow: 0 12px 36px -14px rgba(215, 233, 236, 0.3); transform: translateY(-2px); }
+.pp .pp-badge.is-earned { border-color: rgba(215, 233, 236, 0.4) !important; background-color: rgba(215, 233, 236, 0.07) !important; }
+.pp .pp-stats .acct-pc-stats dd { font-size: 1.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  .pp #playerCard, .pp .pp-block, .pp .pp-badge, .pp .pp-stats .acct-pc-stats div { transition: none; }
+  .pp #playerCard:hover, .pp .pp-badge:hover, .pp .pp-stats .acct-pc-stats div:hover { transform: none; }
 }
