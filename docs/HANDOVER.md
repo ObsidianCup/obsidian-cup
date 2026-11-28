@@ -50,6 +50,13 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   Photo wall no longer stops under the pointer. Login wallpaper = her sketches spread
   evenly (`assets/lineart/pattern.svg`, built from her six drawings). Small polish:
   balanced headings, selection colour, button lift, smooth scrolling, dark scrollbar.
+- 29 Nov (01:00): Futsal Season 1 = five girls teams: FC Bambarballers, Ravens, Team 01,
+  Thaelor (spelled without s, her answer), Vortex. Champions Thaelor, runners-up Team 01.
+  Girls only on purpose ("Why girls only" section on the Futsal page). El Capitano photo
+  = Futsal header; gallery of 8 futsal photos. Names removed from About and FAQ ("run by a
+  small team of people who are passionate about sports"); Bangla for those two lines
+  written by Claude, ask her to check. Photo wall no longer tilted. Profile tab texts
+  aligned with the rows on laptops.
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from

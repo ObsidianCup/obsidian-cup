@@ -144,3 +144,22 @@ body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-ev
 @media (max-width: 700px) { .acctx #main::before { background-size: 520px auto !important; } }
 .acctx [data-view="auth"] .acct-card { box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(215, 233, 236, 0.06); }
 .acctx ::selection { background: rgba(215, 233, 236, 0.85); color: #0b1012; }
+
+/* ---------- Profile on laptops: every text lines up with the rows (owner, 29 Nov) ---------- */
+@media (min-width: 1024px) {
+  #profileForm > .acct-muted, #profileForm #extended > .acct-hint, #profileForm .acct-mysports,
+  #profileForm .acct-toggle, #profileForm .acct-sportgroup { margin-left: 32px !important; margin-right: 32px !important; }
+  #profileForm > .acct-muted { margin-top: -4px !important; margin-bottom: 12px !important; }
+  #profileForm .acctx-jump { padding-left: 0; }
+  #profileForm .acct-toggle { display: flex; gap: 12px; align-items: flex-start; }
+  #profileForm .acct-toggle:last-child { margin-bottom: 32px !important; }
+  #profileForm .acct-sportgroup { margin-bottom: 24px !important; border-radius: 16px; }
+  #profileForm .acct-sportgroup .acct-field { padding-left: 16px; padding-right: 16px; }
+  #profileForm #extended > .acct-hint { max-width: 72ch; }
+}
+@media (min-width: 1024px) {
+  #profileForm .acct-field:empty { display: none !important; }            /* spacer cells from the two-column layout */
+  #profileForm .acct-sportgroup > h3 { padding: 0 16px !important; margin: 16px 0 8px !important; border-top: 0 !important; }
+  #profileForm .acct-sportgroup > p, #profileForm .acct-sportgroup > .acct-chips { padding: 0 16px; }
+  #profileForm .acct-sportgroup > .acct-chips { margin-bottom: 8px; }
+}
