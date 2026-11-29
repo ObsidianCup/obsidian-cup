@@ -376,7 +376,7 @@
   }
 
   // ---------- Profile form + autosave ----------
-  const TEXT_FIELDS = ['legal_name', 'display_name', 'school_club', 'instagram', 'emergency_name', 'emergency_relationship',
+  const TEXT_FIELDS = ['legal_name', 'display_name', 'school', 'college', 'instagram', 'emergency_name', 'emergency_relationship',
     'height_cm', 'weight_kg', 'standing_reach_cm', 'vertical_jump_cm', 'playing_since', 'preferred_jersey', 'bio'];
   const PHONE_FIELDS = ['phone', 'emergency_phone'];
   const CHANGE_FIELDS = ['gender', 'language', 'dominant_hand', 'dominant_foot', 'shirt_size'];
@@ -455,7 +455,49 @@
     if (saving || Object.keys(pending).length) { flush(); e.preventDefault(); e.returnValue = ''; }
   });
 
+  // ---------- Clubs: one box per club, up to five (017) ----------
+  const MAX_CLUBS = 5;
+  function clubValues() {
+    return Array.from(document.querySelectorAll('#clubList input')).map(i => i.value.trim()).filter(Boolean);
+  }
+  function addClubRow(value, focus) {
+    const list = $('#clubList');
+    const n = list.children.length;
+    const row = document.createElement('div');
+    row.className = 'acct-club';
+    row.innerHTML = `<input class="acct-input" maxlength="120" id="f_club_${n}" aria-label="${ocEscape(t('clubN', { n: n + 1 }))}" />` +
+      `<button type="button" class="acct-club-remove" title="${ocEscape(t('clubRemove'))}" aria-label="${ocEscape(t('clubRemove'))}">` +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    row.querySelector('input').value = value || '';
+    list.appendChild(row);
+    if (focus) row.querySelector('input').focus();
+    syncClubButtons();
+  }
+  function syncClubButtons() {
+    const rows = $('#clubList').children;
+    $('#clubAdd').hidden = rows.length >= MAX_CLUBS;
+    Array.from(rows).forEach((r, i) => {
+      r.querySelector('.acct-club-remove').hidden = rows.length === 1 && !r.querySelector('input').value;
+      const input = r.querySelector('input'); input.id = 'f_club_' + i; input.setAttribute('aria-label', t('clubN', { n: i + 1 }));
+    });
+  }
+  function renderClubs(list) {
+    $('#clubList').innerHTML = '';
+    (list.length ? list : ['']).slice(0, MAX_CLUBS).forEach(v => addClubRow(v, false));
+  }
+  function saveClubs() { queue('clubs', clubValues()); }
+
   function wireProfile() {
+    $('#clubList').addEventListener('input', () => { syncClubButtons(); saveClubs(); });
+    $('#clubList').addEventListener('focusout', () => { if ('clubs' in pending) flush(); });
+    $('#clubList').addEventListener('click', (e) => {
+      const b = e.target.closest('.acct-club-remove'); if (!b) return;
+      const row = b.closest('.acct-club');
+      if ($('#clubList').children.length > 1) { row.remove(); } else { row.querySelector('input').value = ''; }
+      syncClubButtons(); queue('clubs', clubValues(), true);
+      const first = $('#clubList input'); if (first) first.focus();
+    });
+    $('#clubAdd').addEventListener('click', () => addClubRow('', true));
     TEXT_FIELDS.forEach(name => {
       const el = document.getElementById('f_' + name);
       el.addEventListener('input', () => queue(name, el.value));
@@ -681,8 +723,10 @@
   function fillForm() {
     TEXT_FIELDS.concat(CHANGE_FIELDS).forEach(name => {
       const el = document.getElementById('f_' + name);
-      if (el) el.value = profile[name] == null ? '' : profile[name];
+      // never rewrite the box someone is typing in (the page can refresh itself in the background)
+      if (el && el !== document.activeElement) el.value = profile[name] == null ? '' : profile[name];
     });
+    if (!$('#clubList').contains(document.activeElement)) renderClubs(profile.clubs || []);
     $('#f_language').value = profile.language || 'en';
     $('#f_media_feature').checked = !!profile.media_feature;
     $('#f_show_sport_stats').checked = !!profile.show_sport_stats;

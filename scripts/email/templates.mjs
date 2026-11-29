@@ -1,11 +1,13 @@
-// Emails sent from the queue. English for now; Bangla versions are added
-// here when the organiser provides them (lang 'bn'), falling back to English.
+// Emails sent from the queue, in English and Bangla (lang 'bn', chosen by the
+// player under Profile > Preferences). Bangla follows docs/translation/BANGLA-VOICE.md:
+// spoken Bangla, no pronouns, Bangla digits, names and codes in English letters.
 const SITE = 'https://obsidiancup.vercel.app';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-function frame(title, bodyHtml) {
-  return `<!doctype html><html><body style="margin:0;background:#f4f2ee;">
-<div style="margin:0;padding:32px 16px;background:#f4f2ee;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">
+function frame(title, bodyHtml, lang = 'en') {
+  const bn = lang === 'bn';
+  return `<!doctype html><html lang="${bn ? 'bn' : 'en'}"><body style="margin:0;background:#f4f2ee;">
+<div style="margin:0;padding:32px 16px;background:#f4f2ee;font-family:${bn ? "'Noto Sans Bengali','Hind Siliguri',Vrinda," : ''}Arial,Helvetica,sans-serif;color:#1a1a1a;">
   <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e4e0d8;">
     <div style="background:#0b1012;padding:28px 24px;text-align:center;">
       <img src="${SITE}/assets/email-logo.png" width="84" height="60" alt="Obsidian Cup" style="display:block;margin:0 auto 12px;" />
@@ -16,8 +18,8 @@ function frame(title, bodyHtml) {
       ${bodyHtml}
     </div>
     <div style="padding:18px 28px;border-top:1px solid #eee;font-size:12px;line-height:1.6;color:#777;">
-      Obsidian Cup, Bangladesh. <a href="https://www.instagram.com/obsidian.volleyball/" style="color:#777;">@obsidian.volleyball</a> · <a href="https://www.instagram.com/obsidian.futsal/" style="color:#777;">@obsidian.futsal</a><br />
-      Questions? Reply to this email or write to obsidiancup.official@gmail.com
+      Obsidian Cup, ${bn ? 'বাংলাদেশ' : 'Bangladesh'}. <a href="https://www.instagram.com/obsidian.volleyball/" style="color:#777;">@obsidian.volleyball</a> · <a href="https://www.instagram.com/obsidian.futsal/" style="color:#777;">@obsidian.futsal</a><br />
+      ${bn ? 'প্রশ্ন থাকলে এই ইমেইলের রিপ্লাই দিন, অথবা লিখুন obsidiancup.official@gmail.com ঠিকানায়।' : 'Questions? Reply to this email or write to obsidiancup.official@gmail.com'}
     </div>
   </div>
 </div></body></html>`;
@@ -25,6 +27,13 @@ function frame(title, bodyHtml) {
 const p = (t) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#333;">${t}</p>`;
 const code = (c) => `<p style="margin:8px 0 24px;text-align:center;"><span style="display:inline-block;font-family:'Courier New',monospace;font-size:28px;letter-spacing:4px;padding:12px 20px;border-radius:6px;background:#0b1012;color:#eeeae3;">${esc(c)}</span></p>`;
 const button = (href, label) => `<p style="margin:0 0 24px;text-align:center;"><a href="${href}" style="display:inline-block;background:#0b1012;color:#eeeae3;text-decoration:none;padding:14px 28px;border-radius:6px;font-size:15px;font-weight:bold;">${esc(label)}</a></p>`;
+
+// Bangla digits and month names, for dates the database writes in English ("1 December 2026").
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+const BN_MONTHS = { January: 'জানুয়ারি', February: 'ফেব্রুয়ারি', March: 'মার্চ', April: 'এপ্রিল', May: 'মে', June: 'জুন',
+  July: 'জুলাই', August: 'আগস্ট', September: 'সেপ্টেম্বর', October: 'অক্টোবর', November: 'নভেম্বর', December: 'ডিসেম্বর' };
+const bnDate = (s) => String(s ?? '').replace(/[A-Z][a-z]+/g, (m) => BN_MONTHS[m] || m).replace(/[0-9]/g, (d) => BN_DIGITS[d]);
+const firstName = (d) => String(d.name || '').split(/\s+/)[0] || '';
 
 export const TEMPLATES = {
   welcome: {
@@ -40,6 +49,18 @@ export const TEMPLATES = {
         text: `Welcome, ${name}.\n\nYour Obsidian Cup player code is ${d.player_code}. It stays with you for every season.\nYou can log in with this code or your email: ${SITE}/pages/account.html\n`,
       };
     },
+    bn: (d) => {
+      const name = firstName(d);
+      return {
+        subject: `Obsidian Cup প্লেয়ার কোড: ${d.player_code}`,
+        html: frame(name ? `স্বাগতম, ${name}` : 'স্বাগতম',
+          p('Obsidian Cup প্লেয়ার অ্যাকাউন্ট তৈরি হয়ে গেছে। নিচের কোডটাই প্লেয়ার কোড। প্রতিটা আসরে এটা একই থাকবে: টিম লিস্টে, চেক-ইনে, সার্টিফিকেটে।')
+          + code(d.player_code)
+          + p('লগ ইন করা যাবে এই কোড বা ইমেইল দিয়ে। এখনই প্রোফাইলটা শেষ করে রাখলে রেজিস্ট্রেশন খুললেই সব তৈরি থাকবে।')
+          + button(`${SITE}/pages/account.html`, 'অ্যাকাউন্ট খুলুন'), 'bn'),
+        text: `স্বাগতম${name ? ', ' + name : ''}।\n\nObsidian Cup প্লেয়ার কোড: ${d.player_code}। প্রতিটা আসরে এটা একই থাকবে।\nলগ ইন করা যাবে এই কোড বা ইমেইল দিয়ে: ${SITE}/pages/account.html\n`,
+      };
+    },
   },
   code_changed: {
     en: (d) => ({
@@ -49,6 +70,14 @@ export const TEMPLATES = {
         + p(`Your old code ${esc(d.old_code)} no longer works for logging in. If you did not make this change, write to us straight away.`)
         + button(`${SITE}/pages/account.html`, 'Open my account')),
       text: `Your Obsidian Cup player code is now ${d.player_code}. Your old code ${d.old_code} no longer works. If you did not do this, email obsidiancup.official@gmail.com.\n`,
+    }),
+    bn: (d) => ({
+      subject: `নতুন প্লেয়ার কোড: ${d.player_code}`,
+      html: frame('প্লেয়ার কোড বদলেছে',
+        p('নতুন প্লেয়ার কোড:') + code(d.player_code)
+        + p(`আগের কোড ${esc(d.old_code)} দিয়ে আর লগ ইন করা যাবে না। এই পরিবর্তন নিজে না করে থাকলে এখনই ইমেইল করুন।`)
+        + button(`${SITE}/pages/account.html`, 'অ্যাকাউন্ট খুলুন'), 'bn'),
+      text: `নতুন প্লেয়ার কোড: ${d.player_code}। আগের কোড ${d.old_code} দিয়ে আর লগ ইন করা যাবে না। পরিবর্তনটা নিজে না করে থাকলে ইমেইল করুন: obsidiancup.official@gmail.com\n`,
     }),
   },
   deletion_requested: {
@@ -64,6 +93,15 @@ export const TEMPLATES = {
         text: `You asked us to delete your Obsidian Cup account. It will be deleted on ${d.delete_on}.\nTo keep it, log in before then: ${SITE}/pages/account.html\nIf you did not ask for this, log in, change your password and email obsidiancup.official@gmail.com.\n`,
       };
     },
+    bn: (d) => ({
+      subject: 'Obsidian Cup অ্যাকাউন্ট ডিলিট হতে যাচ্ছে',
+      html: frame('অ্যাকাউন্ট ডিলিটের অনুরোধ পাওয়া গেছে',
+        p(`অনুরোধ অনুযায়ী Obsidian Cup অ্যাকাউন্টটা <strong>${esc(bnDate(d.delete_on))}</strong> তারিখে ডিলিট হবে।`)
+        + p('মত বদলালে এর আগে একবার লগ ইন করলেই চলবে। অ্যাকাউন্ট আর সব তথ্য যেমন ছিল তেমনই থাকবে।')
+        + button(`${SITE}/pages/account.html`, 'অ্যাকাউন্ট রেখে দিন')
+        + p('অনুরোধটা নিজে না করে থাকলে এখনই লগ ইন করে পাসওয়ার্ড বদলে ফেলুন, তারপর ইমেইল করুন।'), 'bn'),
+      text: `অনুরোধ অনুযায়ী Obsidian Cup অ্যাকাউন্টটা ${bnDate(d.delete_on)} তারিখে ডিলিট হবে।\nরেখে দিতে চাইলে এর আগে লগ ইন করুন: ${SITE}/pages/account.html\nঅনুরোধটা নিজে না করে থাকলে লগ ইন করে পাসওয়ার্ড বদলে ইমেইল করুন: obsidiancup.official@gmail.com\n`,
+    }),
   },
   deletion_cancelled: {
     en: (d) => {
@@ -74,6 +112,16 @@ export const TEMPLATES = {
           p('You logged in, so your account will not be deleted. Everything is just as you left it.')
           + p('If this was not you, change your password and write to us straight away.')),
         text: 'You logged in, so your Obsidian Cup account will not be deleted. If this was not you, change your password and email obsidiancup.official@gmail.com.\n',
+      };
+    },
+    bn: (d) => {
+      const name = firstName(d);
+      return {
+        subject: 'Obsidian Cup অ্যাকাউন্ট থাকছে',
+        html: frame(name ? `ফিরে আসায় স্বাগতম, ${name}` : 'ফিরে আসায় স্বাগতম',
+          p('লগ ইন করা হয়েছে, তাই অ্যাকাউন্ট ডিলিট হবে না। সবকিছু আগের মতোই আছে।')
+          + p('লগ ইনটা নিজে না করে থাকলে এখনই পাসওয়ার্ড বদলে ইমেইল করুন।'), 'bn'),
+        text: 'লগ ইন করা হয়েছে, তাই Obsidian Cup অ্যাকাউন্ট ডিলিট হবে না। লগ ইনটা নিজে না করে থাকলে পাসওয়ার্ড বদলে ইমেইল করুন: obsidiancup.official@gmail.com\n',
       };
     },
   },
@@ -87,6 +135,17 @@ export const TEMPLATES = {
           + p('We keep past results and team lists as tournament history, and the records of what you agreed to, as our Privacy Notice explains.')
           + p('You are welcome back any time: just create a new account.')),
         text: 'Your Obsidian Cup account has been deleted, with your profile, photo and contact details. Past results, team lists and consent records are kept as our Privacy Notice explains. You are welcome back any time.\n',
+      };
+    },
+    bn: (d) => {
+      const name = firstName(d);
+      return {
+        subject: 'Obsidian Cup অ্যাকাউন্ট ডিলিট করা হয়েছে',
+        html: frame(name ? `আবার দেখা হবে, ${name}` : 'আবার দেখা হবে',
+          p('Obsidian Cup অ্যাকাউন্ট ডিলিট করা হয়েছে, সাথে প্রোফাইল, ছবি আর যোগাযোগের তথ্যও। প্লেয়ার কোডটা অবসরে গেছে, আর কাউকে দেওয়া হবে না।')
+          + p('টুর্নামেন্টের ইতিহাস হিসেবে আগের রেজাল্ট আর টিম লিস্ট থেকে যাবে, সাথে সম্মতির রেকর্ডও, প্রাইভেসি নোটিশে যেমন বলা আছে।')
+          + p('যেকোনো সময় ফিরে আসা যাবে: শুধু নতুন একটা অ্যাকাউন্ট খুললেই হবে।'), 'bn'),
+        text: 'Obsidian Cup অ্যাকাউন্ট ডিলিট করা হয়েছে, সাথে প্রোফাইল, ছবি আর যোগাযোগের তথ্যও। আগের রেজাল্ট, টিম লিস্ট আর সম্মতির রেকর্ড থেকে যাবে, প্রাইভেসি নোটিশে যেমন বলা আছে। যেকোনো সময় নতুন অ্যাকাউন্ট খুলে ফিরে আসা যাবে।\n',
       };
     },
   },

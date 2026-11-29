@@ -333,10 +333,24 @@
               <span class="acct-err" data-err="phone"></span>
             </div>
             <div class="acct-field">
-              <label for="f_school_club" data-t="schoolClub">School, college or club</label>
-              <input class="acct-input" id="f_school_club" name="school_club" maxlength="120" />
-              <span class="acct-err" data-err="school_club"></span>
+              <label for="f_school" data-t="school">School</label>
+              <input class="acct-input" id="f_school" name="school" maxlength="120" />
+              <span class="acct-err" data-err="school"></span>
             </div>
+          </div>
+          <div class="acct-field">
+            <label for="f_college" data-t="college">College or university</label>
+            <input class="acct-input" id="f_college" name="college" maxlength="120" />
+            <span class="acct-err" data-err="college"></span>
+          </div>
+          <div class="acct-field">
+            <label for="f_club_0" data-t="clubs">Clubs</label>
+            <div class="acct-clubs">
+              <div class="acct-club-list" id="clubList"></div>
+              <button type="button" class="acct-link acct-club-add" id="clubAdd" data-t="clubAdd">Add another club</button>
+              <span class="acct-hint" data-t="clubsHint"></span>
+            </div>
+            <span class="acct-err" data-err="clubs"></span>
           </div>
           <div class="acct-field">
             <label for="f_instagram" data-t="instagram">Instagram handle (optional)</label>

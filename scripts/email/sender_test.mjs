@@ -56,12 +56,14 @@ ok(r.failed === 1 && w.done.some(d => d.p_id === 3 && d.p_ok === false), 'an unk
 ok(!w.logs.join(' ').includes('@'), 'logs contain no email addresses');
 
 console.log('Templates');
-for (const name of ['welcome', 'deletion_requested', 'deletion_cancelled', 'account_deleted']) {
+for (const name of ['welcome', 'code_changed', 'deletion_requested', 'deletion_cancelled', 'account_deleted']) {
   for (const lang of ['en', 'bn']) {
-    const m = render(name, lang, { name: 'Rina <b>Akter</b>', player_code: 'OC-RA427', delete_on: '27 November 2026' });
+    const m = render(name, lang, { name: 'Rina <b>Akter</b>', player_code: 'OC-RA427', old_code: 'OC-RA111', delete_on: '27 November 2026' });
     ok(m.subject && m.html.includes('<') && m.text.length > 20 && !/undefined|\[object/.test(m.html + m.text) && !m.html.includes('<b>Akter'), `${name} (${lang}) renders safely`);
+    if (lang === 'bn') ok(/[\u0980-\u09FF]/.test(m.subject + m.text) && m.html.includes('lang="bn"') && !/Questions\? Reply/.test(m.html), `${name} (bn) is really in Bangla`);
   }
 }
+ok(render('deletion_requested', 'bn', { delete_on: '27 November 2026' }).text.includes('২৭ নভেম্বর ২০২৬'), 'Bangla emails write the date in Bangla');
 
 console.log('Addresses');
 {

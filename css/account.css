@@ -411,3 +411,14 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 .acct-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
 .acct-eye { min-height: 44px; }
 .acct-chip span { min-height: 44px; }
+
+/* clubs: one box per club (017) */
+.acct-clubs { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.acct-club-list { display: flex; flex-direction: column; gap: 8px; }
+.acct-club { display: flex; gap: 8px; align-items: center; }
+.acct-club .acct-input { flex: 1; min-width: 0; }
+.acct-club-remove { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(215,233,236,0.18); background: transparent; color: var(--mist, #a7b0b2); cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; }
+.acct-club-remove:hover { color: var(--bone, #eeeae3); border-color: rgba(215,233,236,0.45); }
+.acct-club-add { align-self: flex-start; min-height: 44px; }
+.acct-clubs .acct-hint { margin-top: 0; }
+@media (min-width: 1024px) { #profileForm .acct-field:has(.acct-clubs) > label { align-self: start; padding-top: 14px; } }

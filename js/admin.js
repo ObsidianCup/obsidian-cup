@@ -257,7 +257,7 @@
   }
 
   function exportCsv() {
-    const cols = ['player_code', 'legal_name', 'display_name', 'email', 'date_of_birth', 'gender', 'phone', 'school_club', 'instagram',
+    const cols = ['player_code', 'legal_name', 'display_name', 'email', 'date_of_birth', 'gender', 'phone', 'school', 'college', 'clubs', 'school_club', 'instagram',
                   'emergency_name', 'emergency_relationship', 'emergency_phone', 'language', 'media_feature', 'sports', 'playing_level', 'verified_at', 'created_at'];
     const cell = v => {
       let s = v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));

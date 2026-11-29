@@ -57,6 +57,11 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   small team of people who are passionate about sports"); Bangla for those two lines
   written by Claude, ask her to check. Photo wall no longer tilted. Profile tab texts
   aligned with the rows on laptops.
+- 29 Nov: migration 017 (school, college, clubs up to 5; under-13 guard; school_club copied
+  into school). Profile has School / College or university / Clubs (one box per club).
+  Profile boxes are never rewritten while focused. Bangla versions of all 5 queue emails
+  (scripts/email/templates.mjs, Bangla dates). Tests: 226 database, 38 email.
+  ORDER: she runs 017 in Supabase FIRST, then push main (the form needs the columns).
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from

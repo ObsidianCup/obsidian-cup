@@ -598,5 +598,24 @@ await db.exec('reset role');
 await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/016_email_fixes.sql'), 'utf8'));   // re-run is safe
 ok(true, '016 can be run again');
 
+// ---------- 017: school, college or university, and clubs ----------
+await db.exec('reset role');
+const S17 = await mk('school17@example.com');
+await as(S17);
+await db.query(`update public.profiles set school = 'Viqarunnisa Noon School', college = 'Dhaka University', clubs = array['Mirpur Volleyball Club','Dhanmondi Sports Club'] where id = $1`, [S17]);
+const st17 = (await db.query(`select school, college, clubs from public.profiles where id = $1`, [S17])).rows[0];
+ok(st17.school === 'Viqarunnisa Noon School' && st17.college === 'Dhaka University' && st17.clubs.length === 2, 'a player saves school, college and two clubs');
+await expectError(`update public.profiles set clubs = array['a','b','c','d','e','f'] where id = $1`, [S17], /profiles_clubs_ok|check constraint/, 'at most five clubs');
+await expectError(`update public.profiles set clubs = array['  '] where id = $1`, [S17], /profiles_clubs_ok|check constraint/, 'an empty club name is refused');
+await expectError(`update public.profiles set school = repeat('x', 121) where id = $1`, [S17], /check constraint|violates/, 'school is at most 120 letters');
+const other17 = await db.query(`update public.profiles set school = 'Hacked' where id <> $1 returning id`, [S17]);
+ok(other17.rows.length === 0, 'a player cannot change anyone else\'s school');
+await as(KID);
+await expectError(`update public.profiles set clubs = array['Kids Club'] where id = $1`, [KID], /guardian_required_under_13/, 'under-13 cannot add a club before guardian consent');
+await expectError(`update public.profiles set school = 'Primary School' where id = $1`, [KID], /guardian_required_under_13/, 'under-13 cannot add a school before guardian consent');
+await db.exec('reset role');
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/017_school_college_clubs.sql'), 'utf8'));   // re-run is safe
+ok(true, '017 can be run again');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
