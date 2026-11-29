@@ -42,6 +42,7 @@ const OC_TEXT = {
     clubN: "Club {n}",
     clubsHint: "One club per box, up to five.",
     // player profile, game style (sample 28 Nov 2026)
+    ppPhotoTitle: "Profile picture",
     ppStats: "Your numbers",
     ppStatsEmpty: "Add your height, reach and jump in Profile and they show up here, big.",
     ppStatsGo: "Add my numbers",
@@ -449,6 +450,7 @@ const OC_TEXT = {
     deleteCancelled: "Welcome back. You logged in, so your account will not be deleted.",
   },
   bn: {
+    ppPhotoTitle: "প্রোফাইল ছবি",
     school: "স্কুল", college: "কলেজ বা বিশ্ববিদ্যালয়", clubs: "ক্লাব", clubAdd: "", clubRemove: "", clubN: "", clubsHint: "",
     ppStats: "", ppStatsEmpty: "", ppStatsGo: "", ppBadges: "", ppBadgesNote: "", ppLocked: "",
     ppBJoined: "", ppBJoinedHow: "", ppBProfile: "", ppBProfileHow: "", ppBPhoto: "", ppBPhotoHow: "",

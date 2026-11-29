@@ -66,6 +66,33 @@
 
     ocApplyText(hero); ocApplyText(badges);
 
+    // The player card is the player's ID: it only shows. Changing the photo lives
+    // in Profile, in its own "Profile picture" section (owner, 29 Nov 2026).
+    var profilePanel = $('#p-profile'), form = $('#profileForm');
+    var photoCtl = $('#photoCtl'), photoHint = card.querySelector('.acct-hint[data-t="photoHint"]'), photoMsg = $('#photoMsg');
+    if (profilePanel && form && photoCtl) {
+      var pcard = el('section', 'acct-card pp-photo-card', '<h2 data-t="ppPhotoTitle"></h2>');
+      pcard.setAttribute('aria-labelledby', 'ppPhotoTitle');
+      pcard.querySelector('h2').id = 'ppPhotoTitle';
+      var row = el('div', 'pp-photo-row');
+      var preview = el('div', 'pp-photo-preview', '<span aria-hidden="true"></span><img alt="" hidden />');
+      var side = el('div', 'pp-photo-side');
+      side.appendChild(photoCtl);
+      if (photoHint) side.appendChild(photoHint);
+      if (photoMsg) side.appendChild(photoMsg);
+      row.appendChild(preview); row.appendChild(side); pcard.appendChild(row);
+      profilePanel.insertBefore(pcard, form);
+      ocApplyText(pcard);
+      // the preview mirrors the photo (or initial) shown on the card
+      var srcImg = $('#pcImg'), srcInit = $('#pcInitials'), pImg = preview.querySelector('img'), pInit = preview.querySelector('span');
+      var mirror = function () {
+        pInit.textContent = srcInit ? srcInit.textContent : '';
+        if (srcImg && !srcImg.hidden && srcImg.getAttribute('src')) { pImg.src = srcImg.getAttribute('src'); pImg.hidden = false; } else { pImg.hidden = true; }
+      };
+      mirror();
+      [srcImg, srcInit].forEach(function (n) { if (n) new MutationObserver(mirror).observe(n, { attributes: true, childList: true, characterData: true, subtree: true }); });
+    }
+
     function update() {
       BADGES.forEach(function (b) { var li = list.querySelector('[data-badge="' + b.id + '"]'); li.classList.toggle('is-earned', b.earned()); });
       // only touch an attribute when it changes, or the observer below would wake itself forever

@@ -75,6 +75,12 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   gradients drift with scroll (body.br::before, scroll-driven). Header slides away on
   scroll down (components.js). Audit fixes: phone Log in name, lighter home photos
   (assets/photos/sm/), FAQ + SportsEvent structured data.
+- 29 Nov (night): My account keeps ROUNDED cards and a round profile picture (square is
+  public pages only). Player card = ID only; photo controls moved to Profile ->
+  "Profile picture" section (account-player.js). Removed two futsal photos at her request
+  (futsal-potm-3 = player who does not want to be shown, futsal-captain); files deleted.
+  They are still in git history (public repo); removing from history needs a rewrite,
+  which the "Protect main" ruleset blocks; ask her before doing anything about that.
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from
