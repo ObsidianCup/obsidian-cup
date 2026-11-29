@@ -617,5 +617,19 @@ await db.exec('reset role');
 await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/017_school_college_clubs.sql'), 'utf8'));   // re-run is safe
 ok(true, '017 can be run again');
 
+// ---------- 018: start the email job straight away ----------
+await db.exec('reset role');
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/018_email_kick.sql'), 'utf8'));   // re-run is safe
+ok((await db.query(`select public.kick_email_job(true) as k`)).rows[0].k === false, 'without the GitHub key the email start does nothing');
+await db.query(`insert into public.email_queue (to_email, template, data) values ('kick@example.com', 'welcome', '{}')`);
+ok(true, 'adding an email still works with the start trigger in place');
+const Kc = await mk('kickconfirm@example.com', false);
+await db.query(`update auth.users set email_confirmed_at = now() where id = $1`, [Kc]);
+ok(true, 'confirming an email address still works with the start trigger in place');
+await as(A);
+await expectError(`select public.kick_email_job(true)`, [], /permission denied/, 'players cannot start the email job');
+await expectError(`select * from public.email_kicks`, [], /permission denied/, 'players cannot see the email start log');
+await db.exec('reset role');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

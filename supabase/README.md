@@ -89,6 +89,13 @@ ObsidianCup GitHub login; invite obsidiancup.official@gmail.com as an Owner too.
    `migrations/016_email_fixes.sql` → Run, then `notify pgrst, 'reload schema';`.
 6i. **School, college, clubs (017):** SQL Editor → New query → paste all of
    `migrations/017_school_college_clubs.sql` → Run, then `notify pgrst, 'reload schema';`.
+6j. **Emails within a minute (018):** (1) GitHub → Settings → Developer settings →
+   Fine-grained tokens → new token "Supabase email start", only repository
+   obsidian-cup, permission Actions: Read and write, expiry 1 year. (2) Supabase →
+   Vault → new secret named `github_email_job_token` with that token. (3) Database →
+   Extensions → pg_net on. (4) Run `migrations/018_email_kick.sql`. Test:
+   `select public.kick_email_job(true);` then a new "workflow_dispatch" run appears in
+   GitHub Actions. Renew the token before it expires (same name in Vault).
    Lets the job send the three account-deletion emails, and makes a code
    change always send its email.
 7. **Automatic emails (welcome email with player code, code changes, later
