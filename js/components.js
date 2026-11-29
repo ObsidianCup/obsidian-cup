@@ -169,7 +169,7 @@ function injectGlassChrome() {
     </div>`;
   const w = ocAccountWords(ocSignedIn());
   const login = SITE_CONFIG.accountsEnabled
-    ? `<a class="g-btn g-btn-second g-btn-small g-login" href="${p('pages/account.html')}"><span class="g-login-long" data-key="${w.long}">${w.longText}</span><span class="g-login-short" data-key="${w.short}" aria-hidden="true">${w.shortText}</span></a>` : '';
+    ? `<a class="g-btn g-btn-second g-btn-small g-login" href="${p('pages/account.html')}"><span class="g-login-long" data-key="${w.long}">${w.longText}</span><span class="g-login-short" data-key="${w.short}">${w.shortText}</span></a>` : '';
 
   const header = document.createElement('header');
   header.className = 'g-header';

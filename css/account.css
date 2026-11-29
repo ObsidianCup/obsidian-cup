@@ -54,7 +54,7 @@
 .acct-btn-small { width: auto; min-height: 38px; padding: 0.4rem 0.9rem; font-size: 0.82rem; }
 .acct-link { background: none; border: none; color: rgba(215,233,236,0.9); font-family: var(--font-body); font-size: 0.88rem; cursor: pointer; padding: 0.5rem 0; text-decoration: underline; text-underline-offset: 3px; }
 .acct-link:hover { color: rgba(215,233,236,1); }
-.acct-or { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0; color: rgba(192,192,192,0.6); font-size: 0.8rem; }
+.acct-or { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0; color: #a7b0b2; font-size: 0.875rem; }
 .acct-or::before, .acct-or::after { content: ''; flex: 1; height: 1px; background: rgba(192,192,192,0.15); }
 
 /* Messages */

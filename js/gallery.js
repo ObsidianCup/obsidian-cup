@@ -27,7 +27,7 @@
       slides.forEach(function (s, i) {
         var d = wrap(i - pos), a = Math.abs(d);
         var im = s.firstElementChild;   // load photos a few places ahead, so none arrives empty
-        if (a < 5 && im && im.loading === 'lazy') im.loading = 'eager';
+        if (a < 3 && im && im.loading === 'lazy') im.loading = 'eager';
         if (a > 4.3) { s.style.visibility = 'hidden'; return; }
         s.style.visibility = '';
         var th = d * STEP;
