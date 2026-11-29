@@ -18,6 +18,8 @@
     var EVERY = 4000, REST = 8000, STEP = 24 * Math.PI / 180;   // 24 degrees between photos
     var pos = 0, target = 0, onScreen = false, held = false, restUntil = 0, shown = -1;
     box.classList.add('g-ring-on');
+    var lite = window.innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+
 
     function wrap(d) { return ((d % N) + N + N / 2) % N - N / 2; }   // nearest way round, -N/2..N/2
     function cardW() { return slides[0].offsetWidth || 1; }
@@ -34,6 +36,8 @@
         var x = Math.sin(th) * R, z = (Math.cos(th) - 1) * R * 2.4;
         s.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(1) + 'px, 0, ' + z.toFixed(1) + 'px)';
         s.style.opacity = Math.max(0, 1 - Math.max(0, a - 0.2) * 0.3).toFixed(3);
+        // depth of field: photos further back get darker and a little soft
+        s.style.filter = a < 0.05 ? '' : 'brightness(' + (1 - Math.min(a, 3) * 0.16).toFixed(3) + ')' + (a > 1.2 && !lite ? ' blur(' + Math.min(3, (a - 1.2) * 1.6).toFixed(2) + 'px)' : '');
         s.style.zIndex = String(100 - Math.round(a * 10));
         s.classList.toggle('is-active', a < 0.5);
       });
@@ -73,10 +77,33 @@
       pos = sPos - dx / (cardW() * 0.8); paint();
     }, { passive: false });
     function release(dx) {
-      var quick = Math.abs(dx) / Math.max(1, Date.now() - sTime) > 0.3;
+      var speed = Math.abs(dx) / Math.max(1, Date.now() - sTime);   // pixels per millisecond
+      var quick = speed > 0.3;
       var dir = (Math.abs(dx) > 40 || (quick && Math.abs(dx) > 12)) ? (dx < 0 ? 1 : -1) : 0;
-      go(Math.round(sPos) + dir);
+      var many = speed > 1.2 ? 3 : speed > 0.7 ? 2 : 1;          // a fast flick travels further
+      var moved = Math.round(pos - sPos);
+      go(Math.round(sPos) + (dir ? dir * Math.max(many, Math.abs(moved)) : moved));
     }
+    // laptops: drag the row with the mouse
+    var dragging = false, dragMoved = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true; dragMoved = false; glide++; sx = e.clientX; sPos = pos; sTime = Date.now(); rest();
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 4) dragMoved = true;
+      pos = sPos - dx / (cardW() * 0.8); paint();
+    });
+    window.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      dragging = false; track.classList.remove('is-dragging');
+      if (dragMoved) release(e.clientX - sx); else go(Math.round(sPos));
+    });
+    track.addEventListener('click', function (e) { if (dragMoved) { e.stopPropagation(); e.preventDefault(); dragMoved = false; } }, true);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
     track.addEventListener('touchend', function (e) {
       if (axis !== 'x') return;
       release((e.changedTouches[0] ? e.changedTouches[0].clientX : sx) - sx);

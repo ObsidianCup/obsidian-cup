@@ -52,7 +52,7 @@
 .br .br-sport:not(.br-sport-fb) .br-art { opacity: 0.32; height: 88%; right: 4%; top: 4%; }
 .br .br-sport-fb .br-art { opacity: 0.16; width: 108%; right: -16%; top: 2%; }
 .br .br-sport-kicker { color: var(--soft); font-size: 0.875rem; }
-.br .br-sport-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 6.8vw, 6.5rem); line-height: 0.92; letter-spacing: -0.035em; }
+.br .br-sport-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 0.92; letter-spacing: -0.035em; }
 .br .br-sport-text { color: var(--soft); max-width: 40ch; }
 .br .br-sport-go { margin-top: var(--s3); display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 500; color: var(--ice); }
 .br .br-sport-go span { transition: transform 150ms ease-out; }
@@ -321,3 +321,159 @@ html:has(body.br) { scrollbar-color: #2a3337 #0a0e10; }
 
 .br .br-pos-captain { object-position: 50% 32%; }
 .br .br-pagehead:has(.br-pos-captain) .br-art { opacity: 0.12; }
+
+/* =====================================================================
+   29 Nov 2026 (owner): Glimpse of us with depth, a slow zoom and a caption;
+   futsal photos as a mosaic; a background that shifts gently while scrolling.
+   ===================================================================== */
+
+/* ---------- Glimpse of us ---------- */
+.br.sc .g-ring-on .g-gallery-track { height: calc(var(--cw) * 2 / 3 + 150px); cursor: grab; }
+.br.sc .g-ring-on .g-gallery-track.is-dragging { cursor: grabbing; }
+.br.sc .g-ring-on .g-gallery-track.is-dragging > li { transition: none; }
+.br.sc .g-gallery-track > li { will-change: transform, opacity, filter; user-select: none; -webkit-user-select: none; }
+.br.sc .g-gallery-track > li img { -webkit-user-drag: none; pointer-events: none; }
+/* a soft reflection on the floor under every card */
+@supports (-webkit-box-reflect: below) {
+  .br.sc .g-ring-on .g-gallery-track > li { -webkit-box-reflect: below 14px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16)); }
+}
+/* the card in front: a slow film zoom and a light edge */
+.br.sc .g-gallery-track > li.is-active .g-gl-photo { animation: br-kb 9s ease-out both; }
+@keyframes br-kb { from { transform: scale(1); } to { transform: scale(1.08); } }
+.br.sc .g-gallery-track > li.is-active { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(215, 233, 236, 0.22), 0 0 80px -30px rgba(215, 233, 236, 0.35); }
+/* what the front photo shows */
+.br .g-gl-caption { margin: 0 auto; max-width: 52ch; min-height: 3em; text-align: center; font-size: 1rem; line-height: 1.5; color: var(--soft);
+  opacity: 0; transform: translateY(8px); transition: opacity 400ms ease-out, transform 400ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .g-gl-caption.is-in { opacity: 1; transform: none; }
+.br.sc .g3-foot { align-items: center; }
+.br.sc .g3-foot .g-gallery-time { width: min(320px, 60%); }
+@media (max-width: 700px) { .br.sc .g-ring-on .g-gallery-track { height: calc(var(--cw) + 110px); } .br .g-gl-caption { font-size: 0.9375rem; padding: 0 var(--gutter); } }
+@media (prefers-reduced-motion: reduce) {
+  .br.sc .g-gallery-track > li.is-active .g-gl-photo { animation: none; }
+  .br .g-gl-caption { transition: none; transform: none; }
+}
+
+/* ---------- futsal photos: a mosaic ---------- */
+.br .br-mosaic-sec { margin-top: var(--s16); }
+.br .br-mosaic-sec .g-h2 { margin-bottom: var(--s8); }
+.br .br-mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 15vw, 230px); gap: 12px; }
+.br .br-mosaic li { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid rgba(215, 233, 236, 0.12); background: var(--facet); isolation: isolate;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease-out, box-shadow 300ms ease-out; }
+.br .br-mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms ease-out; filter: saturate(0.92); }
+.br .br-m1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+.br .br-m2 { grid-column: 3; grid-row: 1 / 3; }
+.br .br-m3 { grid-column: 4; grid-row: 1 / 3; }
+.br .br-m4 { grid-column: 1 / 3; grid-row: 3; }
+.br .br-m5 { grid-column: 3; grid-row: 3 / 5; }
+.br .br-m6 { grid-column: 4; grid-row: 3 / 5; }
+.br .br-m7 { grid-column: 1; grid-row: 4; }
+.br .br-m8 { grid-column: 2; grid-row: 4; }
+.br .br-m2 img, .br .br-m5 img, .br .br-m6 img { object-position: 50% 25%; }
+.br .br-mcap { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px; font-size: 0.875rem; line-height: 1.4; color: var(--bone);
+  background: linear-gradient(to top, rgba(5, 7, 8, 0.85), rgba(5, 7, 8, 0)); }
+@media (hover: hover) {
+  .br .br-mcap { opacity: 0; transform: translateY(10px); transition: opacity 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .br .br-mosaic li:hover .br-mcap { opacity: 1; transform: none; }
+}
+.br .br-mosaic li:hover { transform: translateY(-4px); border-color: rgba(215, 233, 236, 0.42); box-shadow: 0 24px 60px -24px rgba(215, 233, 236, 0.3); }
+.br .br-mosaic li:hover img { transform: scale(1.05); filter: saturate(1.05); }
+@media (max-width: 800px) {
+  .br .br-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; }
+  .br .br-mosaic li { grid-column: auto !important; grid-row: auto !important; }
+  .br .br-m1, .br .br-m4 { grid-column: 1 / -1 !important; }
+  .br .br-m2, .br .br-m3, .br .br-m5, .br .br-m6 { grid-row: span 2 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .br .br-mosaic li:hover, .br .br-mosaic li:hover img { transform: none; } }
+
+/* ---------- background: soft colour that drifts as the page scrolls ---------- */
+body.br::before { content: ""; position: fixed; left: 0; top: 0; width: 100%; height: 320vh; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 14% at 88% 6%, rgba(215, 233, 236, 0.075), rgba(215, 233, 236, 0) 70%),
+    radial-gradient(48% 15% at 6% 24%, rgba(38, 92, 112, 0.20), rgba(38, 92, 112, 0) 70%),
+    radial-gradient(44% 13% at 92% 46%, rgba(70, 110, 140, 0.13), rgba(70, 110, 140, 0) 70%),
+    radial-gradient(50% 16% at 14% 68%, rgba(30, 80, 96, 0.20), rgba(30, 80, 96, 0) 70%),
+    radial-gradient(46% 14% at 82% 90%, rgba(215, 233, 236, 0.06), rgba(215, 233, 236, 0) 70%); }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body.br::before { animation: br-bg-drift linear both; animation-timeline: scroll(root); }
+    @keyframes br-bg-drift { to { transform: translate3d(0, -220vh, 0); } }
+  }
+}
+
+/* =====================================================================
+   29 Nov 2026 (owner): square edges everywhere and fewer boxes. Groups are
+   made with space and fading lines; photos are plain sharp-edged images.
+   Futsal photos become taped vintage prints.
+   ===================================================================== */
+.br .g-btn, .br .g-iconbtn, .br .g-lang, .br .lang-btn, .br .g-login, .br .g-menu-btn, .br .g-menu-close,
+.br .br-champs .g-champ, .br .br-champs .g-champ-cat, .br .br-sport, .br .g-event, .br .g-event .g-champ,
+.br .br-arow, .br .br-award, .br .g-seasons, .br .g-gallery-track > li, .br .br-wall img, .br .br-strip li,
+.br .g-quote-card, .br .g-faq details, .br input, .br textarea, .br select, .br .g-partner-logo, .br .g-tip { border-radius: 0 !important; }
+
+/* gallery arrows: no boxes, just long thin arrows that glow */
+.br .g-gallery [data-gallery] { width: 64px; height: 48px; border: 0 !important; background: none !important; color: var(--soft); box-shadow: none !important; transition: color 200ms ease-out, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br .g-gallery [data-gallery] svg { width: 30px; height: 30px; stroke-width: 1.5; }
+.br .g-gallery [data-gallery]:hover { color: var(--ice); filter: drop-shadow(0 0 10px rgba(215, 233, 236, 0.45)); }
+.br .g-gallery [data-gallery="prev"]:hover { transform: translateX(-4px); }
+.br .g-gallery [data-gallery="next"]:hover { transform: translateX(4px); }
+.br.sc .g-gallery .g-gallery-tools { gap: var(--s8); }
+.br .g-gl-caption { display: none; }
+
+/* champions: open columns divided by fading lines instead of boxes */
+.br .br-champs { gap: 0; }
+.br .br-champs .g-champ, .br .br-champs .g-champ + .g-champ { background: none; border: 0; padding: var(--s8) var(--s8) var(--s6); }
+.br .br-champs .g-champ + .g-champ { border-left: 1px solid; border-image: linear-gradient(180deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.22) 30%, rgba(215, 233, 236, 0.22) 70%, rgba(215, 233, 236, 0)) 1; }
+.br .br-champs .g-champ:hover { transform: none; box-shadow: none; border-color: inherit; }
+.br .br-champs .g-champ:hover .br-art { opacity: 0.24; }
+.br .br-champs .g-champ-cat { border: 0; padding: 0; color: var(--ice); font-size: 0.8125rem; letter-spacing: 0.02em; }
+.br .br-champs .g-champ-cat::before { content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 10px; vertical-align: middle; background: var(--ice); }
+@media (max-width: 900px) { .br .br-champs .g-champ + .g-champ { border-left: 0; border-top: 1px solid; border-image: var(--fade-line) 1; } .br .br-champs .g-champ { padding-inline: 0; } }
+
+/* sport panels and photos: sharp edges, no frame */
+.br .br-sport { border: 0; }
+.br .br-sport:hover { box-shadow: 0 30px 70px -30px rgba(215, 233, 236, 0.25); transform: none; }
+
+/* season list on home: no panel, rows with fading lines */
+.br .g-seasons { background: none !important; border: 0 !important; }
+.br .br-seasons .g-season a { padding-inline: 0 !important; }
+.br .br-seasons .g-season a:hover { background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.05) 30%, rgba(215, 233, 236, 0.05) 70%, rgba(215, 233, 236, 0)); }
+
+/* season blocks on the sport pages: open, a fading line on top */
+.br .g-event { background: none !important; border: 0 !important; padding-inline: 0; border-top: 1px solid !important; border-image: var(--fade-line) 1 !important; }
+.br .g-event .g-champ { background: none !important; border: 0 !important; padding: var(--s4) var(--s6) var(--s4) 0; }
+.br .g-event .g-champ + .g-champ { padding-left: var(--s6); border-left: 1px solid !important; border-image: linear-gradient(180deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.2) 30%, rgba(215, 233, 236, 0.2) 70%, rgba(215, 233, 236, 0)) 1 !important; }
+.br .g-event .g-champ:hover { transform: none; box-shadow: none; }
+.br .g-event .br-num { right: 0; }
+
+/* awards: table rows with fading lines, no boxes */
+.br .br-arows { gap: 0; }
+.br .br-arow { background: none; border: 0; border-bottom: 1px solid; border-image: var(--fade-line) 1; padding: var(--s4) 0; }
+.br .br-arow.br-award-mvp { background: linear-gradient(90deg, rgba(215, 233, 236, 0.07), rgba(215, 233, 236, 0) 60%); }
+.br .br-arow:hover { transform: none; box-shadow: none; background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.05) 30%, rgba(215, 233, 236, 0.05) 70%, rgba(215, 233, 236, 0)); }
+
+/* buttons: square; the second kind is an outline that lights up */
+.br .g-btn:hover { box-shadow: 0 0 0 1px rgba(215, 233, 236, 0.4), 0 12px 32px -12px rgba(215, 233, 236, 0.35); }
+
+/* ---------- futsal: taped vintage prints ---------- */
+.br .br-mosaic { gap: clamp(20px, 3vw, 40px) clamp(16px, 2.4vw, 32px); grid-auto-rows: clamp(140px, 14vw, 210px); padding: var(--s6) var(--s2); }
+.br .br-mosaic li { --r: -2deg; border-radius: 0 !important; border: 0; overflow: visible; display: flex; flex-direction: column;
+  padding: 10px 10px 30px; background: #ece6d8; transform: rotate(var(--r));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 18px 30px -12px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 450ms ease-out; }
+.br .br-mosaic li img { flex: 1; min-height: 0; border-radius: 0; filter: sepia(0.22) saturate(0.85) contrast(1.06) brightness(0.98); }
+.br .br-mosaic li::before { content: ""; position: absolute; z-index: 2; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; transform: rotate(calc(var(--r) * -2 - 3deg));
+  background: linear-gradient(180deg, rgba(232, 222, 196, 0.72), rgba(214, 202, 172, 0.66));
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.br .br-mosaic li:nth-child(3n)::before { left: auto; right: -18px; top: 10px; margin: 0; transform: rotate(38deg); }
+.br .br-mosaic li:nth-child(4n+1)::after { content: ""; position: absolute; z-index: 2; bottom: 8px; left: -16px; width: 70px; height: 22px; transform: rotate(-40deg);
+  background: linear-gradient(180deg, rgba(232, 222, 196, 0.7), rgba(214, 202, 172, 0.62));
+  clip-path: polygon(0 10%, 5% 0, 95% 0, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0 90%); }
+.br .br-m1 { --r: -1.6deg; } .br .br-m2 { --r: 2.2deg; } .br .br-m3 { --r: -2.8deg; } .br .br-m4 { --r: 1.2deg; }
+.br .br-m5 { --r: -1.4deg; } .br .br-m6 { --r: 2.6deg; } .br .br-m7 { --r: -3deg; } .br .br-m8 { --r: 1.8deg; }
+.br .br-mosaic li:hover { transform: rotate(0deg) scale(1.03); z-index: 3; border-color: transparent;
+  box-shadow: 0 30px 50px -16px rgba(0, 0, 0, 0.85), 0 0 50px -10px rgba(215, 233, 236, 0.25); }
+.br .br-mosaic li:hover img { transform: none; filter: sepia(0.08) saturate(1) contrast(1.04); }
+.br .br-mcap { display: none; }
+@media (max-width: 800px) { .br .br-mosaic { gap: 26px 18px; padding: var(--s4) var(--s1); } .br .br-mosaic li { padding: 7px 7px 22px; } }
+@media (prefers-reduced-motion: reduce) { .br .br-mosaic li { transition: none; } .br .br-mosaic li:hover { transform: rotate(var(--r)); } }

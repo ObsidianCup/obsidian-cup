@@ -471,3 +471,15 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 /* Menu bar when logged in on this device: the player's initial in a circle (js/components.js) */
 .g-login.g-initial { display: inline-grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
   font-family: var(--font-display); font-size: 1rem; line-height: 1; }
+
+/* menu bar: slides away on the way down, back on the way up (js/components.js) */
+.g-header { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease-out; }
+.g-header.is-tucked { transform: translateY(-100%); }
+.g-header.is-scrolled { box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8); }
+@media (prefers-reduced-motion: reduce) { .g-header { transition: none; } .g-header.is-tucked { transform: none; } }
+
+/* Square edges everywhere (owner, 29 Nov 2026). Only true circles stay round:
+   status dots, the live ring and the initial in the menu bar. */
+.theme-glass :is(.g-btn, .g-lang, .lang-btn, .g-login:not(.g-initial), .g-iconbtn, .g-menu-btn, .g-menu-close, .g-tip, .g-skip,
+  .g-panel, .g-contact li, .g-quote-card, .g-form, .g-steps > div, .g-event, .g-event .g-champ, .g-seasons, .g-menu,
+  .g-field input, .g-field select, .g-field textarea) { border-radius: 0 !important; }

@@ -305,3 +305,23 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.g-hero2 a[href*="account.html"]').forEach(a => { a.textContent = 'Open my account'; });
 });
 window.addEventListener('storage', e => { if (!e.key || /-auth-token$/.test(e.key)) ocRefreshAccountWords(); });
+
+// The menu bar slides away while scrolling down and comes back on the way up,
+// so phones get the whole screen for reading (owner, 29 Nov 2026). Never while
+// the menu is open, near the top, or for visitors who ask for reduced motion.
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lastY = 0, ticking = false;
+  function update() {
+    ticking = false;
+    var h = document.querySelector('.g-header');
+    if (!h) return;
+    var y = window.scrollY, menuOpen = document.querySelector('.g-menu[data-open="true"]');
+    if (menuOpen || y < 160 || y < lastY - 4) h.classList.remove('is-tucked');
+    else if (y > lastY + 4) h.classList.add('is-tucked');
+    h.classList.toggle('is-scrolled', y > 8);
+    if (Math.abs(y - lastY) > 4) lastY = y;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  document.addEventListener('focusin', function (e) { var h = document.querySelector('.g-header'); if (h && h.contains(e.target)) h.classList.remove('is-tucked'); });
+})();

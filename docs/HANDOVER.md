@@ -68,6 +68,13 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   supabase/README.md 6j). DONE 29 Nov, tested (run 107 started by the database).
   GitHub key "Supabase email start" EXPIRES 29 Nov 2027: renew before then (new key,
   same Vault name github_email_job_token).
+- 29 Nov (evening): SQUARE design everywhere (no rounded corners; glass.css,
+  brand.css, account-player.css), fewer boxes (fading lines), Glimpse of us: depth blur,
+  slow zoom, floor reflection, mouse drag, flick = several photos, bare long arrows, NO
+  captions (she said no). Futsal photos = taped vintage prints (.br-mosaic). Background
+  gradients drift with scroll (body.br::before, scroll-driven). Header slides away on
+  scroll down (components.js). Audit fixes: phone Log in name, lighter home photos
+  (assets/photos/sm/), FAQ + SportsEvent structured data.
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from
