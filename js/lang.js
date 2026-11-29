@@ -265,7 +265,7 @@ function ocPutBn(el, bn) {
   });
   el.innerHTML = html;
 }
-const OC_TEXT_TARGETS = 'h1,h2,h3,p,li,summary,label,button,a,span,option,dt,dd,figcaption';
+const OC_TEXT_TARGETS = 'h1,h2,h3,h4,p,li,summary,label,button,a,span,option,dt,dd,figcaption,b';
 
 function setLanguage(lang) {
   const selected = TRANSLATIONS[lang] ? lang : 'en';

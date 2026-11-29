@@ -415,7 +415,7 @@
  {
   "id": "volleyball-02",
   "section": "Volleyball page",
-  "en": "The court where Obsidian started. Four events since Obsidian Volleyball Cup, January 2026, latest first, with 43 teams and support from the Bangladesh Volleyball Federation.",
+  "en": "The court where Obsidian started. Four events since January 2026, latest first, with 43 teams and support from the Bangladesh Volleyball Federation.",
   "bn": "",
   "placeholder": false
  },
@@ -576,7 +576,7 @@
  {
   "id": "futsal-02",
   "section": "Futsal page",
-  "en": "Futsal joined the story on Obsidian Futsal Cup, 23 June 2026 with a girls-only tournament at JAFF Arena and Academy, Bashundhara: five teams and our first futsal final.",
+  "en": "Futsal joined the story on 23 June 2026 with a girls-only tournament at JAFF Arena and Academy, Bashundhara: five teams and our first futsal final.",
   "bn": "",
   "placeholder": false
  },
@@ -632,7 +632,7 @@
  {
   "id": "seasons-02",
   "section": "Past seasons page",
-  "en": "Five events, 48 teams and more than 575 players since Obsidian Volleyball Cup, January 2026. Latest first.",
+  "en": "Five events, 48 teams and more than 575 players since January 2026. Latest first.",
   "bn": "",
   "placeholder": false
  },
@@ -779,7 +779,7 @@
  {
   "id": "faq-08",
   "section": "Questions page",
-  "en": "Five events so far: Volleyball Season 1, Volleyball Season 2, Volleyball Season 3, the girls-only Obsidian Futsal Cup Season 1 on Obsidian Futsal Cup, 23 June 2026, and Obsidian Volleyball Cup Season 4.",
+  "en": "Five events so far: volleyball Seasons 1 to 4 (Obsidian Volleyball Cup in January, All Stars Cup in February, Super Cup in April and Obsidian Volleyball Cup in July 2026) and futsal Season 1, girls only, on 23 June 2026.",
   "bn": "",
   "placeholder": false
  },
@@ -2914,14 +2914,14 @@
  {
   "id": "stories-21",
   "section": "Player stories page",
-  "en": "Obsidian Volleyball Super Cup — Season 2",
+  "en": "Obsidian Volleyball Super Cup — Season 3",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "stories-22",
   "section": "Player stories page",
-  "en": "Obsidian Volleyball All Stars Cup — Season 1",
+  "en": "Obsidian Volleyball All Stars Cup — Season 2",
   "bn": "",
   "placeholder": false
  },
@@ -3264,7 +3264,7 @@
  {
   "id": "vb-story-03",
   "section": "Volleyball page",
-  "en": "In Obsidian Volleyball Cup, January 2026 that wish became the first Obsidian Volleyball Cup, with school teams and a girls open-age category at DBox Sports Complex. By July, Season 4 brought 17 teams to the Shaheed Noor Hossain National Volleyball Stadium, with support from the Bangladesh Volleyball Federation.",
+  "en": "In January 2026 that wish became the first Obsidian Volleyball Cup, with school teams and a girls open-age category at DBox Sports Complex. By July, Season 4 brought 17 teams to the Shaheed Noor Hossain National Volleyball Stadium, with support from the Bangladesh Volleyball Federation.",
   "bn": "",
   "placeholder": false
  },
@@ -4344,6 +4344,384 @@
   "section": "Home page",
   "en": "Results",
   "bn": "ফলাফল",
+  "placeholder": false
+ },
+ {
+  "id": "site29-01",
+  "section": "Added 29 Nov 2026",
+  "en": "Menu",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-02",
+  "section": "Added 29 Nov 2026",
+  "en": "Close menu",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-03",
+  "section": "Added 29 Nov 2026",
+  "en": "tournaments",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-04",
+  "section": "Added 29 Nov 2026",
+  "en": "teams",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-05",
+  "section": "Added 29 Nov 2026",
+  "en": "players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-06",
+  "section": "Added 29 Nov 2026",
+  "en": "sports, one stage",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-07",
+  "section": "Added 29 Nov 2026",
+  "en": "venues in Dhaka",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-08",
+  "section": "Added 29 Nov 2026",
+  "en": "first serve, January",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-09",
+  "section": "Added 29 Nov 2026",
+  "en": "5",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-10",
+  "section": "Added 29 Nov 2026",
+  "en": "48",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-11",
+  "section": "Added 29 Nov 2026",
+  "en": "575+",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-12",
+  "section": "Added 29 Nov 2026",
+  "en": "1",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-13",
+  "section": "Added 29 Nov 2026",
+  "en": "2",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-14",
+  "section": "Added 29 Nov 2026",
+  "en": "3",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-15",
+  "section": "Added 29 Nov 2026",
+  "en": "4",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-16",
+  "section": "Added 29 Nov 2026",
+  "en": "43",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-17",
+  "section": "Added 29 Nov 2026",
+  "en": "2026",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-18",
+  "section": "Added 29 Nov 2026",
+  "en": "Since January 2026",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-19",
+  "section": "Added 29 Nov 2026",
+  "en": "Since June 2026",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-20",
+  "section": "Added 29 Nov 2026",
+  "en": "Four tournaments for school, under-19 and open-age teams. Season 5 is next.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-21",
+  "section": "Added 29 Nov 2026",
+  "en": "Girls only, on purpose: a stage of their own. Season 1 had five teams, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-22",
+  "section": "Added 29 Nov 2026",
+  "en": "Volleyball results",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-23",
+  "section": "Added 29 Nov 2026",
+  "en": "Futsal results",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-24",
+  "section": "Added 29 Nov 2026",
+  "en": "Create your account",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-25",
+  "section": "Added 29 Nov 2026",
+  "en": "Season 4",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-26",
+  "section": "Added 29 Nov 2026",
+  "en": "Season 3",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-27",
+  "section": "Added 29 Nov 2026",
+  "en": "Season 2",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-28",
+  "section": "Added 29 Nov 2026",
+  "en": "Season 1",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-29",
+  "section": "Added 29 Nov 2026",
+  "en": "1 to 4 July 2026, Shaheed Noor Hossain National Volleyball Stadium",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-30",
+  "section": "Added 29 Nov 2026",
+  "en": "3 and 4 April 2026, Shaheed Noor Hossain National Volleyball Stadium",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-31",
+  "section": "Added 29 Nov 2026",
+  "en": "6 and 7 February 2026, Shaheed Noor Hossain National Volleyball Stadium",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-32",
+  "section": "Added 29 Nov 2026",
+  "en": "11 and 12 January 2026, DBox Sports Complex",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-33",
+  "section": "Added 29 Nov 2026",
+  "en": "23 June 2026, JAFF Arena and Academy, Bashundhara",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-34",
+  "section": "Added 29 Nov 2026",
+  "en": "Individual awards",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-35",
+  "section": "Added 29 Nov 2026",
+  "en": "MVP",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-36",
+  "section": "Added 29 Nov 2026",
+  "en": "Best spiker",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-37",
+  "section": "Added 29 Nov 2026",
+  "en": "Best setter",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-38",
+  "section": "Added 29 Nov 2026",
+  "en": "Best receiver",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-39",
+  "section": "Added 29 Nov 2026",
+  "en": "U19 boys",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-40",
+  "section": "Added 29 Nov 2026",
+  "en": "Boys, open age",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-41",
+  "section": "Added 29 Nov 2026",
+  "en": "Girls, open age",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-42",
+  "section": "Added 29 Nov 2026",
+  "en": "Boys, interschool",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-43",
+  "section": "Added 29 Nov 2026",
+  "en": "Girls, futsal",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-44",
+  "section": "Added 29 Nov 2026",
+  "en": "Why girls only",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-45",
+  "section": "Added 29 Nov 2026",
+  "en": "Most futsal tournaments here are for men, or mixed. We made ours girls only on purpose: a stage of their own, where every match, every goal and every award belongs to them.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-46",
+  "section": "Added 29 Nov 2026",
+  "en": "Season 1 was our way to celebrate girls who play, and to show the next ones that there is a place for them on the pitch.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-47",
+  "section": "Added 29 Nov 2026",
+  "en": "Moments from Season 1",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-48",
+  "section": "Added 29 Nov 2026",
+  "en": "Who we are",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-49",
+  "section": "Added 29 Nov 2026",
+  "en": "Two sports, one stage",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-50",
+  "section": "Added 29 Nov 2026",
+  "en": "Every season so far",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-51",
+  "section": "Added 29 Nov 2026",
+  "en": "Glimpse of us",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-52",
+  "section": "Added 29 Nov 2026",
+  "en": "From sign-up to match day",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-53",
+  "section": "Added 29 Nov 2026",
+  "en": "Partners who believed early",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "site29-54",
+  "section": "Added 29 Nov 2026",
+  "en": "Were you there?",
+  "bn": "",
   "placeholder": false
  }
 ]

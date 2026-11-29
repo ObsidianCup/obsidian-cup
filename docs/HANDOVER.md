@@ -81,6 +81,14 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   (futsal-potm-3 = player who does not want to be shown, futsal-captain); files deleted.
   They are still in git history (public repo); removing from history needs a rewrite,
   which the "Protect main" ruleset blocks; ask her before doing anything about that.
+- 29 Nov (late): Bangla pass over the whole site. All lines follow BANGLA-VOICE.md now
+  (আসর not সিজন, no pronouns, no সমূহ/এটি, no em dash, names in English letters). Fixed
+  two Bangla lines that said something different from the English (FAQ seasons used
+  OVC/OVASC/OVSC with wrong numbers; registration described the old Captain/Join Code).
+  54 new lines (site29-NN in docs/translation), 80 account lines rewritten. Numbers in
+  <b> now get Bangla digits (lang.js targets include b). Player stories dropdown English
+  fixed (Super Cup = Season 3, All Stars = Season 2). Tagline kept in English on purpose.
+  Ask her to read the Bangla once (Claude wrote it).
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from

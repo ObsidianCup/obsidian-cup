@@ -55,10 +55,10 @@
 .br .br-sport-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 0.92; letter-spacing: -0.035em; }
 .br .br-sport-text { color: var(--soft); max-width: 40ch; }
 .br .br-sport-go { margin-top: var(--s3); display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 500; color: var(--ice); }
-.br .br-sport-go span { transition: transform 150ms ease-out; }
+.br .br-sport-go .br-go-arrow { display: inline-block; transition: transform 150ms ease-out; }
 .br .br-sport:hover { color: var(--bone); border-color: var(--line-strong); }
 .br .br-sport:hover .br-sport-photo { transform: scale(1.04); }
-.br .br-sport:hover .br-sport-go span { transform: translateX(4px); }
+.br .br-sport:hover .br-sport-go .br-go-arrow { transform: translateX(4px); }
 @media (max-width: 800px) { .br .br-sports { grid-template-columns: 1fr; } }
 
 /* ---------- every season: big numbers down the side ---------- */
