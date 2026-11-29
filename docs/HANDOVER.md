@@ -65,7 +65,9 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
 - 29 Nov: migration 018 (emails within a minute: database starts the GitHub email job
   via pg_net on queue insert and on email confirmation, 10-min pg_cron backup). Needs her
   GitHub fine-grained token in Supabase Vault as `github_email_job_token` (steps in
-  supabase/README.md 6j). Note the token's expiry date here once made.
+  supabase/README.md 6j). DONE 29 Nov, tested (run 107 started by the database).
+  GitHub key "Supabase email start" EXPIRES 29 Nov 2027: renew before then (new key,
+  same Vault name github_email_job_token).
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from
