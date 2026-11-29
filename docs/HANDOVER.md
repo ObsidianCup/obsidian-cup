@@ -61,7 +61,7 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   into school). Profile has School / College or university / Clubs (one box per club).
   Profile boxes are never rewritten while focused. Bangla versions of all 5 queue emails
   (scripts/email/templates.mjs, Bangla dates). Tests: 226 database, 38 email.
-  ORDER: she runs 017 in Supabase FIRST, then push main (the form needs the columns).
+  017 run by her 29 Nov; live the same day.
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from
