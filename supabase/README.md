@@ -87,6 +87,8 @@ ObsidianCup GitHub login; invite obsidiancup.official@gmail.com as an Owner too.
    deleted every night at 03:17 UTC; confirmed accounts are never touched.
 6h. **Email fixes (016):** SQL Editor → New query → paste all of
    `migrations/016_email_fixes.sql` → Run, then `notify pgrst, 'reload schema';`.
+6i. **School, college, clubs (017):** SQL Editor → New query → paste all of
+   `migrations/017_school_college_clubs.sql` → Run, then `notify pgrst, 'reload schema';`.
    Lets the job send the three account-deletion emails, and makes a code
    change always send its email.
 7. **Automatic emails (welcome email with player code, code changes, later
