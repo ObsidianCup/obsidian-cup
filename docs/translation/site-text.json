@@ -3901,7 +3901,7 @@
  {
   "id": "home-62",
   "section": "Home page",
-  "en": "Bring your ID. Your name is already on the gate list.",
+  "en": "Your ID is already checked. Show your player card if an organiser asks.",
   "bn": "সঙ্গে আইডি আনতে হবে। গেটের তালিকায় নাম আগে থেকেই থাকবে।",
   "placeholder": false
  },
@@ -6310,6 +6310,153 @@
   "id": "rules4-24",
   "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
   "en": "Volleyball and futsal rules from our latest seasons. Every event can add its own details, which we publish with its registration.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-01",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Team registration",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-02",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Register on this website, start to finish",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-03",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Season 5 registration is not open yet. Dates, venue, categories and the entry fee will be announced on Instagram first. Player accounts are open now, so a team can be ready in minutes.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-04",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Create your player account",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-05",
+  "section": "Register page (30 Nov 2026)",
+  "en": "How it works",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-06",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Make your account",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-07",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Sign up once, answer the playing-level questions and add a photo. It stays for every season.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-08",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Get your ID checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-09",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Upload your ID once. We check it, then delete the photo. Players under 18 need a parent or guardian's consent first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-10",
+  "section": "Register page (30 Nov 2026)",
+  "en": "The captain makes the team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-11",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Any player with a checked account can create a team and share one link. The website checks every player's age, category and level as they join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-12",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Pay and get confirmed",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-13",
+  "section": "Register page (30 Nov 2026)",
+  "en": "The captain pays by bKash to the number shown on this website and enters the transaction ID. Once we see the payment and every player is ready, the slot is confirmed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-14",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Good to know",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-15",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Slots go to the first teams to pay. Unpaid slots are released after 48 hours and offered to the waitlist.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-16",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Pay only to the bKash number shown on this website. We never ask for payment in a direct message.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-17",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Team lists go public 5 days before the tournament. Complaints about age or level close 48 hours before it starts.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-18",
+  "section": "Register page (30 Nov 2026)",
+  "en": "A player may play in two categories of one tournament, for one team in each.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-19",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Read the rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "p404-01",
+  "section": "404 page (30 Nov 2026)",
+  "en": "Out of bounds",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "p404-02",
+  "section": "404 page (30 Nov 2026)",
+  "en": "This page has moved or never existed. The ball is still in play on the home page.",
   "bn": "",
   "placeholder": false
  }

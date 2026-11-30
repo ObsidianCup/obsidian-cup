@@ -509,3 +509,15 @@ body.br::after { mix-blend-mode: normal; opacity: 0.025; }
 }
 /* the photo wall only moves while it is on screen (js/page-home.js) */
 .br .br-wall:not(.is-visible) .br-wall-track { animation-play-state: paused; }
+
+/* Register page (30 Nov 2026) */
+.br .reg-flow { margin-top: var(--s8); }
+.br .reg-know { list-style: disc; margin: var(--s6) 0 0; padding-left: 1.25rem; display: grid; gap: var(--s3); max-width: 65ch; color: var(--soft); line-height: 1.6; }
+.br .reg-know li::marker { color: var(--mist); }
+.br .reg-end { height: var(--s16); }
+.br .br-pagehead .g-actions { margin-top: var(--s6); }
+/* 404 (30 Nov 2026) */
+.br .br-404 { min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; }
+.br .br-404-num { margin: 0 0 var(--s2); font-family: var(--font-display); font-weight: 600; font-size: clamp(6rem, 24vw, 14rem); line-height: 0.85; letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #eeeae3 20%, rgba(215, 233, 236, 0.15)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.br .br-404 .g-actions { margin-top: var(--s8); display: flex; flex-wrap: wrap; gap: var(--s3); }

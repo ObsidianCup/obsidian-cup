@@ -71,6 +71,10 @@ Plan and every decision: `docs/NEXT-BUILD-PLAN.md` (sections 1-8).
   soft corners everywhere (her choice A), girls' futsal wording, animations (sketches draw in,
   numbers count up, headline rises, page fades), holo player card (no gold: her wish), full-screen
   ID card, Save my card image, Honours as a big-number list, OG/Veteran/Founding badges.
+- 30 Nov (late): Register page rewritten for the website-only flow (new style), 404 page redesigned,
+  share images per page (assets/og/, remake with node scripts/build_share_images.js), game-style
+  player card + real-ID-shaped full-screen card with gyroscope tilt, slower scoreboard numbers.
+  Full report on privacy, money and automation given in chat; system plan in NEXT-BUILD-PLAN section 9.
 - Planned, not built: happy birthday emails (wording first), "What is Obsidian Cup?" reel
   (after the domain), Season 4 team lists still missing (U19 boys, girls open age).
 - Migrations run by her: 001-022. Waiting for her: 023 (Season 4 girls open-age teams). Season 4 = 17 teams (5 U19 boys, 6 boys open, 6 girls incl. 2C00L4SCH00L, from her notebook); all seasons = 48 teams. Waiting for her: 024 (sixth girls team), 025 (two categories per event, one team per category; Silhouette spelling). Team spelling now Silhouette (her notebook). Rules: volleyball match format, futsal rules, graded conduct LIVE 30 Nov.
