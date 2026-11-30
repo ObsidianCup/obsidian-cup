@@ -114,3 +114,7 @@ Owner 30 Nov: boys = amateur + district/divisional at any age; girls = strictly
 amateur in most cases; never: active national team, active league club players, all
 Army/defence/service team players. Birth registration number check: age categories only.
 Draft levels and open questions in chat 30 Nov.
+Owner 30 Nov (later): divisional players allowed in boys; BKSP volleyball students
+not allowed in U19, allowed in open-age categories if they meet that category's
+other rules; National School Games / inter-school / inter-college = still amateur;
+futsal is girls only, so amateur only.
