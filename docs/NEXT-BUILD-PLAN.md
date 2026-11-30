@@ -103,3 +103,14 @@ checked players on final team lists; public team lists + complaint deadline;
 becomes the owner's levels.
 
 Draft Rules text and open questions: in chat 30 Nov (waiting for her answers).
+
+### Levels from real Bangladesh volleyball (researched 30 Nov 2026)
+Structure found: Bangladesh Volleyball Federation runs the national teams (camps at
+BKSP), Premier / First / Second Division leagues (Premier 2020: Titas Club, PDB, WDB,
+BGB, Police, Wari, Bangladesh Jail, Azad SC, Dhaka Sabuj, Ansar), and the National
+Championship (service teams + district teams, e.g. 2025: Navy, Police, PDB, Ansar &
+VDP, Air Force, Rajshahi district; women: Police, Ansar & VDP).
+Owner 30 Nov: boys = amateur + district/divisional at any age; girls = strictly
+amateur in most cases; never: active national team, active league club players, all
+Army/defence/service team players. Birth registration number check: age categories only.
+Draft levels and open questions in chat 30 Nov.
