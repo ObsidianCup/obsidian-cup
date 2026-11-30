@@ -49,7 +49,7 @@ Admin: https://obsidiancup.vercel.app/pages/admin.html
 - Rules learned: never guess a person's gender from a photo; keep "Girls' futsal"
   wording (not "girls only"); volleyball is the hero sport; no captions in Glimpse.
 
-## 30 Nov (night): age and level system built, NOT live yet
+## 30 Nov (night): age and level system LIVE (019 run by her 30 Nov)
 
 Owner: "put live everything together once we are done deciding". Work is on branch
 `claude/eloquent-galileo-uhqzpe` (also has the MVP glow fix); main is unchanged.
@@ -67,8 +67,13 @@ Plan and every decision: `docs/NEXT-BUILD-PLAN.md` (sections 1-8).
 - My account: level questions step, "played before" step, Your Obsidian story card, ID check
   form, photo change after check needs approval. Organiser page: Waiting for you queues.
 - Tests: database 308, email 39, account-flows 111, admin-checks 18, more-checks 11, signup 10.
-- To go live: she runs 019 (raw link), then push main + redesign. Emails job deletes waiting
-  ID photos of deleted accounts.
+- LIVE 30 Nov: she ran 019, then main + redesign pushed (449238b). Also live: MVP glow fix,
+  soft corners everywhere (her choice A), girls' futsal wording, animations (sketches draw in,
+  numbers count up, headline rises, page fades), holo player card (no gold: her wish), full-screen
+  ID card, Save my card image, Honours as a big-number list, OG/Veteran/Founding badges.
+- Planned, not built: happy birthday emails (wording first), "What is Obsidian Cup?" reel
+  (after the domain), Season 4 team lists still missing (U19 boys, girls open age).
+- Migrations run by her: 001-019.
 
 ## Earlier: design went live (28 Nov, evening)
 
