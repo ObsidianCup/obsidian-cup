@@ -150,3 +150,21 @@ Transitions). All off under reduced motion. Next: "Save my card" image, then go-
   rule); forms said 15 minutes late = forfeit (Rules page: 15 min, first set lost, 15 more, walkover);
   form refunds 50% up to 24 h before (Payment Policy 1.2 differs).
 - bKash numbers in the forms are payment numbers: never put them in the repo.
+
+## 9. The whole system, automated (planned 30 Nov 2026; full report given in chat)
+Goal: replace Fillout, Zite, the notebook and personal bKash numbers with one flow on the site.
+1. Player account (done) -> 2. captain creates the team on the site, shares one link ->
+3. players join; eligibility, age, level and ID are checked by the database (done) ->
+4. captain pays to ONE official Obsidian Cup bKash account, enters the transaction ID on the site;
+   early / regular / late price worked out from the date ->
+5. organiser ticks "received" on the organiser page (later: bKash payment gateway does it) ->
+6. team confirmed automatically when paid and every player is ready (done in the database) ->
+7. scheduled jobs: release unpaid slots after 48 h, offer slots to the waitlist (24 h),
+   publish team lists 5 days before, close complaints 48 h before, reminders by email ->
+8. fixtures generated, scores entered on the organiser page, standings with the tiebreak rules ->
+9. awards entered once -> appear in players' Honours, Instagram post maker, Wrapped emails.
+Automated emails: team invite, joined, payment due / received, slot released, waitlist offer,
+lists published, complaint window closing, match-day schedule, results, birthday.
+Build order: teams + payments page -> scheduled jobs -> fixtures and scores -> results to profiles.
+Owner to do: one official bKash merchant (or personal "Obsidian Cup only") number, second organiser
+account with two-step login, domain on Cloudflare, delete old Fillout/Zite ID photos.
