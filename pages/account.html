@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/account.css" />
   <link rel="stylesheet" href="../css/account-sections.css" />
   <link rel="stylesheet" href="../css/account-player.css" />
+  <link rel="stylesheet" href="../css/account-card.css" />
 </head>
 <body class="theme-glass acctx">
   <main id="main" class="acct-wrap">
@@ -325,6 +326,12 @@
           </div>
         </div>
       </div>
+
+      <section class="acct-card trophy-card" id="trophyCard" aria-labelledby="trophyTitle">
+        <h2 id="trophyTitle" data-t="trTitle">Trophy cabinet</h2>
+        <ul class="trophy-shelf" id="trophyShelf"></ul>
+        <p class="acct-muted" id="trophyEmpty"></p>
+      </section>
 
       <div class="acct-card" id="storyCard">
         <div class="story-head"><h2 data-t="storyTitle">Your Obsidian story</h2>
@@ -692,6 +699,23 @@
         </form>
       </dialog>
     </section>
+    <div class="idc-overlay" id="idOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="idcName">
+      <div class="idc-card" id="idcCard">
+        <div class="idc-top"><img src="../assets/logo-oc.svg" alt="" width="42" height="30" /><span data-t="idcLabel">Player ID</span><span class="idc-season" id="idcSeason"></span></div>
+        <div class="idc-photo" id="idcPhoto"><span id="idcInit" aria-hidden="true"></span><img id="idcImg" alt="" hidden /></div>
+        <p class="idc-name" id="idcName"></p>
+        <p class="idc-code" id="idcCode"></p>
+        <dl class="idc-facts">
+          <div><dt data-t="cardDob">Date of birth</dt><dd id="idcDob"></dd></div>
+          <div><dt data-t="idcAge">Age</dt><dd id="idcAge"></dd></div>
+          <div><dt data-t="lvYourLevel">Level</dt><dd id="idcLevel"></dd></div>
+          <div><dt data-t="colStatus">ID check</dt><dd id="idcId"></dd></div>
+        </dl>
+        <p class="idc-team" id="idcTeam"></p>
+        <p class="idc-hint" data-t="idcHint">Turn your screen brightness up at the gate.</p>
+      </div>
+      <button class="acct-btn acct-btn-ghost idc-close" type="button" id="idcClose" data-t="adminClose">Close</button>
+    </div>
   </main>
 
   <div class="acct-status" id="saveStatus" role="status" aria-live="polite" hidden></div>
@@ -707,5 +731,6 @@
   <script src="../js/account.js"></script>
   <script src="../js/account-sections.js"></script>
   <script src="../js/account-player.js"></script>
+  <script src="../js/account-card.js"></script>
 </body>
 </html>

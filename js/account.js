@@ -779,6 +779,7 @@
     return myLevel;
   }
   function renderLevel() {
+    const pcard = $('#playerCard'); if (pcard) pcard.dataset.level = myLevel ? t(LEVELS[myLevel]) : '';
     const answered = !!(profile && profile.lvl_answered_at);
     $('#levelValue').textContent = myLevel ? t(LEVELS[myLevel]) : t('levelNotSet');
     $('#levelHint').textContent = answered ? t('lvLocked') : (isYoung(profile && profile.date_of_birth) ? t('errUnder13Save') : '');
@@ -1022,6 +1023,37 @@
       </li>`;
     }).join('');
     $('#storyEmpty').textContent = rows.length ? '' : t(profile.played_before === false ? 'storyFirst' : 'storyEmpty');
+    renderTrophies(seasons);
+  }
+
+  // ---------- Trophy cabinet and card editions (owner, 30 Nov 2026) ----------
+  // Only approved seasons and awards count; nothing is invented.
+  function renderTrophies(seasons) {
+    const ok = myHistory.filter(h => h.status === 'approved');
+    const items = [];
+    ok.forEach(h => {
+      const s = seasons.find(x => x.key === h.season_key);
+      const team = HIST && HIST.teams.find(x => x.season_key === h.season_key && x.category === h.category && x.name.toLowerCase() === h.team_name.toLowerCase());
+      if (team && team.result) items.push({ kind: team.result, title: t(team.result === 'champion' ? 'trChampion' : 'trRunnerUp'), sub: (s ? seasonTitle(s) : '') + ' · ' + h.team_name, when: s ? s.starts_on : '' });
+    });
+    myAwards.filter(a => a.status === 'approved').forEach(a => {
+      const s = seasons.find(x => x.key === a.season_key);
+      items.push({ kind: 'award-' + a.award, title: t(AWARD_KEYS[a.award]), sub: (s ? seasonTitle(s) : '') + ' · ' + a.category, when: s ? s.starts_on : '' });
+    });
+    items.sort((a, b) => b.when.localeCompare(a.when));
+    const cup = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 12h-8v4a8 8 0 0 0 8 8M44 12h8v4a8 8 0 0 1-8 8"/><path d="M32 34v10M24 54h16l-2-10H26z"/></svg>';
+    $('#trophyShelf').innerHTML = items.map(i => `<li class="trophy trophy-${i.kind}">
+      <span class="trophy-art">${i.kind.startsWith('award') ? '' : cup}</span>
+      <strong>${ocEscape(i.title)}</strong><span>${ocEscape(i.sub)}</span></li>`).join('') ||
+      ['champion', 'runner_up', 'award-mvp'].map(k => `<li class="trophy trophy-${k} is-locked" aria-hidden="true"><span class="trophy-art">${k.startsWith('award') ? '' : cup}</span></li>`).join('');
+    $('#trophyEmpty').textContent = items.length ? '' : t('trEmpty');
+    const card = $('#playerCard');
+    if (card) {
+      card.dataset.edition = items.some(i => i.kind === 'champion' || i.kind.startsWith('award')) ? 'gold' : (items.length ? 'silver' : '');
+      card.dataset.seasons = String(ok.length);
+      card.dataset.og = ok.some(h => h.season_key === 'vb-s1') ? '1' : '';
+    }
+    document.dispatchEvent(new CustomEvent('oc:story'));
   }
 
   // ---------- ID check (database 019) ----------
@@ -1224,6 +1256,7 @@
 
   // ---------- Home: welcome, code, checklist ----------
   function renderHome() {
+    window.ocProfileDob = profile.date_of_birth || '';   // for the full-screen ID card (account-card.js)
     const name = profile.display_name || (profile.legal_name || '').split(/\s+/)[0];
     $('#welcomeTitle').textContent = name ? t('welcome', { name }) : t('welcomeNoName');
 

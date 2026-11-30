@@ -5955,5 +5955,117 @@
   "en": "Some players on this team are not ready: ID not checked, photo not approved, or not eligible.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.trTitle",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Trophy cabinet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.trChampion",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Champions",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.trRunnerUp",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Runners-up",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.trEmpty",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Titles and awards checked by organisers land here.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idcLabel",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Player ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idcAge",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Age",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idcHint",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Turn the screen brightness up at the gate.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idcOpen",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Show my ID card",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.edGold",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Gold edition",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.edSilver",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Silver edition",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBOg",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "OG",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBOgHow",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Played Season 1, checked by organisers.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBVeteran",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Veteran",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBVeteranHow",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Two or more seasons, checked by organisers.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBFounding",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Founding player",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBFoundingHow",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Joined before Season 5 registration opened.",
+  "bn": "",
+  "placeholder": false
  }
 ]
