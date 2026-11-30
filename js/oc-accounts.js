@@ -611,7 +611,7 @@ const OC_TEXT = {
     errDetailsRequired: "Fill in the name, date of birth and gender exactly as on the ID.",
     errTeamNotReady: "Some players on this team are not ready: ID not checked, photo not approved, or not eligible.",
     // Player card extras: trophies, ID card, editions, badges (30 Nov 2026)
-    trTitle: "Trophy cabinet",
+    trTitle: "Honours",
     trChampion: "Champions",
     trRunnerUp: "Runners-up",
     trEmpty: "Titles and awards checked by organisers land here.",

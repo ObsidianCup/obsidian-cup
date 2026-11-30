@@ -282,7 +282,7 @@
  {
   "id": "home-22",
   "section": "Home page",
-  "en": "Our first futsal tournament, girls only, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
+  "en": "Our first futsal tournament, girls' futsal, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
   "bn": "প্রথম ফুটসাল টুর্নামেন্ট, শুধু মেয়েদের। চ্যাম্পিয়ন Thaelor, ভেন্যু বসুন্ধরার JAFF Arena and Academy।",
   "placeholder": false
  },
@@ -576,7 +576,7 @@
  {
   "id": "futsal-02",
   "section": "Futsal page",
-  "en": "Futsal joined the story on 23 June 2026 with a girls-only tournament at JAFF Arena and Academy, Bashundhara: five teams and our first futsal final.",
+  "en": "Futsal joined the story on 23 June 2026 with a girls' futsal tournament at JAFF Arena and Academy, Bashundhara: five teams and our first futsal final.",
   "bn": "",
   "placeholder": false
  },
@@ -751,7 +751,7 @@
  {
   "id": "faq-04",
   "section": "Questions page",
-  "en": "Obsidian Cup is a tournament platform for players from all over Bangladesh. We began with volleyball and have now hosted girls-only futsal through the Obsidian Futsal Cup. Every event is built to give players a proper, well-run competitive experience: good venues, real production, a great atmosphere and genuine care.",
+  "en": "Obsidian Cup is a tournament platform for players from all over Bangladesh. We began with volleyball and have now hosted girls' futsal through the Obsidian Futsal Cup. Every event is built to give players a proper, well-run competitive experience: good venues, real production, a great atmosphere and genuine care.",
   "bn": "Obsidian Cup ঢাকা, বাংলাদেশ ভিত্তিক একটি টুর্নামেন্ট প্ল্যাটফর্ম। আমরা ভলিবল দিয়ে শুরু করেছি এবং এখন OFC-এর মাধ্যমে মেয়েদের ফুটসালও আয়োজন করেছি। প্রতিটি ফরম্যাট খেলোয়াড়দের একটি সঠিক, সুসংগঠিত প্রতিযোগিতামূলক অভিজ্ঞতা দেওয়ার জন্য তৈরি।",
   "placeholder": false
  },
@@ -779,7 +779,7 @@
  {
   "id": "faq-08",
   "section": "Questions page",
-  "en": "Five events so far: volleyball Seasons 1 to 4 (Obsidian Volleyball Cup in January, All Stars Cup in February, Super Cup in April and Obsidian Volleyball Cup in July 2026) and futsal Season 1, girls only, on 23 June 2026.",
+  "en": "Five events so far: volleyball Seasons 1 to 4 (Obsidian Volleyball Cup in January, All Stars Cup in February, Super Cup in April and Obsidian Volleyball Cup in July 2026) and futsal Season 1, girls' futsal, on 23 June 2026.",
   "bn": "",
   "placeholder": false
  },
@@ -3838,7 +3838,7 @@
  {
   "id": "home-53",
   "section": "Home page",
-  "en": "Our first futsal tournament was girls only, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
+  "en": "Our first futsal tournament was girls' futsal, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
   "bn": "প্রথম ফুটসাল টুর্নামেন্ট ছিল শুধু মেয়েদের। চ্যাম্পিয়ন Thaelor, ভেন্যু বসুন্ধরার JAFF Arena and Academy।",
   "placeholder": false
  },
@@ -4489,7 +4489,7 @@
  {
   "id": "site29-21",
   "section": "Added 29 Nov 2026",
-  "en": "Girls only, on purpose: a stage of their own. Season 1 had five teams, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
+  "en": "Girls' futsal, on purpose: a stage of their own. Season 1 had five teams, won by Thaelor at JAFF Arena and Academy, Bashundhara.",
   "bn": "",
   "placeholder": false
  },
@@ -4650,14 +4650,14 @@
  {
   "id": "site29-44",
   "section": "Added 29 Nov 2026",
-  "en": "Why girls only",
+  "en": "Why girls' futsal",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "site29-45",
   "section": "Added 29 Nov 2026",
-  "en": "Most futsal tournaments here are for men, or mixed. We made ours girls only on purpose: a stage of their own, where every match, every goal and every award belongs to them.",
+  "en": "Most futsal tournaments here are for men, or mixed. We made ours for girls on purpose: a stage of their own, where every match, every goal and every award belongs to them.",
   "bn": "",
   "placeholder": false
  },
@@ -5959,7 +5959,7 @@
  {
   "id": "acct.trTitle",
   "section": "Player card extras (30 Nov 2026)",
-  "en": "Trophy cabinet",
+  "en": "Honours",
   "bn": "",
   "placeholder": false
  },

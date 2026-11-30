@@ -1,5 +1,5 @@
 // Player card extras (owner, 30 Nov 2026), runs after js/account-player.js:
-// * holographic card: tilts and shines under the pointer or a finger
+// * holographic card (no gold or silver editions: owner, 30 Nov 2026): tilts and shines under the pointer or a finger
 //   (nothing moves by itself; off under reduced motion);
 // * full-screen ID card: tap the card on a phone, or "Show my ID card";
 // * more badges from approved seasons (OG, veteran, founding player).
@@ -14,11 +14,7 @@
     card.classList.add('holo');
     var shine = document.createElement('span'); shine.className = 'holo-shine'; shine.setAttribute('aria-hidden', 'true');
     card.appendChild(shine);
-    var edition = document.createElement('span'); edition.className = 'holo-edition';
-    card.appendChild(edition);
-    function showEdition() { var e = card.dataset.edition; edition.textContent = e && typeof t === 'function' ? t(e === 'gold' ? 'edGold' : 'edSilver') : ''; }
-    document.addEventListener('oc:story', showEdition);
-    document.addEventListener('oc:language', showEdition);
+
 
     // ---- tilt and shine ----
     var raf = 0, pending = null;
@@ -66,7 +62,6 @@
       $('#idcLevel').textContent = card.dataset.level || '—';
       var idb = $('#pcId'); $('#idcId').innerHTML = idb ? idb.outerHTML.replace(' id="pcId"', '') : '';
       var team = $('#pcTeams strong'); $('#idcTeam').textContent = team ? team.textContent : '';
-      $('#idcCard').dataset.edition = card.dataset.edition || '';
       $('#idcCard').classList.toggle('is-live', card.classList.contains('is-live'));
       $('#idcCard').style.setProperty('--live', getComputedStyle(card).getPropertyValue('--live') || '#d7e9ec');
     }
