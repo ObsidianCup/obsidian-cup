@@ -6144,5 +6144,173 @@
   "en": "Could not make the image. Try again.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "rules4-01",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Volleyball match format",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-02",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Each event publishes its groups, its schedule and how many teams go through to the knockout stage before the tournament starts.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-03",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Group stage: every team plays every other team in its group once.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-04",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Every match is best of 3 sets. Sets 1 and 2 go to 25 points, set 3 to 15. A set needs a two-point lead, with no points cap.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-05",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Match points: a 2–0 win gives the winner 3 points and the loser 0; a 2–1 win gives the winner 2 points and the loser 1. A walkover counts as a 2–0 win (25–0, 25–0).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-06",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Teams level on match points are ranked by: the results between the tied teams only (a small table when three or more are level), then sets ratio, then points ratio. If they are still level, a coin toss in front of the captains decides.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-07",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Knockout stage: semi-finals and the final, best of 3 sets; the losing team is out.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-08",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Each team has 2 timeouts of 30 seconds and up to 6 substitutions per set; libero replacements do not count.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-09",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Only the team captain may speak to the referee, and only when play has stopped. A question about the score must be raised before the set ends; after that, the scoresheet stands.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-10",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "If a team cannot keep 6 players on court because of an injury or a sending-off, it loses the set being played, and the match if it still cannot field 6 for the next set.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-11",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Futsal rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-12",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Futsal follows the FIFA futsal laws, with these Obsidian Cup changes.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-13",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Teams register 10 to 12 players. Matches are 6 a side, including a goalkeeper; up to 2 players may be registered as goalkeepers.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-14",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Unlimited rolling substitutions through the substitution zone.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-15",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Group matches are one period of 15 minutes; the final is one period of 22 minutes. The clock keeps running, and the referee may add time for stoppages.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-16",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Group points: win 3, draw 1, loss 0. Teams level on points are ranked by: the results between the tied teams, goal difference, goals scored, then a penalty shoot-out between the tied teams.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-17",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "A knockout match that ends level goes straight to penalties: 3 each, then one each until one team scores and the other misses.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-18",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Kick-ins instead of throw-ins, and restarts within 4 seconds.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-19",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Two yellow cards or one red card: the player is sent off and misses the team's next match. The team plays one player short for 2 minutes, or until the other team scores.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-20",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Goalkeepers wear a colour different from both teams, and jersey numbers are unique within a team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-21",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "A team needs 6 players to start. If it has fewer at the scheduled time, we wait 15 minutes; if it still has fewer, it loses 3–0 by walkover. During a match, a team must keep at least 3 players on court.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-22",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "If any match has to stop (rain, a power cut, a venue problem), it restarts from the same score. If it cannot finish that day, the organisers decide when and how it continues.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-23",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Everyone at the venue treats players, officials, staff and spectators with respect. Not allowed: abusive or threatening language, physical fights or intimidation, cheating or match fixing, smoking or vaping, alcohol or drugs, and damaging the venue. Depending on how serious it is, the organisers may give a warning, send a person away from the venue, ban a player from matches, or disqualify the team. A team disqualified for conduct gets no refund.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules4-24",
+  "section": "Rules page: match format, futsal, conduct (30 Nov 2026)",
+  "en": "Volleyball and futsal rules from our latest seasons. Every event can add its own details, which we publish with its registration.",
+  "bn": "",
+  "placeholder": false
  }
 ]
