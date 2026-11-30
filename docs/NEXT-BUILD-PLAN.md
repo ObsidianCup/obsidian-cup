@@ -79,3 +79,27 @@ that wrap, "we crop it to a square" text). Sample both options first.
 ## Skipped on purpose
 3D ball, custom cursor, sounds, long intro screen, Instagram embed, public score
 ranking, player chat, photo tagging by players.
+
+## 8. Age and level: no disputes on match day (owner, 30 Nov 2026)
+Goal: settle age and level BEFORE match day. Not needed: gate scanning, QR,
+check-in log, wristbands. Match day: if asked, organiser opens the player on a
+phone: photo + "ID checked, age 17".
+
+Owner's decisions:
+- Amateur = school, college or high-school level; never played in official national tournaments.
+- District and divisional players: usually allowed in boys categories.
+- Never allowed, any category or age group: active national team players.
+- Not allowed: current players of service and department teams (Army, Ansar, Titas,
+  Turag and similar).
+- U23 / other age categories: decided per tournament.
+- Clauses: organisers try their best to check; raise any problem before the complaint
+  deadline; after it we cannot take complaints, except with solid proof and only if
+  it does not disrupt the matches, at the organisers' judgement.
+
+Build: ID photo upload in My account, organiser approves, DOB locked, ID photo
+deleted after checking; database refuses a player too old for a category; only
+checked players on final team lists; public team lists + complaint deadline;
+"my age and level are true" tick when joining a team; level list in the database
+becomes the owner's levels.
+
+Draft Rules text and open questions: in chat 30 Nov (waiting for her answers).
