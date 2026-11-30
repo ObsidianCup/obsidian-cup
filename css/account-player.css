@@ -207,3 +207,52 @@ body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-ev
 }
 body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 @media (hover: none), (max-width: 900px) { body.pp::after { display: none; } }
+
+/* ---------- Level questions, played before, story, ID check (019; 30 Nov 2026) ---------- */
+.lv-q { border: 0; margin: 0; padding: 20px 0; border-bottom: 1px solid #2a3337; }
+.lv-q:first-child { padding-top: 0; }
+.lv-q legend { float: left; width: 100%; padding: 0; margin: 0 0 12px; font-weight: 500; line-height: 1.5; color: var(--cream, #eeeae3); }
+.lv-q .acct-chips { clear: both; }
+.lv-promise { margin-top: 8px; }
+#lvResult h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; margin: 0 0 12px; }
+#lvResult p { margin: 0 0 24px; color: #c9cfd0; line-height: 1.6; }
+#lvResult.is-notallowed h2 { color: #f2b84b; }
+.acct-label-like { margin: 0 0 8px; font-size: 0.875rem; color: #c9cfd0; }
+
+.hi-ask, .hi-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hi-ask .acct-btn, .hi-actions .acct-btn { flex: 1 1 220px; }
+.hi-seasons { display: grid; gap: 12px; margin: 16px 0; }
+.hi-season { border: 1px solid #2a3337; border-radius: 16px; background: #0d1315; transition: border-color 200ms ease-out, background-color 200ms ease-out; }
+.hi-season.is-on { border-color: rgba(215, 233, 236, 0.45); background: rgba(215, 233, 236, 0.04); }
+.hi-season-head { display: flex; gap: 16px; align-items: flex-start; padding: 16px; cursor: pointer; min-height: 44px; }
+.hi-season-head input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: #d7e9ec; cursor: pointer; }
+.hi-season-head > span { display: grid; gap: 4px; }
+.hi-season-head strong { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; }
+.hi-season-name { color: #c9cfd0; }
+.hi-season-when { font-size: 0.875rem; color: #a7b0b2; }
+.hi-season-body { padding: 0 16px 16px 54px; }
+.hi-season-body .acct-field:last-of-type { margin-bottom: 0; }
+.hi-notsure { margin: 16px 0 0; }
+.hi-notsure a, #lvForm .acct-hint a { color: #d7e9ec; }
+@media (max-width: 560px) { .hi-season-body { padding-left: 16px; } }
+
+.story-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.story-head h2 { margin: 0; }
+.story-list { list-style: none; margin: 0; padding: 0; }
+.story-item { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #2a3337; }
+.story-item:last-child { border-bottom: 0; }
+.story-main { display: grid; gap: 4px; min-width: 0; }
+.story-main strong { font-family: var(--font-display); font-weight: 500; }
+.story-sub { color: #c9cfd0; overflow-wrap: anywhere; }
+.story-award { font-size: 0.875rem; color: #c9cfd0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.story-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; }
+.story-st { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 0.8125rem; font-weight: 500; white-space: nowrap;
+  border: 1px solid #3d484c; color: #c9cfd0; }
+.story-st-approved { border-color: rgba(120, 200, 150, 0.55); color: #a8e0bc; background: rgba(120, 200, 150, 0.08); }
+.story-st-rejected { border-color: rgba(242, 154, 134, 0.5); color: #f2b3a5; }
+#storyEmpty:empty { display: none; }
+#idState .acct-msg { margin-bottom: 16px; }
+.story-main { align-content: start; }
+#idCard > .acct-muted, #storyCard .story-head + .story-list { margin-bottom: 16px; }
+#idCard input[type=file] { padding: 10px 12px; min-height: 48px; }
+#idCard input[type=file]::file-selector-button { margin-right: 12px; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #3d484c; background: #1d2629; color: #eeeae3; font: inherit; cursor: pointer; }

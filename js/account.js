@@ -57,6 +57,9 @@
     wireProfile();
     wireSportsPick();
     wireLevel();
+    wireLevelForm();
+    wireHistory();
+    wireIdCard();
     wireRequired();
     wireDelete();
     ocStickyFit($('#playerCard'), 96);
@@ -67,7 +70,7 @@
     setInterval(() => { if (!document.hidden && profile && !$('[data-view="app"]').hidden) { liveOn = null; renderLive(); } }, 20000);
     $$('[data-action="signout"]').forEach(b => b.addEventListener('click', async () => { await db.auth.signOut(); }));
     $$('[data-go]').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); show(b.dataset.go); }));
-    document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); } renderPositions(); setAuthMode(authMode); });
+    document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); renderStory(); renderIdCard(); if (!$('[data-view="level"]').hidden && !$('#lvForm').hidden) fillLevelForm(); if (!$('#hiPickWrap').hidden && HIST) renderSeasonPicker(); renderNotSure(); } renderPositions(); setAuthMode(authMode); });
 
     // A reset-password link: always ask for the new password first, even if
     // the login library's "recovery" signal arrives late or not at all.
@@ -120,8 +123,13 @@
     if (missing.length) { renderConsentTexts(); show('consent'); return; }
     if (!(profile.sports || []).length) { msg('sportsMsg', ''); show('sports'); return; }
     if (needsRequired()) { fillRequired(); show('required'); return; }
+    if (!isYoung(profile.date_of_birth) && !profile.lvl_answered_at) { fillLevelForm(); show('level'); return; }
+    if (!isYoung(profile.date_of_birth) && profile.played_before == null && !hiLaterThisVisit) { await openHistory(false); return; }
+    await Promise.all([loadMyLevel(), loadHistoryLists(), loadMyStory(), loadIdSubmission()]);
     fillForm();
     renderHome();
+    renderStory();
+    renderIdCard();
     show('app');
     msg('appMsg', welcomeBack ? t('deleteCancelled') : '', 'info');
   }
@@ -739,6 +747,7 @@
     const locked = !!profile.verified_at;
     $('#f_legal_name').disabled = locked;
     $('#f_date_of_birth').disabled = locked;
+    $('#f_gender').disabled = locked;          // gender locks with the ID check too (019)
     $('#lockedNote').innerHTML = locked ? `<p class="acct-msg acct-msg-info">${ocEscape(t('lockedNote'))}</p>` : '';
     $('#f_date_of_birth').value = profile.date_of_birth || '';
     PHONE_FIELDS.forEach(n => phoneFill(n, profile[n]));
@@ -759,30 +768,340 @@
     sel.value = v;
   }
 
-  const LEVELS = { new: 'levelNew', amateur: 'levelAmateur', club: 'levelClub', league: 'levelLeague', national: 'levelNational' };
-  // Level: the player chooses it once; after that it is locked and only
-  // organisers can change it (the database enforces this, see 012).
+  // ---------- Playing level (owner, 30 Nov 2026; database 019) ----------
+  // The level comes from the player's answers (asked once, then locked) and
+  // the organisers' level, whichever is higher. The database works it out.
+  const LEVELS = { amateur: 'lvlAmateur', district: 'lvlDistrict', not_allowed: 'lvlNotAllowed' };
+  let myLevel = null;
+  async function loadMyLevel() {
+    const { data, error } = await db.rpc('my_level');
+    myLevel = error ? null : (data || null);
+    return myLevel;
+  }
   function renderLevel() {
-    const lv = profile && profile.playing_level;
-    $('#levelPick').hidden = !!lv;
-    $('#levelValue').hidden = !lv;
-    $('#levelValue').textContent = lv ? t(LEVELS[lv] || 'levelNotSet') : '';
-    $('#levelHint').textContent = t(lv ? 'levelSetByUs' : 'levelChooseOnce');
-    if (!lv) $('#f_playing_level').value = '';
+    const answered = !!(profile && profile.lvl_answered_at);
+    $('#levelValue').textContent = myLevel ? t(LEVELS[myLevel]) : t('levelNotSet');
+    $('#levelHint').textContent = answered ? t('lvLocked') : (isYoung(profile && profile.date_of_birth) ? t('errUnder13Save') : '');
+    $('#levelAnswer').hidden = answered || isYoung(profile && profile.date_of_birth);
   }
   function wireLevel() {
-    const sel = $('#f_playing_level'), btn = $('#levelSave');
-    sel.addEventListener('change', () => fieldErr('playing_level', ''));
-    btn.addEventListener('click', async () => {
+    $('#levelAnswer').addEventListener('click', () => { fillLevelForm(); show('level'); });
+  }
+  const LV_QUESTIONS = [
+    { k: 'national', q: 'lvQNational', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
+    { k: 'league', q: 'lvQLeague', opts: [['none', 'lvNo'], ['second', 'lvLeagueSecond'], ['first', 'lvLeagueFirst'], ['premier', 'lvLeaguePremier']] },
+    { k: 'service', q: 'lvQService', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
+    { k: 'district', q: 'lvQDistrict', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
+    { k: 'bksp', q: 'lvQBksp', opts: [['never', 'lvNo'], ['current', 'lvBkspCurrent'], ['former', 'lvBkspFormer']] },
+    { k: 'abroad', q: 'lvQAbroad', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
+    { k: 'former', q: 'lvQFormer', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
+  ];
+  function lvErr(k, text) { const el = document.querySelector('[data-lverr="' + k + '"]'); if (el) el.textContent = text || ''; }
+  function fillLevelForm() {
+    const box = $('#lvQuestions');
+    const keep = {};
+    $$('input[type=radio]', box).forEach(r => { if (r.checked) keep[r.name] = r.value; });
+    box.innerHTML = LV_QUESTIONS.map(q => `
+      <fieldset class="lv-q">
+        <legend>${ocEscape(t(q.q))}</legend>
+        <div class="acct-chips">${q.opts.map(([v, key]) => `<label class="acct-chip"><input type="radio" name="lv_${q.k}" value="${v}"${keep['lv_' + q.k] === v ? ' checked' : ''} /><span>${ocEscape(t(key))}</span></label>`).join('')}</div>
+        <span class="acct-err" data-lverr="${q.k}"></span>
+      </fieldset>`).join('');
+    $('#lvLeftOn').max = new Date().toISOString().slice(0, 10);
+    $('#lvLeftWrap').hidden = keep.lv_former !== 'true';
+    $('#lvForm').hidden = false; $('#lvResult').hidden = true;
+    msg('lvMsg', '');
+  }
+  function levelMeaning(lvl) {
+    if (lvl === 'amateur') return t('lvMeanAmateur');
+    if (lvl === 'district') return t('lvMeanDistrict') + (profile.lvl_bksp === 'current' ? ' ' + t('lvMeanBksp') : '');
+    return t('lvMeanNotAllowed');
+  }
+  function wireLevelForm() {
+    $('#lvForm').addEventListener('change', (e) => {
+      if (e.target.name === 'lv_former') $('#lvLeftWrap').hidden = e.target.value !== 'true';
+      if (e.target.name) lvErr(e.target.name.replace(/^lv_/, ''), '');
+      if (e.target.id === 'lvPromise') lvErr('promise', '');
+      if (e.target.id === 'lvLeftOn') lvErr('left', '');
+    });
+    $('#lvForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('#lvBtn');
       if (ocIsBusy(btn)) return;
-      if (!sel.value) { fieldErr('playing_level', t('levelNeed')); sel.focus(); return; }
+      const v = {}; let first = null;
+      LV_QUESTIONS.forEach(q => {
+        const r = $(`input[name="lv_${q.k}"]:checked`);
+        if (r) v[q.k] = r.value; else { lvErr(q.k, t('lvNeedAll')); if (!first) first = $(`input[name="lv_${q.k}"]`); }
+      });
+      const left = $('#lvLeftOn').value;
+      if (v.former === 'true' && !left) { lvErr('left', t('lvNeedDate')); if (!first) first = $('#lvLeftOn'); }
+      if (!$('#lvPromise').checked) { lvErr('promise', t('lvNeedPromise')); if (!first) first = $('#lvPromise'); }
+      if (first) { first.focus(); msg('lvMsg', t('reqFix'), 'error'); return; }
       ocBusy(btn, true);
-      const { data, error } = await db.from('profiles').update({ playing_level: sel.value }).eq('id', user.id).select().single();
+      const { data, error } = await db.rpc('answer_level_questions', {
+        p_national: v.national === 'true', p_league: v.league, p_service: v.service === 'true', p_abroad: v.abroad === 'true',
+        p_district: v.district === 'true', p_bksp: v.bksp, p_left_on: v.former === 'true' ? left : null, p_true: true });
       ocBusy(btn, false);
-      if (error) { fieldErr('playing_level', ocErrorMessage(error)); return; }
-      profile = data;
-      renderLevel(); renderHome();
-      showStatus(t('saved'));
+      if (error) { msg('lvMsg', ocErrorMessage(error), 'error'); return; }
+      myLevel = data || null;
+      const fresh = await db.from('profiles').select('*').eq('id', user.id).single();
+      if (!fresh.error && fresh.data) profile = fresh.data;
+      $('#lvForm').hidden = true; $('#lvResult').hidden = false;
+      $('#lvResultTitle').textContent = t('lvResultTitle', { level: t(LEVELS[myLevel] || 'levelNotSet') });
+      $('#lvResultMean').textContent = levelMeaning(myLevel);
+      $('#lvResult').classList.toggle('is-notallowed', myLevel === 'not_allowed');
+      $('#lvContinue').focus();
+    });
+    $('#lvContinue').addEventListener('click', () => route());
+  }
+
+  // ---------- Played before: seasons, teams, awards (database 019) ----------
+  let HIST = null, myHistory = [], myAwards = [];
+  const AWARD_KEYS = { mvp: 'awMvp', spiker: 'awSpiker', setter: 'awSetter', receiver: 'awReceiver' };
+  async function loadHistoryLists() {
+    if (HIST) return HIST;
+    const [se, te, aw] = await Promise.all([
+      db.from('history_seasons').select('*').order('starts_on'),
+      db.from('history_teams').select('*'),
+      db.from('history_awards').select('*')]);
+    if (se.error || te.error || aw.error) return null;
+    HIST = { seasons: se.data || [], teams: te.data || [], awards: aw.data || [] };
+    return HIST;
+  }
+  async function loadMyStory() {
+    const [h, a] = await Promise.all([
+      db.from('player_history').select('*'),
+      db.from('player_awards').select('*')]);
+    myHistory = h.error ? [] : (h.data || []);
+    myAwards = a.error ? [] : (a.data || []);
+  }
+  function seasonTitle(s) { return t('hiSeasonName', { sport: t(s.sport === 'futsal' ? 'sport_football' : 'sport_volleyball'), n: s.number }); }
+  function seasonWhen(s) {
+    const f = d => new Date(d + 'T00:00:00').toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return s.starts_on === s.ends_on ? f(s.starts_on) : f(s.starts_on) + ' – ' + f(s.ends_on);
+  }
+  function renderNotSure() {
+    $('#hiNotSure').innerHTML = ocEscape(t('hiNotSure')).replace('@obsidian.volleyball', '<a href="https://www.instagram.com/obsidian.volleyball/" rel="noopener" target="_blank">@obsidian.volleyball</a>')
+      .replace('@obsidian.futsal', '<a href="https://www.instagram.com/obsidian.futsal/" rel="noopener" target="_blank">@obsidian.futsal</a>')
+      .replace('obsidiancup.official@gmail.com', '<a href="mailto:obsidiancup.official@gmail.com">obsidiancup.official@gmail.com</a>');
+  }
+  function renderSeasonPicker() {
+    const box = $('#hiSeasons');
+    const done = new Set(myHistory.filter(h => h.status !== 'waiting').map(h => h.season_key + '|' + h.category));
+    box.innerHTML = HIST.seasons.slice().reverse().map(s => {
+      const cats = [...new Set(HIST.teams.filter(x => x.season_key === s.key).map(x => x.category))];
+      const mine = myHistory.find(h => h.season_key === s.key && h.status === 'waiting');
+      const locked = cats.length && cats.every(c => done.has(s.key + '|' + c));
+      return `<div class="hi-season${mine ? ' is-on' : ''}" data-season="${s.key}">
+        <label class="hi-season-head"><input type="checkbox" data-hi-tick${mine ? ' checked' : ''}${locked ? ' disabled' : ''} />
+          <span><strong>${ocEscape(seasonTitle(s))}</strong> <span class="hi-season-name">${ocEscape(s.name)}</span>
+          <span class="hi-season-when">${ocEscape(seasonWhen(s))} · ${ocEscape(s.venue || '')}</span>${locked ? `<span class="hi-season-when">${ocEscape(t('hiAlready'))}</span>` : ''}</span></label>
+        <div class="hi-season-body"${mine ? '' : ' hidden'}>
+          <div class="acct-row">
+            <div class="acct-field"><label>${ocEscape(t('hiCategory'))}</label>
+              <select class="acct-select" data-hi-cat>${cats.length > 1 ? `<option value="">${ocEscape(t('choose'))}</option>` : ''}${cats.map(c => `<option${mine && mine.category === c ? ' selected' : ''}>${ocEscape(c)}</option>`).join('')}</select></div>
+            <div class="acct-field"><label>${ocEscape(t('hiTeam'))}</label><select class="acct-select" data-hi-team></select></div>
+          </div>
+          <div class="acct-field" data-hi-otherwrap hidden><label>${ocEscape(t('hiTeamName'))}</label><input class="acct-input" data-hi-other maxlength="60" /></div>
+          <div class="acct-field"><label>${ocEscape(t('hiAward'))}</label><select class="acct-select" data-hi-award></select></div>
+          <span class="acct-err" data-hi-err></span>
+        </div></div>`;
+    }).join('');
+    $$('.hi-season', box).forEach(row => fillSeasonRow(row));
+  }
+  function fillSeasonRow(row) {
+    const key = row.dataset.season, cat = $('[data-hi-cat]', row).value;
+    const mine = myHistory.find(h => h.season_key === key && h.category === cat && h.status === 'waiting');
+    const teams = HIST.teams.filter(x => x.season_key === key && x.category === cat).map(x => x.name).sort((a, b) => a.localeCompare(b));
+    const tsel = $('[data-hi-team]', row);
+    const listed = mine && teams.some(n => n.toLowerCase() === mine.team_name.toLowerCase());
+    tsel.innerHTML = `<option value="">${ocEscape(t('choose'))}</option>` + teams.map(n => `<option${listed && mine.team_name.toLowerCase() === n.toLowerCase() ? ' selected' : ''}>${ocEscape(n)}</option>`).join('') +
+      `<option value="__other"${mine && !listed ? ' selected' : ''}>${ocEscape(t('hiTeamOther'))}</option>`;
+    $('[data-hi-otherwrap]', row).hidden = tsel.value !== '__other';
+    if (mine && !listed) $('[data-hi-other]', row).value = mine.team_name;
+    const awards = HIST.awards.filter(a => a.season_key === key && a.category === cat);
+    const myA = mine && myAwards.find(a => a.season_key === key && a.category === cat && a.status === 'waiting');
+    const asel = $('[data-hi-award]', row);
+    asel.innerHTML = `<option value="">${ocEscape(t('hiAwardNone'))}</option>` + awards.map(a => `<option value="${a.award}"${myA && myA.award === a.award ? ' selected' : ''}>${ocEscape(t(AWARD_KEYS[a.award]))}</option>`).join('');
+    asel.closest('.acct-field').hidden = !awards.length;
+  }
+  let hiLaterThisVisit = false;
+  async function openHistory(direct) {
+    renderNotSure();
+    msg('hiMsg', '');
+    const lists = await loadHistoryLists();
+    if (!lists) { msg('hiMsg', t('genericError'), 'error'); }
+    await loadMyStory();
+    $('#hiAsk').hidden = !!direct;
+    $('#hiPickWrap').hidden = !direct;
+    if (direct && HIST) renderSeasonPicker();
+    show('history');
+  }
+  function wireHistory() {
+    $('#hiYes').addEventListener('click', () => { $('#hiAsk').hidden = true; $('#hiPickWrap').hidden = false; if (HIST) renderSeasonPicker(); });
+    $('#hiNo').addEventListener('click', async () => {
+      const b = $('#hiNo'); if (ocIsBusy(b)) return;
+      ocBusy(b, true);
+      const { error } = await db.rpc('set_played_before', { p_played: false });
+      ocBusy(b, false);
+      if (error) { msg('hiMsg', ocErrorMessage(error), 'error'); return; }
+      profile.played_before = false;
+      route();
+    });
+    $('#hiLater').addEventListener('click', () => { hiLaterThisVisit = true; route(); });
+    $('#hiSeasons').addEventListener('change', (e) => {
+      const row = e.target.closest('.hi-season'); if (!row) return;
+      if (e.target.matches('[data-hi-tick]')) { row.classList.toggle('is-on', e.target.checked); $('.hi-season-body', row).hidden = !e.target.checked; }
+      if (e.target.matches('[data-hi-cat]')) fillSeasonRow(row);
+      if (e.target.matches('[data-hi-team]')) $('[data-hi-otherwrap]', row).hidden = e.target.value !== '__other';
+      $('[data-hi-err]', row).textContent = '';
+    });
+    $('#hiSend').addEventListener('click', async () => {
+      const btn = $('#hiSend'); if (ocIsBusy(btn)) return;
+      const rows = $$('.hi-season', $('#hiSeasons')).filter(r => $('[data-hi-tick]', r).checked && !$('[data-hi-tick]', r).disabled);
+      if (!rows.length) { msg('hiMsg', t('hiNeedSeason'), 'error'); return; }
+      const picks = []; let first = null;
+      rows.forEach(r => {
+        const s = HIST.seasons.find(x => x.key === r.dataset.season);
+        const cat = $('[data-hi-cat]', r).value, tv = $('[data-hi-team]', r).value;
+        const team = tv === '__other' ? $('[data-hi-other]', r).value.trim() : tv;
+        if (!cat || !team || team.length < 2) { $('[data-hi-err]', r).textContent = t('hiNeedTeam', { season: seasonTitle(s) }); if (!first) first = $(!cat ? '[data-hi-cat]' : (tv === '__other' ? '[data-hi-other]' : '[data-hi-team]'), r); return; }
+        picks.push({ season: s.key, cat, team, award: $('[data-hi-award]', r).value });
+      });
+      if (first) { first.focus(); msg('hiMsg', t('reqFix'), 'error'); return; }
+      ocBusy(btn, true);
+      let err = null;
+      for (const p of picks) {
+        const r1 = await db.rpc('claim_season', { p_season: p.season, p_category: p.cat, p_team: p.team });
+        if (r1.error) { err = r1.error; break; }
+        // a waiting award that is no longer chosen is taken back
+        for (const a of myAwards.filter(a => a.season_key === p.season && a.category === p.cat && a.status === 'waiting' && a.award !== p.award)) {
+          await db.rpc('withdraw_claim', { p_kind: 'award', p_id: a.id });
+        }
+        if (p.award) { const r2 = await db.rpc('claim_award', { p_season: p.season, p_category: p.cat, p_award: p.award }); if (r2.error) { err = r2.error; break; } }
+      }
+      ocBusy(btn, false);
+      if (err) { msg('hiMsg', ocErrorMessage(err), 'error'); return; }
+      profile.played_before = true;
+      await loadMyStory();
+      msg('appMsg', t('hiSent'), 'ok');
+      route();
+    });
+    $('#storyAdd').addEventListener('click', () => openHistory(true));
+    $('#storyList').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-withdraw]'); if (!b || ocIsBusy(b)) return;
+      ocBusy(b, true);
+      const { error } = await db.rpc('withdraw_claim', { p_kind: b.dataset.kind, p_id: b.dataset.withdraw });
+      ocBusy(b, false);
+      if (error) { msg('storyMsg', ocErrorMessage(error), 'error'); return; }
+      await loadMyStory(); renderStory();
+    });
+  }
+  function renderStory() {
+    const card = $('#storyCard'); if (!card) return;
+    const young = isYoung(profile.date_of_birth);
+    card.hidden = young;
+    if (young) return;
+    const st = s => `<span class="story-st story-st-${s}">${ocEscape(t(s === 'approved' ? 'stApproved' : s === 'rejected' ? 'stRejected' : 'stWaiting'))}</span>`;
+    const seasons = HIST ? HIST.seasons : [];
+    const rows = myHistory.slice().sort((a, b) => {
+      const sa = seasons.find(x => x.key === a.season_key), sb = seasons.find(x => x.key === b.season_key);
+      return (sb ? sb.starts_on : '').localeCompare(sa ? sa.starts_on : '');
+    });
+    $('#storyList').innerHTML = rows.map(h => {
+      const s = seasons.find(x => x.key === h.season_key);
+      const champ = HIST && HIST.teams.find(x => x.season_key === h.season_key && x.category === h.category && x.name.toLowerCase() === h.team_name.toLowerCase());
+      const res = champ && champ.result ? ` · ${ocEscape(t(champ.result === 'champion' ? 'gChampionsShort' : 'gRunnersUpShort'))}` : '';
+      const aw = myAwards.filter(a => a.season_key === h.season_key && a.category === h.category);
+      return `<li class="story-item">
+        <div class="story-main"><strong>${ocEscape(s ? seasonTitle(s) : h.season_key)}</strong>
+          <span class="story-sub">${ocEscape(h.team_name)} · ${ocEscape(h.category)}${h.status === 'approved' ? res : ''}</span>
+          ${aw.map(a => `<span class="story-award">${ocEscape(t(AWARD_KEYS[a.award]))} ${st(a.status)}${a.status === 'waiting' ? ` <button class="acct-link" type="button" data-kind="award" data-withdraw="${a.id}">${ocEscape(t('storyRemove'))}</button>` : ''}</span>`).join('')}
+        </div>
+        <div class="story-side">${st(h.status)}${h.status === 'waiting' ? `<button class="acct-link" type="button" data-kind="season" data-withdraw="${h.id}">${ocEscape(t('storyRemove'))}</button>` : ''}</div>
+      </li>`;
+    }).join('');
+    $('#storyEmpty').textContent = rows.length ? '' : t(profile.played_before === false ? 'storyFirst' : 'storyEmpty');
+  }
+
+  // ---------- ID check (database 019) ----------
+  const ID_TYPES = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
+  let idSub = null;
+  async function loadIdSubmission() {
+    const { data, error } = await db.from('id_submissions').select('id_type, submitted_at').maybeSingle();
+    idSub = (!error && data && !Array.isArray(data) && data.submitted_at) ? data : null;
+  }
+  function idErr(k, text) { const el = document.querySelector('[data-iderr="' + k + '"]'); if (el) el.textContent = text || ''; }
+  function renderIdCard() {
+    const card = $('#idCard'); if (!card) return;
+    const pc = document.querySelector('.pp-photo-card');
+    if (pc && card.previousElementSibling !== pc) pc.after(card);
+    const p = profile, age = ocAge(p.date_of_birth);
+    const state = $('#idState'), form = $('#idForm');
+    let text = '', kind = 'info', showForm = false;
+    if (p.verified_at) { text = t('idDone', { type: t(ID_TYPES[p.id_type] || 'idChecked'), last4: p.id_last4 || '' }); kind = 'ok'; }
+    else if (!p.date_of_birth) text = t('idNeedDob');
+    else if (age !== null && age < 18 && !p.guardian_consent_at) text = t('idUnder18');
+    else if (!p.avatar_version) text = t('idNeedPhoto');
+    else if (idSub) text = t('idWaiting', { date: new Date(idSub.submitted_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long' }) });
+    else showForm = true;
+    state.innerHTML = text ? `<p class="acct-msg acct-msg-${kind === 'ok' ? 'ok' : 'info'}">${ocEscape(text)}</p>` : '';
+    if (idSub && !p.verified_at) state.innerHTML += `<p><button class="acct-link" type="button" id="idResend">${ocEscape(t('idResend'))}</button></p>`;
+    form.hidden = !showForm;
+    const r = $('#idResend'); if (r) r.addEventListener('click', () => { form.hidden = false; r.parentNode.remove(); });
+    idTypeView();
+  }
+  function idTypeView() {
+    const bc = $('#idType').value === 'birth_certificate';
+    $('#idFile2Wrap').hidden = !bc;
+    $('#idNumberLabel').textContent = t(bc ? 'idBrn' : 'idNumber');
+    $('#idNumberHint').textContent = bc ? t('idBrnHint') : '';
+    $('#idNumber').inputMode = ($('#idType').value === 'passport' || $('#idType').value === 'student_id') ? 'text' : 'numeric';
+  }
+  async function shrinkId(file) {
+    // Readable but small: longest side 1600 px, WebP (about 300 KB).
+    const img = await createImageBitmap(file).catch(() => null);
+    if (!img) throw new Error('not_image');
+    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('not_image')), 'image/webp', 0.85));
+  }
+  function wireIdCard() {
+    $('#idType').addEventListener('change', () => { idErr('type', ''); idTypeView(); });
+    $('#idNumber').addEventListener('input', () => idErr('number', ''));
+    ['idFile1', 'idFile2'].forEach((id, i) => $('#' + id).addEventListener('change', () => idErr('file' + (i + 1), '')));
+    $('#idForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('#idSend'); if (ocIsBusy(btn)) return;
+      const type = $('#idType').value, num = $('#idNumber').value.trim();
+      const f1 = $('#idFile1').files[0], f2 = $('#idFile2').files[0];
+      let first = null; const bad = (k, text, el) => { idErr(k, text); if (!first) first = el; };
+      if (!type) bad('type', t('idErrType'), $('#idType'));
+      if (!num) bad('number', t('idErrNumber'), $('#idNumber'));
+      else if (type === 'birth_certificate' && num.replace(/\D/g, '').length !== 17) bad('number', t('idErrBrn'), $('#idNumber'));
+      else if (type === 'nid' && ![10, 13, 17].includes(num.replace(/\D/g, '').length)) bad('number', t('idErrNid'), $('#idNumber'));
+      if (!f1) bad('file1', t('idErrFile'), $('#idFile1'));
+      if (type === 'birth_certificate' && !f2) bad('file2', t('idErrFile'), $('#idFile2'));
+      if (first) { first.focus(); msg('idMsg', t('reqFix'), 'error'); return; }
+      ocBusy(btn, true);
+      try {
+        const files = [[f1, 'id-1.webp']].concat(type === 'birth_certificate' ? [[f2, 'id-2.webp']] : []);
+        for (const [f, name] of files) {
+          const blob = await shrinkId(f);
+          const up = await db.storage.from('id-docs').upload(user.id + '/' + name, blob, { upsert: true, contentType: 'image/webp', cacheControl: '0' });
+          if (up.error) throw up.error;
+        }
+        const { error } = await db.rpc('send_id_for_check', { p_type: type, p_number: num, p_photos: files.length });
+        if (error) throw error;
+        idSub = { id_type: type, submitted_at: new Date().toISOString() };
+        $('#idForm').reset();
+        msg('idMsg', '');
+        renderIdCard();
+        showStatus(t('idSent'));
+      } catch (err) {
+        msg('idMsg', err && err.message === 'not_image' ? t('photoNotImage') : ocErrorMessage(err), 'error');
+      } finally { ocBusy(btn, false); }
     });
   }
 
@@ -825,7 +1144,7 @@
 
   // ---------- Required details (owner, 30 Nov 2026) ----------
   // The account opens only once organisers have what they need: full name,
-  // date of birth, gender, phone, highest level played, and school or
+  // date of birth, gender, phone, and school or
   // college/university. Players under 13 without a parent's consent cannot
   // save the last four (the database refuses), so they give only the first three.
   function isYoung(dob) {
@@ -836,7 +1155,7 @@
     const p = profile;
     if (!(p.legal_name || '').trim() || !p.date_of_birth || !p.gender) return true;
     if (isYoung(p.date_of_birth)) return false;
-    return !p.phone || !p.playing_level || !((p.school || '').trim() || (p.college || '').trim());
+    return !p.phone || !((p.school || '').trim() || (p.college || '').trim());
   }
   function reqErr(name, text) {
     const el = document.querySelector('[data-rerr="' + name + '"]');
@@ -853,8 +1172,6 @@
     $('#r_dob').value = p.date_of_birth || '';
     $('#r_dob').max = new Date().toISOString().slice(0, 10);
     $('#r_gender').value = p.gender || '';
-    $('#r_level').value = p.playing_level || '';
-    $('#reqLevelField').hidden = !!p.playing_level;          // already chosen once: locked
     $('#r_school').value = p.school || p.school_club || '';
     $('#r_college').value = p.college || '';
     if (LP && !$('#f_rphone_cc').options.length) {
@@ -864,13 +1181,13 @@
       sel.addEventListener('blur', () => ccShort(sel));
     } else if (!LP) { $('#f_rphone_cc').hidden = true; }
     phoneFill('rphone', p.phone);
-    ['name', 'dob', 'gender', 'phone', 'level', 'study'].forEach(k => reqErr(k, ''));
+    ['name', 'dob', 'gender', 'phone', 'study'].forEach(k => reqErr(k, ''));
     msg('reqMsg', '');
     reqYoungView();
   }
   function wireRequired() {
     $('#r_dob').addEventListener('change', reqYoungView);
-    ['r_name', 'r_gender', 'r_level', 'f_rphone'].forEach(id => $('#' + id).addEventListener('input', () => reqErr({ r_name: 'name', r_gender: 'gender', r_level: 'level', f_rphone: 'phone' }[id], '')));
+    ['r_name', 'r_gender', 'f_rphone'].forEach(id => $('#' + id).addEventListener('input', () => reqErr({ r_name: 'name', r_gender: 'gender', f_rphone: 'phone' }[id], '')));
     ['r_school', 'r_college'].forEach(id => $('#' + id).addEventListener('input', () => reqErr('study', '')));
     $('#reqForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -891,10 +1208,6 @@
         if (!$('#f_rphone').value.trim()) bad('phone', t('reqNeed'), $('#f_rphone'));
         else if (!ph.ok) bad('phone', t('errPhone'), $('#f_rphone'));
         else payload.phone = ph.value;
-        if (!profile.playing_level) {
-          if (!$('#r_level').value) bad('level', t('levelNeed'), $('#r_level'));
-          else payload.playing_level = $('#r_level').value;
-        }
         const school = $('#r_school').value.trim(), college = $('#r_college').value.trim();
         if (!school && !college) bad('study', t('reqStudyNeed'), $('#r_school'));
         payload.school = school || null; payload.college = college || null;
@@ -936,7 +1249,7 @@
     }
     const contact = !!(profile.phone && profile.emergency_name && profile.emergency_relationship && profile.emergency_phone);
     const plays = (profile.sports || []);
-    const sports = !!(profile.height_cm && profile.playing_level &&
+    const sports = !!(profile.height_cm && profile.lvl_answered_at &&
       (!plays.includes('volleyball') || profile.dominant_hand) &&
       (!plays.includes('football') || profile.dominant_foot));
     const items = [
@@ -989,7 +1302,7 @@
     const dl = list => list.filter(x => x[1] != null).map(([k, v]) => `<div><dt>${ocEscape(t(k))}</dt><dd>${ocEscape(String(v))}</dd></div>`).join('');
     const general = [
       ['cardHeight', p.height_cm ? p.height_cm + ' cm' : null],
-      ['cardLevel', p.playing_level ? t(LEVELS[p.playing_level] || 'levelNotSet') : null],
+      ['cardLevel', myLevel ? t(LEVELS[myLevel]) : null],
       ['cardSince', p.playing_since || null],
     ];
     $('#pcStats').innerHTML = dl(general);
@@ -1073,7 +1386,8 @@
     const v = profile.avatar_version || 0;
     $('#pcInitials').textContent = initials();
     $('#photoAddLabel').textContent = t(v ? 'photoChange' : 'photoAdd');
-    $('#photoRemove').hidden = !v;
+    $('#photoRemove').hidden = !v || !!profile.verified_at;   // after the ID check the face stays (019)
+    if (profile.verified_at && !profile.photo_ok && v) msg('photoMsg', t('photoWaiting'), 'info');
     const mayAdd = !!profile.date_of_birth && (ocAge(profile.date_of_birth) >= 13 || !!profile.guardian_consent_at);
     $('#photoCtl').hidden = !mayAdd;
     if (!v) { $('#pcImg').hidden = true; photoShownVersion = 0; return; }
@@ -1102,8 +1416,13 @@
     return blob;
   }
 
+  // After the ID check the photo is locked; asking for a new one takes the
+  // approval away until an organiser looks at the new photo (019).
+  let photoUnlock = null;
+  function photoLocked() { return !!(profile && profile.verified_at && profile.photo_ok); }
   async function savePhoto(file) {
     if (!file) return;
+    if (photoUnlock) { const r = await photoUnlock; photoUnlock = null; if (r.error) { msg('photoMsg', ocErrorMessage(r.error), 'error'); return; } profile.photo_ok = false; }
     if (!/^image\//.test(file.type)) { msg('photoMsg', t('photoNotImage'), 'error'); return; }
     msg('photoMsg', t('photoSaving'), 'info');
     try {
@@ -1137,6 +1456,13 @@
     if (cardBound) return;
     cardBound = true;
     $('#photoInput').addEventListener('change', e => savePhoto(e.target.files && e.target.files[0]));
+    $('#photoAddLabel').addEventListener('click', (e) => {
+      if (!photoLocked()) return;
+      e.preventDefault();
+      if (!window.confirm(t('photoLockedAsk'))) return;
+      photoUnlock = db.rpc('request_photo_change');
+      $('#photoInput').click();
+    });
     $('#photoRemove').addEventListener('click', removePhoto);
     $('#unfinishedGo').addEventListener('click', () => {
       const first = ['#f_legal_name', '#f_date_of_birth', '#f_gender'].map(q => $(q)).find(el => el && !el.value);

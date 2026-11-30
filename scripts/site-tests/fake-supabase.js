@@ -1,10 +1,16 @@
 // Stand-in for supabase-js with a small in-memory "database". Scenario comes from window.__scn.
 (function(){
   const scn = Object.assign({ session:true, profile:{}, consents:'current', emailTaken:'taken@example.com' }, window.__scn||{});
-  const base = {id:'u1',email:'rina@example.com',player_code:null,legal_name:null,display_name:null,date_of_birth:null,gender:null,phone:null,sports:[],positions:{},language:'en',avatar_version:0,playing_level:null,deletion_requested_at:null,dob_changes:0,code_changes:0};
+  const base = {id:'u1',email:'rina@example.com',player_code:null,legal_name:null,display_name:null,date_of_birth:null,gender:null,phone:null,sports:[],positions:{},language:'en',avatar_version:0,playing_level:null,deletion_requested_at:null,dob_changes:0,code_changes:0,lvl_answered_at:'2026-11-30T00:00:00Z',lvl_bksp:'never',played_before:false,photo_ok:false};
   let profile = scn.profile===null ? null : Object.assign({}, base, scn.profile);
   let consents = scn.consents==='current' ? [['terms','1.2'],['privacy','1.4'],['dob_declaration','1.2']].map(([k,v])=>({doc_key:k,doc_version:v,choice:'accepted'})) : (scn.consents||[]);
   const log = window.__log = [];
+  const HS=[{key:'vb-s3',sport:'volleyball',number:3,name:'Obsidian Volleyball Super Cup',starts_on:'2026-04-03',ends_on:'2026-04-04',venue:'National Volleyball Stadium'},
+            {key:'fs-s1',sport:'futsal',number:1,name:'Obsidian Futsal Cup',starts_on:'2026-06-23',ends_on:'2026-06-23',venue:'JAFF Arena'}];
+  const HT=[{season_key:'vb-s3',category:'Girls, open age',name:'Pythons',result:'champion'},{season_key:'vb-s3',category:'Girls, open age',name:'Ravens',result:null},
+            {season_key:'vb-s3',category:'Boys, open age',name:'Zenith',result:'runner_up'},{season_key:'fs-s1',category:'Girls, futsal',name:'Thaelor',result:'champion'}];
+  const HA=[{season_key:'vb-s3',category:'Girls, open age',award:'mvp',winner_name:'X'},{season_key:'vb-s3',category:'Girls, open age',award:'setter',winner_name:'Y'}];
+  let hist=(scn.history||[]).slice(), awards=(scn.awards||[]).slice();
   const user={id:'u1',email:'rina@example.com',app_metadata:{providers:['email']}};
   let cb=()=>{}; let session = scn.session ? {user} : null;
   function builder(table){
@@ -15,6 +21,12 @@
       if(table==='my_consents') return {data:consents.slice(),error:null};
       if(table==='consent_records'){ if(st.op==='insert'){ [].concat(st.payload).forEach(r=>{consents=consents.filter(c=>c.doc_key!==r.doc_key).concat([r])}); } return {data:null,error:null}; }
       if(table==='site_settings') return {data:{on_off:!!scn.liveCard},error:null};
+      if(table==='history_seasons') return {data:HS,error:null};
+      if(table==='history_teams') return {data:HT,error:null};
+      if(table==='history_awards') return {data:HA,error:null};
+      if(table==='player_history') return {data:hist.slice(),error:null};
+      if(table==='player_awards') return {data:awards.slice(),error:null};
+      if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       return {data:[],error:null}; };
     const p=new Proxy(function(){}, { get(_,k){ if(k==='then') return (res,rej)=>Promise.resolve(run()).then(res,rej);
       if(k==='update'||k==='insert'||k==='upsert') return (payload)=>{st.op=k==='upsert'?'update':k;st.payload=payload;return p};
@@ -39,6 +51,14 @@
       if(n==='suggest_player_codes') return {data:['OC-RA101','OC-RA202','OC-RA303'],error:null};
       if(n==='choose_player_code'){ profile.player_code=args.p_code; profile.code_changes=(profile.code_changes||0)+1; return {data:args.p_code,error:null}; }
       if(n==='my_card') return {data:null,error:null};
+      if(n==='my_level') return {data: profile&&profile.lvl_answered_at ? (scn.level||'amateur') : null, error:null};
+      if(n==='answer_level_questions'){ window.__lvArgs=args; profile.lvl_answered_at=new Date().toISOString(); profile.lvl_bksp=args.p_bksp; const l=args.p_national||args.p_service||args.p_abroad||args.p_league==='first'||args.p_league==='premier'?'not_allowed':(args.p_district||args.p_league==='second'||args.p_bksp!=='never'?'district':'amateur'); scn.level=l; return {data:l,error:null}; }
+      if(n==='set_played_before'){ profile.played_before=args.p_played; return {data:null,error:null}; }
+      if(n==='claim_season'){ const id='h'+(hist.length+1); hist=hist.filter(h=>!(h.season_key===args.p_season&&h.category===args.p_category)); hist.push({id,season_key:args.p_season,category:args.p_category,team_name:args.p_team,status:'waiting'}); profile.played_before=true; return {data:id,error:null}; }
+      if(n==='claim_award'){ const id='a'+(awards.length+1); awards.push({id,season_key:args.p_season,category:args.p_category,award:args.p_award,status:'waiting'}); return {data:id,error:null}; }
+      if(n==='withdraw_claim'){ hist=hist.filter(h=>h.id!==args.p_id); awards=awards.filter(a=>a.id!==args.p_id); return {data:null,error:null}; }
+      if(n==='send_id_for_check'){ scn.idSub={id_type:args.p_type,submitted_at:new Date().toISOString()}; window.__idArgs=args; return {data:null,error:null}; }
+      if(n==='request_photo_change'){ profile.photo_ok=false; return {data:null,error:null}; }
       return {data:null,error:null}; },
     storage:{ from(){ return { download: async()=>({data:null,error:{message:'none'}}), upload: async()=>({error:null}), remove: async()=>({error:null}), createSignedUrl: async()=>({data:null,error:null}) }; } },
     channel(){ return builder('x'); }, removeChannel(){},

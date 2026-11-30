@@ -211,19 +211,6 @@
             </div>
             <span class="acct-err" data-rerr="phone"></span>
           </div>
-          <div class="acct-field" id="reqLevelField">
-            <label for="r_level" data-t="level">Highest level you have played</label>
-            <select class="acct-select" id="r_level">
-              <option value="" data-t="choose">Choose…</option>
-              <option value="new" data-t="levelNew">New to the sport</option>
-              <option value="amateur" data-t="levelAmateur">Amateur</option>
-              <option value="club" data-t="levelClub">Club</option>
-              <option value="league" data-t="levelLeague">League</option>
-              <option value="national" data-t="levelNational">National</option>
-            </select>
-            <span class="acct-hint" data-t="levelChooseOnce"></span>
-            <span class="acct-err" data-rerr="level"></span>
-          </div>
           <div class="acct-row">
             <div class="acct-field">
               <label for="r_school" data-t="school">School</label>
@@ -240,6 +227,57 @@
         <div id="reqMsg"></div>
         <button class="acct-btn" type="submit" id="reqBtn" data-t="reqContinue">Finish my account</button>
       </form>
+      <p><button class="acct-link" type="button" data-action="signout" data-t="signOut">Log out</button></p>
+    </section>
+
+    <!-- Playing level questions (owner, 30 Nov 2026; database 019) -->
+    <section data-view="level" hidden>
+      <p class="acct-label" data-t="lvLabel">Your playing level</p>
+      <h1 class="acct-title" data-t="lvTitle">Where have you played?</h1>
+      <p class="acct-muted" data-t="lvIntro"></p>
+      <form class="acct-card" id="lvForm" novalidate>
+        <div id="lvQuestions"></div>
+        <div class="acct-field" id="lvLeftWrap" hidden>
+          <label for="lvLeftOn" data-t="lvLeftOn">Date of your last match for that team</label>
+          <input class="acct-input" id="lvLeftOn" type="date" />
+          <span class="acct-hint" data-t="lvLeftHint"></span>
+          <span class="acct-err" data-lverr="left"></span>
+        </div>
+        <label class="acct-check lv-promise"><input type="checkbox" id="lvPromise" /> <span data-t="lvPromise">My answers are true.</span></label>
+        <p class="acct-hint"><a href="/pages/rules.html" data-t="lvRulesLink">Read the rules</a></p>
+        <span class="acct-err" data-lverr="promise"></span>
+        <div id="lvMsg"></div>
+        <button class="acct-btn" type="submit" id="lvBtn" data-t="lvSend">Send my answers</button>
+      </form>
+      <div class="acct-card" id="lvResult" hidden>
+        <h2 id="lvResultTitle"></h2>
+        <p id="lvResultMean"></p>
+        <button class="acct-btn" type="button" id="lvContinue" data-t="lvContinue">Continue</button>
+      </div>
+      <p><button class="acct-link" type="button" data-action="signout" data-t="signOut">Log out</button></p>
+    </section>
+
+    <!-- Played before (owner, 30 Nov 2026; database 019) -->
+    <section data-view="history" hidden>
+      <p class="acct-label" data-t="hiLabel">Your Obsidian story</p>
+      <h1 class="acct-title" data-t="hiTitle">Have you played Obsidian Cup before?</h1>
+      <p class="acct-muted" data-t="hiIntro"></p>
+      <div class="acct-card">
+        <div class="hi-ask" id="hiAsk">
+          <button class="acct-btn" type="button" id="hiYes" data-t="hiYes">Yes, I have</button>
+          <button class="acct-btn acct-btn-ghost" type="button" id="hiNo" data-t="hiNo">No, this is my first time</button>
+        </div>
+        <div id="hiPickWrap" hidden>
+          <p class="acct-muted" data-t="hiPick">Tick every season you played.</p>
+          <div class="hi-seasons" id="hiSeasons"></div>
+          <div id="hiMsg"></div>
+          <div class="hi-actions">
+            <button class="acct-btn" type="button" id="hiSend" data-t="hiSend">Send for checking</button>
+            <button class="acct-btn acct-btn-ghost" type="button" id="hiLater" data-t="hiLater">Do this later</button>
+          </div>
+        </div>
+        <p class="acct-hint hi-notsure" id="hiNotSure"></p>
+      </div>
       <p><button class="acct-link" type="button" data-action="signout" data-t="signOut">Log out</button></p>
     </section>
 
@@ -286,6 +324,54 @@
             <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" id="codeCancel" data-t="cancel">Cancel</button>
           </div>
         </div>
+      </div>
+
+      <div class="acct-card" id="storyCard">
+        <div class="story-head"><h2 data-t="storyTitle">Your Obsidian story</h2>
+          <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" id="storyAdd" data-t="storyAdd">Add a season</button></div>
+        <ul class="story-list" id="storyList"></ul>
+        <p class="acct-muted" id="storyEmpty"></p>
+        <div id="storyMsg"></div>
+      </div>
+
+      <div class="acct-card" id="idCard">
+        <h2 data-t="idTitle">ID check</h2>
+        <p class="acct-muted" data-t="idIntro"></p>
+        <div id="idState"></div>
+        <form id="idForm" novalidate hidden>
+          <div class="acct-row">
+            <div class="acct-field">
+              <label for="idType" data-t="idType">Type of ID</label>
+              <select class="acct-select" id="idType">
+                <option value="" data-t="choose">Choose…</option>
+                <option value="nid" data-t="idNid">National ID card</option>
+                <option value="passport" data-t="idPassport">Passport</option>
+                <option value="student_id" data-t="idStudent">Student ID card</option>
+                <option value="birth_certificate" data-t="idBirth">Birth certificate</option>
+              </select>
+              <span class="acct-err" data-iderr="type"></span>
+            </div>
+            <div class="acct-field">
+              <label for="idNumber" id="idNumberLabel" data-t="idNumber">ID number</label>
+              <input class="acct-input" id="idNumber" inputmode="text" autocomplete="off" maxlength="30" />
+              <span class="acct-hint" id="idNumberHint"></span>
+              <span class="acct-err" data-iderr="number"></span>
+            </div>
+          </div>
+          <div class="acct-field">
+            <label for="idFile1" data-t="idPhoto">Photo of the ID</label>
+            <input class="acct-input" id="idFile1" type="file" accept="image/*" />
+            <span class="acct-hint" data-t="idPhotoHint"></span>
+            <span class="acct-err" data-iderr="file1"></span>
+          </div>
+          <div class="acct-field" id="idFile2Wrap" hidden>
+            <label for="idFile2" data-t="idPhoto2">Photo of your school or college ID card</label>
+            <input class="acct-input" id="idFile2" type="file" accept="image/*" />
+            <span class="acct-err" data-iderr="file2"></span>
+          </div>
+          <div id="idMsg"></div>
+          <button class="acct-btn acct-btn-small" type="submit" id="idSend" data-t="idSend">Send for checking</button>
+        </form>
       </div>
 
       <div class="acct-card" id="checklistCard">
@@ -450,21 +536,10 @@
           </div>
           <div class="acct-row">
             <div class="acct-field">
-              <label for="f_playing_level" data-t="level">Highest level you have played</label>
-              <div class="acct-level-pick" id="levelPick">
-                <select class="acct-select" id="f_playing_level" name="playing_level">
-                  <option value="" data-t="choose">Choose…</option>
-                  <option value="new" data-t="levelNew">New to the sport</option>
-                  <option value="amateur" data-t="levelAmateur">Amateur</option>
-                  <option value="club" data-t="levelClub">Club</option>
-                  <option value="league" data-t="levelLeague">League</option>
-                  <option value="national" data-t="levelNational">National</option>
-                </select>
-                <button class="acct-btn acct-btn-small" type="button" id="levelSave" data-t="levelSave">Save level</button>
-              </div>
-              <p class="acct-readonly" id="levelValue" hidden>—</p>
+              <p class="acct-label-like" data-t="lvYourLevel">Your level</p>
+              <p class="acct-readonly" id="levelValue">—</p>
               <span class="acct-hint" id="levelHint"></span>
-              <span class="acct-err" data-err="playing_level"></span>
+              <button class="acct-btn acct-btn-small" type="button" id="levelAnswer" data-t="lvAnswerNow" hidden>Answer the level questions</button>
             </div>
             <div class="acct-field">
               <label for="f_playing_since" data-t="since">Year you started playing</label>

@@ -2186,7 +2186,7 @@
  {
   "id": "acct.lockedNote",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Your name and date of birth are verified and locked. Email obsidiancup.official@gmail.com to change them.",
+  "en": "Your name, date of birth and gender are checked and locked. Email obsidiancup.official@gmail.com to change them.",
   "bn": "আপনার নাম ও জন্মতারিখ যাচাই করে লক করা হয়েছে। পরিবর্তনের জন্য obsidiancup.official@gmail.com-এ ইমেইল করুন।",
   "placeholder": false
  },
@@ -4903,6 +4903,720 @@
   "id": "rules3-26",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
   "en": "A player who lied on purpose cannot play the next season. A team disqualified because of an ineligible player gets no refund.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLabel",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Your playing level",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvTitle",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Where have you played?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvIntro",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "This keeps every category fair. Answer for everything you have ever played, not only this year. The answers lock once you send them.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQNational",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Do you play for a Bangladesh national team now? Any age group, indoor or beach.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQLeague",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Do you play for a federation league club now?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLeagueSecond",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Second Division",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLeagueFirst",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "First Division",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLeaguePremier",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Premier Division",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQService",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Do you play for a service or department team now? For example Army, Navy, Air Force, BGB, Police, Ansar & VDP, Bangladesh Jail, Power Development Board, Water Development Board or Titas.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQDistrict",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Have you ever played for a district or division team?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQBksp",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Have you been a BKSP volleyball student?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvBkspCurrent",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Yes, studying there now",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvBkspFormer",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Yes, before",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQAbroad",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Do you play in a professional or semi-professional league abroad?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvQFormer",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Did you ever play for a national team, a Premier or First Division club, a service team or a league abroad?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLeftOn",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Date of your last match for that team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLeftHint",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Roughly is fine. Players can come back 2 years after their last match.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvYes",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Yes",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvNo",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "No",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvPromise",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "My answers are true. If they are not, my team can lose its matches.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvRulesLink",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Read the rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvSend",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Send my answers",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvNeedAll",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Answer this question.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvNeedDate",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Add the date of the last match for that team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvNeedPromise",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Tick the box to confirm the answers are true.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvResultTitle",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Your level: {level}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlAmateur",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Amateur",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlDistrict",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "District and divisional",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlNotAllowed",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Not allowed right now",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvMeanAmateur",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "You can play every category: boys', girls' and age groups.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvMeanDistrict",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "You can play boys' categories, any age group. Girls' categories are for amateur players only.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvMeanBksp",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "U19 and other youth categories are not open to current BKSP students.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvMeanNotAllowed",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Current national team, Premier and First Division, service team and foreign league players cannot play Obsidian Cup. Players can come back 2 years after their last match for that team. If something here is wrong, email obsidiancup.official@gmail.com.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvContinue",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Continue",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvLocked",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "The answers are locked. Email obsidiancup.official@gmail.com if something changed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvYourLevel",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Your level",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvAnswerNow",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Answer the level questions",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiLabel",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Your Obsidian story",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiTitle",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Have you played Obsidian Cup before?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiIntro",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "This builds your complete Obsidian profile: every season, team and award in one place. Organisers check each one before it shows on your profile.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiYes",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Yes, I have",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiNo",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "No, this is my first time",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiPick",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Tick every season you played.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiSeasonName",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "{sport} Season {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiCategory",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiTeam",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiTeamOther",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "My team is not listed",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiTeamName",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Team name",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiAward",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Individual award",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiAwardNone",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "No award",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiNotSure",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Not sure about a season or team? Ask us on Instagram at @obsidian.volleyball or @obsidian.futsal, or email obsidiancup.official@gmail.com.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiSend",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Send for checking",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiLater",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Do this later",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiNeedSeason",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Tick at least one season, or choose No.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiNeedTeam",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Choose the category and team for {season}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiSent",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Sent. Organisers check every season and award, usually within a few days.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiAlready",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Already checked by organisers",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.hiDecided",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "An organiser has already checked this season. Email obsidiancup.official@gmail.com to change it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.awMvp",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "MVP",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.awSpiker",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Best spiker",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.awSetter",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Best setter",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.awReceiver",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Best receiver",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.storyTitle",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Your Obsidian story",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.storyAdd",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Add a season",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.storyEmpty",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "No seasons yet. Played Obsidian Cup before? Add your seasons.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.storyFirst",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "First Obsidian Cup coming up.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.storyRemove",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Take back",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.stWaiting",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Waiting for check",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.stApproved",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.stRejected",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Not approved",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gChampionsShort",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Champions",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gRunnersUpShort",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Runners-up",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idTitle",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "ID check",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idIntro",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Every player's ID is checked once, before the first tournament. After the check, the name, date of birth, gender and photo are locked, and we delete the ID photo.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idType",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Type of ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idNid",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "National ID card",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idPassport",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Passport",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idStudent",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Student ID card",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idBirth",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Birth certificate",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idNumber",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "ID number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idBrn",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Birth registration number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idBrnHint",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "17 digits. We check it on the government's birth registration website.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idPhoto",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Photo of the ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idPhoto2",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Photo of a school or college ID card",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idPhotoHint",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "A clear photo where the date of birth can be read. Only organisers see it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSend",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Send for checking",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idWaiting",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Sent on {date}. Waiting for an organiser to check it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idDone",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Checked: {type} ending in {last4}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idChecked",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idNeedPhoto",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Add a profile photo first: organisers compare it with the ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idNeedDob",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Add the date of birth first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idUnder18",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Players under 18 need a parent or guardian's consent before sending an ID. This comes with team registration.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idErrType",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Choose the type of ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idErrNumber",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Add the ID number.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idErrBrn",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "A birth registration number has 17 digits.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idErrNid",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "A national ID number has 10, 13 or 17 digits.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idErrFile",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Add a photo.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSent",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Sent. The result shows here.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idResend",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "Send again",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.photoWaiting",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "New photo waiting for an organiser's approval.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.photoLockedAsk",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "The photo is checked. A new photo needs an organiser's approval. Change it?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.errPhotoLocked",
+  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
+  "en": "The photo is locked after the ID check. Use Change photo to ask for a new one.",
   "bn": "",
   "placeholder": false
  }

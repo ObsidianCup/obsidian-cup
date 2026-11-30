@@ -43,8 +43,8 @@
     });
     function move(id, ids) { ids.forEach(function (q) { var n = typeof q === 'string' ? $(q) : q; if (n) panels[id].appendChild(n); }); }
 
-    move('overview', ['#unfinishedCard', '#playerCard', '#checklistCard', '#laterCard', '#ageNote']);
-    move('profile', ['#profileForm']);
+    move('overview', ['#unfinishedCard', '#playerCard', '#storyCard', '#checklistCard', '#laterCard', '#ageNote']);
+    move('profile', ['#idCard', '#profileForm']);
 
     panels.team.appendChild(el('div', 'acct-card acctx-team', [
       '<span class="acctx-art acctx-art-set" aria-hidden="true"></span>',

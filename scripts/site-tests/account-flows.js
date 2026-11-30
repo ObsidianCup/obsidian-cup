@@ -55,9 +55,9 @@ for(const lang of ['en','bn']){
  await p.waitForSelector('[data-view="required"]:not([hidden])');ok(true,`${lang} required details step comes after sports`);
  await p.click('#reqBtn');await p.waitForTimeout(200);
  ok(await view(p)==='required'&&(await txt(p,'#reqMsg')).length>5,`${lang} cannot finish without the required details`);
- ok(await p.evaluate(()=>['name','dob','gender','phone','level','study'].filter(k=>document.querySelector('[data-rerr="'+k+'"]').textContent.trim()).length)>=5,`${lang} each missing field says so`);
+ ok(await p.evaluate(()=>['name','dob','gender','phone','study'].filter(k=>document.querySelector('[data-rerr="'+k+'"]').textContent.trim()).length)>=4,`${lang} each missing field says so`);
  await p.fill('#r_name','Rina Akter');await p.fill('#r_dob','2004-05-01');await p.selectOption('#r_gender','female');
- await p.fill('#f_rphone','0171');await p.selectOption('#r_level','amateur');await p.fill('#r_school','Viqarunnisa Noon School');await p.click('#reqBtn');await p.waitForTimeout(200);
+ await p.fill('#f_rphone','0171');await p.fill('#r_school','Viqarunnisa Noon School');await p.click('#reqBtn');await p.waitForTimeout(200);
  ok(await view(p)==='required'&&(await p.$eval('[data-rerr="phone"]',e=>e.textContent.trim())).length>3,`${lang} a wrong phone number is refused`);
  await p.fill('#f_rphone','01711000000');await p.fill('#r_school','');await p.click('#reqBtn');await p.waitForTimeout(200);
  ok(await view(p)==='required'&&(await p.$eval('[data-rerr="study"]',e=>e.textContent.trim())).length>3,`${lang} school or college is required`);
@@ -72,10 +72,67 @@ for(const lang of ['en','bn']){
  const e1=await p.evaluate(()=>{const f=document.getElementById('f_legal_name');const er=f.closest('.acct-field').querySelector('.acct-err,[id$="_err"],.acct-field-err');return er?er.textContent.trim():''});
  await p.fill('#f_legal_name','Rina Akter');await p.locator('#f_legal_name').blur();await p.waitForTimeout(900);
  const saved=await p.evaluate(()=>window.__log.filter(x=>x==='profiles:update').length);ok(saved>=1,`${lang} name saves by itself`,saved);
- ok(await p.evaluate(()=>!document.getElementById('levelValue').hidden&&document.getElementById('levelPick').hidden),`${lang} level chosen in the required step shows as locked`);
+ ok(await p.evaluate(()=>!document.getElementById('levelValue').hidden&&document.getElementById('levelValue').textContent.trim().length>2&&document.getElementById('levelAnswer').hidden),`${lang} the level from the answers shows as locked`);
  await p.evaluate(()=>{location.hash='settings'});await p.waitForTimeout(150);if(await p.$('#codeSave:visible')){await p.click('#codeSave');await p.waitForTimeout(150);ok(true,`${lang} code save clickable with nothing typed`);}
  ok(p.__errs.length===0,`${lang} app no script errors`,p.__errs);
  await p.screenshot({path:`${S}/shots2/flow-app-${lang}.png`,fullPage:true});await p.context().close();
+}
+// ---------- level questions, played before, ID check (019) ----------
+const FULL={player_code:'OC-RINA7',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',school:'Viqarunnisa',sports:['volleyball']};
+for(const lang of ['en','bn']){
+ let p=await open(b,{scn:{profile:Object.assign({},FULL,{lvl_answered_at:null,played_before:null})},lang});
+ await p.waitForSelector('[data-view="level"]:not([hidden])');ok(true,`${lang} level questions come after the required details`);
+ ok(await over(p)===0,`${lang} level questions no sideways scroll`);
+ await p.click('#lvBtn');await p.waitForTimeout(150);
+ ok(await p.evaluate(()=>[...document.querySelectorAll('#lvQuestions [data-lverr]')].filter(e=>e.textContent.trim()).length)===7&&(await txt(p,'[data-lverr="promise"]')).length>3,`${lang} every unanswered question and the promise say so`);
+ const pick=async(k,v)=>p.locator(`input[name="lv_${k}"][value="${v}"]`).check({force:true});
+ await pick('national','false');await pick('league','second');await pick('service','false');await pick('district','false');await pick('bksp','never');await pick('abroad','false');await pick('former','true');
+ ok(await p.isVisible('#lvLeftOn'),`${lang} "played for a not-allowed team before" asks for the date`);
+ await p.check('#lvPromise');await p.click('#lvBtn');await p.waitForTimeout(150);
+ ok((await txt(p,'[data-lverr="left"]')).length>3,`${lang} the date is needed`);
+ await p.fill('#lvLeftOn','2022-01-15');await p.click('#lvBtn');await p.waitForSelector('#lvResult:not([hidden])');
+ const a=await p.evaluate(()=>window.__lvArgs);
+ ok(a.p_league==='second'&&a.p_left_on==='2022-01-15'&&a.p_true===true&&a.p_national===false,`${lang} the answers are sent as chosen`);
+ ok((await txt(p,'#lvResultTitle')).length>3&&(await txt(p,'#lvResultMean')).length>10,`${lang} the result says the level and what it means`);
+ if(lang==='en')await p.screenshot({path:`${S}/shots2/flow-level-result-en.png`,fullPage:true});
+ await p.click('#lvContinue');await p.waitForSelector('[data-view="history"]:not([hidden])');ok(true,`${lang} played-before step comes next`);
+ ok((await p.$eval('#hiNotSure',e=>e.querySelectorAll('a').length))===3,`${lang} "not sure" links to both Instagram accounts and email`);
+ await p.click('#hiYes');await p.waitForSelector('#hiPickWrap:not([hidden])');
+ ok((await p.$$('.hi-season')).length===2,`${lang} every past season is listed`);
+ ok(/2026|২০২৬/.test(await txt(p,'.hi-season')),`${lang} each season shows its date`);
+ await p.click('#hiSend');await p.waitForTimeout(100);ok((await txt(p,'#hiMsg')).length>5,`${lang} sending nothing asks for a season`);
+ await p.check('.hi-season[data-season="vb-s3"] [data-hi-tick]');
+ await p.click('#hiSend');await p.waitForTimeout(100);ok((await txt(p,'.hi-season[data-season="vb-s3"] [data-hi-err]')).length>5,`${lang} a ticked season needs category and team`);
+ await p.selectOption('.hi-season[data-season="vb-s3"] [data-hi-cat]','Girls, open age');
+ await p.selectOption('.hi-season[data-season="vb-s3"] [data-hi-team]','Pythons');
+ await p.selectOption('.hi-season[data-season="vb-s3"] [data-hi-award]','mvp');
+ ok(await over(p)===0,`${lang} season picker no sideways scroll`);
+ if(lang==='en')await p.screenshot({path:`${S}/shots2/flow-history-en.png`,fullPage:true});
+ await p.click('#hiSend');await p.waitForSelector('[data-view="app"]:not([hidden])');
+ ok((await p.$$('#storyList .story-item')).length===1&&(await p.$$('#storyList .story-st-waiting')).length===2,`${lang} the season and award show as waiting in the story card`);
+ if(lang==='en')await p.screenshot({path:`${S}/shots2/flow-story-en.png`,fullPage:true});
+ ok(p.__errs.length===0,`${lang} level and history no script errors`,p.__errs);await p.context().close();
+ // first time: No
+ p=await open(b,{scn:{profile:Object.assign({},FULL,{played_before:null})},lang});
+ await p.waitForSelector('[data-view="history"]:not([hidden])');await p.click('#hiNo');await p.waitForSelector('[data-view="app"]:not([hidden])');
+ ok((await txt(p,'#storyEmpty')).length>5,`${lang} "first time" opens the account and the story card says so`);await p.context().close();
+ // ID check form
+ p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1})},lang});
+ await p.waitForSelector('[data-view="app"]:not([hidden])');await p.goto('http://localhost:8765/pages/account.html#profile');await p.waitForSelector('#idForm:not([hidden])');
+ ok(true,`${lang} an adult with a photo sees the ID form`);
+ await p.click('#idSend');await p.waitForTimeout(100);
+ ok(await p.evaluate(()=>['type','number','file1'].every(k=>document.querySelector('[data-iderr="'+k+'"]').textContent.trim())),`${lang} the ID form says what is missing`);
+ await p.selectOption('#idType','birth_certificate');ok(await p.isVisible('#idFile2'),`${lang} a birth certificate also asks for a school ID photo`);
+ await p.fill('#idNumber','12345');await p.click('#idSend');await p.waitForTimeout(100);
+ ok((await txt(p,'[data-iderr="number"]')).length>5,`${lang} a short birth registration number is refused`);
+ if(lang==='en')await p.screenshot({path:`${S}/shots2/flow-id-en.png`,fullPage:true});
+ ok(p.__errs.length===0,`${lang} ID form no script errors`,p.__errs);await p.context().close();
+ p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1,date_of_birth:'2011-02-02'})},lang});
+ await p.waitForSelector('[data-view="app"]:not([hidden])');
+ ok(await p.$eval('#idForm',e=>e.hidden)&&(await txt(p,'#idState')).length>10,`${lang} under-18s are told they need consent first`);await p.context().close();
+ p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1,verified_at:'2026-11-30T10:00:00Z',photo_ok:true,id_type:'nid',id_last4:'6789'})},lang});
+ await p.waitForSelector('[data-view="app"]:not([hidden])');
+ ok(/6789|৬৭৮৯/.test(await txt(p,'#idState'))&&await p.$eval('#photoRemove',e=>e.hidden)&&await p.$eval('#f_gender',e=>e.disabled),`${lang} after the check: ID shown, photo cannot be removed, gender locked`);await p.context().close();
 }
 // broken profile load
 {const p=await open(b,{scn:{profile:null}});await p.waitForSelector('[data-view="auth"]:not([hidden])',{timeout:8000});ok((await txt(p,'#authMsg')).length>5,'missing profile falls back to log in with a message');await p.context().close();}
