@@ -31,11 +31,11 @@
 
 /* ---------- full-screen ID card ---------- */
 html.idc-on { overflow: hidden; }
-.idc-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 16px; padding: 16px;
+.idc-overlay { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 16px; overflow-y: auto; overscroll-behavior: contain;
   background: rgba(5, 8, 9, 0.92); }
 .idc-overlay[hidden] { display: none; }
 .idc-card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%; --hue: 0deg; --live: #d7e9ec;
-  position: relative; overflow: hidden; isolation: isolate; width: min(92vw, 420px); min-height: min(78svh, 680px); display: flex; flex-direction: column; align-items: center; text-align: center;
+  position: relative; flex: 0 0 auto; overflow: hidden; isolation: isolate; width: min(92vw, 400px); display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 24px; border-radius: 28px; border: 1px solid rgba(215, 233, 236, 0.45);
   background: radial-gradient(90% 55% at 50% 0%, rgba(215, 233, 236, 0.18), rgba(215, 233, 236, 0) 70%), linear-gradient(180deg, #1a2326, #0b1012 75%);
   box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.9);
@@ -88,9 +88,19 @@ html.idc-on { overflow: hidden; }
 }
 
 /* ---------- Save my card ---------- */
-.idc-overlay { overflow-y: auto; align-content: safe center; }
+.idc-overlay > :first-child { margin-top: auto; } .idc-overlay > :last-child { margin-bottom: auto; }
 .idc-save { width: min(92vw, 420px); display: grid; gap: 12px; justify-items: center; text-align: center; }
 .idc-save-title { margin: 0; font-weight: 500; color: #eeeae3; }
 .idc-save .acct-chips { justify-content: center; }
 .idc-savebtn { width: 100%; }
 .idc-save-msg { margin: 0; min-height: 1.5em; font-size: 0.875rem; color: #c9cfd0; }
+
+/* phones: the ID card fills most of the screen; laptops: its natural height */
+@media (max-width: 600px) { .idc-card { min-height: min(76svh, 660px); } }
+.idc-facts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.idc-facts > div { display: grid; gap: 4px; justify-items: center; }
+.idc-save { flex: 0 0 auto; }
+.idc-close { flex: 0 0 auto; }
+.idc-overlay { z-index: 2000; }
+.idc-close { width: auto !important; min-width: 180px; }
+.idc-facts { row-gap: 20px !important; }

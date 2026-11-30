@@ -256,3 +256,9 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 #idCard > .acct-muted, #storyCard .story-head + .story-list { margin-bottom: 16px; }
 #idCard input[type=file] { padding: 10px 12px; min-height: 48px; }
 #idCard input[type=file]::file-selector-button { margin-right: 12px; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #3d484c; background: #1d2629; color: #eeeae3; font: inherit; cursor: pointer; }
+
+/* Spacing fixes (owner, 30 Nov 2026): the intro line under a step's heading
+   and the "Not sure?" line get room to breathe. */
+.acctx section[data-view] > .acct-muted { margin: 0 0 24px; max-width: 70ch; }
+.acctx .acct-card .hi-notsure { margin: 20px 0 0; }
+.acctx .hi-ask + .hi-notsure, .acctx #hiPickWrap + .hi-notsure { margin-top: 20px; }

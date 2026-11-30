@@ -43,6 +43,7 @@
 
     // ---- full-screen ID card ----
     var ov = $('#idOverlay'), lastFocus = null;
+    document.body.appendChild(ov);   // above the menu bar: <main> has its own layer
     var open = document.createElement('button');
     open.type = 'button'; open.className = 'acct-btn acct-btn-small idc-open'; open.setAttribute('data-t', 'idcOpen');
     open.textContent = (typeof t === 'function') ? t('idcOpen') : 'Show my ID card';
@@ -68,7 +69,8 @@
     function show() {
       fill(); lastFocus = document.activeElement;
       ov.hidden = false; document.documentElement.classList.add('idc-on');
-      $('#idcClose').focus();
+      ov.scrollTop = 0;
+      $('#idcClose').focus({ preventScroll: true });   // start at the top of the card, not at the button
     }
     function hide() {
       ov.hidden = true; document.documentElement.classList.remove('idc-on');
