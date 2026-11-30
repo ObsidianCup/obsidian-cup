@@ -492,3 +492,10 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 .g-rules .g-rule-points li { display: list-item; counter-increment: none; padding: 0; border: 0; list-style: disc; }
 .g-rules .g-rule-points li::before { content: none; }
 .g-rules .g-rule-points li::marker { color: var(--mist); }
+
+/* Smooth page changes (owner, 30 Nov 2026): pages fade into each other in
+   browsers that support it; others simply load the next page as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+}

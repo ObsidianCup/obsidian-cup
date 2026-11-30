@@ -128,3 +128,8 @@ B = square everywhere (photos of people round in both). Samples were made by add
 top of the pages (scratchpad harmony.js), nothing in the site yet.
 Next after her choice: apply the shape, then the public-page animations (sketches draw
 themselves, scoreboard numbers, headline rises in, smooth page changes), then "Save my card".
+Owner 30 Nov (later): no gold or silver card editions; trophies redesigned as Honours tiles;
+"girls only" wording replaced by "girls' futsal" everywhere; shape style A (soft corners
+everywhere) applied. Animations added to showy motion: sketches draw in from the top,
+scoreboard numbers count up, opening headline rises in, smooth page changes (View
+Transitions). All off under reduced motion. Next: "Save my card" image, then go-live list.

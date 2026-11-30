@@ -15,6 +15,8 @@
       facets();
       reveals();
       arc();
+      sketches();
+      scoreboard();
       root.classList.add('m-ready');
     } catch (e) {
       root.classList.remove('m-on');      // anything unexpected: plain page
@@ -171,4 +173,45 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+
+  // ---------- The owner's sketches draw themselves in (30 Nov 2026) ----------
+  // The drawings are traced shapes, not pen strokes, so they are revealed from
+  // the top down with a soft pencil edge, once, when they come into view.
+  function sketches() {
+    var arts = document.querySelectorAll('.br-art, .honour-art');
+    if (!arts.length || !window.IntersectionObserver) return;
+    // watch the drawing's box, not the drawing: a fully clipped element never "intersects"
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        Array.prototype.forEach.call(e.target.querySelectorAll('.m-draw'), function (a) { a.classList.add('m-drawn'); });
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    Array.prototype.forEach.call(arts, function (a) { a.classList.add('m-draw'); if (a.parentElement) io.observe(a.parentElement); });
+  }
+
+  // ---------- Scoreboard numbers count up once (30 Nov 2026) ----------
+  var BN = '০১২৩৪৫৬৭৮৯';
+  function scoreboard() {
+    var nums = document.querySelectorAll('.br-stats b, .br-bignum');
+    if (!nums.length || !window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); count(e.target); } });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(nums, function (n) { io.observe(n); });
+  }
+  function count(el) {
+    var text = el.textContent, bangla = /[০-৯]/.test(text);
+    var digits = text.replace(/[০-৯]/g, function (d) { return String(BN.indexOf(d)); });
+    var m = digits.match(/^(\D*)(\d+)(.*)$/);
+    if (!m) return;
+    var end = parseInt(m[2], 10), t0 = performance.now(), ms = Math.min(1600, 500 + end * 4);
+    var put = function (v) { var s = String(v); if (bangla) s = s.replace(/\d/g, function (d) { return BN[d]; }); el.textContent = m[1] + s + m[3]; };
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / ms), eased = 1 - Math.pow(1 - k, 3);
+      put(Math.round(end * eased));
+      if (k < 1) requestAnimationFrame(step); else el.textContent = text;
+    })(t0);
+  }
 })();

@@ -71,3 +71,15 @@ html.m-on .g-season a:hover .g-season-go { transform: translateX(4px); }
   html.m-on .g-pagehead::after, .m-facets, .m-arc, .m-progress { display: none; }
   html.m-on .g-nextup.m-wait::before { opacity: 1; }
 }
+
+/* ---------- 30 Nov 2026: sketches draw in, headline rises in ---------- */
+html.m-on .m-draw { clip-path: inset(0 0 100% 0); filter: blur(2px); transition: clip-path 1800ms cubic-bezier(0.45, 0, 0.2, 1), filter 1400ms ease-out; }
+html.m-on .m-draw.m-drawn { clip-path: inset(0 0 0 0); filter: none; }
+/* the opening headline, words under it and the buttons rise in, one after another */
+html.m-on .g-hero2 h1, html.m-on .g-hero2 .g-lead, html.m-on .g-hero2 .g-actions, html.m-on .g-hero2 .g-nextup, html.m-on .br-stats {
+  animation: m-rise 900ms var(--m-ease) both; }
+html.m-on .g-hero2 .g-lead { animation-delay: 140ms; }
+html.m-on .g-hero2 .g-actions { animation-delay: 260ms; }
+html.m-on .g-hero2 .g-nextup { animation-delay: 380ms; }
+html.m-on .br-stats { animation-delay: 480ms; }
+@keyframes m-rise { from { opacity: 0; transform: translateY(28px); } }
