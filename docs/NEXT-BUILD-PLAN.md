@@ -1,0 +1,81 @@
+# Next build plan (agreed with the owner, 30 Nov 2026)
+
+Everything below was approved ("everything else is a good go"). Design work:
+sample first (screenshots), live only after her yes. Build in this order.
+
+## 1. Played before (sign-up step + My account)
+
+Purpose line shown to the player: "This builds your complete Obsidian profile:
+every season, team and award in one place."
+
+1. "Have you played Obsidian Cup before?" Yes / No.
+2. Sport: Volleyball / Futsal / Both.
+3. Seasons, each with its date and venue so players are sure:
+   - Volleyball Season 1, Obsidian Volleyball Cup: 11 and 12 January 2026, DBox Sports Complex
+   - Volleyball Season 2, All Stars Cup: 6 and 7 February 2026, National Volleyball Stadium
+   - Volleyball Season 3, Super Cup: 3 and 4 April 2026, National Volleyball Stadium
+   - Futsal Season 1, Obsidian Futsal Cup: 23 June 2026, JAFF Arena, Bashundhara
+   - Volleyball Season 4, Obsidian Volleyball Cup: 1 to 4 July 2026, National Volleyball Stadium
+4. Team for each ticked season: picked from the real team list (Season 4 lists still
+   missing: U19 boys and girls open age; until then "My team is not listed" + name box).
+5. Award won (optional): picked from that season's real award list.
+6. "Not sure? Ask us on Instagram or email us" with links (@obsidian.volleyball,
+   @obsidian.futsal, email).
+
+Checking: every answer is "waiting" until an organiser taps approve or reject on the
+organiser page. Organisers can also give a season, team or award to a player directly.
+Database: player can only add "waiting" rows for themselves; only organisers approve
+(RLS + security definer functions). Only approved rows show anywhere.
+
+## 2. Player profile, the "wow" part
+- Career timeline (season, team, result, awards, verified ticks).
+- Trophy cabinet (champion, runner-up, MVP, best spiker / setter / receiver).
+- Badges: OG (played Season 1), veteran (2, 3, 4 seasons), Founding player (account
+  made before Season 5 registration opens; never given later).
+- "Welcome back, Season 3 champion".
+- Holographic card (tilt + shine); gold / rare edition for champions and award winners.
+- Phone: the card fills the screen; tap it to open the full-screen ID card.
+- "Save my card" as a story-sized image (player picks what shows).
+- Lifetime player number.
+- Badges pop the first time they are earned.
+
+## 3. Match-day check-in (replace the live colour card) - owner to choose
+See the proposal in chat 30 Nov: scan at the gate, photo from the database, one tap
+"Let in", saved with the time; team check-in with the captain; wristband after check-in.
+
+## 4. Player comfort
+- Card opens without internet (add to home screen).
+- "My next match" on Fixtures + Add to calendar.
+- What to bring + venue map on match day.
+- "Remove me from a photo" button.
+- Clear status messages (team confirmed, payment received, waitlist).
+- Reminder emails. Parent page in plain words.
+
+## 5. Marketing
+- Founding player badge (urgency before Season 5).
+- Every shared card / Wrapped / trophy carries the logo and address.
+- Link previews for WhatsApp / Messenger (a share image per page).
+- School and college board (counts only, schools with 5+ players, no names).
+- Instagram post maker on the organiser page (awards, champions) in her style.
+- "Tell me when Season 5 opens" email list; countdown once the date is fixed.
+- Sponsor page with real numbers.
+- "We're in Season 5" team poster.
+- Video highlights from her own Instagram, self-hosted.
+- Reel / post: "What is Obsidian Cup?" (HyperFrames, after the domain is bought so
+  the address is final).
+- After Season 5: Obsidian Wrapped, Hall of Fame.
+
+## 6. Animations (public pages)
+Sketches draw themselves, scoreboard numbers, headline rises in, team-name band,
+light sweep on champions, season timeline, smooth page changes, full-screen photos,
+fixtures bracket that draws itself, Register bar. All off under reduced motion; light
+on phones.
+
+## 7. Harmony (owner: "make sure everything is harmonised")
+One shape rule for the whole site, the same on public pages, My account and the
+organiser page (today: square menu buttons next to rounded account cards, pill badges
+that wrap, "we crop it to a square" text). Sample both options first.
+
+## Skipped on purpose
+3D ball, custom cursor, sounds, long intro screen, Instagram embed, public score
+ranking, player chat, photo tagging by players.
