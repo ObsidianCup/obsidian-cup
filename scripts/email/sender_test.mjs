@@ -21,7 +21,7 @@ function world({ due = [], finish = {}, authStatus = {}, queue = [] }) {
     const json = (v, status = 200) => ({ ok: status < 400, status, json: async () => v });
     if (path === '/rest/v1/rpc/due_account_deletions') return json(due);
     if (path === '/rest/v1/rpc/finish_account_deletion') return json(finish[body.p_user] !== false);
-    if (path.startsWith('/storage/v1/object/avatars/')) return json({}, 200);
+    if (path.startsWith('/storage/v1/object/avatars/') || path.startsWith('/storage/v1/object/id-docs/')) return json({}, 200);
     if (path.startsWith('/auth/v1/admin/users/')) return json({}, authStatus[path.split('/').pop()] || 200);
     if (path === '/rest/v1/rpc/email_claim') return json(queue);
     if (path === '/rest/v1/rpc/email_release') { released.push(body.p_id); return json(null, 204); }
@@ -38,6 +38,7 @@ let w = world({ due: ['a1', 'a2', 'a3'], finish: { a2: false }, authStatus: { a3
 let r = await run(w);
 ok(w.calls.includes('DELETE /auth/v1/admin/users/a1'), 'a due account has its login deleted');
 ok(w.calls.includes('DELETE /storage/v1/object/avatars/a1/avatar.webp'), 'its photo is removed first');
+ok(w.calls.includes('DELETE /storage/v1/object/id-docs/a1/id-1.webp') && w.calls.includes('DELETE /storage/v1/object/id-docs/a1/id-2.webp'), 'any ID photo waiting for a check is removed too');
 ok(!w.calls.includes('DELETE /auth/v1/admin/users/a2'), 'an account the database says is not due is left alone');
 ok(w.logs.some(l => /Deleted 1 account/.test(l)), 'only the successful deletion is counted');
 ok(w.logs.some(l => /deletion failed/.test(l)) && !w.logs.join(' ').includes('a3'), 'a failed deletion is logged without the account id');

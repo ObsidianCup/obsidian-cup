@@ -33,7 +33,7 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
   };
 
   // Accounts whose 14 days are up: retire the code, queue the goodbye email,
-  // remove the photo, then delete the login (the profile goes with it).
+  // remove the photo and any ID photo, then delete the login (the profile goes with it).
   // Runs whatever the email mode is. Logs only counts.
   let deleted = 0;
   try {
@@ -42,6 +42,9 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
       try {
         if (!(await rpc('finish_account_deletion', { p_user: id }))) continue;
         await fetchImpl(`${URL_}/storage/v1/object/avatars/${id}/avatar.webp`, { method: 'DELETE', headers }).catch(() => {});
+        for (const f of ['id-1.webp', 'id-2.webp']) {   // an ID photo still waiting for a check (019)
+          await fetchImpl(`${URL_}/storage/v1/object/id-docs/${id}/${f}`, { method: 'DELETE', headers }).catch(() => {});
+        }
         const r = await fetchImpl(`${URL_}/auth/v1/admin/users/${id}`, { method: 'DELETE', headers });
         if (!r.ok) throw new Error(`status ${r.status}`);
         deleted++;
