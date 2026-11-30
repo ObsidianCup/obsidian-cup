@@ -125,7 +125,23 @@
       // the owner's drawing, faint, behind everything
       var sport = (card.querySelector('.acctx-art-fb') ? 'fb-strike' : 'jump');
       var art = await loadImg('../assets/lineart/' + sport + '.svg');
-      if (art) { x.globalAlpha = 0.13; var ah = 1500, aw = ah * (art.naturalWidth / art.naturalHeight || 0.7); x.drawImage(tinted(art, aw, ah, '#d7e9ec'), W - aw * 0.78, 260, aw, ah); x.globalAlpha = 1; }
+      if (art) {
+        // the whole figure, centred behind the photo and name, with a soft ice glow
+        var ah = 1240, aw = ah * (art.naturalWidth / art.naturalHeight || 0.7);
+        if (aw > W * 0.95) { aw = W * 0.95; ah = aw / (art.naturalWidth / art.naturalHeight || 0.7); }
+        var ax = (W - aw) / 2, ay = 230, ink = tinted(art, aw, ah, '#d7e9ec');
+        x.save();
+        // glow only: draw the figure far off the canvas and keep just its shadow
+        x.shadowColor = 'rgba(159, 216, 230, 0.55)'; x.shadowBlur = 48; x.shadowOffsetX = 20000;
+        x.drawImage(ink, ax - 20000, ay, aw, ah); x.drawImage(ink, ax - 20000, ay, aw, ah);
+        x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetX = 0;
+        x.globalAlpha = 0.3; x.drawImage(ink, ax, ay, aw, ah);                                                                 // lines
+        x.restore();
+        // keep the name and details readable over the drawing
+        var veil = x.createLinearGradient(0, 860, 0, 1500);
+        veil.addColorStop(0, 'rgba(11,16,18,0)'); veil.addColorStop(0.35, 'rgba(11,16,18,0.55)'); veil.addColorStop(1, 'rgba(11,16,18,0.8)');
+        x.fillStyle = veil; x.fillRect(0, 860, W, 640);
+      }
       // logo and label
       var logo = await loadImg('../assets/logo-oc.svg');
       if (logo) x.drawImage(tinted(logo, 140, 100, '#eeeae3'), 90, 110, 112, 80);
