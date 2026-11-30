@@ -57,10 +57,14 @@
     wireProfile();
     wireSportsPick();
     wireLevel();
+    wireRequired();
     wireDelete();
     ocStickyFit($('#playerCard'), 96);
     // Pick up the organiser's live-card switch when the player comes back to the page.
     document.addEventListener('visibilitychange', () => { if (!document.hidden && profile) { liveOn = null; renderLive(); } });
+    // The organiser switches the live card on at the gate: open pages pick it up
+    // within about 20 seconds, without a reload (owner, 30 Nov 2026).
+    setInterval(() => { if (!document.hidden && profile && !$('[data-view="app"]').hidden) { liveOn = null; renderLive(); } }, 20000);
     $$('[data-action="signout"]').forEach(b => b.addEventListener('click', async () => { await db.auth.signOut(); }));
     $$('[data-go]').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); show(b.dataset.go); }));
     document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); } renderPositions(); setAuthMode(authMode); });
@@ -115,6 +119,7 @@
     const missing = OC_SIGNUP_REQUIRED.filter(k => !(consents[k] && consents[k].choice === 'accepted' && consents[k].doc_version === OC_LEGAL[k]));
     if (missing.length) { renderConsentTexts(); show('consent'); return; }
     if (!(profile.sports || []).length) { msg('sportsMsg', ''); show('sports'); return; }
+    if (needsRequired()) { fillRequired(); show('required'); return; }
     fillForm();
     renderHome();
     show('app');
@@ -818,6 +823,92 @@
     boxes().forEach(b => b.addEventListener('change', () => msg('sportsMsg', '')));
   }
 
+  // ---------- Required details (owner, 30 Nov 2026) ----------
+  // The account opens only once organisers have what they need: full name,
+  // date of birth, gender, phone, highest level played, and school or
+  // college/university. Players under 13 without a parent's consent cannot
+  // save the last four (the database refuses), so they give only the first three.
+  function isYoung(dob) {
+    const age = ocAge(dob);
+    return age !== null && age < 13 && !profile.guardian_consent_at;
+  }
+  function needsRequired() {
+    const p = profile;
+    if (!(p.legal_name || '').trim() || !p.date_of_birth || !p.gender) return true;
+    if (isYoung(p.date_of_birth)) return false;
+    return !p.phone || !p.playing_level || !((p.school || '').trim() || (p.college || '').trim());
+  }
+  function reqErr(name, text) {
+    const el = document.querySelector('[data-rerr="' + name + '"]');
+    if (el) el.textContent = text || '';
+  }
+  function reqYoungView() {
+    const young = isYoung($('#r_dob').value || null);
+    $('#reqMore').hidden = young;
+    $('#reqU13Note').innerHTML = young ? `<p class="acct-msg acct-msg-info">${ocEscape(t('reqU13'))}</p>` : '';
+  }
+  function fillRequired() {
+    const p = profile;
+    $('#r_name').value = p.legal_name || '';
+    $('#r_dob').value = p.date_of_birth || '';
+    $('#r_dob').max = new Date().toISOString().slice(0, 10);
+    $('#r_gender').value = p.gender || '';
+    $('#r_level').value = p.playing_level || '';
+    $('#reqLevelField').hidden = !!p.playing_level;          // already chosen once: locked
+    $('#r_school').value = p.school || p.school_club || '';
+    $('#r_college').value = p.college || '';
+    if (LP && !$('#f_rphone_cc').options.length) {
+      const sel = $('#f_rphone_cc');
+      sel.innerHTML = countryOptionsHtml(); sel.value = DEFAULT_CC; ccShort(sel);
+      ['mousedown', 'focus', 'keydown'].forEach(ev => sel.addEventListener(ev, () => ccFull(sel)));
+      sel.addEventListener('blur', () => ccShort(sel));
+    } else if (!LP) { $('#f_rphone_cc').hidden = true; }
+    phoneFill('rphone', p.phone);
+    ['name', 'dob', 'gender', 'phone', 'level', 'study'].forEach(k => reqErr(k, ''));
+    msg('reqMsg', '');
+    reqYoungView();
+  }
+  function wireRequired() {
+    $('#r_dob').addEventListener('change', reqYoungView);
+    ['r_name', 'r_gender', 'r_level', 'f_rphone'].forEach(id => $('#' + id).addEventListener('input', () => reqErr({ r_name: 'name', r_gender: 'gender', r_level: 'level', f_rphone: 'phone' }[id], '')));
+    ['r_school', 'r_college'].forEach(id => $('#' + id).addEventListener('input', () => reqErr('study', '')));
+    $('#reqForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('#reqBtn');
+      if (ocIsBusy(btn)) return;
+      const name = $('#r_name').value.trim().replace(/\s+/g, ' ');
+      const dob = $('#r_dob').value;
+      const gender = $('#r_gender').value;
+      let first = null, bad = (k, text, el) => { reqErr(k, text); if (!first) first = el; };
+      if (!name) bad('name', t('reqNeed'), $('#r_name'));
+      const d = dob ? new Date(dob + 'T00:00:00') : null;
+      if (!d || isNaN(d) || d < new Date('1940-01-01T00:00:00') || d > new Date()) bad('dob', t('errDob'), $('#r_dob'));
+      if (!gender) bad('gender', t('reqNeed'), $('#r_gender'));
+      const payload = { legal_name: name, gender };
+      if (dob !== profile.date_of_birth) payload.date_of_birth = dob;
+      if (!isYoung(dob || null)) {
+        const ph = phoneRead('rphone');
+        if (!$('#f_rphone').value.trim()) bad('phone', t('reqNeed'), $('#f_rphone'));
+        else if (!ph.ok) bad('phone', t('errPhone'), $('#f_rphone'));
+        else payload.phone = ph.value;
+        if (!profile.playing_level) {
+          if (!$('#r_level').value) bad('level', t('levelNeed'), $('#r_level'));
+          else payload.playing_level = $('#r_level').value;
+        }
+        const school = $('#r_school').value.trim(), college = $('#r_college').value.trim();
+        if (!school && !college) bad('study', t('reqStudyNeed'), $('#r_school'));
+        payload.school = school || null; payload.college = college || null;
+      }
+      if (first) { first.focus(); msg('reqMsg', t('reqFix'), 'error'); return; }
+      ocBusy(btn, true);
+      const { data, error } = await db.from('profiles').update(payload).eq('id', user.id).select().single();
+      ocBusy(btn, false);
+      if (error) { msg('reqMsg', ocErrorMessage(error), 'error'); return; }
+      profile = data;
+      await route();
+    });
+  }
+
   // ---------- Home: welcome, code, checklist ----------
   function renderHome() {
     const name = profile.display_name || (profile.legal_name || '').split(/\s+/)[0];
@@ -934,6 +1025,7 @@
     }
     $('#liveBox').hidden = !liveOn;
     $('#liveHint').hidden = !liveOn;
+    $('#playerCard').classList.toggle('is-live', liveOn);
     if (liveOn) startLiveClock();
     else if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
   }
@@ -962,6 +1054,7 @@
       const c = ocCardColour(now);
       $('#liveDate').textContent = now.toLocaleDateString(bn ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Dhaka' }) + ' · ' + t('cardTodayColour', { colour: c.name });
       $('#liveMark').style.setProperty('--live', c.hex);
+      $('#playerCard').style.setProperty('--live', c.hex);
     };
     tick();
     if (!clockTimer) clockTimer = setInterval(tick, 1000);

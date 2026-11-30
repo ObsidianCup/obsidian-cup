@@ -15,7 +15,41 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
-## Start here: design went live (28 Nov, evening)
+## Start here (30 Nov 2026)
+
+Live: https://obsidiancup.vercel.app (Vercel; Cloudflare Worker copy ready, see "Hosting").
+Admin: https://obsidiancup.vercel.app/pages/admin.html
+
+**Next steps the owner has asked for / agreed:**
+1. **Domain**: she buys it on Cloudflare (guide her step by step BEFORE she pays), then
+   `python3 scripts/move_site.py https://DOMAIN` + part 3 of `docs/MOVING-HOSTS.md`.
+   Then remake the Instagram teaser with the new address (project in the session
+   scratchpad is gone; rebuild with HyperFrames from site screenshots if asked).
+2. **Check with her**: does phone scrolling feel smooth now? does the live card work at
+   the gate? is the Bangla right? (Claude wrote most Bangla; she should read it once.)
+3. Ideas she has not chosen yet: holographic tilt on the player card, scoreboard
+   number roll, season timeline, sketches drawing themselves, Season 5 countdown.
+4. Built-later list (wait for "go"): teams, parent consent, bKash payment.
+
+**State today:**
+- Public pages: square, open "bold sports" look (`css/brand.css`, body class `br`).
+  My account keeps ROUNDED cards and a round profile picture.
+- Sign-up flow: account -> agreements -> sports -> REQUIRED step (name, DOB, gender,
+  phone, level, school or college; under-13 only name/DOB/gender) -> account.
+- Emails: Bangla versions exist; the database starts the email job within a minute
+  (migration 018, GitHub key in Supabase Vault `github_email_job_token`,
+  **expires 29 Nov 2027**).
+- Migrations run by her: 001-018 (017 school/college/clubs, 018 email kick).
+- Tests: account-flows 63, more-checks 11, signup-checks, motion-checks (10 pages),
+  database 231, email 38. Accessibility scan (axe) 0 issues. Audit report:
+  `docs/audit/obsidian-cup-site-audit-2026-11-29.pdf` (grade A-).
+- Two futsal photos were removed at her request (one player does not want to be
+  shown). They remain in git history; only rewrite history if she asks (blocked by
+  the "Protect main" ruleset).
+- Rules learned: never guess a person's gender from a photo; keep "Girls' futsal"
+  wording (not "girls only"); volleyball is the hero sport; no captions in Glimpse.
+
+## Earlier: design went live (28 Nov, evening)
 
 Owner said build the design for the WHOLE site, screenshots only (no recordings), then
 "confirm it in the main and run it" (= put it live). Live now:
@@ -89,6 +123,14 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
   <b> now get Bangla digits (lang.js targets include b). Player stories dropdown English
   fixed (Super Cup = Season 3, All Stars = Season 2). Tagline kept in English on purpose.
   Ask her to read the Bangla once (Claude wrote it).
+- 30 Nov: REQUIRED step "Almost there" (data-view="required", js/account.js
+  needsRequired/fillRequired/wireRequired) after sports: full name, DOB, gender, phone,
+  level (once), school or college. Existing incomplete accounts get it on next visit.
+  Under-13 without guardian consent: only name, DOB, gender (DB refuses the rest).
+  Live card: polls site_settings every 20 s; whole card glows in today's colour with a
+  spinning ring around the photo (account-player.css .is-live). Phone scrolling: no
+  full-screen grain/blend, no scroll-driven background, no reflections/filters/parallax
+  on touch screens; photo wall only moves when on screen. Tests updated (63 account).
 - (old) Futsal photos: she sent 5 in chat, but they never arrived as files. Ask her to attach
   them as files. Plan: "El Capitano 43" back view = Futsal page header, team photos in
   the home Futsal panel. The player with the POTM (player of the match) award is a girl from

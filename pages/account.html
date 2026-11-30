@@ -172,6 +172,77 @@
       <p><button class="acct-link" type="button" data-action="signout" data-t="signOut">Log out</button></p>
     </section>
 
+    <!-- Required details before the account opens (owner, 30 Nov 2026) -->
+    <section data-view="required" hidden>
+      <p class="acct-label" data-t="reqLabel">Almost there</p>
+      <h1 class="acct-title" data-t="reqTitle">A few details for organisers</h1>
+      <p class="acct-muted" data-t="reqIntro"></p>
+      <form class="acct-card" id="reqForm" novalidate autocomplete="on">
+        <div class="acct-field">
+          <label for="r_name" data-t="legalName">Full name (as on your ID)</label>
+          <input class="acct-input" id="r_name" autocomplete="name" maxlength="120" />
+          <span class="acct-err" data-rerr="name"></span>
+        </div>
+        <div class="acct-row">
+          <div class="acct-field">
+            <label for="r_dob" data-t="dob">Date of birth</label>
+            <input class="acct-input" id="r_dob" type="date" autocomplete="bday" />
+            <span class="acct-hint" data-t="dobHint"></span>
+            <span class="acct-err" data-rerr="dob"></span>
+          </div>
+          <div class="acct-field">
+            <label for="r_gender" data-t="gender">Gender category</label>
+            <select class="acct-select" id="r_gender">
+              <option value="" data-t="choose">Choose…</option>
+              <option value="male" data-t="genderMale">Male</option>
+              <option value="female" data-t="genderFemale">Female</option>
+              <option value="other" data-t="genderOther">Other</option>
+            </select>
+            <span class="acct-err" data-rerr="gender"></span>
+          </div>
+        </div>
+        <div id="reqU13Note"></div>
+        <div id="reqMore">
+          <div class="acct-field">
+            <label for="f_rphone" data-t="phone">Phone number</label>
+            <div class="acct-phone">
+              <select class="acct-select" id="f_rphone_cc" aria-label="Country code"></select>
+              <input class="acct-input" id="f_rphone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="24" />
+            </div>
+            <span class="acct-err" data-rerr="phone"></span>
+          </div>
+          <div class="acct-field" id="reqLevelField">
+            <label for="r_level" data-t="level">Highest level you have played</label>
+            <select class="acct-select" id="r_level">
+              <option value="" data-t="choose">Choose…</option>
+              <option value="new" data-t="levelNew">New to the sport</option>
+              <option value="amateur" data-t="levelAmateur">Amateur</option>
+              <option value="club" data-t="levelClub">Club</option>
+              <option value="league" data-t="levelLeague">League</option>
+              <option value="national" data-t="levelNational">National</option>
+            </select>
+            <span class="acct-hint" data-t="levelChooseOnce"></span>
+            <span class="acct-err" data-rerr="level"></span>
+          </div>
+          <div class="acct-row">
+            <div class="acct-field">
+              <label for="r_school" data-t="school">School</label>
+              <input class="acct-input" id="r_school" maxlength="120" />
+            </div>
+            <div class="acct-field">
+              <label for="r_college" data-t="college">College or university</label>
+              <input class="acct-input" id="r_college" maxlength="120" />
+            </div>
+          </div>
+          <span class="acct-hint" data-t="reqStudyHint"></span>
+          <span class="acct-err" data-rerr="study"></span>
+        </div>
+        <div id="reqMsg"></div>
+        <button class="acct-btn" type="submit" id="reqBtn" data-t="reqContinue">Finish my account</button>
+      </form>
+      <p><button class="acct-link" type="button" data-action="signout" data-t="signOut">Log out</button></p>
+    </section>
+
     <!-- Signed-in home + profile -->
     <section data-view="app" hidden>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">

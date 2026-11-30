@@ -9,6 +9,11 @@
     // "Were you there?" photo wall: each column holds its photos twice, so the
     // slow upward drift (css/brand.css) can loop without a jump.
     document.querySelectorAll('.br-wall-track').forEach(t => { t.innerHTML += t.innerHTML; });
+    // the wall only moves while it is on screen (saves phones a lot of work)
+    const wall = document.querySelector('.br-wall');
+    if (wall && 'IntersectionObserver' in window) {
+      new IntersectionObserver(en => wall.classList.toggle('is-visible', en[0].isIntersecting), { rootMargin: '100px' }).observe(wall);
+    } else if (wall) { wall.classList.add('is-visible'); }
 
     const list = document.querySelector('.g-tabs');
     if (!list) return;

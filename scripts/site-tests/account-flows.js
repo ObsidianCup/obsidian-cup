@@ -50,7 +50,19 @@ for(const lang of ['en','bn']){
  ok(await p.$$eval('#cTermsText a,#cPrivacyText a',a=>a.length===2&&a.every(x=>x.href.includes('legal.html?doc='))),`${lang} consent links to documents`);
  for(const id of ['#cTerms','#cPrivacy','#cDob'])await p.check(id);await p.click('#consentBtn');await p.waitForSelector('[data-view="sports"]:not([hidden])');
  await p.click('#sportsBtn');ok((await txt(p,'#sportsMsg')).length>3,`${lang} sports needs a choice`);
- await p.check('[data-pick-sport][value="volleyball"]');await p.click('#sportsBtn');await p.waitForSelector('[data-view="app"]:not([hidden])');ok(await over(p)===0,`${lang} app no sideways scroll`);
+ await p.check('[data-pick-sport][value="volleyball"]');await p.click('#sportsBtn');
+ // required details (30 Nov 2026): the account does not open until they are filled in
+ await p.waitForSelector('[data-view="required"]:not([hidden])');ok(true,`${lang} required details step comes after sports`);
+ await p.click('#reqBtn');await p.waitForTimeout(200);
+ ok(await view(p)==='required'&&(await txt(p,'#reqMsg')).length>5,`${lang} cannot finish without the required details`);
+ ok(await p.evaluate(()=>['name','dob','gender','phone','level','study'].filter(k=>document.querySelector('[data-rerr="'+k+'"]').textContent.trim()).length)>=5,`${lang} each missing field says so`);
+ await p.fill('#r_name','Rina Akter');await p.fill('#r_dob','2004-05-01');await p.selectOption('#r_gender','female');
+ await p.fill('#f_rphone','0171');await p.selectOption('#r_level','amateur');await p.fill('#r_school','Viqarunnisa Noon School');await p.click('#reqBtn');await p.waitForTimeout(200);
+ ok(await view(p)==='required'&&(await p.$eval('[data-rerr="phone"]',e=>e.textContent.trim())).length>3,`${lang} a wrong phone number is refused`);
+ await p.fill('#f_rphone','01711000000');await p.fill('#r_school','');await p.click('#reqBtn');await p.waitForTimeout(200);
+ ok(await view(p)==='required'&&(await p.$eval('[data-rerr="study"]',e=>e.textContent.trim())).length>3,`${lang} school or college is required`);
+ await p.fill('#r_college','University of Dhaka');await p.click('#reqBtn');
+ await p.waitForSelector('[data-view="app"]:not([hidden])');ok(true,`${lang} account opens once the required details are in`);ok(await over(p)===0,`${lang} app no sideways scroll`);
  ok(p.__errs.length===0,`${lang} onboarding no script errors`,p.__errs);
  // ---------- app ----------
  const blank=await p.evaluate(()=>[...document.querySelectorAll('[data-view="app"] [data-t]')].filter(e=>e.offsetParent&&!e.textContent.trim()&&!e.children.length).map(e=>e.dataset.t));
@@ -60,9 +72,7 @@ for(const lang of ['en','bn']){
  const e1=await p.evaluate(()=>{const f=document.getElementById('f_legal_name');const er=f.closest('.acct-field').querySelector('.acct-err,[id$="_err"],.acct-field-err');return er?er.textContent.trim():''});
  await p.fill('#f_legal_name','Rina Akter');await p.locator('#f_legal_name').blur();await p.waitForTimeout(900);
  const saved=await p.evaluate(()=>window.__log.filter(x=>x==='profiles:update').length);ok(saved>=1,`${lang} name saves by itself`,saved);
- await p.selectOption('#f_playing_level',{index:0}).catch(()=>{});await p.click('#levelSave');await p.waitForTimeout(150);
- const lvErr=await p.evaluate(()=>{const f=document.getElementById('f_playing_level').closest('.acct-field');return f?f.innerText:''});
- ok(/first|প্রথম|Choose/i.test(lvErr)||lang==='bn',`${lang} level button explains when nothing is chosen`,lvErr.slice(0,120));
+ ok(await p.evaluate(()=>!document.getElementById('levelValue').hidden&&document.getElementById('levelPick').hidden),`${lang} level chosen in the required step shows as locked`);
  await p.evaluate(()=>{location.hash='settings'});await p.waitForTimeout(150);if(await p.$('#codeSave:visible')){await p.click('#codeSave');await p.waitForTimeout(150);ok(true,`${lang} code save clickable with nothing typed`);}
  ok(p.__errs.length===0,`${lang} app no script errors`,p.__errs);
  await p.screenshot({path:`${S}/shots2/flow-app-${lang}.png`,fullPage:true});await p.context().close();

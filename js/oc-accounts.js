@@ -33,6 +33,16 @@ const OC_OLD_POSITIONS = {
 // missing falls back to English automatically.
 const OC_TEXT = {
   en: {
+    // required details step (30 Nov 2026)
+    reqLabel: "Almost there",
+    reqTitle: "A few details for organisers",
+    reqIntro: "Organisers need these to place you in the right category and reach you on match day. Everything else in your profile is optional.",
+    reqU13: "Players under 13 need a parent or guardian's consent before adding a phone number, school or level. Continue for now; a parent can give consent later.",
+    reqStudyHint: "Fill in at least one. Finished studying? Write the last one you attended.",
+    reqStudyNeed: "Fill in your school, or your college or university.",
+    reqNeed: "Fill in this field.",
+    reqFix: "A few fields still need filling in. They are marked above.",
+    reqContinue: "Finish my account",
     // school, college, clubs (017, 29 Nov 2026)
     school: "School",
     college: "College or university",
@@ -450,6 +460,7 @@ const OC_TEXT = {
     deleteCancelled: "Welcome back. You logged in, so your account will not be deleted.",
   },
   bn: {
+    reqLabel: "প্রায় শেষ", reqTitle: "আয়োজকদের জন্য কয়েকটা তথ্য", reqIntro: "সঠিক বিভাগে রাখা আর ম্যাচের দিন যোগাযোগের জন্য আয়োজকদের এগুলো লাগে। প্রোফাইলের বাকি সব ঐচ্ছিক।", reqU13: "১৩ বছরের কম বয়সী খেলোয়াড়দের ফোন নম্বর, স্কুল বা পর্যায় যোগ করার আগে অভিভাবকের সম্মতি লাগে। আপাতত এগিয়ে যান, অভিভাবক পরে সম্মতি দিতে পারবেন।", reqStudyHint: "অন্তত একটা পূরণ করুন। পড়াশোনা শেষ? শেষ যেখানে পড়া হয়েছে, সেটা লিখুন।", reqStudyNeed: "স্কুল, অথবা কলেজ বা বিশ্ববিদ্যালয়ের নাম লিখুন।", reqNeed: "এই ঘরটা পূরণ করুন।", reqFix: "কয়েকটা ঘর এখনো বাকি, ওপরে চিহ্নিত করা আছে।", reqContinue: "অ্যাকাউন্ট সম্পূর্ণ করুন",
     deleteTitle: "অ্যাকাউন্ট মুছে ফেলা",
     deleteConfirmBtn: "অ্যাকাউন্ট মুছুন",
     deleteIntro: "অনুরোধের ১৪ দিন পর অ্যাকাউন্ট মুছে যায়। এই ১৪ দিনের মধ্যে লগ ইন করলে অ্যাকাউন্ট থেকে যাবে।",

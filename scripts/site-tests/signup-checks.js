@@ -16,12 +16,15 @@ async function ctx(b,scn,w=1280){const c=await b.newContext({viewport:{width:w,h
   say(await p.evaluate(()=>document.activeElement.id)==='authName','and the name field gets the focus');
   await p.screenshot({path:'/tmp/srv/su-form.png'});await c.close();}
  {const c=await ctx(b,{profile:{player_code:'OC-RA427',legal_name:'Rina Akter',display_name:'Rina',sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();
-  await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('[data-view="app"]:not([hidden])');await p.waitForTimeout(300);
-  say(await p.locator('#unfinishedCard').isVisible(),'no date of birth or gender: the not-finished card shows');
-  const body=await p.textContent('#unfinishedBody');say(/date of birth and gender/.test(body),'it names what is missing: '+body);
-  await p.screenshot({path:'/tmp/srv/su-card.png'});
-  await p.click('#unfinishedGo');await p.waitForTimeout(800);say(await p.evaluate(()=>document.activeElement.id)==='f_date_of_birth','Finish my profile jumps to the first missing field');await c.close();}
- {const c=await ctx(b,{profile:{player_code:'OC-RA427',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();
+  await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('[data-view="required"]:not([hidden])');await p.waitForTimeout(300);
+  say(true,'missing required details: the account stops at the required step (30 Nov 2026)');
+  say(await p.inputValue('#r_name')==='Rina Akter','the name already given is filled in');
+  say(await p.inputValue('#r_dob')===''&&await p.inputValue('#r_gender')==='','date of birth and gender are still to fill');
+  await p.fill('#r_dob','2016-01-01');await p.waitForTimeout(100);
+  say(await p.locator('#reqMore').isHidden()&&(await p.textContent('#reqU13Note')).length>10,'under 13: phone, level and school are not asked, with a note why');
+  await p.selectOption('#r_gender','female');await p.click('#reqBtn');await p.waitForSelector('[data-view="app"]:not([hidden])');
+  say(true,'under 13 can finish with name, date of birth and gender');await c.close();}
+ {const c=await ctx(b,{profile:{player_code:'OC-RA427',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',playing_level:'amateur',school:'Viqarunnisa Noon School',sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();
   await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('[data-view="app"]:not([hidden])');await p.waitForTimeout(300);
   say(await p.locator('#unfinishedCard').isHidden(),'a finished account does not see the card');await c.close();}
  console.log('failures',bad);await b.close()})();

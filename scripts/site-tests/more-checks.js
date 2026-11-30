@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');
 const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
-async function ctx(b,{w=375,lang='en',accounts=true,reduce=false,scn={profile:{legal_name:'Rina Akter',sports:['volleyball'],player_code:'OC-RA427'}}}){
+async function ctx(b,{w=375,lang='en',accounts=true,reduce=false,scn={profile:{legal_name:'Rina Akter',sports:['volleyball'],player_code:'OC-RA427',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',playing_level:'amateur',school:'Viqarunnisa Noon School'}}}){
  const c=await b.newContext({viewport:{width:w,height:900},reducedMotion:reduce?'reduce':'no-preference'});
  await c.addInitScript(([l,s])=>{try{localStorage.setItem('oc_lang',l)}catch(e){};window.__scn=s},[lang,scn]);
  await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));

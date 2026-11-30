@@ -18,7 +18,7 @@
     var EVERY = 4000, REST = 8000, STEP = 24 * Math.PI / 180;   // 24 degrees between photos
     var pos = 0, target = 0, onScreen = false, held = false, restUntil = 0, shown = -1;
     box.classList.add('g-ring-on');
-    var lite = window.innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+    var lite = window.innerWidth < 900 || !(window.matchMedia && matchMedia('(hover: hover)').matches) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 
 
     function wrap(d) { return ((d % N) + N + N / 2) % N - N / 2; }   // nearest way round, -N/2..N/2
@@ -37,7 +37,8 @@
         s.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(1) + 'px, 0, ' + z.toFixed(1) + 'px)';
         s.style.opacity = Math.max(0, 1 - Math.max(0, a - 0.2) * 0.3).toFixed(3);
         // depth of field: photos further back get darker and a little soft
-        s.style.filter = a < 0.05 ? '' : 'brightness(' + (1 - Math.min(a, 3) * 0.16).toFixed(3) + ')' + (a > 1.2 && !lite ? ' blur(' + Math.min(3, (a - 1.2) * 1.6).toFixed(2) + 'px)' : '');
+        // laptops only: filters are costly to repaint on phones (opacity already dims them there)
+        if (!lite) s.style.filter = a < 0.05 ? '' : 'brightness(' + (1 - Math.min(a, 3) * 0.16).toFixed(3) + ')' + (a > 1.2 ? ' blur(' + Math.min(3, (a - 1.2) * 1.6).toFixed(2) + 'px)' : '');
         s.style.zIndex = String(100 - Math.round(a * 10));
         s.classList.toggle('is-active', a < 0.5);
       });

@@ -176,3 +176,34 @@ body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-ev
 .pp .pp-photo-side .acct-hint { text-align: left; font-size: 0.875rem; }
 /* the card: a clean player ID, a little more room for the name now */
 .pp #playerCard { min-height: 480px; }
+
+/* ---------- live card (event days, switched on by an organiser) ----------
+   The whole card comes alive in today's colour, so a screenshot is easy to
+   spot: a ring turning around the photo, a glowing edge, a sweep of light,
+   and the ticking clock in a strip under the jersey number. */
+.pp #playerCard .acct-pc-jersey { position: static; align-self: flex-start; margin-bottom: 12px; }
+.pp #playerCard .acct-live { margin: 0 0 8px; padding: 10px 14px; gap: 14px; border-radius: 14px; background: rgba(11, 16, 18, 0.55); border: 1px solid color-mix(in srgb, var(--live, #d7e9ec) 45%, transparent); }
+.pp #playerCard .acct-live-mark { width: 48px; height: 48px; }
+.pp #playerCard .acct-live-mark img { width: 28px; }
+.pp #playerCard .acct-live-clock { font-size: 1.5rem; }
+.pp #playerCard.is-live .acct-pc-id { margin-top: 20px; }
+.pp #playerCard.is-live { border-color: var(--live, #d7e9ec) !important;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--live, #d7e9ec), 0 0 60px -10px color-mix(in srgb, var(--live, #d7e9ec) 60%, transparent) !important; }
+.pp #playerCard.is-live .acct-pc-photo { overflow: visible; box-shadow: none !important; }
+.pp #playerCard.is-live .acct-pc-photo img, .pp #playerCard.is-live .acct-pc-photo span { position: relative; z-index: 1; }
+.pp #playerCard.is-live .acct-pc-photo img { border-radius: 50%; }
+.pp #playerCard.is-live .acct-pc-photo::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; z-index: 0;
+  background: conic-gradient(from 0deg, var(--live, #d7e9ec), transparent 35%, var(--live, #d7e9ec) 50%, transparent 85%, var(--live, #d7e9ec));
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: pp-live-spin 2.2s linear infinite; }
+.pp #playerCard.is-live::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--live, #d7e9ec) 22%, transparent) 50%, transparent 65%);
+  background-size: 250% 100%; animation: pp-live-sweep 3.2s ease-in-out infinite; }
+@keyframes pp-live-spin { to { transform: rotate(360deg); } }
+@keyframes pp-live-sweep { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  /* still clearly live without movement: the colour ring and glow stay, the clock keeps ticking */
+  .pp #playerCard.is-live .acct-pc-photo::before, .pp #playerCard.is-live::before { animation: none; }
+}
+body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
+@media (hover: none), (max-width: 900px) { body.pp::after { display: none; } }

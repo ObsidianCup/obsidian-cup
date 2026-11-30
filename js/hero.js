@@ -9,11 +9,15 @@
     if (!hero) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!document.documentElement.classList.contains('m-on')) return;
-    var queued = false;
+    // phones scroll smoother without it (owner, 30 Nov 2026)
+    if (window.innerWidth < 900 || !(window.matchMedia && matchMedia('(hover: hover)').matches)) return;
+    var queued = false, last = -1;
 
     function paint() {
       queued = false;
       var p = Math.max(0, Math.min(1, window.scrollY / Math.max(1, hero.offsetHeight)));
+      if (p === last) return;                       // past the opening: nothing to update
+      last = p;
       hero.style.setProperty('--hp', p.toFixed(4));
     }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
