@@ -175,3 +175,41 @@ html[lang="bn"] .pp #playerCard .acct-pc-facts dt { letter-spacing: 0; text-tran
   .pp .pp-badge-list::-webkit-scrollbar { display: none; }
   .pp .pp-badge { flex: 0 0 148px; scroll-snap-align: start; }
 }
+
+/* ======================================================================
+   Full-screen ID card: a real ID card's shape (54 x 85.6 mm, upright) that
+   scales as one piece; text sizes follow the card's width (owner, 30 Nov 2026).
+   ====================================================================== */
+.idc-card { --pc-art: url("../assets/lineart/jump.svg"); --w: min(86vw, 360px, calc((100svh - 56px) * 0.631));
+  width: var(--w) !important; aspect-ratio: 54 / 85.6; min-height: 0 !important; height: auto;
+  container-type: inline-size; padding: calc(var(--w) * 0.07) calc(var(--w) * 0.07) calc(var(--w) * 0.06) !important; border-radius: calc(var(--w) * 0.06) !important; justify-content: flex-start;
+  border: 1px solid rgba(215, 233, 236, 0.35) !important; outline: 1px solid rgba(215, 233, 236, 0.10); outline-offset: calc(var(--w) * -0.026);
+  background:
+    radial-gradient(120% 65% at 50% -10%, rgba(215, 233, 236, 0.22), rgba(215, 233, 236, 0) 60%),
+    linear-gradient(165deg, #1b2427 0%, #10171a 55%, #0b1012 100%) !important;
+  touch-action: none; }   /* a finger on the card tilts it instead of scrolling */
+.idc-card::before { content: ""; position: absolute; z-index: 0; right: -16%; bottom: -3%; width: 86%; height: 62%; background: #d7e9ec; opacity: 0.1; pointer-events: none;
+  -webkit-mask: var(--pc-art) right bottom / contain no-repeat; mask: var(--pc-art) right bottom / contain no-repeat; }
+.idc-card > * { position: relative; z-index: 1; }
+.idc-top { font-size: 3.4cqw !important; gap: 3cqw !important; }
+.idc-top img { width: 10cqw; height: auto; }
+.idc-season { margin-left: auto; display: grid; justify-items: end; line-height: 1; }
+.idc-season b { font-family: var(--font-display); font-weight: 600; font-size: 11cqw; letter-spacing: -0.03em; color: #eeeae3; }
+.idc-season span { font-family: var(--font-display); font-weight: 500; font-size: 3.4cqw; letter-spacing: 0.14em; color: #9fd8e6; margin-top: 1cqw; }
+.idc-photo { width: 50cqw !important; margin: 5cqw 0 4.5cqw !important; font-size: 15cqw !important;
+  box-shadow: 0 0 0 0.9cqw #0b1012, 0 0 0 1.5cqw rgba(215, 233, 236, 0.55), 0 6cqw 12cqw -5cqw rgba(0, 0, 0, 0.9) !important; }
+.idc-name { font-size: 8.6cqw !important; line-height: 1.05 !important; text-align: center; }
+.idc-tick { display: inline-grid; vertical-align: 0.12em; margin-left: 2cqw; color: #9fd8e6; filter: drop-shadow(0 0 8px rgba(159, 216, 230, 0.5)); }
+.idc-tick svg { width: 6cqw; height: 6cqw; }
+.idc-tick[hidden] { display: none; }
+.idc-code { font-size: 4.4cqw !important; margin-top: 2.4cqw !important; letter-spacing: 0.16em !important; color: #a7b0b2 !important; }
+.idc-facts { margin-top: auto !important; padding-top: 4.5cqw !important; row-gap: 4cqw !important; border-top: 0 !important; position: relative; }
+.idc-facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(215,233,236,0), rgba(215,233,236,0.3), rgba(215,233,236,0)); }
+.idc-facts dt { font-size: 2.8cqw !important; letter-spacing: 0.1em; text-transform: uppercase; }
+html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-size: 3.4cqw !important; }
+.idc-facts dd { font-family: var(--font-display); font-weight: 500; font-size: 4.2cqw !important; }
+.idc-facts .acct-badge { font-size: 3.2cqw; min-height: 0; padding: 1cqw 3cqw; }
+.idc-team { font-size: 3.8cqw !important; margin-top: 3cqw !important; }
+.idc-hint { font-size: 2.8cqw !important; margin-top: 2.5cqw !important; }
+.idc-save .acct-chip input:checked + span { background: #d7e9ec; border-color: #d7e9ec; color: #0b1012; }
+.idc-save .acct-chip input:not(:checked) + span { opacity: 0.7; }

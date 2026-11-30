@@ -115,12 +115,41 @@
       var age = typeof ocAge === 'function' && dob ? ocAge(dob) : null;
       $('#idcAge').textContent = age == null ? '—' : String(age);
       $('#idcLevel').textContent = card.dataset.level || '—';
-      var idb = $('#pcId'); $('#idcId').innerHTML = idb ? idb.outerHTML.replace(' id="pcId"', '') : '';
+      var idb = $('#pcId'); $('#idcId').innerHTML = idb ? idb.outerHTML.replace(' id="pcId"', '').replace(/ hidden(="")?/, '') : '';
       var team = $('#pcTeams strong'); $('#idcTeam').textContent = team ? team.textContent : '';
+      var ABBR2 = { outside_hitter: 'OH', setter: 'S', middle_blocker: 'MB', opposite: 'OPP', libero: 'L', goalkeeper: 'GK', defender: 'DEF', winger: 'W', pivot: 'PIV', midfielder: 'MID', forward: 'FW' };
+      var pk = card.dataset.positionKey || '';
+      $('#idcNum').textContent = card.dataset.jersey || '';
+      $('#idcPos').textContent = pk ? (ABBR2[pk] || pk.slice(0, 3).toUpperCase()) : '';
+      $('#idcTick').hidden = card.dataset.verified !== '1';
+      $('#idcCard').style.setProperty('--pc-art', getComputedStyle(card).getPropertyValue('--pc-art') || 'url("../assets/lineart/jump.svg")');
       $('#idcCard').classList.toggle('is-live', card.classList.contains('is-live'));
       $('#idcCard').style.setProperty('--live', getComputedStyle(card).getPropertyValue('--live') || '#d7e9ec');
     }
+    // Phones: the card follows how the phone is tilted (iPhones ask once for
+    // permission; this only runs after a tap, as the browser requires).
+    var gyroOn = false, base = null;
+    function onTilt(e) {
+      if (e.beta == null || e.gamma == null) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      var dx = Math.max(-1, Math.min(1, (e.gamma - base.g) / 22)), dy = Math.max(-1, Math.min(1, (e.beta - base.b) / 22));
+      [big, card].forEach(function (el) {
+        el.style.setProperty('--rx', (-dy * 9).toFixed(2) + 'deg'); el.style.setProperty('--ry', (dx * 11).toFixed(2) + 'deg');
+        el.style.setProperty('--mx', (50 + dx * 45).toFixed(1) + '%'); el.style.setProperty('--my', (40 + dy * 45).toFixed(1) + '%');
+        el.style.setProperty('--hue', Math.round(80 + dx * 70 + dy * 40) + 'deg');
+      });
+      card.classList.add('is-tilting');
+    }
+    function enableGyro() {
+      base = null;
+      if (gyroOn || still || !window.DeviceOrientationEvent || !window.matchMedia('(pointer: coarse)').matches) return;
+      var start = function () { gyroOn = true; window.addEventListener('deviceorientation', onTilt); };
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(function (st) { if (st === 'granted') start(); }).catch(function () {});
+      } else start();
+    }
     function show() {
+      enableGyro();
       fill(); lastFocus = document.activeElement;
       ov.hidden = false; document.documentElement.classList.add('idc-on');
       ov.scrollTop = 0;

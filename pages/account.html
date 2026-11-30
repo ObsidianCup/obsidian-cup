@@ -701,9 +701,9 @@
     </section>
     <div class="idc-overlay" id="idOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="idcName">
       <div class="idc-card" id="idcCard">
-        <div class="idc-top"><img src="../assets/logo-oc.svg" alt="" width="42" height="30" /><span data-t="idcLabel">Player ID</span><span class="idc-season" id="idcSeason"></span></div>
+        <div class="idc-top"><img src="../assets/logo-oc.svg" alt="" width="42" height="30" /><span data-t="idcLabel">Player ID</span><span class="idc-season" id="idcSeason"><b id="idcNum"></b><span id="idcPos"></span></span></div>
         <div class="idc-photo" id="idcPhoto"><span id="idcInit" aria-hidden="true"></span><img id="idcImg" alt="" hidden /></div>
-        <p class="idc-name" id="idcName"></p>
+        <p class="idc-name"><span id="idcName"></span><span class="pc-tick idc-tick" id="idcTick" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9 1.3 2.7-2.3 1.9-.4 3-3 .4-1.9 2.3-2.7-1.3-2.9.7-1.6-2.6-2.8-1 .2-3L2 12l1.8-2.4-.2-3 2.8-1L8 2.9l2.9.7z" fill="currentColor"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#0b1012" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
         <p class="idc-code" id="idcCode"></p>
         <dl class="idc-facts">
           <div><dt data-t="cardDob">Date of birth</dt><dd id="idcDob"></dd></div>

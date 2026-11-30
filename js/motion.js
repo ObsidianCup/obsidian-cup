@@ -199,17 +199,17 @@
     var io = new IntersectionObserver(function (list) {
       list.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); count(e.target); } });
     }, { threshold: 0.6 });
-    Array.prototype.forEach.call(nums, function (n) { io.observe(n); });
+    Array.prototype.forEach.call(nums, function (n, i) { n.__mDelay = (i % 4) * 180; io.observe(n); });   // one after another
   }
   function count(el) {
     var text = el.textContent, bangla = /[০-৯]/.test(text);
     var digits = text.replace(/[০-৯]/g, function (d) { return String(BN.indexOf(d)); });
     var m = digits.match(/^(\D*)(\d+)(.*)$/);
     if (!m) return;
-    var end = parseInt(m[2], 10), t0 = performance.now(), ms = Math.min(1600, 500 + end * 4);
+    var end = parseInt(m[2], 10), t0 = performance.now() + (el.__mDelay || 0), ms = 2400;   // slow, like a scoreboard (owner, 30 Nov 2026)
     var put = function (v) { var s = String(v); if (bangla) s = s.replace(/\d/g, function (d) { return BN[d]; }); el.textContent = m[1] + s + m[3]; };
     (function step(now) {
-      var k = Math.min(1, (now - t0) / ms), eased = 1 - Math.pow(1 - k, 3);
+      var k = Math.max(0, Math.min(1, (now - t0) / ms)), eased = 1 - Math.pow(1 - k, 4);
       put(Math.round(end * eased));
       if (k < 1) requestAnimationFrame(step); else el.textContent = text;
     })(t0);
