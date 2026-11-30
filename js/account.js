@@ -793,6 +793,7 @@
   }
   function renderLevel() {
     const pcard = $('#playerCard'); if (pcard) pcard.dataset.level = myLevel ? t(LEVELS[myLevel]) : '';
+    document.dispatchEvent(new CustomEvent('oc:card'));
     const answered = !!(profile && profile.lvl_answered_at);
     $('#levelValue').textContent = myLevel ? t(LEVELS[myLevel]) : t('levelNotSet');
     $('#levelHint').textContent = answered ? t('lvLocked') : (isYoung(profile && profile.date_of_birth) ? t('errUnder13Save') : '');
@@ -1344,6 +1345,18 @@
     $('#pcJersey').hidden = p.preferred_jersey == null;
     $('#pcJersey').textContent = p.preferred_jersey == null ? '' : t('cardJersey', { n: p.preferred_jersey });
     $('#pcJersey').title = t('jersey');
+    // for the card's corner (account-card.js): jersey number, first position, height, sport
+    {
+      const card = $('#playerCard'), sp0 = ((p.sports && p.sports[0]) || Object.keys(p.positions || {})[0] || 'volleyball');
+      const pos0 = (((p.positions || {})[sp0] || [])[0]);
+      card.dataset.jersey = p.preferred_jersey == null ? '' : String(p.preferred_jersey);
+      card.dataset.position = pos0 ? ocPositionName(pos0) : '';
+      card.dataset.positionKey = pos0 || '';
+      card.dataset.sport = sp0;
+      card.dataset.height = p.height_cm ? p.height_cm + ' cm' : '';
+      card.dataset.verified = p.verified_at ? '1' : '';
+      document.dispatchEvent(new CustomEvent('oc:card'));
+    }
     $('#pcDob').textContent = p.date_of_birth
       ? new Date(p.date_of_birth + 'T00:00:00').toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
       : '—';

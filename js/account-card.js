@@ -16,6 +16,60 @@
     card.appendChild(shine);
 
 
+    // ---- card face, game-style (owner, 30 Nov 2026: "design the player card better") ----
+    // Corner: jersey number and position, like a football-game card. A tick next
+    // to the name when the ID is checked. A clean row of numbers at the bottom.
+    // Everything is read from what js/account.js already fills in.
+    var ABBR = { outside_hitter: 'OH', setter: 'S', middle_blocker: 'MB', opposite: 'OPP', libero: 'L', goalkeeper: 'GK', defender: 'DEF', winger: 'W', pivot: 'PIV', midfielder: 'MID', forward: 'FW' };
+    var ART = { setter: 'set', libero: 'dig', goalkeeper: 'fb-strike', defender: 'fb-strike', winger: 'fb-strike', pivot: 'fb-strike', midfielder: 'fb-strike', forward: 'fb-strike' };
+    var corner = document.createElement('div'); corner.className = 'pc-corner'; corner.setAttribute('aria-hidden', 'true');
+    corner.innerHTML = '<b class="pc-num"></b><span class="pc-pos"></span>';
+    card.appendChild(corner);
+    var brand = document.createElement('div'); brand.className = 'pc-brand'; brand.setAttribute('aria-hidden', 'true');
+    brand.innerHTML = '<img src="../assets/logo-oc.svg" alt="" width="28" height="20" />';
+    card.appendChild(brand);
+    var nameEl = $('#pcName'), tick = document.createElement('span');
+    tick.className = 'pc-tick'; tick.hidden = true;
+    tick.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9 1.3 2.7-2.3 1.9-.4 3-3 .4-1.9 2.3-2.7-1.3-2.9.7-1.6-2.6-2.8-1 .2-3L2 12l1.8-2.4-.2-3 2.8-1L8 2.9l2.9.7z" fill="currentColor"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#0b1012" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    if (nameEl) {   // name and tick side by side
+      var row = document.createElement('span'); row.className = 'pc-namerow';
+      nameEl.parentNode.insertBefore(row, nameEl); row.appendChild(nameEl); row.appendChild(tick);
+    }
+    // the ID status chip moves under the code; the facts row becomes Born / Age / Level
+    var facts = card.querySelector('.acct-pc-facts'), idChip = $('#pcId');
+    if (idChip) { var who = card.querySelector('.acct-pc-who'); if (who) who.appendChild(idChip); }
+    if (facts) {
+      var idRow = facts.querySelector('#pcId') ? null : facts.children[1];
+      if (idRow && !idRow.querySelector('#pcDob')) idRow.remove();
+      ['age', 'level'].forEach(function (k) {
+        var d = document.createElement('div'); d.dataset.fact = k;
+        d.innerHTML = '<dt data-t="' + (k === 'age' ? 'idcAge' : 'lvYourLevel') + '"></dt><dd></dd>';
+        facts.appendChild(d);
+      });
+      if (typeof ocApplyText === 'function') ocApplyText(facts);
+    }
+    function face() {
+      var num = card.dataset.jersey, posKey = card.dataset.positionKey || '';
+      corner.querySelector('.pc-num').textContent = num || '';
+      corner.querySelector('.pc-pos').textContent = posKey ? (ABBR[posKey] || posKey.slice(0, 3).toUpperCase()) : '';
+      corner.hidden = !num && !posKey;
+      tick.hidden = card.dataset.verified !== '1';
+      tick.title = typeof t === 'function' ? t('cardIdOk') : 'ID checked';
+      if (idChip) idChip.hidden = card.dataset.verified === '1';
+      var art = ART[posKey] || (card.dataset.sport === 'football' ? 'fb-strike' : 'jump');
+      card.style.setProperty('--pc-art', 'url("../assets/lineart/' + art + '.svg")');
+      if (facts) {
+        var dob = window.ocProfileDob || '', age = typeof ocAge === 'function' && dob ? ocAge(dob) : null;
+        var a = facts.querySelector('[data-fact="age"] dd'), l = facts.querySelector('[data-fact="level"] dd');
+        if (a) a.textContent = age == null ? '—' : (typeof ocLang === 'function' && ocLang() === 'bn' ? String(age).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(age));
+        if (l) l.textContent = card.dataset.level || '—';
+        var dd = $('#pcDob');
+        if (dd && dob) dd.textContent = new Date(dob + 'T00:00:00').toLocaleDateString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+    }
+    ['oc:card', 'oc:story', 'oc:language'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(face, 0); }); });
+    setTimeout(face, 0);
+
     // ---- tilt and shine ----
     var raf = 0, pending = null;
     function apply() {

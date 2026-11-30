@@ -104,3 +104,74 @@ html.idc-on { overflow: hidden; }
 .idc-overlay { z-index: 2000; }
 .idc-close { width: auto !important; min-width: 180px; }
 .idc-facts { row-gap: 20px !important; }
+
+/* ======================================================================
+   Player card, game-style face (owner, 30 Nov 2026)
+   ====================================================================== */
+.pp #playerCard { --pc-art: url("../assets/lineart/jump.svg"); min-height: 0 !important; padding: 28px 24px 24px !important; border-radius: 28px !important;
+  border: 1px solid rgba(215, 233, 236, 0.32) !important;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(215, 233, 236, 0.20), rgba(215, 233, 236, 0) 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(159, 216, 230, 0.08), rgba(159, 216, 230, 0) 70%),
+    linear-gradient(165deg, #1b2427 0%, #10171a 55%, #0b1012 100%) !important; }
+/* inner frame line, like a printed card */
+.pp #playerCard { outline: 1px solid rgba(215, 233, 236, 0.10); outline-offset: -9px; }
+/* the drawing for the player's position, large and faint, bottom right */
+.pp #playerCard .acctx-art { opacity: 0.12 !important; left: auto !important; right: -18% !important; top: auto !important; bottom: -4% !important; width: 88% !important; height: 72% !important;
+  transform: none !important; -webkit-mask: var(--pc-art) right bottom / contain no-repeat !important; mask: var(--pc-art) right bottom / contain no-repeat !important; }
+
+.pc-corner { position: absolute; z-index: 4; top: 26px; left: 26px; display: grid; justify-items: center; gap: 2px; min-width: 52px; }
+.pc-corner[hidden] { display: none; }
+.pc-num { font-family: var(--font-display); font-weight: 600; font-size: 2.75rem; line-height: 0.9; letter-spacing: -0.03em; color: #eeeae3; }
+.pc-num:empty { display: none; }
+.pc-pos { font-family: var(--font-display); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.14em; color: #9fd8e6; }
+.pc-brand { position: absolute; z-index: 4; top: 30px; right: 28px; opacity: 0.85; }
+.pp #playerCard.is-live .pc-corner, .pp #playerCard.is-live .pc-brand { display: none; }
+
+.pp #playerCard .acct-pc-id { margin-top: 36px !important; gap: 14px !important; }
+.pp #playerCard .acct-pc-photo { width: 156px !important; height: 156px !important;
+  box-shadow: 0 0 0 3px #0b1012, 0 0 0 5px rgba(215, 233, 236, 0.55), 0 24px 50px -20px rgba(0, 0, 0, 0.9) !important; }
+.pp #playerCard .acct-pc-who { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pp #playerCard .acct-pc-name { display: inline; font-size: clamp(1.875rem, 7vw, 2.375rem) !important; text-align: center; overflow-wrap: anywhere; }
+.pc-tick { display: inline-grid; place-items: center; color: #9fd8e6; margin-top: -4px; filter: drop-shadow(0 0 8px rgba(159, 216, 230, 0.45)); }
+.pc-tick[hidden] { display: none; }
+.pp #playerCard .acct-pc-who { flex-direction: column; }
+.pp #playerCard .acct-pc-who > .acct-pc-name + .pc-tick { position: relative; }
+.pp #playerCard .acct-pc-code { margin-top: 0 !important; font-size: 0.9375rem; letter-spacing: 0.16em !important; color: #a7b0b2 !important; }
+.pp #playerCard .acct-pc-jersey { display: none !important; }   /* the number lives in the corner now */
+.pp #playerCard #pcId { margin-top: 4px; }
+.pp #playerCard #pcId[hidden] { display: none; }
+
+/* bottom row: Born / Age / Level */
+.pp #playerCard .acct-pc-facts { display: grid !important; grid-template-columns: 1.4fr 0.8fr 1fr !important; gap: 0 !important; margin-top: 28px !important; padding: 16px 0 0 !important;
+  border-top: 0 !important; position: relative; }
+.pp #playerCard .acct-pc-facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(215,233,236,0), rgba(215,233,236,0.3), rgba(215,233,236,0)); }
+.pp #playerCard .acct-pc-facts > div { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 0 6px; border-left: 0 !important; }
+.pp #playerCard .acct-pc-facts > div + div { box-shadow: -1px 0 0 rgba(215, 233, 236, 0.14); }
+.pp #playerCard .acct-pc-facts dt { font-size: 0.6875rem !important; letter-spacing: 0.1em; text-transform: uppercase; color: #a7b0b2; }
+html[lang="bn"] .pp #playerCard .acct-pc-facts dt { letter-spacing: 0; text-transform: none; font-size: 0.8125rem !important; }
+.pp #playerCard .acct-pc-facts dd { font-family: var(--font-display); font-weight: 500; font-size: 0.9375rem; color: #eeeae3; margin: 0; }
+.pp .idc-open { margin-top: 20px; background: rgba(215, 233, 236, 0.08) !important; color: #eeeae3 !important; border: 1px solid rgba(215, 233, 236, 0.3) !important; }
+.pp .idc-open:hover { background: rgba(215, 233, 236, 0.16) !important; }
+.pp #playerCard .acct-pc-facts { margin-top: auto !important; }
+.pp #playerCard .acct-pc-who { margin-bottom: 28px; }
+@media (max-width: 600px) { .pp #playerCard { min-height: min(76svh, 660px) !important; } .pp #playerCard .acct-pc-photo { width: 172px !important; height: 172px !important; } }
+
+.pc-namerow { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }
+.pc-namerow .pc-tick { margin-top: 0; flex: 0 0 auto; }
+.pp #playerCard .acct-pc-facts { grid-template-columns: 1.5fr 0.7fr 1fr !important; }
+.pp #playerCard .acct-pc-facts dd { white-space: nowrap; font-size: 0.875rem; }
+.pc-namerow { display: block; text-align: center; width: 100%; }
+.pp #playerCard .pc-namerow .acct-pc-name { display: inline !important; }
+.pc-namerow .pc-tick { display: inline-grid; vertical-align: 0.15em; margin-left: 8px; }
+.pc-namerow .pc-tick[hidden] { display: none; }
+.pp #playerCard .acct-pc-code { justify-content: center; width: 100%; text-align: center; }
+@media (min-width: 861px) { .pp #playerCard .acct-pc-name { font-size: 1.875rem !important; } }
+
+/* Badges: earned ones first; on phones one row to swipe instead of a long grid (30 Nov 2026) */
+.pp .pp-badge.is-earned { order: -1; }
+@media (max-width: 600px) {
+  .pp .pp-badge-list { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; margin: 0 -24px; padding-inline: 24px; scrollbar-width: none; }
+  .pp .pp-badge-list::-webkit-scrollbar { display: none; }
+  .pp .pp-badge { flex: 0 0 148px; scroll-snap-align: start; }
+}
