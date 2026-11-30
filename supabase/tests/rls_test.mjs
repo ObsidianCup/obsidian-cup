@@ -770,7 +770,7 @@ ok(tc.find(r => r.player_id === GD).problem === 'id_not_checked' && tc.find(r =>
 await as(null);
 await expectError(`update public.teams set status = 'confirmed' where id = $1`, [TEAMX], /team_not_ready/, 'a team with an unchecked player cannot be confirmed, not even by the server');
 await db.query(`update public.team_members set status = 'removed' where team_id = $1 and player_id = $2`, [TEAMX, GD]);
-await db.query(`update public.teams set status = 'confirmed' where id = $1`, [TEAMX]);
+await db.query(`update public.teams set status = 'confirmed', paid_at = now() where id = $1`, [TEAMX]);
 ok(true, 'a team where everyone is ready can be confirmed');
 
 // past seasons
@@ -828,6 +828,75 @@ await as(null);
   ok((await db.query(`select category_id from public.team_members where team_id = $1`, [ta])).rows[0].category_id === CU19, 'the category is filled in from the team');
 }
 ok((await db.query(`select count(*)::int n from public.history_teams where name = 'Silhoutte'`)).rows[0].n === 0, 'the old Silhoutte spelling is gone from the lists');
+
+// ---------- 026: team registration and payments ----------
+console.log('\nTeam registration and payments (026)');
+await as(ADM2, 'aal2');
+const EV7 = (await db.query(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, price_early, early_until, price_late, late_from, payment_number)
+  values ('pay-test', 'Pay test', 'volleyball', current_date + 30, 'open', 3800, 3500, now() + interval '1 day', 4000, now() + interval '20 days', '01700000000') returning id`)).rows[0].id;
+const CPAY = (await db.query(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys open', 'male', 1, 12, 1) returning id`, [EV7])).rows[0].id;
+await as(P1);
+const oc = (await db.query(`select * from public.open_categories()`)).rows.find(r => r.category_id === CPAY);
+ok(oc && oc.price === 3500 && oc.payment_number === '01700000000' && oc.places_left === 1, 'logged-in players see open categories with today\'s price, the bKash number and places left');
+await as(null);
+ok((await db.query(`select public.event_price($1, now() + interval '5 days') p`, [EV7])).rows[0].p === 3800, 'after the early date the regular price applies');
+ok((await db.query(`select public.event_price($1, now() + interval '25 days') p`, [EV7])).rows[0].p === 4000, 'late registrations pay the late price');
+// captain (checked, ready) starts a team without a code
+const CAPT = await mkp('capt26@example.com', 'Kabir Cap', '2003-03-03', 'male');
+await db.query(`update public.profiles set avatar_version = 1, photo_ok = true, verified_at = now() where id = $1`, [CAPT]);
+await as(CAPT);
+await expectError(`select public.start_team($1, 'x')`, [CPAY], /team_name_required/, 'a team needs a name');
+const T26 = (await db.query(`select public.start_team($1, 'Storm') t`, [CPAY])).rows[0].t;
+const mt = (await db.query(`select * from public.my_teams()`)).rows[0];
+ok(mt.team_name === 'Storm' && mt.is_captain && /^T-/.test(mt.join_code) && mt.status === 'forming' && mt.price === 3500, 'any player starts a team; the captain sees the join link and the price');
+await expectError(`select public.start_team($1, 'Storm Two')`, [CPAY], /already_in_team/, 'one team per category');
+// second team when the one place is taken goes on the waitlist
+await as(null);
+const W26 = await mkp('wait26@example.com', 'Wasi Wait', '2002-02-02', 'male');
+await as(W26);
+const TW = (await db.query(`select public.start_team($1, 'Late Owls') t`, [CPAY])).rows[0].t;
+ok((await db.query(`select status from public.my_teams()`)).rows[0].status === 'waitlist', 'when the category is full a new team goes on the waitlist');
+await expectError(`select public.submit_payment($1, 'ABC12345XY')`, [TW], /team_not_payable/, 'a waitlist team cannot pay before it is offered a place');
+// payment
+await as(W26);
+await expectError(`select public.submit_payment($1, 'ABC12345XY')`, [T26], /not_captain/, 'only the captain enters the payment');
+await as(CAPT);
+await expectError(`select public.submit_payment($1, 'bad id!')`, [T26], /txid_invalid/, 'a transaction ID must look like a bKash one');
+const PAY1 = (await db.query(`select public.submit_payment($1, ' 9ab3kd82lq ', '1234') p`, [T26])).rows[0].p;
+const pr = (await db.query(`select txid, amount, status from public.team_payments where id = $1`, [PAY1])).rows[0];
+ok(pr.txid === '9AB3KD82LQ' && pr.amount === 3500 && pr.status === 'waiting', 'the payment waits with the right amount and a tidy transaction ID');
+await expectError(`select public.submit_payment($1, 'ZZZ12345XY')`, [T26], /payment_waiting/, 'one payment at a time');
+await as(P1);
+ok((await db.query(`select * from public.team_payments`)).rows.length === 0, 'other players cannot see a team\'s payment');
+await as(ADM2, 'aal2');
+ok((await db.query(`select * from public.admin_payment_queue()`)).rows.some(r => r.payment_id === PAY1), 'organisers see the waiting payment');
+ok((await db.query(`select public.admin_decide_payment($1, true) s`, [PAY1])).rows[0].s === 'confirmed', 'payment received and every player ready: the team is confirmed');
+// the same transaction ID cannot be used again
+await as(null); await db.query(`update public.teams set status = 'forming', slot_held_until = now() + interval '1 day' where id = $1`, [TW]);
+await as(W26);
+await expectError(`select public.submit_payment($1, '9AB3KD82LQ')`, [TW], /txid_used/, 'a transaction ID can only be used once');
+// unpaid slot released, waitlist moves up
+await as(null);
+const W2 = await mkp('wait27@example.com', 'Nabil Next', '2001-01-01', 'male');
+await db.query(`update public.event_categories set team_slots = 2 where id = $1`, [CPAY]);
+await as(W2); const TN = (await db.query(`select public.start_team($1, 'Next Up') t`, [CPAY])).rows[0].t;
+ok((await db.query(`select status from public.teams where id = $1`, [TN])).rows[0].status === 'waitlist', 'with 2 places taken the next team waits');
+await as(null);
+await db.query(`update public.teams set slot_held_until = now() - interval '1 minute' where id = $1`, [TW]);
+ok((await db.query(`select public.release_unpaid_teams() n`)).rows[0].n === 1, 'an unpaid team loses its place when its time runs out');
+const after = (await db.query(`select id, status, slot_held_until from public.teams where id in ($1, $2)`, [TW, TN])).rows;
+ok(after.find(r => r.id === TW).status === 'withdrawn' && after.find(r => r.id === TN).status === 'forming' && after.find(r => r.id === TN).slot_held_until, 'the oldest waitlist team is offered the place, with 24 hours to pay');
+await expectError(`update public.teams set status = 'confirmed' where id = $1`, [TN], /team_not_paid|team_not_ready/, 'no team is confirmed without payment');
+// public lists only from 5 days before
+await as(P1);
+ok((await db.query(`select * from public.public_team_lists($1)`, [EV7])).rows.length === 0, 'team lists stay private until 5 days before the tournament');
+await as(null); await db.query(`update public.events set starts_on = current_date + 4 where id = $1`, [EV7]);
+await as(P1);
+const pl = (await db.query(`select * from public.public_team_lists($1)`, [EV7])).rows;
+ok(pl.length === 1 && pl[0].team_name === 'Storm' && pl[0].players.length === 1, 'from 5 days before, confirmed teams and player names are public');
+await db.exec('reset role');
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/026_team_registration_and_payments.sql'), 'utf8'));
+ok(true, '026 can be run again');
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
