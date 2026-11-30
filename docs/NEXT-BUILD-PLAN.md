@@ -133,3 +133,8 @@ Owner 30 Nov (later): no gold or silver card editions; trophies redesigned as Ho
 everywhere) applied. Animations added to showy motion: sketches draw in from the top,
 scoreboard numbers count up, opening headline rises in, smooth page changes (View
 Transitions). All off under reduced motion. Next: "Save my card" image, then go-live list.
+
+### Added to the plan (owner, 30 Nov 2026)
+- Happy birthday emails: one email on the player's birthday (Dhaka date), from the email job,
+  in the player's language. Built later; needs her wording yes. Under-13s without guardian
+  consent get none (the database holds no email contact for them beyond the login).

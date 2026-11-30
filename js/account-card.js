@@ -126,17 +126,22 @@
       var sport = (card.querySelector('.acctx-art-fb') ? 'fb-strike' : 'jump');
       var art = await loadImg('../assets/lineart/' + sport + '.svg');
       if (art) {
-        // the whole figure, centred behind the photo and name, with a soft ice glow
-        var ah = 1240, aw = ah * (art.naturalWidth / art.naturalHeight || 0.7);
-        if (aw > W * 0.95) { aw = W * 0.95; ah = aw / (art.naturalWidth / art.naturalHeight || 0.7); }
-        var ax = (W - aw) / 2, ay = 230, ink = tinted(art, aw, ah, '#d7e9ec');
-        x.save();
+        // the whole figure on the left, glowing; the glow and the figure fade out downwards
+        var ah = 1080, aw = ah * (art.naturalWidth / art.naturalHeight || 0.7);
+        var ax = 20, ay = 210, ink = tinted(art, aw, ah, '#d7e9ec');
+        var layer = document.createElement('canvas'); layer.width = W; layer.height = H;
+        var l = layer.getContext('2d');
         // glow only: draw the figure far off the canvas and keep just its shadow
-        x.shadowColor = 'rgba(159, 216, 230, 0.55)'; x.shadowBlur = 48; x.shadowOffsetX = 20000;
-        x.drawImage(ink, ax - 20000, ay, aw, ah); x.drawImage(ink, ax - 20000, ay, aw, ah);
-        x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetX = 0;
-        x.globalAlpha = 0.3; x.drawImage(ink, ax, ay, aw, ah);                                                                 // lines
-        x.restore();
+        l.shadowColor = 'rgba(159, 216, 230, 0.6)'; l.shadowBlur = 54; l.shadowOffsetX = 20000;
+        l.drawImage(ink, ax - 20000, ay, aw, ah); l.drawImage(ink, ax - 20000, ay, aw, ah);
+        l.shadowColor = 'transparent'; l.shadowBlur = 0; l.shadowOffsetX = 0;
+        l.globalAlpha = 0.34; l.drawImage(ink, ax, ay, aw, ah); l.globalAlpha = 1;
+        // fade out: strong at the top, gone towards the bottom and the far side
+        l.globalCompositeOperation = 'destination-in';
+        var fv = l.createLinearGradient(0, ay, 0, ay + ah);
+        fv.addColorStop(0, 'rgba(0,0,0,1)'); fv.addColorStop(0.55, 'rgba(0,0,0,0.75)'); fv.addColorStop(1, 'rgba(0,0,0,0)');
+        l.fillStyle = fv; l.fillRect(0, 0, W, H);
+        x.drawImage(layer, 0, 0);
         // keep the name and details readable over the drawing
         var veil = x.createLinearGradient(0, 860, 0, 1500);
         veil.addColorStop(0, 'rgba(11,16,18,0)'); veil.addColorStop(0.35, 'rgba(11,16,18,0.55)'); veil.addColorStop(1, 'rgba(11,16,18,0.8)');
@@ -148,16 +153,16 @@
       x.fillStyle = '#c9cfd0'; x.font = '500 34px ' + B; x.textBaseline = 'middle';
       x.fillText((typeof t === 'function' ? t('idcLabel') : 'Player ID').toUpperCase(), 230, 152);
       // photo or initials in a circle
-      var cy = 620, r = 230;
+      var cx = W - 250, cy = 520, r = 165;   // photo on the right, clear of the drawing
       var showPhoto = $('#scPhoto').checked, src = $('#pcImg');
-      x.save(); x.beginPath(); x.arc(W / 2, cy, r, 0, Math.PI * 2); x.closePath();
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.closePath();
       x.fillStyle = '#151c1f'; x.fill(); x.clip();
       var ph = showPhoto && src && !src.hidden && src.src ? await loadImg(src.src) : null;
-      if (ph) { var s = Math.max(2 * r / ph.naturalWidth, 2 * r / ph.naturalHeight); x.drawImage(ph, W / 2 - ph.naturalWidth * s / 2, cy - ph.naturalHeight * s / 2, ph.naturalWidth * s, ph.naturalHeight * s); }
-      else { x.fillStyle = '#eeeae3'; x.font = '600 180px ' + D; x.textAlign = 'center'; x.fillText(txt('#pcInitials') || '', W / 2, cy + 8); x.textAlign = 'left'; }
+      if (ph) { var s = Math.max(2 * r / ph.naturalWidth, 2 * r / ph.naturalHeight); x.drawImage(ph, cx - ph.naturalWidth * s / 2, cy - ph.naturalHeight * s / 2, ph.naturalWidth * s, ph.naturalHeight * s); }
+      else { x.fillStyle = '#eeeae3'; x.font = '600 130px ' + D; x.textAlign = 'center'; x.fillText(txt('#pcInitials') || '', cx, cy + 8); x.textAlign = 'left'; }
       x.restore();
-      x.lineWidth = 6; x.strokeStyle = 'rgba(215,233,236,0.75)'; x.beginPath(); x.arc(W / 2, cy, r + 4, 0, Math.PI * 2); x.stroke();
-      x.lineWidth = 24; x.strokeStyle = 'rgba(215,233,236,0.07)'; x.beginPath(); x.arc(W / 2, cy, r + 26, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 6; x.strokeStyle = 'rgba(215,233,236,0.75)'; x.beginPath(); x.arc(cx, cy, r + 4, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 24; x.strokeStyle = 'rgba(215,233,236,0.07)'; x.beginPath(); x.arc(cx, cy, r + 22, 0, Math.PI * 2); x.stroke();
       // name and code
       x.textAlign = 'center'; x.fillStyle = '#eeeae3';
       var name = txt('#pcName');
