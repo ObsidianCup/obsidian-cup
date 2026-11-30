@@ -6459,5 +6459,558 @@
   "en": "This page has moved or never existed. The ball is still in play on the home page.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.tmNotReady",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Teams are not available yet. Please try again later.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmJoinTitle",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Join this team?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmJoinBtn",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Join the team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmJoined",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Request sent. The captain will accept you.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStartTitle",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Start a team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStartIntro",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "You become the captain. Share the team link with your players; the website checks each player as they join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCategory",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Tournament and category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmTeamName",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Team name",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStartBtn",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Start the team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStarted",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Team started. Share the link with your players.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPlacesLeft",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "{n} places left",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWaitlistOnly",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "full, waitlist",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmClosedTitle",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Registration is not open yet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmClosedLead",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "When Season 5 registration opens, teams are made right here.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmHow1",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The captain starts the team and shares one link.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmHow2",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Players join with the link; the website checks age, category and level.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmHow3",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The captain pays by bKash and enters the transaction ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmHowLink",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "How registration works",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStForming",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Forming",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStSubmitted",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Payment sent",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStConfirmed",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Confirmed",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStWaitlist",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Waitlist",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStWithdrawn",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Place released",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWaitingCaptain",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Waiting for the captain to accept you.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmAllSet",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "All set: the team is confirmed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWaitlistNote",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The category is full. If a place frees up, the team gets 24 hours to pay.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRdNotPaid",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Next step: pay the entry fee.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRdTooFew",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Paid. The team needs at least {min} accepted players.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRdPlayers",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Paid. Some players still need their ID checked or are not eligible; see below.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPayBy",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Pay by {when}, or the place goes to the next team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmSquad",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Squad ({n} of {max})",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPlayerOk",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Ready",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRequested",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "asked to join",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmAccept",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Accept",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmDecline",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Decline",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRemove",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Remove",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRemoveConfirm",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Remove this player from the team?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmLinkLabel",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Team link: share it in your team's group",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmShare",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Share",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmShareText",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Join {team} on Obsidian Cup",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPayTitle",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Entry fee: {amount}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPay1",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Send {amount} with bKash Send Money to {number}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPay2",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Write {code} as the reference.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPay3",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Enter the transaction ID from the bKash message below.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPayNoNumber",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The official bKash number appears here when registration opens.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmTxid",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "bKash transaction ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmLast4",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Last 4 digits of the number you paid from (optional)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPaySend",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Send for checking",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPaySent",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Sent. The organisers check it, usually within a day.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPayWaiting",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Payment sent. Waiting for the organisers to check it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPayRejected",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The last transaction ID could not be found. Check it and send it again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPaid",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Paid on {when}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmLeave",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Leave this team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmLeaveConfirm",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Leave this team?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrClosed",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Registration for this category is closed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrAlready",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "You are already in a team in this category.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrNameTaken",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Another team in this category already has this name.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrName",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Give the team a name (2 to 40 letters).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrCategory",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Choose the tournament and category.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrTxid",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "A bKash transaction ID has 8 to 12 letters and numbers.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrTxidUsed",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "This transaction ID has already been used.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrPayWaiting",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "A payment is already waiting for the organisers.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrSquadFull",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The squad is full.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrJoinCode",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "This team link does not work. Ask the captain for a new one.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrNotPayable",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "This team cannot pay yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrLast4",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Write the last 4 digits only.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrCaptainLeave",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The captain cannot leave. Email us to hand over the team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyGender",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "This category is for girls only.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyTooOld",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Too old for this category.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyTooYoung",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Too young for this category.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyLevel",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "This category is not open to this playing level.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyNotAllowed",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Not allowed to play Obsidian Cup right now (see the Rules).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyBksp",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Current BKSP students cannot play youth categories.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyBanned",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Banned for this tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyLevelMissing",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Answer the playing-level questions first (Profile).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyProfile",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Finish the profile first (name, date of birth, gender).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyGuardian",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Needs a parent or guardian's consent.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyId",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "ID not checked yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyPhoto",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "New photo waiting for approval.",
+  "bn": "",
+  "placeholder": false
  }
 ]

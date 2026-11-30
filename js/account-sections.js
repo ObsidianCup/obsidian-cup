@@ -29,7 +29,7 @@
     var nav = el('nav', 'acctx-tabs');
     nav.setAttribute('aria-label', t('secNavLabel'));
     SECTIONS.forEach(function (s) {
-      var a = el('a', null, T(s.key) + (s.id === 'team' ? ' <span class="acctx-soon" data-t="secSoon"></span>' : ''));
+      var a = el('a', null, T(s.key));   // the Team tab is live (account-team.js, 026)
       a.href = '#' + s.id; a.dataset.section = s.id;
       nav.appendChild(a);
     });

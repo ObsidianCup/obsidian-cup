@@ -53,6 +53,11 @@
       if(n==='suggest_player_codes') return {data:['OC-RA101','OC-RA202','OC-RA303'],error:null};
       if(n==='choose_player_code'){ profile.player_code=args.p_code; profile.code_changes=(profile.code_changes||0)+1; return {data:args.p_code,error:null}; }
       if(n==='my_card') return {data:null,error:null};
+      if(n==='my_teams') return {data:(scn.teams||[]),error:null};
+      if(n==='open_categories') return {data:(scn.openCats||[]),error:null};
+      if(n==='team_roster') return {data:(scn.roster||[]),error:null};
+      if(n==='team_by_code') return {data:scn.joinTeam?[scn.joinTeam]:[],error:null};
+      if(n==='start_team'||n==='submit_payment'||n==='request_join'||n==='captain_decide'||n==='captain_remove'||n==='leave_team'){ (window.__team=window.__team||[]).push([n,args]); return scn.teamErr?{data:null,error:{message:scn.teamErr}}:{data:'x',error:null}; }
       if(n==='is_admin_email'||n==='is_admin') return {data:!!scn.admin,error:null};
       if(n==='admin_id_queue') return {data:scn.idQueue||[],error:null};
       if(n==='admin_photo_queue') return {data:scn.photoQueue||[],error:null};

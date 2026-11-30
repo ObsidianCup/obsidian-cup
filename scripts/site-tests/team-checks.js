@@ -1,0 +1,43 @@
+// My account → Team (026): start a team, join with the link, squad, payment.
+// Usage: node scripts/site-tests/team-checks.js <folder for screenshots>   (site on localhost:8765)
+const {chromium,devices}=require('playwright');const fs=require('fs');
+const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process.argv[2]||'.';
+const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
+const FULL={player_code:'OC-UF023',legal_name:'Uriana Faiha',date_of_birth:'2004-01-01',gender:'female',phone:'+8801711000000',school:'X',sports:['volleyball'],verified_at:'2026-11-30T10:00:00Z',photo_ok:true,avatar_version:1};
+const OPEN=[{category_id:'c1',event_name:'Obsidian Volleyball Cup Season 5',category:'Girls, open age',price:3500,places_left:3,payment_number:'01700000000'}];
+const TEAM={team_id:'t1',team_name:'Night Owls',join_code:'T-ABC234',status:'forming',is_captain:true,my_status:'approved',event_name:'Obsidian Volleyball Cup Season 5',category:'Girls, open age',price:3500,payment_number:'01700000000',slot_held_until:new Date(Date.now()+40*3600e3).toISOString(),paid_at:null,payment_status:null,ready_problem:'not_paid',players:2,min_players:6,max_players:12};
+const ROSTER=[{player_id:'u1',name:'Uriana Faiha',player_code:'OC-UF023',status:'approved',problem:null},{player_id:'u2',name:'Mim Khan',player_code:'OC-MK234',status:'requested',problem:'id_not_checked'}];
+async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:1280,height:900}});await c.addInitScript(x=>{window.__scn=x},Object.assign({profile:FULL,level:'amateur'},scn));
+ await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
+ const p=await c.newPage();p.__e=[];p.on('pageerror',e=>p.__e.push(e.message));await p.goto('http://localhost:8765/pages/account.html'+(url||'#team'));
+ await p.waitForSelector('[data-view="app"]:not([hidden])');await p.waitForTimeout(1600);return p;}
+(async()=>{const b=await chromium.launch();
+ // nothing open
+ let p=await open(b,{});ok(/not open yet/i.test(await p.textContent('#teamApp')),'no open tournament: registration not open yet');
+ ok(!(await p.$('.acctx-soon')),'the Team tab no longer says Soon');await p.context().close();
+ // start a team
+ p=await open(b,{openCats:OPEN});await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(150);
+ ok((await p.textContent('#tmStartMsg')).length>5,'starting without a category says so');
+ await p.selectOption('#tmCat','c1');await p.fill('#tmName','Night Owls');await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(400);
+ ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='start_team'&&x[1].p_team_name==='Night Owls'),'a team is started with the chosen category and name');
+ ok(p.__e.length===0,'start: no script errors',p.__e);await p.context().close();
+ // captain view: link, squad, payment
+ for(const [n,o] of [['laptop',null],['phone',{...devices['iPhone 13']}]]){
+  p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:OPEN},o);
+  const txt=await p.textContent('#teamApp');
+  ok(/T-ABC234/.test(await p.inputValue('.tm-linkrow input'))&&/01700000000/.test(txt)&&/3,500|3500/.test(txt),n+': captain sees the team link, the bKash number and the fee');
+  ok(/ID not checked/.test(txt),n+': a player who is not ready says why');
+  await p.click('.tm-payform button[type=submit]');await p.waitForTimeout(100);
+  ok((await p.textContent('.tm-payform .tm-msg')).length>5,n+': a missing transaction ID is refused');
+  await p.fill('.tm-payform [name=txid]','9ab3kd82lq');await p.click('.tm-payform button[type=submit]');await p.waitForTimeout(300);
+  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='submit_payment'&&x[1].p_txid==='9AB3KD82LQ'),n+': the transaction ID is sent, tidied');
+  const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,n+': no sideways scroll',ov);
+  await p.screenshot({path:`${O}/team-captain-${n}.png`,fullPage:true});
+  ok(p.__e.length===0,n+': no script errors',p.__e);await p.context().close();}
+ // join with a link
+ p=await open(b,{joinTeam:{team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',status:'forming'}},null,'?join=T-ABC234');
+ ok(/Night Owls/.test(await p.textContent('.tm-join')),'the team link shows which team');
+ await p.click('[data-tm="join"]');await p.waitForTimeout(400);
+ ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='request_join'&&x[1].p_join_code==='T-ABC234'),'joining sends the request');
+ ok(p.__e.length===0,'join: no script errors',p.__e);await p.context().close();
+ console.log(out.join('\n'));await b.close();})();
