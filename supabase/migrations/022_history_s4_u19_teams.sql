@@ -2,7 +2,7 @@
 -- Obsidian Cup — 022: Season 4 U19 boys teams in the past-seasons lists
 -- Safe to re-run. Run after 021_girls_in_boys_categories.sql.
 --
--- The owner sent the Season 4 U19 boys teams on 30 Nov 2026 (Silhoutte,
+-- The owner sent the Season 4 U19 boys teams on 30 Nov 2026 (Silhouette,
 -- Fearless Flyers, Blackstone, Fate, Vibes). The block below is the whole list
 -- again, written from the site's pages by scripts/build_history_seed.py;
 -- existing rows are updated, nothing is deleted.
@@ -13,7 +13,7 @@ insert into public.history_teams (season_key, category, name, result) values ('v
 insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Boys, interschool', 'Blackstone', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Boys, interschool', 'Galactic Ganjas', 'champion') on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Boys, interschool', 'Nexhai', 'runner_up') on conflict (season_key, category, name) do update set result = excluded.result;
-insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Boys, interschool', 'Silhoutte', null) on conflict (season_key, category, name) do update set result = excluded.result;
+insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Boys, interschool', 'Silhouette', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Boys, interschool', 'Underdogs', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Girls, open age', '2C00L4SCH00L', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s1', 'Girls, open age', 'Panthers', 'runner_up') on conflict (season_key, category, name) do update set result = excluded.result;
@@ -32,7 +32,7 @@ insert into public.history_teams (season_key, category, name, result) values ('v
 insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Arkhos', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Dhaka Colonizers', 'runner_up') on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Fearless Flyers', 'champion') on conflict (season_key, category, name) do update set result = excluded.result;
-insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Silhoutte', null) on conflict (season_key, category, name) do update set result = excluded.result;
+insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Silhouette', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Topstar Holdings', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s2', 'Boys, open age', 'Zenith', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_awards (season_key, category, award, winner_name) values ('vb-s2', 'Boys, open age', 'mvp', 'Abdullah Al Azmi') on conflict (season_key, category, award) do update set winner_name = excluded.winner_name;
@@ -75,7 +75,7 @@ insert into public.history_teams (season_key, category, name, result) values ('v
 insert into public.history_teams (season_key, category, name, result) values ('vb-s4', 'U19 boys', 'Blackstone', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s4', 'U19 boys', 'Fate', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s4', 'U19 boys', 'Fearless Flyers', 'runner_up') on conflict (season_key, category, name) do update set result = excluded.result;
-insert into public.history_teams (season_key, category, name, result) values ('vb-s4', 'U19 boys', 'Silhoutte', 'champion') on conflict (season_key, category, name) do update set result = excluded.result;
+insert into public.history_teams (season_key, category, name, result) values ('vb-s4', 'U19 boys', 'Silhouette', 'champion') on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_teams (season_key, category, name, result) values ('vb-s4', 'U19 boys', 'Vibes', null) on conflict (season_key, category, name) do update set result = excluded.result;
 insert into public.history_awards (season_key, category, award, winner_name) values ('vb-s4', 'U19 boys', 'mvp', 'Abdullah Al Azmi') on conflict (season_key, category, award) do update set winner_name = excluded.winner_name;
 insert into public.history_awards (season_key, category, award, winner_name) values ('vb-s4', 'U19 boys', 'spiker', 'Nowshad Shifat Muttaki') on conflict (season_key, category, award) do update set winner_name = excluded.winner_name;

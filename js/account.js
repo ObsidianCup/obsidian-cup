@@ -255,8 +255,21 @@
           language: ocLang() === 'bn' ? 'bn' : 'en', 'refresh-expired': 'auto',
         });
       });
+      fitCaptcha();
+      window.addEventListener('resize', fitCaptcha);
     });
     captcha.ready.catch(() => {});   // reported when the visitor submits a form
+  }
+  // Cloudflare's check is never narrower than 300px; on a narrow phone it would
+  // spill out of the card, so it is shrunk to fit its box (owner, 30 Nov 2026).
+  function fitCaptcha() {
+    ['captchaAuth', 'captchaForgot'].forEach(id => {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.style.removeProperty('--cap-scale'); box.classList.remove('is-small');
+      const w = box.clientWidth;
+      if (w && w < 300) { box.style.setProperty('--cap-scale', (w / 300).toFixed(3)); box.classList.add('is-small'); }
+    });
   }
   async function captchaToken(id) {
     if (!captcha.ready) return undefined;

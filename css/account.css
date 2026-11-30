@@ -447,3 +447,8 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 .adm-answers div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; }
 .adm-answers dt { color: #a7b0b2; font-size: 0.875rem; }
 .adm-answers dd { margin: 0; color: var(--cream); white-space: nowrap; }
+
+/* Cloudflare security check: shrunk to fit narrow phones (js/account.js fitCaptcha) */
+.acct-captcha { max-width: 100%; }
+.acct-captcha.is-small { height: calc(65px * var(--cap-scale, 1)); min-height: 0 !important; overflow: visible; }
+.acct-captcha.is-small > div { width: 300px !important; transform: scale(var(--cap-scale, 1)); transform-origin: left top; }

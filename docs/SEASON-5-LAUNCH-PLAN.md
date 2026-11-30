@@ -205,7 +205,7 @@ Past seasons can be added now from your records, so returning players see their 
 | Event | Category | Award | Player name | Team | Notes |
 | --- | --- | --- | --- | --- | --- |
 | OVC Season 4 | Girls Open Age | MVP | (as on the record) | Pythons |  |
-| OVC Season 4 | U19 Boys | Champion | (whole team) | Silhoutte |  |
+| OVC Season 4 | U19 Boys | Champion | (whole team) | Silhouette |  |
 
 **Linking past records to new accounts**
 

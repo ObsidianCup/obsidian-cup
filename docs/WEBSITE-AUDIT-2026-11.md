@@ -31,7 +31,7 @@ The audit skill's scoring templates and PDF generator were not available in this
 
 ## Content and copy issues
 
-- 🟡 ⚠️ **"Silhoutte"** (U19 boys champions) appears in several places. If this is not the team's own spelling, it should be "Silhouette". Check against Instagram.
+- 🟡 ⚠️ **"Silhouette"** (U19 boys champions) appears in several places. If this is not the team's own spelling, it should be "Silhouette". Check against Instagram.
 - 🟡 **Season numbers look like a mistake to newcomers.** Volleyball Cup goes Season 1, then Season 4, with Super Cup Season 2 and All Stars Cup Season 1 between. 💡 Add one line to the Past seasons page explaining that the count runs across all volleyball events, if that is the reason.
 - 🟡 **Abbreviations nobody outside knows:** OVC, OVASC, OVSC and OFC appear on partner cards and in the FAQ. → Write "Volleyball Cup, Season 4" as the event cards do.
 - 🟡 **FAQ on event changes is shorter than the policy.** The FAQ only promises a refund if an event cannot be rescheduled. The policy also lets teams withdraw within 7 days of a date or venue change. The 50% refund answer does match. → Add one sentence, and link the policy once it is shown during registration.
@@ -79,7 +79,7 @@ The crawl ran on a local copy of the repo, so live speed, live security headers,
 | 1 | Confirm the refund and payment rules | Owner decision | Payment policy |
 | 2 | Align slot and forfeit rules | Copy | Rules, handbook |
 | 3 | Write futsal rules | Owner input + copy | Rules |
-| 4 | Check team names (Silhoutte, Team 01) | Owner check | Results |
+| 4 | Check team names (Silhouette, Team 01) | Owner check | Results |
 | 5 | Add structured data and a better homepage title | SEO | Home, event pages |
 | 6 | Replace abbreviations and fix FAQ wording | Copy | FAQ, partner cards |
 | 7 | Fix or reword Player stories | Copy | Experiences |

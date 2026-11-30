@@ -813,5 +813,21 @@ await db.exec('reset role');
 await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/019_levels_id_check_history.sql'), 'utf8'));   // re-run is safe
 ok((await db.query(`select count(*)::int n from public.player_awards where status = 'approved'`)).rows[0].n === 2, '019 can be run again without losing claims');
 
+// ---------- 025: two categories in one event, one team per category ----------
+await as(null);
+{
+  const PC = await mk('twocat@example.com');
+  await db.query(`update public.profiles set legal_name='Two Cats', date_of_birth='2008-03-03', gender='male' where id=$1`, [PC]);
+  const ta = (await db.query(`insert into public.teams (category_id, event_id, name, captain_id, join_code) values ($1, $2, 'Cat A', $3, 'T-CATAAA') returning id`, [CU19, EV6, PC])).rows[0].id;
+  const tb = (await db.query(`insert into public.teams (category_id, event_id, name, captain_id, join_code) values ($1, $2, 'Cat B', $3, 'T-CATBBB') returning id`, [CBOY, EV6, PC])).rows[0].id;
+  const tc = (await db.query(`insert into public.teams (category_id, event_id, name, captain_id, join_code) values ($1, $2, 'Cat C', $3, 'T-CATCCC') returning id`, [CBOY, EV6, PC])).rows[0].id;
+  await db.query(`insert into public.team_members (team_id, player_id, event_id, status) values ($1, $2, $3, 'approved')`, [ta, PC, EV6]);
+  await db.query(`insert into public.team_members (team_id, player_id, event_id, status) values ($1, $2, $3, 'approved')`, [tb, PC, EV6]);
+  ok(true, 'a player can be in two categories of the same event (025)');
+  await expectError(`insert into public.team_members (team_id, player_id, event_id, status) values ($1, $2, $3, 'requested')`, [tc, PC, EV6], /unique|duplicate/, 'but only one team per category');
+  ok((await db.query(`select category_id from public.team_members where team_id = $1`, [ta])).rows[0].category_id === CU19, 'the category is filled in from the team');
+}
+ok((await db.query(`select count(*)::int n from public.history_teams where name = 'Silhoutte'`)).rows[0].n === 0, 'the old Silhoutte spelling is gone from the lists');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

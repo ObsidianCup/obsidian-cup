@@ -288,12 +288,12 @@ const TOURNAMENTS = {
     venue: 'Shaheed Noor Hossain National Volleyball Stadium',
     venueAddress: 'Purana Paltan, Dhaka 1000',
     summary: 'Our fourth volleyball season, completed across three categories with federation-backed support.',
-    description: 'Held at the National Volleyball Stadium, with U19 Boys on 1–2 July and the All Age categories on 3–4 July 2026, Volleyball Season 4 closed with three competitive categories and a sharper community atmosphere. Silhoutte took the U19 Boys crown, Fearless Flyers won Boys Open Age, and Pythons claimed Girls Open Age. The season was endorsed and supported by the Bangladesh Volleyball Federation.',
+    description: 'Held at the National Volleyball Stadium, with U19 Boys on 1–2 July and the All Age categories on 3–4 July 2026, Volleyball Season 4 closed with three competitive categories and a sharper community atmosphere. Silhouette took the U19 Boys crown, Fearless Flyers won Boys Open Age, and Pythons claimed Girls Open Age. The season was endorsed and supported by the Bangladesh Volleyball Federation.',
     sponsors: 'Stall Partner PHEEZES · Gifting Partner CROKETOPIA · Fragrance Partner HI. TALHA',
     teams: '17 teams · 5 U19 Boys, 6 Boys Open Age, 6 Girls Open Age',
     spectators: '60+',
     results: [
-      { category: 'U19 Boys', champion: 'Silhoutte', runner: 'Fearless Flyers' },
+      { category: 'U19 Boys', champion: 'Silhouette', runner: 'Fearless Flyers' },
       { category: 'Boys — Open Age', champion: 'Fearless Flyers', runner: 'Legend Hunters' },
       { category: 'Girls — Open Age', champion: 'Pythons', runner: 'Panthers' },
     ]

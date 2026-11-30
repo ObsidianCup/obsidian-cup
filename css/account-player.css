@@ -262,3 +262,8 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 .acctx section[data-view] > .acct-muted { margin: 0 0 24px; max-width: 70ch; }
 .acctx .acct-card .hi-notsure { margin: 20px 0 0; }
 .acctx .hi-ask + .hi-notsure, .acctx #hiPickWrap + .hi-notsure { margin-top: 20px; }
+
+/* Live card fix (owner's phone, 30 Nov 2026): the photo stays inside its circle
+   when the live ring is on; it used to drop below the initials. */
+.pp #playerCard.is-live .acct-pc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; z-index: 2; }
+.pp #playerCard.is-live .acct-pc-photo img:not([hidden]) ~ span, .pp #playerCard.is-live .acct-pc-photo span:has(~ img:not([hidden])) { visibility: hidden; }

@@ -73,7 +73,7 @@ Plan and every decision: `docs/NEXT-BUILD-PLAN.md` (sections 1-8).
   ID card, Save my card image, Honours as a big-number list, OG/Veteran/Founding badges.
 - Planned, not built: happy birthday emails (wording first), "What is Obsidian Cup?" reel
   (after the domain), Season 4 team lists still missing (U19 boys, girls open age).
-- Migrations run by her: 001-022. Waiting for her: 023 (Season 4 girls open-age teams). Season 4 = 17 teams (5 U19 boys, 6 boys open, 6 girls incl. 2C00L4SCH00L, from her notebook); all seasons = 48 teams. Waiting for her: 024 (sixth girls team). Rules: volleyball match format, futsal rules, graded conduct LIVE 30 Nov.
+- Migrations run by her: 001-022. Waiting for her: 023 (Season 4 girls open-age teams). Season 4 = 17 teams (5 U19 boys, 6 boys open, 6 girls incl. 2C00L4SCH00L, from her notebook); all seasons = 48 teams. Waiting for her: 024 (sixth girls team), 025 (two categories per event, one team per category; Silhouette spelling). Team spelling now Silhouette (her notebook). Rules: volleyball match format, futsal rules, graded conduct LIVE 30 Nov.
 - Notion export (30 Nov): Season 4 girls roster is a copy of Season 3; U19 boys roster empty. Season 4 girls and U19 team names still needed from her. Never copy roster contact details.
 
 ## Earlier: design went live (28 Nov, evening)
@@ -244,7 +244,7 @@ Vercel until the domain is bought.
      can't come, genuine reason → 50% refund; refunds within 5 days; waitlist teams pay only when offered a slot (24 hours). Not on the public site (shown in team
      registration later). When teams are built: she must run
      `supabase/seed/legal_documents.sql` again to register Payment 1.2.
-     Still needs HER decisions (ask one at a time): futsal rules text, refund rules confirmed, Silhoutte
+     Still needs HER decisions (ask one at a time): futsal rules text, refund rules confirmed, Silhouette
      spelling. Photos decided 19 Nov: cover EVERYONE at the venue (FAQ updated EN+BN,
      venue sign text in SEASON-5-LAUNCH-PLAN.md); player Media Consent unchanged.
    - Google-style account SAMPLE made 28 Nov (branch `account-google-sample`,
@@ -327,7 +327,7 @@ Vercel until the domain is bought.
   individual awards (MVP, best spiker, setter, receiver; she approved showing
   these names) and team lists (S1–S3; **Season 4 team lists missing**: she has
   to send U19 boys (5) and girls open age (6) team names).
-- Team spellings she confirmed: **Silhoutte, Zenith, Dhaka Colonizers, Team 01** (futsal runner-up, real name, 19 Nov).
+- Team spellings she confirmed: **Silhouette (30 Nov, was Silhoutte), Zenith, Dhaka Colonizers, Team 01** (futsal runner-up, real name, 19 Nov).
 - Analytics: Google Analytics **off** (`analyticsEnabled: false`); the public
   site sets no cookies and makes no outside requests. Turning it on needs a
   Privacy notice update and a cookie choice first.
