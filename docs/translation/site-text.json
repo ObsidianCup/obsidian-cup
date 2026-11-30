@@ -6067,5 +6067,82 @@
   "en": "Joined before Season 5 registration opened.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.trTitles",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Titles",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.trRunnersUp",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Runners-up",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.trAwards",
+  "section": "Player card extras (30 Nov 2026)",
+  "en": "Individual awards",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scTitle",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Save my card for Instagram",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scPhoto",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Photo",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scLevel",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Level",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scHonours",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Honours",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scSave",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Save image",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scMaking",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Making the card…",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scDone",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Saved. Share it on your story and tag @obsidian.volleyball.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scFail",
+  "section": "Save my card (30 Nov 2026)",
+  "en": "Could not make the image. Try again.",
+  "bn": "",
+  "placeholder": false
  }
 ]

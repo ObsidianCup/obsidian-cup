@@ -627,6 +627,18 @@ const OC_TEXT = {
     ppBVeteranHow: "Two or more seasons, checked by organisers.",
     ppBFounding: "Founding player",
     ppBFoundingHow: "Joined before Season 5 registration opened.",
+    trTitles: "Titles",
+    trRunnersUp: "Runners-up",
+    trAwards: "Individual awards",
+    // Save my card (30 Nov 2026)
+    scTitle: "Save my card for Instagram",
+    scPhoto: "Photo",
+    scLevel: "Level",
+    scHonours: "Honours",
+    scSave: "Save image",
+    scMaking: "Making the card…",
+    scDone: "Saved. Share it on your story and tag @obsidian.volleyball.",
+    scFail: "Could not make the image. Try again.",
   },
   bn: {
     reqLabel: "প্রায় শেষ", reqTitle: "আয়োজকদের জন্য কয়েকটা তথ্য", reqIntro: "সঠিক বিভাগে রাখা আর ম্যাচের দিন যোগাযোগের জন্য আয়োজকদের এগুলো লাগে। প্রোফাইলের বাকি সব ঐচ্ছিক।", reqU13: "১৩ বছরের কম বয়সী খেলোয়াড়দের ফোন নম্বর, স্কুল বা পর্যায় যোগ করার আগে অভিভাবকের সম্মতি লাগে। আপাতত এগিয়ে যান, অভিভাবক পরে সম্মতি দিতে পারবেন।", reqStudyHint: "অন্তত একটা পূরণ করুন। পড়াশোনা শেষ? শেষ যেখানে পড়া হয়েছে, সেটা লিখুন।", reqStudyNeed: "স্কুল, অথবা কলেজ বা বিশ্ববিদ্যালয়ের নাম লিখুন।", reqNeed: "এই ঘরটা পূরণ করুন।", reqFix: "কয়েকটা ঘর এখনো বাকি, ওপরে চিহ্নিত করা আছে।", reqContinue: "অ্যাকাউন্ট সম্পূর্ণ করুন",

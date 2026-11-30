@@ -86,8 +86,106 @@
     document.addEventListener('keydown', function (e) {
       if (ov.hidden) return;
       if (e.key === 'Escape') hide();
-      if (e.key === 'Tab') { e.preventDefault(); $('#idcClose').focus(); }   // only one control inside
+      if (e.key === 'Tab') {   // keep focus inside the full-screen card
+        var f = Array.prototype.slice.call(ov.querySelectorAll('button, input'));
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
     });
+
+    // ---- "Save my card": a 1080 x 1920 story image made in the browser ----
+    // Nothing is uploaded anywhere; the player chooses what shows.
+    function loadImg(src) {
+      return new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; });
+    }
+    function tinted(img, w, h, colour) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+      x.globalCompositeOperation = 'source-in'; x.fillStyle = colour; x.fillRect(0, 0, w, h);
+      return c;
+    }
+    function fit(ctx, text, max, size, weight, family) {
+      var s = size;
+      do { ctx.font = weight + ' ' + s + 'px ' + family; s -= 4; } while (ctx.measureText(text).width > max && s > 40);
+      return s + 4;
+    }
+    async function makeImage() {
+      var W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d');
+      if (document.fonts && document.fonts.load) {
+        await Promise.all(['600 120px Unbounded', '500 60px Unbounded', '400 40px Figtree', '500 40px Figtree'].map(function (f) { return document.fonts.load(f).catch(function () {}); }));
+      }
+      var D = "'Unbounded', sans-serif", B = "'Figtree', sans-serif";
+      // background: the site's black with a soft light at the top
+      x.fillStyle = '#0b1012'; x.fillRect(0, 0, W, H);
+      var g = x.createRadialGradient(W / 2, 0, 0, W / 2, 0, 1100);
+      g.addColorStop(0, 'rgba(215,233,236,0.20)'); g.addColorStop(1, 'rgba(215,233,236,0)');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      // the owner's drawing, faint, behind everything
+      var sport = (card.querySelector('.acctx-art-fb') ? 'fb-strike' : 'jump');
+      var art = await loadImg('../assets/lineart/' + sport + '.svg');
+      if (art) { x.globalAlpha = 0.13; var ah = 1500, aw = ah * (art.naturalWidth / art.naturalHeight || 0.7); x.drawImage(tinted(art, aw, ah, '#d7e9ec'), W - aw * 0.78, 260, aw, ah); x.globalAlpha = 1; }
+      // logo and label
+      var logo = await loadImg('../assets/logo-oc.svg');
+      if (logo) x.drawImage(tinted(logo, 140, 100, '#eeeae3'), 90, 110, 112, 80);
+      x.fillStyle = '#c9cfd0'; x.font = '500 34px ' + B; x.textBaseline = 'middle';
+      x.fillText((typeof t === 'function' ? t('idcLabel') : 'Player ID').toUpperCase(), 230, 152);
+      // photo or initials in a circle
+      var cy = 620, r = 230;
+      var showPhoto = $('#scPhoto').checked, src = $('#pcImg');
+      x.save(); x.beginPath(); x.arc(W / 2, cy, r, 0, Math.PI * 2); x.closePath();
+      x.fillStyle = '#151c1f'; x.fill(); x.clip();
+      var ph = showPhoto && src && !src.hidden && src.src ? await loadImg(src.src) : null;
+      if (ph) { var s = Math.max(2 * r / ph.naturalWidth, 2 * r / ph.naturalHeight); x.drawImage(ph, W / 2 - ph.naturalWidth * s / 2, cy - ph.naturalHeight * s / 2, ph.naturalWidth * s, ph.naturalHeight * s); }
+      else { x.fillStyle = '#eeeae3'; x.font = '600 180px ' + D; x.textAlign = 'center'; x.fillText(txt('#pcInitials') || '', W / 2, cy + 8); x.textAlign = 'left'; }
+      x.restore();
+      x.lineWidth = 6; x.strokeStyle = 'rgba(215,233,236,0.75)'; x.beginPath(); x.arc(W / 2, cy, r + 4, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 24; x.strokeStyle = 'rgba(215,233,236,0.07)'; x.beginPath(); x.arc(W / 2, cy, r + 26, 0, Math.PI * 2); x.stroke();
+      // name and code
+      x.textAlign = 'center'; x.fillStyle = '#eeeae3';
+      var name = txt('#pcName');
+      fit(x, name, W - 160, 132, 600, D); x.fillText(name, W / 2, 1010);
+      x.fillStyle = '#d7e9ec'; x.font = '500 54px ' + D; x.fillText(txt('#pcCode'), W / 2, 1110);
+      // level and honours
+      var y = 1250;
+      x.strokeStyle = 'rgba(215,233,236,0.22)'; x.lineWidth = 2; x.beginPath(); x.moveTo(160, y - 60); x.lineTo(W - 160, y - 60); x.stroke();
+      if ($('#scLevel').checked && card.dataset.level) {
+        x.fillStyle = '#a7b0b2'; x.font = '400 34px ' + B; x.fillText(typeof t === 'function' ? t('lvYourLevel') : 'Level', W / 2, y); y += 56;
+        x.fillStyle = '#eeeae3'; x.font = '500 46px ' + D; x.fillText(card.dataset.level, W / 2, y); y += 96;
+      }
+      var hon = []; try { hon = JSON.parse(card.dataset.honours || '[]'); } catch (e2) { hon = []; }
+      if ($('#scHonours').checked && hon.length) {
+        x.fillStyle = '#a7b0b2'; x.font = '400 34px ' + B; x.fillText(typeof t === 'function' ? t('trTitle') : 'Honours', W / 2, y); y += 58;
+        x.fillStyle = '#eeeae3';
+        hon.slice(0, 3).forEach(function (h) { fit(x, h, W - 200, 40, 500, B); x.fillText(h, W / 2, y); y += 58; });
+      }
+      // where to find us
+      x.fillStyle = '#eeeae3'; x.font = '600 44px ' + D; x.fillText('Obsidian Cup', W / 2, H - 190);
+      x.fillStyle = '#a7b0b2'; x.font = '400 34px ' + B; x.fillText(location.host + '  ·  @obsidian.volleyball', W / 2, H - 128);
+      return await new Promise(function (res) { c.toBlob(res, 'image/png'); });
+    }
+    $('#scSave').addEventListener('click', async function () {
+      var b = this, msg = $('#scMsg');
+      if (b.dataset.busy) return; b.dataset.busy = '1';
+      msg.textContent = typeof t === 'function' ? t('scMaking') : 'Making your card…';
+      try {
+        var blob = await makeImage();
+        var name = 'obsidian-cup-' + (txt('#pcCode') || 'card').toLowerCase() + '.png';
+        var file = window.File ? new File([blob], name, { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] }) && window.matchMedia('(pointer: coarse)').matches) {
+          await navigator.share({ files: [file] }).catch(function () {});
+        } else {
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }
+        msg.textContent = typeof t === 'function' ? t('scDone') : 'Saved.';
+      } catch (err) {
+        msg.textContent = typeof t === 'function' ? t('scFail') : 'Could not make the image.';
+      } finally { delete b.dataset.busy; }
+    });
+    window.ocMakeCardImage = makeImage;   // for the site tests
     // the ID card tilts too
     var big = $('#idcCard');
     big.addEventListener('pointermove', function (e) {

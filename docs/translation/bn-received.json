@@ -829,5 +829,16 @@
  "acct.ppBVeteran": "ভেটেরান",
  "acct.ppBVeteranHow": "দুই বা তার বেশি আসর, আয়োজকদের যাচাই করা।",
  "acct.ppBFounding": "ফাউন্ডিং প্লেয়ার",
- "acct.ppBFoundingHow": "৫ম আসরের রেজিস্ট্রেশন খোলার আগে যোগ দেওয়া।"
+ "acct.ppBFoundingHow": "৫ম আসরের রেজিস্ট্রেশন খোলার আগে যোগ দেওয়া।",
+ "acct.trTitles": "শিরোপা",
+ "acct.trRunnersUp": "রানার্সআপ",
+ "acct.trAwards": "ব্যক্তিগত পুরস্কার",
+ "acct.scTitle": "Instagram-এর জন্য কার্ড সেভ করুন",
+ "acct.scPhoto": "ছবি",
+ "acct.scLevel": "লেভেল",
+ "acct.scHonours": "সম্মাননা",
+ "acct.scSave": "ছবি সেভ করুন",
+ "acct.scMaking": "কার্ড তৈরি হচ্ছে…",
+ "acct.scDone": "সেভ হয়েছে। স্টোরিতে শেয়ার করে @obsidian.volleyball ট্যাগ করুন।",
+ "acct.scFail": "ছবি তৈরি হয়নি। আবার চেষ্টা করুন।"
 }

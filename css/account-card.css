@@ -62,33 +62,35 @@ html.idc-on { overflow: hidden; }
 .idc-close { min-width: 160px; }
 @keyframes idc-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
 
-/* ---------- honours: the same look as the champion tiles on the public pages ---------- */
-.trophy-card h2 { margin: 0 0 16px; }
-.trophy-shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+/* ---------- honours: a club-style honours list (owner, 30 Nov 2026) ----------
+   Big number, what it is, where it came from; fading lines, no boxes, the
+   same language as the big numbers row and the award rows on public pages. */
+.trophy-card h2 { margin: 0 0 8px; }
+.trophy-shelf { list-style: none; margin: 0; padding: 0; }
 .trophy-shelf[hidden] { display: none; }
-.honour { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; gap: 6px; min-height: 168px; padding: 20px;
-  border-radius: 16px; border: 1px solid #2a3337; background: linear-gradient(180deg, #151c1f, #0d1315);
-  transition: border-color 300ms ease-out, box-shadow 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
-.honour::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.6), rgba(215, 233, 236, 0)); }
-.honour-art { position: absolute; z-index: -1; right: -6px; top: 10px; bottom: 10px; width: 52%; background: #d7e9ec; opacity: 0.16;
-  -webkit-mask: var(--art) right center / contain no-repeat; mask: var(--art) right center / contain no-repeat; transition: opacity 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
-.honour-jump { --art: url("../assets/lineart/jump.svg"); }
-.honour-set { --art: url("../assets/lineart/set.svg"); }
-.honour-dig { --art: url("../assets/lineart/dig.svg"); }
-.honour-fb { --art: url("../assets/lineart/fb-strike.svg"); }
-.honour-all .honour-art { width: 62%;
-  -webkit-mask: url("../assets/lineart/set.svg") left bottom / auto 72% no-repeat, url("../assets/lineart/jump.svg") center top / auto 100% no-repeat, url("../assets/lineart/dig.svg") right bottom / auto 72% no-repeat;
-          mask: url("../assets/lineart/set.svg") left bottom / auto 72% no-repeat, url("../assets/lineart/jump.svg") center top / auto 100% no-repeat, url("../assets/lineart/dig.svg") right bottom / auto 72% no-repeat; }
-.honour-season { font-size: 0.8125rem; color: #a7b0b2; }
-.honour-title { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.05; letter-spacing: -0.01em; color: #eeeae3; }
-.honour-line { font-size: 0.875rem; color: #c9cfd0; overflow-wrap: anywhere; }
-.honour:hover { border-color: rgba(215, 233, 236, 0.42); box-shadow: 0 18px 50px -18px rgba(215, 233, 236, 0.25); transform: translateY(-3px); }
-.honour:hover .honour-art { opacity: 0.32; transform: scale(1.04); }
-#trophyEmpty { margin: 0; }
+.honour { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: start; padding: 20px 0;
+  border-bottom: 1px solid; border-image: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.22) 20%, rgba(215, 233, 236, 0.22) 80%, rgba(215, 233, 236, 0)) 1; }
+.honour:last-child { border-bottom: 0; }
+.honour-n { font-family: var(--font-display); font-weight: 600; font-size: 4rem; line-height: 0.9; letter-spacing: -0.04em; color: #eeeae3;
+  background: linear-gradient(180deg, #eeeae3 30%, rgba(215, 233, 236, 0.45)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.honour-title { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; color: #eeeae3; margin: 6px 0 8px; }
+.honour-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.honour-what { font-weight: 500; color: #eeeae3; }
+.honour-where { color: #a7b0b2; font-size: 0.9375rem; }
+@media (max-width: 520px) { .honour { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .honour-n { font-size: 3rem; } }
+#trophyEmpty { margin: 8px 0 0; }
 #trophyEmpty:empty { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .pp #playerCard.holo, .idc-card { transform: none !important; transition: none; animation: none; }
   .holo-shine { opacity: 0.25 !important; }
-  .honour, .honour-art { transition: none; transform: none !important; }
+
 }
+
+/* ---------- Save my card ---------- */
+.idc-overlay { overflow-y: auto; align-content: safe center; }
+.idc-save { width: min(92vw, 420px); display: grid; gap: 12px; justify-items: center; text-align: center; }
+.idc-save-title { margin: 0; font-weight: 500; color: #eeeae3; }
+.idc-save .acct-chips { justify-content: center; }
+.idc-savebtn { width: 100%; }
+.idc-save-msg { margin: 0; min-height: 1.5em; font-size: 0.875rem; color: #c9cfd0; }

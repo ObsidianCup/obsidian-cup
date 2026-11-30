@@ -1031,29 +1031,34 @@
   function renderTrophies(seasons) {
     const ok = myHistory.filter(h => h.status === 'approved');
     const items = [];
-    const sportOf = key => { const s = seasons.find(x => x.key === key); return s ? s.sport : 'volleyball'; };
     ok.forEach(h => {
       const s = seasons.find(x => x.key === h.season_key);
       const team = HIST && HIST.teams.find(x => x.season_key === h.season_key && x.category === h.category && x.name.toLowerCase() === h.team_name.toLowerCase());
-      if (team && team.result) items.push({ art: sportOf(h.season_key) === 'futsal' ? 'fb' : 'all', title: t(team.result === 'champion' ? 'trChampion' : 'trRunnerUp'),
-        season: s ? seasonTitle(s) : '', line: h.team_name + ' · ' + h.category, when: s ? s.starts_on : '' });
+      if (team && team.result) items.push({ kind: team.result, title: h.team_name,
+        season: s ? seasonTitle(s) : '', line: h.category, when: s ? s.starts_on : '' });
     });
     myAwards.filter(a => a.status === 'approved').forEach(a => {
       const s = seasons.find(x => x.key === a.season_key);
-      items.push({ art: { mvp: 'all', spiker: 'jump', setter: 'set', receiver: 'dig' }[a.award], title: t(AWARD_KEYS[a.award]),
+      items.push({ kind: 'award', title: t(AWARD_KEYS[a.award]),
         season: s ? seasonTitle(s) : '', line: a.category, when: s ? s.starts_on : '' });
     });
     items.sort((a, b) => b.when.localeCompare(a.when));
-    $('#trophyShelf').innerHTML = items.map(i => `<li class="honour honour-${i.art}">
-      <span class="honour-art" aria-hidden="true"></span>
-      <span class="honour-season">${ocEscape(i.season)}</span>
-      <strong class="honour-title">${ocEscape(i.title)}</strong>
-      <span class="honour-line">${ocEscape(i.line)}</span></li>`).join('');
+    // Like a club's honours list: a big number, what it is, and where it came from.
+    const groups = [['trTitles', items.filter(i => i.kind === 'champion')], ['trRunnersUp', items.filter(i => i.kind === 'runner_up')],
+                    ['trAwards', items.filter(i => i.kind === 'award')]].filter(g => g[1].length);
+    const nb = n => { const v = String(n); return ocLang() === 'bn' ? v.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : v; };
+    $('#trophyShelf').innerHTML = groups.map(([key, list]) => `<li class="honour">
+      <b class="honour-n">${nb(list.length)}</b>
+      <div class="honour-body"><strong class="honour-title">${ocEscape(t(key))}</strong>
+        <ul class="honour-list">${list.map(i => `<li><span class="honour-what">${ocEscape(i.title)}</span> <span class="honour-where">${ocEscape(i.season)} · ${ocEscape(i.line)}</span></li>`).join('')}</ul></div>
+      </li>`).join('');
     $('#trophyShelf').hidden = !items.length;
     $('#trophyEmpty').textContent = items.length ? '' : t('trEmpty');
     const card = $('#playerCard');
     if (card) {
       card.dataset.seasons = String(ok.length);
+      // for "Save my card" (account-card.js): approved honours only
+      card.dataset.honours = JSON.stringify(items.slice(0, 4).map(i => (i.kind === 'champion' ? t('trChampion') + ': ' : i.kind === 'runner_up' ? t('trRunnerUp') + ': ' : '') + i.title + ' · ' + i.season));
       card.dataset.og = ok.some(h => h.season_key === 'vb-s1') ? '1' : '';
     }
     document.dispatchEvent(new CustomEvent('oc:story'));
