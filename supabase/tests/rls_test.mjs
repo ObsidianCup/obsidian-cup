@@ -691,6 +691,8 @@ const [GD] = await lvlOf({ district: true }); await as(null); await db.query(`up
 ok(await elig(LV, CGIRL) === null, 'amateur girl can play a girls category');
 ok(await elig(GD, CGIRL) === 'level', 'district-level girl cannot play a girls category (amateur only)');
 ok(await elig(OLDPRO, CBOY) === null, 'district-level boy can play a boys category');
+ok(await elig(LV, CBOY) === null, 'a girl can play in a boys category under the same rules (021)');
+ok(await elig(GD, CBOY) === null, 'a district-level girl can play in a boys category (021)');
 const [NAT] = await lvlOf({ national: true });
 ok(await elig(NAT, CBOY) === 'level_not_allowed', 'national team player cannot play any category');
 ok(await elig(BKSPNOW, CBOY) === null, 'BKSP student can play an open-age boys category');

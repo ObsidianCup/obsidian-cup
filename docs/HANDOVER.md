@@ -73,7 +73,7 @@ Plan and every decision: `docs/NEXT-BUILD-PLAN.md` (sections 1-8).
   ID card, Save my card image, Honours as a big-number list, OG/Veteran/Founding badges.
 - Planned, not built: happy birthday emails (wording first), "What is Obsidian Cup?" reel
   (after the domain), Season 4 team lists still missing (U19 boys, girls open age).
-- Migrations run by her: 001-019. 020 (Season 4 boys open-age teams in the pick lists) written 30 Nov, waiting for her.
+- Migrations run by her: 001-020. 021 (girls may play in boys U19 and open-age categories, her rule) written 30 Nov, waiting for her.
 - Notion export (30 Nov): Season 4 girls roster is a copy of Season 3; U19 boys roster empty. Season 4 girls and U19 team names still needed from her. Never copy roster contact details.
 
 ## Earlier: design went live (28 Nov, evening)
