@@ -448,8 +448,15 @@ body.br::before { content: ""; position: fixed; left: 0; top: 0; width: 100%; he
 /* awards: table rows with fading lines, no boxes */
 .br .br-arows { gap: 0; }
 .br .br-arow { background: none; border: 0; border-bottom: 1px solid; border-image: var(--fade-line) 1; padding: var(--s4) 0; }
-.br .br-arow.br-award-mvp { background: linear-gradient(90deg, rgba(215, 233, 236, 0.07), rgba(215, 233, 236, 0) 60%); }
-.br .br-arow:hover { transform: none; box-shadow: none; background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.05) 30%, rgba(215, 233, 236, 0.05) 70%, rgba(215, 233, 236, 0)); }
+/* MVP: the glow runs across the whole row and fades at both ends (owner, 30 Nov 2026:
+   the old half-row box looked like one part was lit); hover only brightens the same shape */
+.br .br-arow { background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0) 50%, rgba(215, 233, 236, 0)); transition: background-color 300ms ease-out, opacity 300ms ease-out; }
+.br .br-arow.br-award-mvp { background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.055) 25%, rgba(215, 233, 236, 0.055) 75%, rgba(215, 233, 236, 0)); }
+.br .br-arow:hover { transform: none; box-shadow: none; background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.05) 25%, rgba(215, 233, 236, 0.05) 75%, rgba(215, 233, 236, 0)); }
+.br .br-arow.br-award-mvp:hover { background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.085) 25%, rgba(215, 233, 236, 0.085) 75%, rgba(215, 233, 236, 0)); }
+/* every drawing gets the same space, so all award titles start on one line */
+.br .br-arow .br-aart { width: 96px; }
+.br .br-arow:not(.br-award-mvp) .br-aart { -webkit-mask-position: left center; mask-position: left center; }
 
 /* buttons: square; the second kind is an outline that lights up */
 .br .g-btn:hover { box-shadow: 0 0 0 1px rgba(215, 233, 236, 0.4), 0 12px 32px -12px rgba(215, 233, 236, 0.35); }
