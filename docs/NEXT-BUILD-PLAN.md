@@ -118,3 +118,13 @@ Owner 30 Nov (later): divisional players allowed in boys; BKSP volleyball studen
 not allowed in U19, allowed in open-age categories if they meet that category's
 other rules; National School Games / inter-school / inter-college = still amateur;
 futsal is girls only, so amateur only.
+
+### Status 30 Nov (late)
+Built on the branch (not live): player card holo tilt + shine, gold / silver edition from
+approved titles and awards, full-screen ID card (tap on phones, "Show my ID card"), card fills
+the phone screen, trophy cabinet, OG / Veteran / Founding player badges.
+Waiting for the owner: shape style for the whole site, A = soft corners everywhere or
+B = square everywhere (photos of people round in both). Samples were made by adding CSS on
+top of the pages (scratchpad harmony.js), nothing in the site yet.
+Next after her choice: apply the shape, then the public-page animations (sketches draw
+themselves, scoreboard numbers, headline rises in, smooth page changes), then "Save my card".
