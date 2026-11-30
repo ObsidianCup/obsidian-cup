@@ -1,0 +1,37 @@
+// Organiser page → Tournaments and Payments (026).
+// Usage: node scripts/site-tests/events-checks.js <folder for screenshots>   (site on localhost:8765)
+const {chromium}=require('playwright');const fs=require('fs');
+const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process.argv[2]||'.';
+const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
+const scn={admin:true,profile:{},players:[],
+ events:[{id:'e1',name:'Obsidian Volleyball Cup Season 5',sport:'volleyball',status:'open',starts_on:'2027-02-12',venue:'National Volleyball Stadium',fee_bdt:4000,price_early:3500,payment_number:'01700000000',pay_hours:48,
+  event_categories:[{id:'c1',name:'Girls, open age',gender:'female',max_age:null,min_players:6,max_players:12,team_slots:8},{id:'c2',name:'U19 boys',gender:'male',max_age:19,min_players:6,max_players:12,team_slots:6}]}],
+ evTeams:[{team_id:'t1',team_name:'Night Owls',category:'Girls, open age',status:'forming',players:7,paid_at:null,slot_held_until:'2027-01-10T10:00:00Z',ready_problem:'not_paid'}],
+ payQueue:[{payment_id:'pay1',team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',txid:'9AB3KD82LQ',amount:3500,from_last4:'1234',submitted_at:'2026-11-30T10:00:00Z'}]};
+(async()=>{const b=await chromium.launch();
+for(const w of [1280,375]){
+ const c=await b.newContext({viewport:{width:w,height:900}});await c.addInitScript(s=>{window.__scn=s},scn);
+ await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+ await p.goto('http://localhost:8765/pages/admin.html');await p.waitForSelector('#admApp:not([hidden])');await p.waitForTimeout(1000);
+ ok((await p.textContent('#aqPaymentsN'))==='1'&&/1/.test(await p.textContent('#aqCount')),w+' payments count, also in the waiting total');
+ await p.click('[data-qtab="payments"]');await p.waitForTimeout(200);
+ ok(/9AB3KD82LQ/.test(await p.textContent('[data-qpanel="payments"]')),w+' payment shows the transaction ID');
+ await p.screenshot({path:`${O}/adm-pay-${w}.png`});
+ await p.click('[data-pay-ok]');await p.waitForTimeout(300);
+ ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='admin_decide_payment'&&x[1].p_payment==='pay1'&&x[1].p_received===true),w+' Received calls the database');
+ ok(/Season 5/.test(await p.textContent('#evList')),w+' tournament listed');
+ await p.click('[data-ev-open]');await p.waitForTimeout(400);
+ const body=await p.textContent('#evList');
+ ok(/U19 boys/.test(body)&&/Night Owls/.test(body),w+' manage shows categories and teams');
+ await p.fill('.cat-form [name=name]','Boys, open age');await p.click('.cat-form button[type=submit]');await p.waitForTimeout(300);
+ ok((await p.evaluate(()=>window.__ev||[])).some(x=>x[0]==='event_categories'&&x[1]==='insert'),w+' category is added');
+ await p.click('[data-ev-confirm]');await p.waitForTimeout(300);
+ ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='confirm_ready_teams'),w+' confirm ready teams calls the database');
+ await p.click('#evNew');await p.waitForTimeout(150);await p.fill('#evNewForm [name=name]','Futsal Cup Season 2');await p.fill('#evNewForm [name=payment_number]','123');
+ await p.click('#evNewForm button[type=submit]');await p.waitForTimeout(200);
+ ok(/01XXXXXXXXX/.test(await p.textContent('#evMsg')),w+' a wrong bKash number is refused',await p.textContent('#evMsg'));
+ const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,w+' no sideways scroll',ov);
+ await (await p.$('#admEvents')).screenshot({path:`${O}/adm-events-${w}.png`});
+ ok(errs.length===0,w+' no script errors',errs);await c.close();}
+console.log(out.join('\n'));await b.close();})();

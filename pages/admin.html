@@ -55,11 +55,19 @@
           <button type="button" role="tab" class="acct-btn acct-btn-ghost acct-btn-small" data-qtab="ids" aria-selected="true"><span data-t="aqIds">ID checks</span> <span class="adm-qn" id="aqIdsN">0</span></button>
           <button type="button" role="tab" class="acct-btn acct-btn-ghost acct-btn-small" data-qtab="photos" aria-selected="false"><span data-t="aqPhotos">New photos</span> <span class="adm-qn" id="aqPhotosN">0</span></button>
           <button type="button" role="tab" class="acct-btn acct-btn-ghost acct-btn-small" data-qtab="claims" aria-selected="false"><span data-t="aqClaims">Played before</span> <span class="adm-qn" id="aqClaimsN">0</span></button>
+          <button type="button" role="tab" class="acct-btn acct-btn-ghost acct-btn-small" data-qtab="payments" aria-selected="false"><span data-t="aqPayments">Payments</span> <span class="adm-qn" id="aqPaymentsN">0</span></button>
         </div>
         <div id="aqMsg"></div>
         <div class="adm-qpanel" data-qpanel="ids"></div>
         <div class="adm-qpanel" data-qpanel="photos" hidden></div>
         <div class="adm-qpanel" data-qpanel="claims" hidden></div>
+        <div class="adm-qpanel" data-qpanel="payments" hidden></div>
+      </section>
+      <section class="acct-card adm-events" id="admEvents" aria-labelledby="admEventsTitle">
+        <div class="adm-look-head"><h2 id="admEventsTitle" data-t="evTitle">Tournaments</h2>
+          <button class="acct-btn acct-btn-small" type="button" id="evNew" data-t="evNew">New tournament</button></div>
+        <div id="evMsg"></div>
+        <div id="evList"></div>
       </section>
       <section class="acct-card adm-look" id="admLook" hidden aria-labelledby="admLookTitle">
         <div class="adm-look-head">
@@ -90,5 +98,6 @@
   <script src="../js/main.js"></script>
   <script src="../js/oc-accounts.js"></script>
   <script src="../js/admin.js"></script>
+  <script src="../js/admin-events.js"></script>
 </body>
 </html>

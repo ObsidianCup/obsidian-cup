@@ -7012,5 +7012,551 @@
   "en": "New photo waiting for approval.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.aqPayments",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Payments",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evTitle",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Tournaments",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNew",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "New tournament",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNotReady",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Tournaments could not load. Has migration 026 been run in Supabase?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evName",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Tournament name",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSport",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Sport",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evStarts",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "First day",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evEnds",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Last day",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evVenue",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Venue",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRegOpens",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Registration opens",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRegCloses",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Registration closes",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPriceEarly",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Early price (BDT)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evEarlyUntil",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Early price until",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPriceRegular",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Regular price (BDT)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayHours",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Hours to pay before the place is released",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPriceLate",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Late price (BDT)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evLateFrom",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Late price from",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayNumber",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Official bKash number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayNumberHint",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Shown to captains on their team page. Use one number only, for Obsidian Cup only.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSave",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Save",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSaved",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Saved.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNeedName",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Give the tournament a name.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evBadNumber",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "A bKash number looks like 01XXXXXXXXX (11 digits).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evAddCat",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Add a category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evCatName",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Category name",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evCatWho",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Who can play",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evGBoys",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Boys (girls welcome)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evGGirls",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Girls only",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evGAny",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Anyone",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evMaxAge",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Maximum age (empty = open age)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSlots",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Number of teams (empty = no limit)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evMinPlayers",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Minimum players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evMaxPlayers",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Maximum players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSpecial",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Special role",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evMaxSpecial",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "How many may have it",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNone",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "None",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evLevels",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Levels allowed",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evLevelsDefault",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Standard: girls amateur, boys amateur + district",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evLevelsAmateur",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Amateur only",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evLevelsBoth",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Amateur and district",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evAddCatBtn",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Add category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNeedCatName",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Give the category a name.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNone2",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "No tournaments yet. Press New tournament to set one up.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPriceNow",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "regular",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evStatus",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Status",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSt_draft",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Draft (hidden)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSt_open",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Open for registration",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSt_closed",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Registration closed",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSt_done",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Finished",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evManage",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Manage",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evEdit",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Edit details and prices",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evCats",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Categories",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNoCats",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "No categories yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRemove",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Remove",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRemoveConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Remove this category? Its teams are removed too.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evUpTo",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "up to {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPlayers",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSlotsN",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "{n} teams",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evTeams",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Teams",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evConfirmReady",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Confirm ready teams",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRelease",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Release unpaid places now",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evReleaseConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Release the places of teams whose time to pay has run out?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evConfirmed",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "{n} team(s) confirmed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evReleased",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "{n} place(s) released.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evTeam",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evCat",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPaid",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Paid",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evMissing",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Still missing",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNoTeams",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "No teams yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evUntil",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "until {when}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRdTooFew",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Too few players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evRdPlayers",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Players not ready",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evTxid",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Transaction ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evFrom",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "from …{d}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayHint",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Find this transaction ID in the bKash statement before you confirm.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayOk",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Received",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayNo",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Not found",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayNoConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Mark as not found? The captain is asked to check the transaction ID and send it again.",
+  "bn": "",
+  "placeholder": false
  }
 ]

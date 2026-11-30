@@ -452,3 +452,18 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 .acct-captcha { max-width: 100%; }
 .acct-captcha.is-small { height: calc(65px * var(--cap-scale, 1)); min-height: 0 !important; overflow: visible; }
 .acct-captcha.is-small > div { width: 300px !important; transform: scale(var(--cap-scale, 1)); transform-origin: left top; }
+
+/* Organiser page: tournaments (026; 30 Nov 2026) */
+.adm-events { margin-bottom: 1rem; }
+.ev-item { padding: 1.25rem 0; border-top: 1px solid rgba(215,233,236,0.12); }
+.ev-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ev-status { min-height: 40px; padding: 0.3rem 0.6rem; width: auto; }
+.ev-body { margin-top: 1rem; display: grid; gap: 0.75rem; }
+.ev-body h4, .cat-form h4 { margin: 0.75rem 0 0.25rem; font-family: var(--font-display); font-weight: 500; font-size: 1rem; color: var(--cream); }
+.ev-body details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: #d7e9ec; }
+.ev-form, .cat-form { display: grid; gap: 0.25rem; margin-top: 0.5rem; }
+.ev-cats { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ev-cats li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.ev-body > *, .ev-form, .ev-form .acct-field, .cat-form .acct-field { min-width: 0; }
+.ev-form .acct-input, .cat-form .acct-input { max-width: 100%; }
+@media (max-width: 560px) { .ev-form .acct-row, .cat-form .acct-row { grid-template-columns: 1fr; flex-direction: column; } }

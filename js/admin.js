@@ -244,7 +244,7 @@
     const I = ids.data || [], P = photos.data || [], C = claims.data || [];
     queuedIds = new Set(I.map(x => x.player_id));
     $('#aqIdsN').textContent = I.length; $('#aqPhotosN').textContent = P.length; $('#aqClaimsN').textContent = C.length;
-    const n = I.length + P.length + C.length;
+    const n = I.length + P.length + C.length + (Number(($('#aqPaymentsN') || {}).textContent) || 0);
     $('#aqCount').textContent = n ? t('aqWaitingN', { n }) : t('aqNone');
     $('#aqCount').className = 'acct-badge ' + (n ? 'is-wait' : 'is-ok');
     const none = `<p class="acct-muted">${ocEscape(t('aqNone'))}</p>`;

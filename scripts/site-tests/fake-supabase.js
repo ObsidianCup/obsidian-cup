@@ -27,6 +27,7 @@
       if(table==='history_awards') return {data:HA,error:null};
       if(table==='player_history') return {data:hist.slice(),error:null};
       if(table==='player_awards') return {data:awards.slice(),error:null};
+      if(table==='events'||table==='event_categories'){ if(st.op!=='select') (window.__ev=window.__ev||[]).push([table,st.op,st.payload]); return {data:st.op==='select'?(scn.events||[]).slice():null,error:null}; }
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       return {data:[],error:null}; };
     const p=new Proxy(function(){}, { get(_,k){ if(k==='then') return (res,rej)=>Promise.resolve(run()).then(res,rej);
@@ -58,6 +59,9 @@
       if(n==='team_roster') return {data:(scn.roster||[]),error:null};
       if(n==='team_by_code') return {data:scn.joinTeam?[scn.joinTeam]:[],error:null};
       if(n==='start_team'||n==='submit_payment'||n==='request_join'||n==='captain_decide'||n==='captain_remove'||n==='leave_team'){ (window.__team=window.__team||[]).push([n,args]); return scn.teamErr?{data:null,error:{message:scn.teamErr}}:{data:'x',error:null}; }
+      if(n==='admin_payment_queue') return {data:scn.payQueue||[],error:null};
+      if(n==='admin_event_teams') return {data:scn.evTeams||[],error:null};
+      if(n==='admin_decide_payment'||n==='confirm_ready_teams'||n==='release_unpaid_teams'){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_decide_payment') scn.payQueue=(scn.payQueue||[]).filter(x=>x.payment_id!==args.p_payment); return {data:n==='admin_decide_payment'?null:1,error:null}; }
       if(n==='is_admin_email'||n==='is_admin') return {data:!!scn.admin,error:null};
       if(n==='admin_id_queue') return {data:scn.idQueue||[],error:null};
       if(n==='admin_photo_queue') return {data:scn.photoQueue||[],error:null};
