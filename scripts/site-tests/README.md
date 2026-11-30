@@ -9,6 +9,7 @@ mkdir -p /tmp/oc-shots/shots2
 node scripts/site-tests/full-audit.js /tmp/oc-shots       # every page, EN and BN, 4 widths, every link
 node scripts/site-tests/account-flows.js /tmp/oc-shots    # log in, sign up, reset, agreement, sports, profile
 node scripts/site-tests/more-checks.js /tmp/oc-shots      # accounts switched on, reduced motion, keyboard, menu
+node scripts/site-tests/admin-checks.js /tmp/oc-shots     # organiser page: ID checks, new photos, played-before claims (019)
 ```
 
 They need Playwright (`npm i -g playwright`, or set `NODE_PATH` to where it is).

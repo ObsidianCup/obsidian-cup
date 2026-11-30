@@ -561,6 +561,55 @@ const OC_TEXT = {
     photoWaiting: "New photo waiting for an organiser's approval.",
     photoLockedAsk: "The photo is checked. A new photo needs an organiser's approval. Change it?",
     errPhotoLocked: "The photo is locked after the ID check. Use Change photo to ask for a new one.",
+    // Organiser page: waiting lists, levels, bans (019)
+    aqTitle: "Waiting for you",
+    aqIds: "ID checks",
+    aqPhotos: "New photos",
+    aqClaims: "Played before",
+    aqNone: "Nothing waiting.",
+    aqWaitingN: "{n} waiting",
+    aqNotReady: "The waiting lists could not load. Has migration 019 been run in Supabase?",
+    aqProfilePhoto: "Profile photo",
+    aqSchoolId: "School or college ID",
+    aqNewPhoto: "New photo",
+    aqPhotoHint: "This player's ID is already checked. Approve the new photo only if it is clearly the same person.",
+    aqSentOn: "sent {date}",
+    aqEverify: "Check this birth registration number on the government website",
+    aqEverifyHint: "Type the 17 digits and the date of birth there. The name it shows must match the ID.",
+    aqAsOnId: "Fill these in exactly as on the ID. They lock for the player, and the ID number is deleted after approval.",
+    aqApprove: "Approve",
+    aqReject: "Turn down",
+    aqRejectConfirm: "Turn this down? The player can send it again.",
+    aqApproved: "Approved.",
+    aqRejected: "Turned down.",
+    aqNotListed: "Not on the team list",
+    aqSiteSays: "Site says: {name}",
+    aqNameDiffers: "Name differs from the site",
+    aqPhotoNoLoad: "Photo could not be loaded.",
+    lvlAnswers: "Level answers",
+    lvlOrgLevel: "Organisers' level",
+    lvlOrgNone: "Organisers: no change",
+    lvlOrgPrefix: "Organisers:",
+    lvlNotAnswered: "Not answered yet",
+    lvlUnlock: "Let the player answer again",
+    lvlUnlockConfirm: "Unlock the level answers? The player answers again on their next visit.",
+    adminOldLevel: "picked before 30 Nov: {level}",
+    banTitle: "Ban",
+    banUntil: "Banned until",
+    banReason: "Reason",
+    banSave: "Save ban",
+    banClear: "Remove ban",
+    banActive: "Banned until {date}: {reason}",
+    banNeedReason: "Write the reason, so it is on record.",
+    idNotChecked: "Not checked",
+    idSentWait: "ID sent, waiting",
+    idUndo: "Undo check",
+    idUndoConfirm: "Undo this ID check? The player has to send the ID again.",
+    errIdUsed: "This ID is already checked on another account.",
+    errAwardTaken: "Another player already has this award. Turn theirs down first if it was wrong.",
+    errPhotoRequired: "The player needs a profile photo first, so the face can be compared on match day.",
+    errDetailsRequired: "Fill in the name, date of birth and gender exactly as on the ID.",
+    errTeamNotReady: "Some players on this team are not ready: ID not checked, photo not approved, or not eligible.",
   },
   bn: {
     reqLabel: "প্রায় শেষ", reqTitle: "আয়োজকদের জন্য কয়েকটা তথ্য", reqIntro: "সঠিক বিভাগে রাখা আর ম্যাচের দিন যোগাযোগের জন্য আয়োজকদের এগুলো লাগে। প্রোফাইলের বাকি সব ঐচ্ছিক।", reqU13: "১৩ বছরের কম বয়সী খেলোয়াড়দের ফোন নম্বর, স্কুল বা পর্যায় যোগ করার আগে অভিভাবকের সম্মতি লাগে। আপাতত এগিয়ে যান, অভিভাবক পরে সম্মতি দিতে পারবেন।", reqStudyHint: "অন্তত একটা পূরণ করুন। পড়াশোনা শেষ? শেষ যেখানে পড়া হয়েছে, সেটা লিখুন।", reqStudyNeed: "স্কুল, অথবা কলেজ বা বিশ্ববিদ্যালয়ের নাম লিখুন।", reqNeed: "এই ঘরটা পূরণ করুন।", reqFix: "কয়েকটা ঘর এখনো বাকি, ওপরে চিহ্নিত করা আছে।", reqContinue: "অ্যাকাউন্ট সম্পূর্ণ করুন",
@@ -935,6 +984,11 @@ function ocErrorMessage(err) {
   if (/id_not_allowed/.test(m)) return t('idUnder18');
   if (/photo_locked/.test(m)) return t('errPhotoLocked');
   if (/claim_decided/.test(m)) return t('hiDecided');
+  if (/id_already_used/.test(m)) return t('errIdUsed');
+  if (/award_taken/.test(m)) return t('errAwardTaken');
+  if (/photo_required/.test(m)) return t('errPhotoRequired');
+  if (/details_required/.test(m)) return t('errDetailsRequired');
+  if (/team_not_ready/.test(m)) return t('errTeamNotReady');
   // Unknown problem: say so, and show the real reason in small words so it can be reported.
   const reason = (err && (err.message || err.code)) ? String(err.message || err.code).slice(0, 160) : '';
   return reason ? t('genericError') + ' ' + t('errDetail', { reason }) : t('genericError');

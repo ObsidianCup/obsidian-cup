@@ -17,6 +17,7 @@
     const st={op:'select',payload:null};
     const run=()=>{ log.push(table+':'+st.op);
       if (window.__fail && window.__fail.test(table+':'+st.op)) return {data:null,error:{message:'boom'}};
+      if(table==='profiles' && scn.admin && st.op==='select') return {data:(scn.players||[]).slice(),error:null};
       if(table==='profiles'){ if(st.op==='update'){ Object.assign(profile, st.payload); } return {data: profile?Object.assign({},profile):null, error:null}; }
       if(table==='my_consents') return {data:consents.slice(),error:null};
       if(table==='consent_records'){ if(st.op==='insert'){ [].concat(st.payload).forEach(r=>{consents=consents.filter(c=>c.doc_key!==r.doc_key).concat([r])}); } return {data:null,error:null}; }
@@ -42,7 +43,8 @@
       signInWithPassword: async({password})=>{ log.push('signIn'); if(password==='wrongpass1') return {data:{},error:{message:'Invalid login credentials'}}; session={user}; setTimeout(()=>cb('SIGNED_IN',session),0); return {data:{session},error:null}; },
       signInWithOAuth: async()=>{ log.push('oauth'); return {error:null}; },
       resetPasswordForEmail: async()=>{ log.push('reset'); return {error:null}; },
-      updateUser: async()=>({error:null}), setSession: async()=>({error:null}) },
+      updateUser: async()=>({error:null}), setSession: async()=>({error:null}),
+      mfa:{ getAuthenticatorAssuranceLevel: async()=>({data:{currentLevel: scn.admin?'aal2':'aal1'}}), listFactors: async()=>({data:{all:[],totp:[]}}) } },
     from: builder,
     rpc: async(n,args)=>{ log.push('rpc:'+n);
       if(n==='request_account_deletion') return window.__delErr?{data:null,error:{message:window.__delErr}}:{data:'2026-11-27T10:00:00Z',error:null};
@@ -51,6 +53,12 @@
       if(n==='suggest_player_codes') return {data:['OC-RA101','OC-RA202','OC-RA303'],error:null};
       if(n==='choose_player_code'){ profile.player_code=args.p_code; profile.code_changes=(profile.code_changes||0)+1; return {data:args.p_code,error:null}; }
       if(n==='my_card') return {data:null,error:null};
+      if(n==='is_admin_email'||n==='is_admin') return {data:!!scn.admin,error:null};
+      if(n==='admin_id_queue') return {data:scn.idQueue||[],error:null};
+      if(n==='admin_photo_queue') return {data:scn.photoQueue||[],error:null};
+      if(n==='admin_claim_queue') return {data:scn.claimQueue||[],error:null};
+      if(n==='admin_player_teams') return {data:[],error:null};
+      if(/^admin_(check_id|reject_id|approve_photo|decide_claim|ban|unlock_level_answers|set_level|set_verified)$/.test(n)){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_check_id'){ scn.idQueue=[]; } if(n==='admin_decide_claim'){ scn.claimQueue=(scn.claimQueue||[]).filter(c=>c.id!==args.p_id); } return {data:null,error:null}; }
       if(n==='my_level') return {data: profile&&profile.lvl_answered_at ? (scn.level||'amateur') : null, error:null};
       if(n==='answer_level_questions'){ window.__lvArgs=args; profile.lvl_answered_at=new Date().toISOString(); profile.lvl_bksp=args.p_bksp; const l=args.p_national||args.p_service||args.p_abroad||args.p_league==='first'||args.p_league==='premier'?'not_allowed':(args.p_district||args.p_league==='second'||args.p_bksp!=='never'?'district':'amateur'); scn.level=l; return {data:l,error:null}; }
       if(n==='set_played_before'){ profile.played_before=args.p_played; return {data:null,error:null}; }

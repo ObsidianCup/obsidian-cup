@@ -34,6 +34,8 @@
     showColour();
     setInterval(showColour, 60000);
     await load();
+    wireQueues();
+    await loadQueues();
   });
 
   // Resolves true once this login has passed the second step.
@@ -91,6 +93,8 @@
         profiles: await all('profiles'),
         consent_records: await all('consent_records'),
         email_queue: await all('email_queue'),
+        player_history: await all('player_history'),
+        player_awards: await all('player_awards'),
       };
       const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -148,9 +152,13 @@
     const list = filtered();
     $('#admCount').textContent = t('adminCount', { n: list.length });
     if (!list.length) { $('#admRows').innerHTML = `<tr><td colspan="10">${ocEscape(t('adminEmpty'))}</td></tr>`; return; }
-    const lvl = p => `<select class="acct-select adm-level" data-level="${p.id}" aria-label="${ocEscape(t('adminLevel'))}">` +
-      ['', 'new', 'amateur', 'club', 'league', 'national'].map(v =>
-        `<option value="${v}" ${(p.playing_level || '') === v ? 'selected' : ''}>${ocEscape(v ? t(LEVEL_KEYS[v]) : t('levelNotSet'))}</option>`).join('') + '</select>';
+    const lvl = p => {
+      const now = levelOf(p);
+      return `<div class="adm-lvl"><strong>${ocEscape(now ? t(LEVEL_KEYS[now]) : t('lvlNotAnswered'))}</strong>` +
+        `<select class="acct-select adm-level" data-level="${p.id}" aria-label="${ocEscape(t('lvlOrgLevel'))}">` +
+        ['', 'amateur', 'district', 'not_allowed'].map(v =>
+          `<option value="${v}" ${(p.playing_level || '') === v ? 'selected' : ''}>${ocEscape(v ? t('lvlOrgPrefix') + ' ' + t(LEVEL_KEYS[v]) : t('lvlOrgNone'))}</option>`).join('') + '</select></div>';
+    };
     $('#admRows').innerHTML = list.map(p => `
       <tr>
         <td><code>${ocEscape(p.player_code || '—')}</code></td>
@@ -162,8 +170,8 @@
         <td>${new Date(p.created_at).toLocaleDateString()}</td>
         <td>${lvl(p)}</td>
         <td>${p.verified_at
-          ? `${ocEscape(t('adminVerified'))} <button class="acct-link" data-verify="${p.id}" data-on="0">${ocEscape(t('adminUnverify'))}</button>`
-          : `<button class="acct-btn acct-btn-ghost acct-btn-small" data-verify="${p.id}" data-on="1">${ocEscape(t('adminVerify'))}</button>`}</td>
+          ? `${ocEscape(t('idChecked', { type: t(ID_KEYS[p.id_type] || 'idChecked'), last4: p.id_last4 || '' }))} <button class="acct-link" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
+          : ocEscape(t(queuedIds.has(p.id) ? 'idSentWait' : 'idNotChecked'))}</td>
         <td><button class="acct-btn acct-btn-ghost acct-btn-small" data-look="${p.id}">${ocEscape(t('adminLookup'))}</button></td>
       </tr>`).join('');
     showThumbs();
@@ -176,14 +184,146 @@
     }));
     document.querySelectorAll('[data-look]').forEach(b => b.addEventListener('click', () => lookUp(b.dataset.look)));
     document.querySelectorAll('[data-verify]').forEach(b => b.addEventListener('click', async () => {
+      if (!window.confirm(t('idUndoConfirm'))) return;
       b.disabled = true;
-      const { error } = await db.rpc('admin_set_verified', { p_player: b.dataset.verify, p_verified: b.dataset.on === '1' });
-      if (error) { alert(t('genericError')); b.disabled = false; return; }
+      const { error } = await db.rpc('admin_set_verified', { p_player: b.dataset.verify, p_verified: false });
+      if (error) { alert(ocErrorMessage(error)); b.disabled = false; return; }
       await load();
     }));
   }
 
-  const LEVEL_KEYS = { new: 'levelNew', amateur: 'levelAmateur', club: 'levelClub', league: 'levelLeague', national: 'levelNational' };
+  const LEVEL_KEYS = { amateur: 'lvlAmateur', district: 'lvlDistrict', not_allowed: 'lvlNotAllowed' };
+  const ID_KEYS = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
+  const AWARD_KEYS = { mvp: 'awMvp', spiker: 'awSpiker', setter: 'awSetter', receiver: 'awReceiver' };
+  // The level shown in the list, worked out like the database does (level_calc
+  // in migration 019); the database alone decides who may play.
+  function levelOf(p) {
+    let a = null;
+    if (p.lvl_answered_at) {
+      const two = new Date(); two.setFullYear(two.getFullYear() - 2);
+      const left = p.lvl_left_on ? new Date(p.lvl_left_on + 'T00:00:00') : null;
+      if (p.lvl_national || p.lvl_service || p.lvl_abroad || ['first', 'premier'].includes(p.lvl_league) || (left && left > two)) a = 'not_allowed';
+      else if (p.lvl_district || p.lvl_league === 'second' || ['current', 'former'].includes(p.lvl_bksp) || left) a = 'district';
+      else a = 'amateur';
+    }
+    const r = { amateur: 1, district: 2, not_allowed: 3 }, o = p.playing_level;
+    if (!a && !o) return null;
+    return (r[o] || 0) > (r[a] || 0) ? o : (a || o);
+  }
+
+  // ---------- Waiting for you: ID checks, new photos, played before (019) ----------
+  let queuedIds = new Set(), seasonsByKey = {};
+  const fmtDate = d => new Date(d).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  function wireQueues() {
+    document.querySelectorAll('[data-qtab]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-qtab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      document.querySelectorAll('[data-qpanel]').forEach(pn => { pn.hidden = pn.dataset.qpanel !== b.dataset.qtab; });
+    }));
+    $('#admQueue').addEventListener('click', onQueueClick);
+  }
+  const docCache = new Map();
+  const docOf = (bucket, path) => {
+    const key = bucket + '/' + path;
+    if (!docCache.has(key)) docCache.set(key, db.storage.from(bucket).download(path).then(({ data }) => data ? URL.createObjectURL(data) : null).catch(() => null));
+    return docCache.get(key);
+  };
+  async function fillImgs(root) {
+    for (const el of root.querySelectorAll('[data-img]')) {
+      const [bucket, path] = el.dataset.img.split('|');
+      const url = await docOf(bucket, path);
+      if (!el.isConnected) continue;
+      el.innerHTML = url ? `<a href="${url}" target="_blank" rel="noopener"><img alt="" src="${url}" /></a>` : `<span class="acct-hint">${ocEscape(t('aqPhotoNoLoad'))}</span>`;
+    }
+  }
+  async function loadQueues() {
+    const [ids, photos, claims, seasons] = await Promise.all([
+      db.rpc('admin_id_queue'), db.rpc('admin_photo_queue'), db.rpc('admin_claim_queue'),
+      db.from('history_seasons').select('*')]);
+    if (ids.error || photos.error || claims.error) { $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('aqNotReady'))}</p>`; return; }
+    (seasons.data || []).forEach(x => { seasonsByKey[x.key] = x; });
+    const I = ids.data || [], P = photos.data || [], C = claims.data || [];
+    queuedIds = new Set(I.map(x => x.player_id));
+    $('#aqIdsN').textContent = I.length; $('#aqPhotosN').textContent = P.length; $('#aqClaimsN').textContent = C.length;
+    const n = I.length + P.length + C.length;
+    $('#aqCount').textContent = n ? t('aqWaitingN', { n }) : t('aqNone');
+    $('#aqCount').className = 'acct-badge ' + (n ? 'is-wait' : 'is-ok');
+    const none = `<p class="acct-muted">${ocEscape(t('aqNone'))}</p>`;
+    const panel = k => document.querySelector(`[data-qpanel="${k}"]`);
+    panel('ids').innerHTML = I.length ? I.map(x => `
+      <article class="adm-qitem" data-qid="${x.player_id}" data-kind="id" data-photos="${x.photo_count}">
+        <div class="adm-qphotos">
+          <figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp"></div><figcaption>${ocEscape(t('aqProfilePhoto'))}</figcaption></figure>
+          <figure><div class="adm-qimg" data-img="id-docs|${x.player_id}/id-1.webp"></div><figcaption>${ocEscape(t(ID_KEYS[x.id_type]))}</figcaption></figure>
+          ${x.photo_count > 1 ? `<figure><div class="adm-qimg" data-img="id-docs|${x.player_id}/id-2.webp"></div><figcaption>${ocEscape(t('aqSchoolId'))}</figcaption></figure>` : ''}
+        </div>
+        <div class="adm-qbody">
+          <p><code>${ocEscape(x.player_code || '—')}</code> · ${ocEscape(t('aqSentOn', { date: fmtDate(x.submitted_at) }))}</p>
+          <p>${ocEscape(t(ID_KEYS[x.id_type]))}: <code class="adm-idnum">${ocEscape(x.id_number)}</code></p>
+          ${x.id_type === 'birth_certificate' ? `<p><a href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener">${ocEscape(t('aqEverify'))}</a><br><span class="acct-hint">${ocEscape(t('aqEverifyHint'))}</span></p>` : ''}
+          <div class="acct-row">
+            <div class="acct-field"><label>${ocEscape(t('legalName'))}</label><input class="acct-input" data-f="name" value="${ocEscape(x.legal_name || '')}" maxlength="120" /></div>
+            <div class="acct-field"><label>${ocEscape(t('dob'))}</label><input class="acct-input" type="date" data-f="dob" value="${ocEscape(x.date_of_birth || '')}" /></div>
+            <div class="acct-field"><label>${ocEscape(t('gender'))}</label><select class="acct-select" data-f="gender">
+              <option value="">${ocEscape(t('choose'))}</option>
+              <option value="female"${x.gender === 'female' ? ' selected' : ''}>${ocEscape(t('genderFemale'))}</option>
+              <option value="male"${x.gender === 'male' ? ' selected' : ''}>${ocEscape(t('genderMale'))}</option></select></div>
+          </div>
+          <p class="acct-hint">${ocEscape(t('aqAsOnId'))}</p>
+          <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
+            <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqReject'))}</button></div>
+          <div class="adm-qmsg"></div>
+        </div>
+      </article>`).join('') : none;
+    panel('photos').innerHTML = P.length ? P.map(x => `
+      <article class="adm-qitem" data-qid="${x.player_id}" data-kind="photo">
+        <div class="adm-qphotos"><figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp"></div><figcaption>${ocEscape(t('aqNewPhoto'))}</figcaption></figure></div>
+        <div class="adm-qbody"><p><strong>${ocEscape(x.legal_name || '—')}</strong> · <code>${ocEscape(x.player_code || '')}</code></p>
+          <p class="acct-hint">${ocEscape(t('aqPhotoHint'))}</p>
+          <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button></div>
+          <div class="adm-qmsg"></div></div>
+      </article>`).join('') : none;
+    panel('claims').innerHTML = C.length ? C.map(x => {
+      const se = seasonsByKey[x.season_key];
+      const title = se ? t('hiSeasonName', { sport: t(se.sport === 'futsal' ? 'sport_football' : 'sport_volleyball'), n: se.number }) : x.season_key;
+      const same = x.winner_name && x.legal_name && x.winner_name.trim().toLowerCase() === x.legal_name.trim().toLowerCase();
+      return `<article class="adm-qitem adm-qclaim" data-qid="${x.id}" data-kind="${x.kind}">
+        <div class="adm-qbody">
+          <p><strong>${ocEscape(x.legal_name || '—')}</strong> · <code>${ocEscape(x.player_code || '')}</code></p>
+          <p>${ocEscape(title)} · ${ocEscape(x.category)} · ${ocEscape(x.team_name || '—')}${x.kind === 'season' && !x.team_listed ? ` <span class="acct-tag">${ocEscape(t('aqNotListed'))}</span>` : ''}</p>
+          ${x.kind === 'award' ? `<p><strong>${ocEscape(t(AWARD_KEYS[x.award]))}</strong> · ${ocEscape(t('aqSiteSays', { name: x.winner_name || '—' }))} ${same ? '' : `<span class="acct-tag">${ocEscape(t('aqNameDiffers'))}</span>`}</p>` : ''}
+          <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
+            <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqReject'))}</button></div>
+          <div class="adm-qmsg"></div>
+        </div></article>`;
+    }).join('') : none;
+    fillImgs($('#admQueue'));
+    render();
+  }
+  async function onQueueClick(e) {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const item = b.closest('.adm-qitem'), kind = item.dataset.kind, id = item.dataset.qid, ok = b.dataset.q === 'approve';
+    const say = (text, k) => { item.querySelector('.adm-qmsg').innerHTML = `<p class="acct-msg acct-msg-${k || 'error'}">${ocEscape(text)}</p>`; };
+    if (!ok && !window.confirm(t('aqRejectConfirm'))) return;
+    b.disabled = true;
+    let res;
+    if (kind === 'id') {
+      const files = [id + '/id-1.webp'].concat(item.dataset.photos === '2' ? [id + '/id-2.webp'] : []);
+      if (ok) {
+        const f = k => item.querySelector(`[data-f="${k}"]`).value;
+        res = await db.rpc('admin_check_id', { p_player: id, p_legal_name: f('name').trim(), p_dob: f('dob') || null, p_gender: f('gender') });
+      } else res = await db.rpc('admin_reject_id', { p_player: id });
+      if (!res.error) await db.storage.from('id-docs').remove(files);   // the ID photo is deleted either way
+    } else if (kind === 'photo') {
+      res = await db.rpc('admin_approve_photo', { p_player: id, p_ok: true });
+    } else {
+      res = await db.rpc('admin_decide_claim', { p_kind: kind, p_id: id, p_approve: ok, p_note: null });
+    }
+    b.disabled = false;
+    if (res.error) { say(ocErrorMessage(res.error)); return; }
+    await load();
+    await loadQueues();
+    $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t(ok ? 'aqApproved' : 'aqRejected'))}</p>`;
+  }
 
   // Live-card switch: on for event days, off the rest of the time.
   let liveOn = false;
@@ -219,6 +359,21 @@
   }
 
   // Quick check of one player: photo, name on ID, date of birth, age, ID status, team.
+  function lookAnswers(p) {
+    const old = p.old_level ? ` <span class="acct-hint">${ocEscape(t('adminOldLevel', { level: p.old_level }))}</span>` : '';
+    if (!p.lvl_answered_at) return `<p class="acct-muted">${ocEscape(t('lvlNotAnswered'))}${old}</p>`;
+    const yn = v => t(v ? 'lvYes' : 'lvNo');
+    const league = { none: 'lvNo', second: 'lvLeagueSecond', first: 'lvLeagueFirst', premier: 'lvLeaguePremier' };
+    const bksp = { never: 'lvNo', current: 'lvBkspCurrent', former: 'lvBkspFormer' };
+    const rows = [['lvQNational', yn(p.lvl_national)], ['lvQLeague', t(league[p.lvl_league] || 'lvNo')], ['lvQService', yn(p.lvl_service)],
+      ['lvQDistrict', yn(p.lvl_district)], ['lvQBksp', t(bksp[p.lvl_bksp] || 'lvNo')], ['lvQAbroad', yn(p.lvl_abroad)],
+      ['lvLeftOn', p.lvl_left_on ? fmtDate(p.lvl_left_on) : '—']];
+    const now = levelOf(p);
+    return `<p><strong>${ocEscape(now ? t(LEVEL_KEYS[now]) : '—')}</strong>${old}</p>
+      <dl class="adm-answers">${rows.map(([k, v]) => `<div><dt>${ocEscape(t(k))}</dt><dd>${ocEscape(v)}</dd></div>`).join('')}</dl>
+      <button class="acct-link" type="button" id="lvlUnlock">${ocEscape(t('lvlUnlock'))}</button>`;
+  }
+
   async function lookUp(id) {
     const p = players.find(x => x.id === id);
     if (!p) return;
@@ -240,9 +395,32 @@
         <div><dt>${ocEscape(t('colStatus'))}</dt><dd><span class="acct-badge ${p.verified_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.verified_at ? 'cardIdOk' : 'cardIdNo'))}</span></dd></div>
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
-      <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>`;
+      <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
+      <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('lvlAnswers'))}</p>${lookAnswers(p)}</div>
+      <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('banTitle'))}</p>
+        ${p.banned_until ? `<p class="acct-msg acct-msg-error">${ocEscape(t('banActive', { date: fmtDate(p.banned_until), reason: p.banned_reason || '' }))}</p>` : ''}
+        <div class="acct-row"><div class="acct-field"><label for="banUntil">${ocEscape(t('banUntil'))}</label><input class="acct-input" type="date" id="banUntil" value="${ocEscape(p.banned_until || '')}" /></div>
+          <div class="acct-field"><label for="banReason">${ocEscape(t('banReason'))}</label><input class="acct-input" id="banReason" maxlength="300" value="${ocEscape(p.banned_reason || '')}" /></div></div>
+        <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" id="banSave">${ocEscape(t('banSave'))}</button>${p.banned_until ? `<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" id="banClear">${ocEscape(t('banClear'))}</button>` : ''}</div>
+        <div id="banMsg"></div></div>`;
     $('#admLook').hidden = false;
     $('#admLook').scrollIntoView({ block: 'start', behavior: 'auto' });
+    const unlock = $('#lvlUnlock');
+    if (unlock) unlock.addEventListener('click', async () => {
+      if (!window.confirm(t('lvlUnlockConfirm'))) return;
+      const { error } = await db.rpc('admin_unlock_level_answers', { p_player: id });
+      if (error) { alert(ocErrorMessage(error)); return; }
+      await load(); lookUp(id);
+    });
+    const ban = async (until) => {
+      const reason = $('#banReason').value.trim();
+      if (until && !reason) { $('#banMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('banNeedReason'))}</p>`; return; }
+      const { error } = await db.rpc('admin_ban', { p_player: id, p_until: until || null, p_reason: reason || null });
+      if (error) { $('#banMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(error))}</p>`; return; }
+      await load(); lookUp(id);
+    };
+    $('#banSave').addEventListener('click', () => ban($('#banUntil').value));
+    if ($('#banClear')) $('#banClear').addEventListener('click', () => ban(null));
     const { data: teams } = await db.rpc('admin_player_teams', { p_player: id });
     const list = teams || [];
     $('#admLookTeams').innerHTML = list.length
@@ -258,13 +436,13 @@
 
   function exportCsv() {
     const cols = ['player_code', 'legal_name', 'display_name', 'email', 'date_of_birth', 'gender', 'phone', 'school', 'college', 'clubs', 'school_club', 'instagram',
-                  'emergency_name', 'emergency_relationship', 'emergency_phone', 'language', 'media_feature', 'sports', 'playing_level', 'verified_at', 'created_at'];
+                  'emergency_name', 'emergency_relationship', 'emergency_phone', 'language', 'media_feature', 'sports', 'level', 'playing_level', 'lvl_national', 'lvl_league', 'lvl_service', 'lvl_abroad', 'lvl_district', 'lvl_bksp', 'lvl_left_on', 'id_type', 'id_last4', 'verified_at', 'banned_until', 'created_at'];
     const cell = v => {
       let s = v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
       if (/^[\s]*[=+\-@|]|^[\t\r\n]/.test(s)) s = "'" + s;   // stop spreadsheet formula injection (also behind spaces or a tab)
       return '"' + s.replace(/"/g, '""') + '"';
     };
-    const lines = [cols.join(',')].concat(filtered().map(p => cols.map(c => cell(p[c])).join(',')));
+    const lines = [cols.join(',')].concat(filtered().map(p => cols.map(c => cell(c === 'level' ? levelOf(p) : p[c])).join(',')));
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

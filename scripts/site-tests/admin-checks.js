@@ -1,0 +1,36 @@
+// Organiser page: waiting lists (ID checks, photos, played before), level answers, old level (019).
+// Usage: node scripts/site-tests/admin-checks.js <folder for screenshots>   (site on localhost:8765)
+const {chromium}=require('playwright');const fs=require('fs');
+const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process.argv[2];
+const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
+const scn={admin:true,profile:{},players:[
+ {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1},
+ {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',id_last4:'6789',old_level:'club'}],
+ idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',id_number:'20041234567890123',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
+ photoQueue:[],
+ claimQueue:[{kind:'season',id:'c1',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:true,award:null,winner_name:null,created_at:'2026-11-30'},
+  {kind:'award',id:'c2',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:null,award:'setter',winner_name:'Antara Labiba Sultana Zahin',created_at:'2026-11-30'}]};
+(async()=>{const b=await chromium.launch();
+for(const w of [1280,375]){
+ const c=await b.newContext({viewport:{width:w,height:900}});await c.addInitScript(s=>{window.__scn=s},scn);
+ await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ p.on('dialog',d=>d.accept());
+ await p.goto('http://localhost:8765/pages/admin.html');await p.waitForSelector('#admApp:not([hidden])');await p.waitForTimeout(800);
+ ok((await p.textContent('#aqIdsN'))==='1'&&(await p.textContent('#aqClaimsN'))==='2',w+' queue counts');
+ ok(/everify/.test(await p.innerHTML('[data-qpanel="ids"]')),w+' birth certificate links to the government check');
+ ok((await p.$$('.adm-qimg')).length===3,w+' profile photo, ID and school ID shown');
+ const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,w+' no sideways scroll',ov);
+ await p.screenshot({path:`${O}/adm-ids-${w}.png`,fullPage:false});
+ await p.click('[data-qtab="claims"]');await p.waitForTimeout(200);
+ ok(/Name differs/.test(await p.textContent('[data-qpanel="claims"]')),w+' award claim with a different name is flagged');
+ const cl=await p.$('[data-qpanel="claims"]');await cl.screenshot({path:`${O}/adm-claims-${w}.png`});
+ await p.click('[data-qpanel="claims"] [data-q="approve"]');await p.waitForTimeout(300);
+ ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='admin_decide_claim'&&x[1].p_approve===true),w+' approve calls the database');
+ await p.click('[data-qtab="ids"]');await p.click('[data-qpanel="ids"] [data-q="approve"]');await p.waitForTimeout(300);
+ const ck=(await p.evaluate(()=>window.__admin)).find(x=>x[0]==='admin_check_id');ok(ck&&ck[1].p_dob==='2004-05-01'&&ck[1].p_gender==='female',w+' ID approval sends name, DOB and gender');
+ await p.click('[data-look="p2"]');await p.waitForTimeout(300);
+ ok(/picked before/.test(await p.textContent('#admLook')),w+' look-up shows the old level');
+ const tr=await p.$('.adm-table-wrap');await tr.screenshot({path:`${O}/adm-table-${w}.png`});
+ ok(errs.length===0,w+' no script errors',errs);await c.close();}
+console.log(out.join('\n'));await b.close();})();

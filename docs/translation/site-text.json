@@ -5619,5 +5619,341 @@
   "en": "The photo is locked after the ID check. Use Change photo to ask for a new one.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.aqTitle",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Waiting for you",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqIds",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "ID checks",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqPhotos",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "New photos",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqClaims",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Played before",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqNone",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Nothing waiting.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqWaitingN",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "{n} waiting",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqNotReady",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "The waiting lists could not load. Has migration 019 been run in Supabase?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqProfilePhoto",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Profile photo",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqSchoolId",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "School or college ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqNewPhoto",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "New photo",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqPhotoHint",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "This player's ID is already checked. Approve the new photo only if it is clearly the same person.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqSentOn",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "sent {date}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqEverify",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Check this birth registration number on the government website",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqEverifyHint",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Type the 17 digits and the date of birth there. The name it shows must match the ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqAsOnId",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Fill these in exactly as on the ID. They lock for the player, and the ID number is deleted after approval.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqApprove",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Approve",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqReject",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Turn down",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqRejectConfirm",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Turn this down? The player can send it again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqApproved",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Approved.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqRejected",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Turned down.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqNotListed",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Not on the team list",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqSiteSays",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Site says: {name}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqNameDiffers",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Name differs from the site",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqPhotoNoLoad",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Photo could not be loaded.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlAnswers",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Level answers",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlOrgLevel",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Organisers' level",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlOrgNone",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Organisers: no change",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlOrgPrefix",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Organisers:",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlNotAnswered",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Not answered yet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlUnlock",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Let the player answer again",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lvlUnlockConfirm",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Unlock the level answers? The player answers again on their next visit.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.adminOldLevel",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "picked before 30 Nov: {level}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banTitle",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Ban",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banUntil",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Banned until",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banReason",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Reason",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banSave",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Save ban",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banClear",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Remove ban",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banActive",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Banned until {date}: {reason}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.banNeedReason",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Write the reason, so it is on record.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idNotChecked",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Not checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSentWait",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "ID sent, waiting",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idUndo",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Undo check",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idUndoConfirm",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Undo this ID check? The player has to send the ID again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.errIdUsed",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "This ID is already checked on another account.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.errAwardTaken",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Another player already has this award. Turn theirs down first if it was wrong.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.errPhotoRequired",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "The player needs a profile photo first, so the face can be compared on match day.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.errDetailsRequired",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Fill in the name, date of birth and gender exactly as on the ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.errTeamNotReady",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Some players on this team are not ready: ID not checked, photo not approved, or not eligible.",
+  "bn": "",
+  "placeholder": false
  }
 ]
