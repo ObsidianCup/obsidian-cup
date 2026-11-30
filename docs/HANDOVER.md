@@ -73,7 +73,7 @@ Plan and every decision: `docs/NEXT-BUILD-PLAN.md` (sections 1-8).
   ID card, Save my card image, Honours as a big-number list, OG/Veteran/Founding badges.
 - Planned, not built: happy birthday emails (wording first), "What is Obsidian Cup?" reel
   (after the domain), Season 4 team lists still missing (U19 boys, girls open age).
-- Migrations run by her: 001-022. Waiting for her: 023 (Season 4 girls open-age teams). Season 4 = 16 teams (5 U19 boys, 6 boys open, 5 girls, her answer); all seasons = 47 teams. Rules: volleyball match format, futsal rules, graded conduct LIVE 30 Nov.
+- Migrations run by her: 001-022. Waiting for her: 023 (Season 4 girls open-age teams). Season 4 = 17 teams (5 U19 boys, 6 boys open, 6 girls incl. 2C00L4SCH00L, from her notebook); all seasons = 48 teams. Waiting for her: 024 (sixth girls team). Rules: volleyball match format, futsal rules, graded conduct LIVE 30 Nov.
 - Notion export (30 Nov): Season 4 girls roster is a copy of Season 3; U19 boys roster empty. Season 4 girls and U19 team names still needed from her. Never copy roster contact details.
 
 ## Earlier: design went live (28 Nov, evening)

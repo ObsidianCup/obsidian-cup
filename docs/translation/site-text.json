@@ -156,8 +156,8 @@
  {
   "id": "home-04",
   "section": "Home page",
-  "en": "Volleyball, Obsidian Volleyball Cup, 1 to 4 July 2026, 16 teams, supported by the Bangladesh Volleyball Federation",
-  "bn": "ভলিবল, Obsidian Volleyball Cup, ১–৪ জুলাই ২০২৬, ১৬টি দল, বাংলাদেশ ভলিবল ফেডারেশনের সহযোগিতায়",
+  "en": "Volleyball, Obsidian Volleyball Cup, 1 to 4 July 2026, 17 teams, supported by the Bangladesh Volleyball Federation",
+  "bn": "ভলিবল, Obsidian Volleyball Cup, ১–৪ জুলাই ২০২৬, ১৭টি দল, বাংলাদেশ ভলিবল ফেডারেশনের সহযোগিতায়",
   "placeholder": false
  },
  {
@@ -240,8 +240,8 @@
  {
   "id": "home-16",
   "section": "Home page",
-  "en": "Five events, 47 teams and more than 575 players since Obsidian Volleyball Cup, January 2026",
-  "bn": "২০২৬ সালের জানুয়ারিতে Obsidian Volleyball Cup দিয়ে শুরু। এরপর পাঁচটি আয়োজন, ৪৭টি দল, ৫৭৫-এর বেশি খেলোয়াড়।",
+  "en": "Five events, 48 teams and more than 575 players since Obsidian Volleyball Cup, January 2026",
+  "bn": "২০২৬ সালের জানুয়ারিতে Obsidian Volleyball Cup দিয়ে শুরু। এরপর পাঁচটি আয়োজন, ৪৮টি দল, ৫৭৫-এর বেশি খেলোয়াড়।",
   "placeholder": false
  },
  {
@@ -261,8 +261,8 @@
  {
   "id": "home-19",
   "section": "Home page",
-  "en": "Three categories and 16 teams, with support from the Bangladesh Volleyball Federation.",
-  "bn": "তিনটি বিভাগে ১৬টি দল, বাংলাদেশ ভলিবল ফেডারেশনের সহযোগিতায়।",
+  "en": "Three categories and 17 teams, with support from the Bangladesh Volleyball Federation.",
+  "bn": "তিনটি বিভাগে ১৭টি দল, বাংলাদেশ ভলিবল ফেডারেশনের সহযোগিতায়।",
   "placeholder": false
  },
  {
@@ -429,7 +429,7 @@
  {
   "id": "volleyball-04",
   "section": "Volleyball page",
-  "en": "U19 boys played on 1 and 2 July, open age on 3 and 4 July. 5 U19 boys teams, 6 boys open age teams and 5 girls open age teams, more than 60 spectators, with support from the Bangladesh Volleyball Federation.",
+  "en": "U19 boys played on 1 and 2 July, open age on 3 and 4 July. 5 U19 boys teams, 6 boys open age teams and 6 girls open age teams, more than 60 spectators, with support from the Bangladesh Volleyball Federation.",
   "bn": "",
   "placeholder": false
  },
@@ -443,7 +443,7 @@
  {
   "id": "volleyball-06",
   "section": "Volleyball page",
-  "en": "5 girls open age teams and 4 boys open age teams.",
+  "en": "6 girls open age teams and 4 boys open age teams.",
   "bn": "",
   "placeholder": false
  },
@@ -632,7 +632,7 @@
  {
   "id": "seasons-02",
   "section": "Past seasons page",
-  "en": "Five events, 47 teams and more than 575 players since January 2026. Latest first.",
+  "en": "Five events, 48 teams and more than 575 players since January 2026. Latest first.",
   "bn": "",
   "placeholder": false
  },
@@ -3264,7 +3264,7 @@
  {
   "id": "vb-story-03",
   "section": "Volleyball page",
-  "en": "In January 2026 that wish became the first Obsidian Volleyball Cup, with school teams and a girls open-age category at DBox Sports Complex. By July, Season 4 brought 16 teams to the Shaheed Noor Hossain National Volleyball Stadium, with support from the Bangladesh Volleyball Federation.",
+  "en": "In January 2026 that wish became the first Obsidian Volleyball Cup, with school teams and a girls open-age category at DBox Sports Complex. By July, Season 4 brought 17 teams to the Shaheed Noor Hossain National Volleyball Stadium, with support from the Bangladesh Volleyball Federation.",
   "bn": "",
   "placeholder": false
  },
@@ -3824,8 +3824,8 @@
  {
   "id": "home-51",
   "section": "Home page",
-  "en": "16, in three categories",
-  "bn": "১৬টি, তিন বিভাগে",
+  "en": "17, in three categories",
+  "bn": "১৭টি, তিন বিভাগে",
   "placeholder": false
  },
  {
