@@ -49,6 +49,27 @@ Admin: https://obsidiancup.vercel.app/pages/admin.html
 - Rules learned: never guess a person's gender from a photo; keep "Girls' futsal"
   wording (not "girls only"); volleyball is the hero sport; no captions in Glimpse.
 
+## 30 Nov (night): age and level system built, NOT live yet
+
+Owner: "put live everything together once we are done deciding". Work is on branch
+`claude/eloquent-galileo-uhqzpe` (also has the MVP glow fix); main is unchanged.
+Plan and every decision: `docs/NEXT-BUILD-PLAN.md` (sections 1-8).
+- Rules page: eligibility, levels, who plays where, ID check, complaints, ineligible players (EN+BN).
+- Migration **019** (`019_levels_id_check_history.sql`, she has NOT run it): levels from the
+  player's answers (amateur / district / not_allowed; organisers' level only counts if higher),
+  BKSP current students out of youth categories, girls categories amateur only (unless the
+  category allows district), bans, ID check (id_submissions + private bucket `id-docs`,
+  number deleted after the check, sha256 fingerprint with a secret pepper: one ID one
+  account), name/DOB/gender/photo locked after the check, teams can only be confirmed when
+  every player is checked, approved and eligible, past seasons/teams/awards (generated from
+  the site by `scripts/build_history_seed.py`), claims with organiser approval, one winner
+  per award. Old self-chosen levels moved to `old_level`.
+- My account: level questions step, "played before" step, Your Obsidian story card, ID check
+  form, photo change after check needs approval. Organiser page: Waiting for you queues.
+- Tests: database 308, email 39, account-flows 111, admin-checks 18, more-checks 11, signup 10.
+- To go live: she runs 019 (raw link), then push main + redesign. Emails job deletes waiting
+  ID photos of deleted accounts.
+
 ## Earlier: design went live (28 Nov, evening)
 
 Owner said build the design for the WHOLE site, screenshots only (no recordings), then
