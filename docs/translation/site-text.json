@@ -4723,5 +4723,187 @@
   "en": "Were you there?",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "rules3-01",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Every player must meet the rules of their category: age, gender and playing level. Age is counted on the first day of the tournament. Each event publishes its categories and age limits with its registration. A player may play in two categories of the same tournament if their matches do not clash, but for only one team in each category. The team captain must be a player on the team; a captain under 18 needs consent from a parent or guardian. Each team names a vice-captain, and may also have one coach who does not play.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-02",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Playing levels",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-03",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "A player's level is the highest level they have ever played, not only the current one. Organisers can move a player to a higher level when there is proof; a player cannot move themselves down.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-04",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Amateur: plays at school, college or university level, or for fun. Has never played for a district or division team, a federation league club or a service team, and has never been a BKSP volleyball student. School, college and university tournaments still count as amateur, even at national level.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-05",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "District and divisional: has played for a district or division team, or plays for a Second Division league club.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-06",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Not allowed in any category or age group: current national team players (any age group, indoor or beach); current players of Premier Division and First Division league clubs; players of service and department teams, such as Army, Navy, Air Force, BGB, Police, Ansar & VDP, Bangladesh Jail, Power Development Board, Water Development Board and Titas; and players from professional or semi-professional leagues abroad.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-07",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Former players of those teams may play again 2 years after their last match for that team, at the district and divisional level.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-08",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Who can play where",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-09",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Boys' and men's categories, any age group: amateur and district and divisional players.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-10",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Girls' and women's categories, volleyball and futsal: amateur players only, unless the event's registration says otherwise.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-11",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "U19 and other youth categories: BKSP volleyball students cannot play. They may play in open-age categories that allow their level.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-12",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also gives its 17-digit birth registration number, which we check on the government's birth registration website, and a school or college ID card with a photo. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We keep only the type of ID, its last 4 digits, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-13",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Team lists and complaints",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-14",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "We do our best to check every player's age and level before the tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-15",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Team lists are published 5 days before the tournament and are then locked. A player can be replaced only for an injury, with the organisers' approval.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-16",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Complaints about a player's age or level close 48 hours before the tournament starts. For a replacement player, they stay open until that player's first match.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-17",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Only the captain of a team in the same category can complain, by email or through the website. Each complaint names one player and includes proof.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-18",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Proof means something solid: an official team list, a federation document, a newspaper report, official social media posts or clear video. “Everyone knows” is not proof.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-19",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "After the deadline we cannot take complaints about age or level. The only exception is solid proof, and only if dealing with it does not disrupt the matches. This is at the organisers' judgement.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-20",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Whether a player is the person on the team list can be questioned at any time at the venue. Organisers compare the player's face with their checked profile.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-21",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Two organisers decide every complaint and write down the reason. Complaints made in bad faith get a warning.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-22",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "If a player is not eligible",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-23",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Found before the tournament: the team replaces the player.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-24",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Found during the tournament: the team loses every match that player played in, and the player is removed for the rest of the tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-25",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "Found after the tournament: titles and awards can be taken back up to 30 days after the final.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules3-26",
+  "section": "Rules page: eligibility and levels (30 Nov 2026)",
+  "en": "A player who lied on purpose cannot play the next season. A team disqualified because of an ineligible player gets no refund.",
+  "bn": "",
+  "placeholder": false
  }
 ]

@@ -483,3 +483,9 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 .theme-glass :is(.g-btn, .g-lang, .lang-btn, .g-login:not(.g-initial), .g-iconbtn, .g-menu-btn, .g-menu-close, .g-tip, .g-skip,
   .g-panel, .g-contact li, .g-quote-card, .g-form, .g-steps > div, .g-event, .g-event .g-champ, .g-seasons, .g-menu,
   .g-field input, .g-field select, .g-field textarea) { border-radius: 0 !important; }
+
+/* Rules: bullet points inside a numbered rule (eligibility, levels, complaints; 30 Nov 2026) */
+.g-rules .g-rule-points { grid-column: 2; margin: var(--s2) 0 0; padding: 0 0 0 1.25rem; display: grid; gap: var(--s3); max-width: 65ch; color: var(--soft); line-height: 1.6; }
+.g-rules .g-rule-points li { display: list-item; counter-increment: none; padding: 0; border: 0; list-style: disc; }
+.g-rules .g-rule-points li::before { content: none; }
+.g-rules .g-rule-points li::marker { color: var(--mist); }
