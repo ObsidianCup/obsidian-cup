@@ -138,3 +138,15 @@ Transitions). All off under reduced motion. Next: "Save my card" image, then go-
 - Happy birthday emails: one email on the player's birthday (Dhaka date), from the email job,
   in the player's language. Built later; needs her wording yes. Under-13s without guardian
   consent get none (the database holds no email contact for them beyond the login).
+
+### From her old Fillout registration forms (30 Nov 2026; templates only, no player answers)
+- Added: Fire Service to the not-allowed service teams (her girls and futsal forms).
+- Futsal rules exist in the OFC form (10-12 players, 6-a-side with goalkeeper, rolling subs,
+  15-minute group matches, 22-minute final, kick-ins, cards): offer to put them on the Rules page.
+- Volleyball format in the S4 forms (best of 3, 25/25/15, match points 3-0 / 2-1, tiebreakers,
+  2 timeouts, 6 subs): offer for the Rules page.
+- Differences to ask about: S4 U19 used birth year (born on or after 1 Jan 2007), S3 interschool
+  used age on the first day; S4 forms banned former senior national players for good (now: 2-year
+  rule); forms said 15 minutes late = forfeit (Rules page: 15 min, first set lost, 15 more, walkover);
+  form refunds 50% up to 24 h before (Payment Policy 1.2 differs).
+- bKash numbers in the forms are payment numbers: never put them in the repo.

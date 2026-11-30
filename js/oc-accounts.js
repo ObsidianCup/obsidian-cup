@@ -467,7 +467,7 @@ const OC_TEXT = {
     lvLeagueSecond: "Second Division",
     lvLeagueFirst: "First Division",
     lvLeaguePremier: "Premier Division",
-    lvQService: "Do you play for a service or department team now? For example Army, Navy, Air Force, BGB, Police, Ansar & VDP, Bangladesh Jail, Power Development Board, Water Development Board or Titas.",
+    lvQService: "Do you play for a service or department team now? For example Army, Navy, Air Force, BGB, Police, Ansar & VDP, Fire Service, Bangladesh Jail, Power Development Board, Water Development Board or Titas.",
     lvQDistrict: "Have you ever played for a district or division team?",
     lvQBksp: "Have you been a BKSP volleyball student?",
     lvBkspCurrent: "Yes, studying there now",

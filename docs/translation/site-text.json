@@ -4762,7 +4762,7 @@
  {
   "id": "rules3-06",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Not allowed in any category or age group: current national team players (any age group, indoor or beach); current players of Premier Division and First Division league clubs; players of service and department teams, such as Army, Navy, Air Force, BGB, Police, Ansar & VDP, Bangladesh Jail, Power Development Board, Water Development Board and Titas; and players from professional or semi-professional leagues abroad.",
+  "en": "Not allowed in any category or age group: current national team players (any age group, indoor or beach); current players of Premier Division and First Division league clubs; players of service and department teams, such as Army, Navy, Air Force, BGB, Police, Ansar & VDP, Fire Service, Bangladesh Jail, Power Development Board, Water Development Board and Titas; and players from professional or semi-professional leagues abroad.",
   "bn": "",
   "placeholder": false
  },
@@ -4965,7 +4965,7 @@
  {
   "id": "acct.lvQService",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Do you play for a service or department team now? For example Army, Navy, Air Force, BGB, Police, Ansar & VDP, Bangladesh Jail, Power Development Board, Water Development Board or Titas.",
+  "en": "Do you play for a service or department team now? For example Army, Navy, Air Force, BGB, Police, Ansar & VDP, Fire Service, Bangladesh Jail, Power Development Board, Water Development Board or Titas.",
   "bn": "",
   "placeholder": false
  },
