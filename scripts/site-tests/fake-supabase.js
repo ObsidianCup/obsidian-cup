@@ -25,14 +25,16 @@
       if(table==='history_seasons') return {data:HS,error:null};
       if(table==='history_teams') return {data:HT,error:null};
       if(table==='history_awards') return {data:HA,error:null};
-      if(table==='player_history') return {data:hist.slice(),error:null};
-      if(table==='player_awards') return {data:awards.slice(),error:null};
+      const mine=r=>!r.player_id||!st.eq||st.eq.player_id===undefined||r.player_id===st.eq.player_id;  // without a player filter an organiser sees everyone's rows
+      if(table==='player_history') return {data:hist.filter(mine),error:null};
+      if(table==='player_awards') return {data:awards.filter(mine),error:null};
       if(table==='events'||table==='event_categories'){ if(st.op!=='select') (window.__ev=window.__ev||[]).push([table,st.op,st.payload]); return {data:st.op==='select'?(scn.events||[]).slice():null,error:null}; }
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       return {data:[],error:null}; };
     const p=new Proxy(function(){}, { get(_,k){ if(k==='then') return (res,rej)=>Promise.resolve(run()).then(res,rej);
       if(k==='update'||k==='insert'||k==='upsert') return (payload)=>{st.op=k==='upsert'?'update':k;st.payload=payload;return p};
       if(k==='delete') return ()=>{st.op='delete';return p};
+      if(k==='eq') return (c,v)=>{(st.eq=st.eq||{})[c]=v;return p};
       return ()=>p; }, apply(){return p} });
     return p;
   }

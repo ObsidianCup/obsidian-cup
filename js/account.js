@@ -885,8 +885,8 @@
   }
   async function loadMyStory() {
     const [h, a] = await Promise.all([
-      db.from('player_history').select('*'),
-      db.from('player_awards').select('*')]);
+      db.from('player_history').select('*').eq('player_id', user.id),
+      db.from('player_awards').select('*').eq('player_id', user.id)]);
     myHistory = h.error ? [] : (h.data || []);
     myAwards = a.error ? [] : (a.data || []);
   }
@@ -1082,7 +1082,7 @@
   const ID_TYPES = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
   let idSub = null;
   async function loadIdSubmission() {
-    const { data, error } = await db.from('id_submissions').select('id_type, submitted_at').maybeSingle();
+    const { data, error } = await db.from('id_submissions').select('id_type, submitted_at').eq('player_id', user.id).maybeSingle();
     idSub = (!error && data && !Array.isArray(data) && data.submitted_at) ? data : null;
   }
   function idErr(k, text) { const el = document.querySelector('[data-iderr="' + k + '"]'); if (el) el.textContent = text || ''; }
