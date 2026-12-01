@@ -82,7 +82,8 @@
     document.querySelectorAll('.br-wall[data-fl-wall] .br-wall-track').forEach(function (t) { t.innerHTML += t.innerHTML; });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    partners(); ribbon(); footerWord(); seasonRail(); walls();
-  });
+  // Copies of words must exist before the language is applied, so switching
+  // English <-> Bangla changes them too (this script sits at the end of the page).
+  partners(); ribbon(); seasonRail(); walls();
+  document.addEventListener('DOMContentLoaded', footerWord);
 })();
