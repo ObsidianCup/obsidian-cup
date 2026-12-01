@@ -1,0 +1,88 @@
+// Bold extras for the public pages (owner, 1 Dec 2026): moving partner logos, the
+// crossing word ribbon on the home page, the big footer wordmark, the season rail
+// on the season pages and the photo wall on Player stories.
+// Everything still reads fine without this script; motion only in showy mode and
+// never under "reduce motion".
+(function () {
+  var root = document.documentElement;
+  function moving() { return root.classList.contains('m-on') && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  // Partner logos: one endless strip instead of a grid.
+  function partners() {
+    if (!moving()) return;
+    document.querySelectorAll('ul.g-partners').forEach(function (ul) {
+      if (ul.closest('.fl-marquee')) return;
+      var box = document.createElement('div'); box.className = 'fl-marquee';
+      var track = document.createElement('div'); track.className = 'fl-track';
+      ul.parentNode.insertBefore(box, ul); box.appendChild(track); track.appendChild(ul);
+      var copy = ul.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('a, button').forEach(function (a) { a.tabIndex = -1; });
+      track.appendChild(copy);
+      track.style.setProperty('--fl-dur', Math.max(24, ul.children.length * 6) + 's');
+    });
+  }
+
+  // Word ribbon: two tapes crossing, sliding as the page scrolls.
+  function ribbon() {
+    var rib = document.querySelector('.fl-ribbon'); if (!rib) return;
+    rib.querySelectorAll('.fl-ribbon-row').forEach(function (r, i) { r.innerHTML += r.innerHTML; if (r.parentNode === rib) { var band = document.createElement('div'); band.className = 'fl-band fl-band-' + (i + 1); rib.insertBefore(band, r); band.appendChild(r); } });
+    if (!moving()) return;
+    var tick = false;
+    function draw() {
+      tick = false;
+      var b = rib.getBoundingClientRect(), vh = window.innerHeight;
+      if (b.bottom < -200 || b.top > vh + 200) return;
+      var p = (vh - b.top) / (vh + b.height);          // 0 when it appears, 1 when it leaves
+      rib.style.setProperty('--fl-p', Math.max(-0.2, Math.min(1.2, p)).toFixed(4));
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+    window.addEventListener('resize', draw); draw();
+  }
+
+  // Footer: the name huge across the bottom; it fills with light when it comes into view.
+  function footerWord() {
+    var foot = document.querySelector('.g-footer'); if (!foot || foot.querySelector('.fl-word')) return;
+    var w = document.createElement('p'); w.className = 'fl-word'; w.setAttribute('aria-hidden', 'true'); w.textContent = 'Obsidian Cup';
+    var tag = document.createElement('p'); tag.className = 'fl-foot-tag'; tag.dataset.key = 'heroTagline'; tag.textContent = 'Carved by Legacy · Crowned in Obsidian';
+    foot.appendChild(tag);
+    foot.appendChild(w);
+    function fit() { w.style.fontSize = ''; var s = foot.clientWidth / w.scrollWidth; w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * s * 0.98) + 'px'; }
+    fit(); window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (!('IntersectionObserver' in window) || !moving()) { w.classList.add('is-in'); return; }
+    new IntersectionObserver(function (es, io) { es.forEach(function (e) { if (e.isIntersecting) { w.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.4 }).observe(w);
+  }
+
+  // Season pages: a rail of season numbers that follows you and shows where you are.
+  function seasonRail() {
+    var events = [].slice.call(document.querySelectorAll('article.g-event[id]'));
+    if (events.length < 3) return;
+    var nav = document.createElement('nav'); nav.className = 'fl-rail'; nav.setAttribute('aria-label', 'Seasons');
+    nav.innerHTML = '<ol>' + events.map(function (ev) {
+      var h = ev.querySelector('h2'), name = h ? h.textContent.trim() : ev.id;
+      var n = (name.match(/\d+/) || [''])[0], fs = /futsal/i.test(name);
+      return '<li><a href="#' + ev.id + '" title="' + name.replace(/"/g, '&quot;') + '"><b>' + n + '</b><span>' + (fs ? 'FS' : 'VB') + '</span><i class="fl-sr">' + name + '</i></a></li>';
+    }).join('') + '</ol>';
+    document.body.appendChild(nav);
+    var links = nav.querySelectorAll('a');
+    var first = events[0], last = events[events.length - 1];
+    function show() {
+      var vh = window.innerHeight, on = first.getBoundingClientRect().top < vh * 0.6 && last.getBoundingClientRect().bottom > vh * 0.4;
+      nav.classList.toggle('is-on', on);
+      var cur = 0; events.forEach(function (ev, i) { if (ev.getBoundingClientRect().top < vh * 0.45) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-here', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    var tick = false;
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; show(); }); } }, { passive: true });
+    window.addEventListener('resize', show); show();
+  }
+
+  // Photo walls outside the home page: double each column so it can loop.
+  function walls() {
+    document.querySelectorAll('.br-wall[data-fl-wall] .br-wall-track').forEach(function (t) { t.innerHTML += t.innerHTML; });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    partners(); ribbon(); footerWord(); seasonRail(); walls();
+  });
+})();
