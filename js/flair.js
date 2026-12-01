@@ -96,8 +96,55 @@
     document.querySelectorAll('.br-wall[data-fl-wall] .br-wall-track').forEach(function (t) { t.innerHTML += t.innerHTML; });
   }
 
+
+  // Menu bar: one Ice line that glides to the link you point at, and rests under this page.
+  function navInk() {
+    var nav = document.querySelector('.g-header .g-nav'); if (!nav || nav.querySelector('.fl-ink')) return;
+    var ink = document.createElement('span'); ink.className = 'fl-ink'; ink.setAttribute('aria-hidden', 'true');
+    nav.appendChild(ink); nav.classList.add('fl-has-ink');
+    function to(a) {
+      if (!a || !a.offsetWidth) { ink.style.opacity = '0'; return; }
+      var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+      ink.style.opacity = '1';
+      ink.style.transform = 'translateX(' + (r.left - n.left) + 'px) scaleX(' + r.width + ')';
+    }
+    function rest() { to(nav.querySelector('a[aria-current="page"]')); }
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('mouseenter', function () { to(a); }); a.addEventListener('focus', function () { to(a); }); });
+    nav.addEventListener('mouseleave', rest); nav.addEventListener('focusout', rest);
+    rest();
+    if ('ResizeObserver' in window) new ResizeObserver(rest).observe(nav);   // new language, new widths
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ink.classList.add('fl-glide'); }); });
+  }
+
+  // Phone menu: the tagline (English only, owner) and both Instagram pages at the bottom.
+  function menuFoot() {
+    var menu = document.querySelector('.g-menu'); if (!menu || menu.querySelector('.fl-menu-foot')) return;
+    var c = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG) || {};
+    var foot = document.createElement('div'); foot.className = 'fl-menu-foot';
+    foot.innerHTML = '<p>Carved by Legacy · Crowned in Obsidian</p>' +
+      '<a href="' + (c.instagramVolleyballUrl || 'https://www.instagram.com/obsidian.volleyball/') + '" target="_blank" rel="noopener">@obsidian.volleyball ↗</a>' +
+      '<a href="' + (c.instagramFutsalUrl || 'https://www.instagram.com/obsidian.futsal/') + '" target="_blank" rel="noopener">@obsidian.futsal ↗</a>';
+    menu.appendChild(foot);
+  }
+
+  // Top of each page: the photo sinks and the heading lifts a little as you scroll away.
+  function depth() {
+    if (!moving()) return;
+    var head = document.querySelector('.br-pagehead, .g-hero2'); if (!head) return;
+    var tick = false;
+    function draw() {
+      tick = false;
+      var b = head.getBoundingClientRect();
+      if (b.bottom < 0) return;
+      head.style.setProperty('--fl-s', Math.max(0, Math.min(1, -b.top / b.height)).toFixed(4));
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+
   // Copies of words must exist before the language is applied, so switching
   // English <-> Bangla changes them too (this script sits at the end of the page).
   partners(); ribbon(); seasonRail(); walls();
-  document.addEventListener('DOMContentLoaded', footerWord);
+  document.addEventListener('DOMContentLoaded', function () { footerWord(); navInk(); menuFoot(); depth(); });
 })();

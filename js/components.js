@@ -208,6 +208,7 @@ function injectGlassChrome() {
   menu.setAttribute('aria-modal', 'true');
   menu.setAttribute('aria-label', 'Menu');
   menu.setAttribute('data-open', 'false');
+  menu.tabIndex = -1;
   menu.innerHTML = `
     <div class="g-menu-head">
       <span data-key="navMenu">Menu</span>
@@ -229,7 +230,7 @@ function injectGlassChrome() {
     scrim.setAttribute('data-open', String(open));
     btn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) { const first = menu.querySelector('.g-menu-close'); if (first) first.focus(); }
+    if (open) menu.focus();   // the panel itself, so the close button's tooltip does not pop up on phones
     else if (returnFocus) btn.focus();
   };
   btn.addEventListener('click', () => setOpen(true));
@@ -242,7 +243,7 @@ function injectGlassChrome() {
       const items = [...menu.querySelectorAll('a[href], button')].filter(el => el.offsetParent !== null);
       if (!items.length) return;
       const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === menu)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
