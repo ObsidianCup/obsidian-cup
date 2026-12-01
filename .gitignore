@@ -4,3 +4,7 @@ node_modules/
 .env.*
 __pycache__/
 shots2/
+
+# Screenshots left by scripts/site-tests
+/*.png
+/undefined/
