@@ -15,6 +15,16 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## Update 1 Dec 2026: teams and payments are live
+
+- Migration **026** run by the owner (1 Dec). Live: My account -> Team (start a team,
+  join link, squad, bKash transaction ID), organiser page -> Payments tab and
+  Tournaments section (`js/admin-events.js`). Tests: `scripts/site-tests/team-checks.js`,
+  `events-checks.js`. Still to ask her: did she run 023, 024, 025?
+- Next from `docs/NEXT-BUILD-PLAN.md`: automated emails (wording first), fixtures and
+  scores, results into profiles. She still has to choose ONE official bKash number and
+  set up Season 5 in Tournaments.
+
 ## Start here (30 Nov 2026)
 
 Live: https://obsidiancup.vercel.app (Vercel; Cloudflare Worker copy ready, see "Hosting").
