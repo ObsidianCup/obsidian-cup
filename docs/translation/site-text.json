@@ -590,7 +590,7 @@
  {
   "id": "futsal-04",
   "section": "Futsal page",
-  "en": "Our first futsal tournament brought five girls teams into the Obsidian story. It ran without sponsors, so the spotlight stayed fully on the teams and the first futsal final.",
+  "en": "Our first futsal tournament brought five girls' teams into the Obsidian story. It ran without sponsors, so the spotlight stayed fully on the teams and the first futsal final.",
   "bn": "",
   "placeholder": false
  },
@@ -856,7 +856,7 @@
  {
   "id": "faq-19",
   "section": "Questions page",
-  "en": "Before the registration deadline, yes: contact us via Instagram, Facebook, or email. After the deadline, changes are at our discretion and decided case by case.",
+  "en": "Yes, until team lists are locked 5 days before the tournament. The captain removes the player from the team on this website, and the new player joins with the team link. After that, a player can be replaced only for an injury, with the organisers' approval.",
   "bn": "",
   "placeholder": false
  },
@@ -3096,7 +3096,7 @@
  {
   "id": "rules-07",
   "section": "Rules page",
-  "en": "Teams must register 6 to 12 players. A team may name up to 2 liberos, with only 1 on court at a time, and must have 6 players besides its liberos. A valid team roster must be submitted during registration with identification documents for each player.",
+  "en": "Volleyball teams register 6 to 12 players. A team may name up to 2 liberos, with only 1 on court at a time, and must have 6 players besides its liberos. Futsal team sizes are under Futsal rules. Every player joins the team through their own player account with a checked ID, so there is no separate team list or ID papers to send.",
   "bn": "",
   "placeholder": false
  },
@@ -3124,7 +3124,7 @@
  {
   "id": "rules-11",
   "section": "Rules page",
-  "en": "All matches will follow standard FIVB volleyball rules unless otherwise specified. The tournament committee reserves the right to modify rules for specific rounds and will communicate any changes in advance.",
+  "en": "Volleyball follows the FIVB rules, with the Obsidian Cup changes below. If we ever need to change a rule for a round, we tell every team before that round starts.",
   "bn": "",
   "placeholder": false
  },
@@ -3152,7 +3152,7 @@
  {
   "id": "rules-15",
   "section": "Rules page",
-  "en": "Teams should arrive at the venue at least 30 minutes before their match. A team needs at least 6 players to start. If a team has fewer than 6 players at the scheduled time, we wait 15 minutes. If it still has fewer than 6 after that, it loses the first set, and we wait another 15 minutes. If it still has fewer than 6 then, it loses the match by walkover.",
+  "en": "Teams should arrive at the venue at least 30 minutes before their match. In volleyball, a team needs at least 6 players to start. If a team has fewer than 6 players at the scheduled time, we wait 15 minutes. If it still has fewer than 6 after that, it loses the first set, and we wait another 15 minutes. If it still has fewer than 6 then, it loses the match by walkover. Futsal has its own rule, under Futsal rules.",
   "bn": "ম্যাচ শুরুর অন্তত ৩০ মিনিট আগে দলকে ভেন্যুতে উপস্থিত থাকতে হবে। খেলা শুরু করতে একটি দলে কমপক্ষে ৬ জন খেলোয়াড় লাগবে। নির্ধারিত সময়ে ৬ জনের কম থাকলে ১৫ মিনিট অপেক্ষা করা হবে। এরপরও ৬ জনের কম থাকলে প্রথম সেটে হার ধরা হবে, আর আরও ১৫ মিনিট অপেক্ষা করা হবে। তখনও ৬ জনের কম থাকলে পুরো ম্যাচে ওয়াকওভার দেওয়া হবে।",
   "placeholder": false
  },
@@ -3166,7 +3166,7 @@
  {
   "id": "rules-17",
   "section": "Rules page",
-  "en": "Registration is only confirmed after payment via bKash is received and verified by the tournament committee. Slots are given in order of verified payment: the first team to pay gets the slot. Teams must pay within 48 hours of submitting their registration, or the slot will be released. Once payment is verified, we confirm the slot and issue an invoice within 3 days.",
+  "en": "A team's place is confirmed only after we receive its bKash payment and check it. Places go in the order payments are checked: the first team to pay gets the place. Pay within 48 hours of creating your team's registration, or the place is released. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
   "bn": "",
   "placeholder": false
  },
@@ -3180,21 +3180,21 @@
  {
   "id": "rules-19",
   "section": "Rules page",
-  "en": "By participating in Obsidian Cup, players and teams consent to being photographed and filmed during the tournament. Media may be used for promotional purposes on official Obsidian Cup channels.",
+  "en": "Players and teams who take part agree to be photographed and filmed during the tournament. We use these photos and videos on Obsidian Cup's own website and social media to share and promote the tournament.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "rules-20",
   "section": "Rules page",
-  "en": "Committee decision",
+  "en": "Organisers' decisions",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "rules-21",
   "section": "Rules page",
-  "en": "The tournament committee's decisions on all matters are final. Any disputes must be raised formally through the official team representative and will be addressed by the committee.",
+  "en": "The organisers' decisions are final. If your team disagrees with something, the captain contacts the organisers by email or on Instagram, and we look into it.",
   "bn": "",
   "placeholder": false
  },
@@ -3208,7 +3208,7 @@
  {
   "id": "rules-23",
   "section": "Rules page",
-  "en": "Obsidian Cup reserves the right to make changes to the schedule, venue, or rules. All registered teams will be notified via their registered contact information and through the official Instagram @obsidian.volleyball.",
+  "en": "We may need to change the schedule, the venue or the rules. If we do, we tell every registered team by email and post it on Instagram: @obsidian.volleyball for volleyball, @obsidian.futsal for futsal.",
   "bn": "",
   "placeholder": false
  },
