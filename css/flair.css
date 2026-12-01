@@ -21,12 +21,11 @@
 .fl-ribbon-row { display: flex; align-items: center; gap: 0.5em; white-space: nowrap; width: max-content;
   font-family: var(--font-display, 'Unbounded', sans-serif); font-weight: 600; font-size: clamp(1.75rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.03em; padding: 0.32em 0.5em; }
 .fl-ribbon-row span { display: inline-block; }
-.fl-ribbon-row .o { color: transparent; -webkit-text-stroke: 1.2px currentColor; }
+.fl-ribbon-row .o { opacity: 0.5; }
 .fl-ribbon-row i { flex: 0 0 auto; width: 0.7em; height: 0.5em; background: currentColor;
   -webkit-mask: url(/assets/logo-oc.svg) center / contain no-repeat; mask: url(/assets/logo-oc.svg) center / contain no-repeat; }
-.fl-ribbon-1 { transform: translateX(calc(var(--fl-p) * -900px)); }
-.fl-ribbon-2 { transform: translateX(calc(-1400px + var(--fl-p) * 900px)); }
-.fl-band-1 .o { -webkit-text-stroke-color: #0b1012; }
+.fl-ribbon-1 { transform: translate3d(calc(var(--fl-p) * -45vw), 0, 0); }
+.fl-ribbon-2 { transform: translate3d(calc(var(--fl-p) * 45vw - 60vw), 0, 0); }
 
 /* ---------- footer: the name, huge, filling with light ---------- */
 .g-footer { overflow: hidden; }

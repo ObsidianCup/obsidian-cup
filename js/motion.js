@@ -26,7 +26,7 @@
   // ---------- Sections arrive as they scroll into view ----------
   var LISTS = 'ul, ol, .g-champs, .g-steps';
   var OPEN = 'section, article, .g-wrap, .g-about-body, .g-band-inner';
-  var SKIP = '.g-pagehead, .g-hero2, .m-arc, script, style, template';
+  var SKIP = '.g-pagehead, .g-hero2, .m-arc, .fl-ribbon, script, style, template';
 
   function collect(el, depth, out) {
     Array.prototype.forEach.call(el.children, function (c) {
