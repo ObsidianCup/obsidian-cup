@@ -511,3 +511,10 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 }
 @media (max-width: 380px) { .g-brand span { font-size: 1rem; } }
 .g-menu:focus { outline: none; }
+
+/* Menu links sit in the middle of the bar, whatever is on the right
+   (login button, the player's initial, or Bangla words of another width). */
+@media (min-width: 961px) {
+  .g-header-inner { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .g-header-inner > .g-tools { justify-self: end; }
+}
