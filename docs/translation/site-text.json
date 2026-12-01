@@ -7586,5 +7586,12 @@
   "en": "Not approved",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.ppBadgesCount",
+  "section": "My account: badges (1 Dec 2026)",
+  "en": "{n} of {total} earned",
+  "bn": "",
+  "placeholder": false
  }
 ]

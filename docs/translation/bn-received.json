@@ -1046,5 +1046,6 @@
  "acct.lkPast": "আগের আসর ও পুরস্কার",
  "acct.lkNoPast": "আগের কোনো আসর যোগ করা হয়নি।",
  "acct.lkWaiting": "অপেক্ষমাণ",
- "acct.lkRejected": "অনুমোদিত হয়নি"
+ "acct.lkRejected": "অনুমোদিত হয়নি",
+ "acct.ppBadgesCount": "{total}টির মধ্যে {n}টি অর্জিত"
 }

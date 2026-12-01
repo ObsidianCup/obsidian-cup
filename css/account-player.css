@@ -46,18 +46,7 @@
 .pp .pp-badges { margin-bottom: 24px; }
 .pp .pp-badges-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
 .pp .pp-badges-head .pp-h { margin: 0; }
-.pp .pp-badge-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.pp .pp-badge { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 20px 12px; border-radius: 12px; border: 1px dashed #3d484c; color: var(--mist); }
-.pp .pp-badge-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px dashed #3d484c; }
-.pp .pp-badge-name { font-weight: 500; color: var(--soft); }
-.pp .pp-badge-how { font-size: 0.875rem; line-height: 1.4; }
-.pp .pp-badge-lock { order: -1; font-size: 0.75rem; }
-.pp .pp-badge.is-earned { border: 1px solid rgba(215, 233, 236, 0.4); background: rgba(215, 233, 236, 0.06); color: var(--ice); }
-.pp .pp-badge.is-earned .pp-badge-ic { border: 2px solid var(--ice); background: rgba(215, 233, 236, 0.1); box-shadow: 0 0 0 6px rgba(215, 233, 236, 0.06); }
-.pp .pp-badge.is-earned .pp-badge-name { color: var(--bone); }
-.pp .pp-badge.is-earned .pp-badge-how, .pp .pp-badge.is-earned .pp-badge-lock { display: none; }
-@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .pp .pp-badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* badge styles: css/account-card.css, "Badges as medals" */
 
 /* ---------- overview order: card + numbers, badges, then checklist and "before" side by side ---------- */
 body.pp #p-overview:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; align-items: start; }
@@ -108,20 +97,19 @@ body.pp .pp-hero > .pp-side { grid-column: 2; grid-row: 1; }
 .pp #playerCard .acct-pc-photo { position: relative; z-index: 1; }
 
 /* ---------- see-through cards that glow when touched ---------- */
-.pp .pp-block, .pp #checklistCard, .pp #laterCard, .pp .pp-stats .acct-pc-stats div, .pp .pp-badge {
+.pp .pp-block, .pp #checklistCard, .pp #laterCard, .pp .pp-stats .acct-pc-stats div {
   background-color: rgba(21, 28, 31, 0.5) !important; border-color: rgba(215, 233, 236, 0.12) !important;
   transition: border-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out; }
 .pp .pp-stats .acct-pc-stats div { background-color: rgba(11, 16, 18, 0.45) !important; }
 .pp #playerCard { transition: box-shadow 300ms ease-out, border-color 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
 .pp #playerCard:hover, .pp #playerCard:active { border-color: rgba(215, 233, 236, 0.6) !important; transform: translateY(-3px);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(215, 233, 236, 0.35), inset 0 0 0 6px rgba(11, 16, 18, 0.6) !important; }
-.pp .pp-stats .acct-pc-stats div:hover, .pp .pp-badge:hover, .pp .pp-stats .acct-pc-stats div:active, .pp .pp-badge:active {
+.pp .pp-stats .acct-pc-stats div:hover, .pp .pp-stats .acct-pc-stats div:active {
   border-color: rgba(215, 233, 236, 0.38) !important; box-shadow: 0 12px 36px -14px rgba(215, 233, 236, 0.3); transform: translateY(-2px); }
-.pp .pp-badge.is-earned { border-color: rgba(215, 233, 236, 0.4) !important; background-color: rgba(215, 233, 236, 0.07) !important; }
 .pp .pp-stats .acct-pc-stats dd { font-size: 1.5rem; }
 @media (prefers-reduced-motion: reduce) {
-  .pp #playerCard, .pp .pp-block, .pp .pp-badge, .pp .pp-stats .acct-pc-stats div { transition: none; }
-  .pp #playerCard:hover, .pp .pp-badge:hover, .pp .pp-stats .acct-pc-stats div:hover { transform: none; }
+  .pp #playerCard, .pp .pp-block, .pp .pp-stats .acct-pc-stats div { transition: none; }
+  .pp #playerCard:hover, .pp .pp-stats .acct-pc-stats div:hover { transform: none; }
 }
 
 /* same deep black and fine grain as the public pages */

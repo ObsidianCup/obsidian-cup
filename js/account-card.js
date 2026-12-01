@@ -321,7 +321,15 @@
         }
         li.classList.toggle('is-earned', b.earned());
       });
+      var head = $('.pp-badges-head'), all = list.querySelectorAll('.pp-badge');
+      if (head) {
+        var cnt = head.querySelector('.pp-badges-count');
+        if (!cnt) { cnt = document.createElement('p'); cnt.className = 'pp-badges-count'; head.querySelector('.pp-h').after(cnt); }
+        var bd = function (v) { v = String(v); return ocLang() === 'bn' ? v.replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : v; };
+        cnt.textContent = t('ppBadgesCount', { n: bd(list.querySelectorAll('.pp-badge.is-earned').length), total: bd(all.length) });
+      }
     }
+    ['oc:language', 'oc:card'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(badges, 0); }); });
     document.addEventListener('oc:story', badges);
     setTimeout(badges, 0);
   });
