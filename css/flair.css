@@ -24,8 +24,8 @@
 .fl-ribbon-row .o { opacity: 0.5; }
 .fl-ribbon-row i { flex: 0 0 auto; width: 0.7em; height: 0.5em; background: currentColor;
   -webkit-mask: url(/assets/logo-oc.svg) center / contain no-repeat; mask: url(/assets/logo-oc.svg) center / contain no-repeat; }
-.fl-ribbon-1 { transform: translate3d(calc(var(--fl-p) * -45vw), 0, 0); }
-.fl-ribbon-2 { transform: translate3d(calc(var(--fl-p) * 45vw - 60vw), 0, 0); }
+.fl-ribbon-1 { transform: translate3d(calc(var(--fl-o, 0px) + (var(--fl-p) - 0.5) * -24vw), 0, 0); }
+.fl-ribbon-2 { transform: translate3d(calc(var(--fl-o, 0px) + (var(--fl-p) - 0.5) * 24vw), 0, 0); }
 
 /* ---------- footer: the name, huge, filling with light ---------- */
 .g-footer { overflow: hidden; }

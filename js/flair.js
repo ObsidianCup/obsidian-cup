@@ -26,6 +26,20 @@
   function ribbon() {
     var rib = document.querySelector('.fl-ribbon'); if (!rib) return;
     rib.querySelectorAll('.fl-ribbon-row').forEach(function (r, i) { r.innerHTML += r.innerHTML; if (r.parentNode === rib) { var band = document.createElement('div'); band.className = 'fl-band fl-band-' + (i + 1); rib.insertBefore(band, r); band.appendChild(r); } });
+    // Anchor: the second copy's first word (Volleyball / U19 volleyball) sits at 15% of the screen
+    // in the middle of the scroll, so both sports are always in view.
+    function anchor() {
+      rib.querySelectorAll('.fl-ribbon-row').forEach(function (r, i) {
+        var spans = r.querySelectorAll('span'), per = spans.length / 4;     // the words appear four times
+        var s = spans[Math.round(per)] || spans[0];
+        r.style.setProperty('--fl-o', (0.25 * rib.clientWidth - s.offsetLeft) + 'px');
+      });
+    }
+    anchor();
+    window.addEventListener('resize', anchor);
+    var again = null;   // the words change when the language changes: measure again
+    new MutationObserver(function () { clearTimeout(again); again = setTimeout(anchor, 60); }).observe(rib, { subtree: true, childList: true, characterData: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(anchor);
     if (!moving()) return;
     var tick = false;
     function draw() {
