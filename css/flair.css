@@ -165,3 +165,35 @@ html.m-on .br .br-pagehead h1, html.m-on .br.hd .g-hero-full h1 { translate: 0 c
   .fl-ink.fl-glide, .br .g-header::after { transition: none; }
   .br .br-pagehead-photo, .br .g-herobg img, .br .br-pagehead h1, .br.hd .g-hero-full h1 { scale: none !important; translate: none !important; }
 }
+
+/* ---------- "Glimpse of us" as a strip of film, a contact sheet (owner chose B, 1 Dec 2026; js/film.js) ---------- */
+.br.sc .g-gallery.fl-film { background: linear-gradient(180deg, rgba(5, 7, 8, 0) 0%, #050708 14%, #050708 86%, rgba(5, 7, 8, 0) 100%); padding-bottom: 104px; }
+.br.sc .fl-film .g-section-head { margin-bottom: clamp(12px, 1.6vw, 24px); }
+.br.sc .fl-film .g-h2 { padding-bottom: 0.12em; }
+.br.sc .fl-film .g-gallery-track { --fh: clamp(190px, 26vw, 330px); position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 12px; height: auto;
+  padding: 44px var(--gutter) 62px; scroll-padding-inline: var(--gutter); scroll-snap-type: none; perspective: none; overflow-x: auto; overflow-y: hidden;
+  /* film base with square sprocket holes along both edges; they scroll with the frames */
+  background:
+    repeating-linear-gradient(90deg, #050708 0 9px, transparent 9px 22px) left 6px top 16px / 100% 11px no-repeat local,
+    repeating-linear-gradient(90deg, #050708 0 9px, transparent 9px 22px) left 6px bottom 16px / 100% 11px no-repeat local,
+    linear-gradient(#121719, #121719) local; }
+.br.sc .fl-film .g-gallery-track > li { flex: 0 0 auto; width: auto; height: var(--fh); aspect-ratio: 3 / 2; overflow: visible !important; border-radius: 0 !important;
+  background: #0b0f10; box-shadow: none; transform: none; opacity: 1; filter: none; visibility: visible; will-change: auto; cursor: default; position: relative; }
+.br.sc .fl-film .g-gl-photo { position: absolute; inset: 0; width: 100%; height: 100%; left: 0; border-radius: 3px; animation: none !important;
+  transition: filter 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.br.sc .fl-film .g-gallery-track > li::after { display: none; }
+.fl-film .fl-edge { position: absolute; left: 2px; right: 2px; top: calc(100% + 10px); display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  font: 600 9px/1 var(--font-display); letter-spacing: 0.14em; color: rgba(242, 184, 75, 0.78); white-space: nowrap; }
+.fl-film .fl-edge b { font-weight: 600; }
+.fl-film .fl-edge i { font-style: normal; color: rgba(242, 184, 75, 0.45); }
+/* the frame you point at is lit, the rest dim, like a loupe over a contact sheet */
+@media (hover: hover) {
+  .br.sc .fl-film .g-gallery-track:hover .g-gl-photo { filter: brightness(0.55) saturate(0.7); }
+  .br.sc .fl-film .g-gallery-track > li:hover .g-gl-photo { filter: none; transform: scale(1.035); }
+}
+@media (max-width: 700px) {
+  .br.sc .fl-film .g-gallery-track { --fh: 58vw; gap: 10px; padding-top: 40px; padding-bottom: 58px; }
+  .br.sc .fl-film .g-gallery-track > li { aspect-ratio: 3 / 2; }
+  .br.sc .g-gallery.fl-film { padding-bottom: var(--s12); }
+}
+@media (prefers-reduced-motion: reduce) { .br.sc .fl-film .g-gl-photo { transition: none; } }
