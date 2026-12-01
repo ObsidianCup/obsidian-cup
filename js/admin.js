@@ -396,6 +396,7 @@
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
+      <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('lkPast'))}</p><div id="admLookPast"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('lvlAnswers'))}</p>${lookAnswers(p)}</div>
       <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('banTitle'))}</p>
         ${p.banned_until ? `<p class="acct-msg acct-msg-error">${ocEscape(t('banActive', { date: fmtDate(p.banned_until), reason: p.banned_reason || '' }))}</p>` : ''}
@@ -421,6 +422,14 @@
     };
     $('#banSave').addEventListener('click', () => ban($('#banUntil').value));
     if ($('#banClear')) $('#banClear').addEventListener('click', () => ban(null));
+    const [hs, as] = await Promise.all([db.from('player_history').select('*').eq('player_id', id), db.from('player_awards').select('*').eq('player_id', id)]);
+    const seName = k => { const se = seasonsByKey[k]; return se ? t('hiSeasonName', { sport: t(se.sport === 'futsal' ? 'sport_football' : 'sport_volleyball'), n: se.number }) : k; };
+    const stTag = st => st === 'approved' ? '' : ` <span class="acct-tag">${ocEscape(t(st === 'rejected' ? 'lkRejected' : 'lkWaiting'))}</span>`;
+    const past = [].concat((hs.data || []).map(h => ({ k: h.season_key, html: `<li><strong>${ocEscape(seName(h.season_key))}</strong><span>${ocEscape(h.category)} · ${ocEscape(h.team_name || '—')}${stTag(h.status)}</span></li>` })),
+      (as.data || []).map(a => ({ k: a.season_key, html: `<li><strong>${ocEscape(AWARD_KEYS[a.award] ? t(AWARD_KEYS[a.award]) : a.award)}</strong><span>${ocEscape(seName(a.season_key))} · ${ocEscape(a.category)}${stTag(a.status)}</span></li>` })))
+      .sort((x, y) => String(y.k).localeCompare(String(x.k)));
+    $('#admLookPast').innerHTML = (hs.error || as.error) ? `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(hs.error || as.error))}</p>`
+      : past.length ? '<ul class="acct-pc-teams">' + past.map(x => x.html).join('') + '</ul>' : `<p class="acct-muted">${ocEscape(t('lkNoPast'))}</p>`;
     const { data: teams } = await db.rpc('admin_player_teams', { p_player: id });
     const list = teams || [];
     $('#admLookTeams').innerHTML = list.length

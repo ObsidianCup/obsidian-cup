@@ -467,3 +467,4 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 .ev-body > *, .ev-form, .ev-form .acct-field, .cat-form .acct-field { min-width: 0; }
 .ev-form .acct-input, .cat-form .acct-input { max-width: 100%; }
 @media (max-width: 560px) { .ev-form .acct-row, .cat-form .acct-row { grid-template-columns: 1fr; flex-direction: column; } }
+.adm-look .acct-pc-now { border-bottom: 0; margin-bottom: 0; }

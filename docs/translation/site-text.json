@@ -7558,5 +7558,33 @@
   "en": "Mark as not found? The captain is asked to check the transaction ID and send it again.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.lkPast",
+  "section": "Organiser: look-up (1 Dec 2026)",
+  "en": "Past seasons and awards",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lkNoPast",
+  "section": "Organiser: look-up (1 Dec 2026)",
+  "en": "No past seasons added.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lkWaiting",
+  "section": "Organiser: look-up (1 Dec 2026)",
+  "en": "Waiting for you",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lkRejected",
+  "section": "Organiser: look-up (1 Dec 2026)",
+  "en": "Not approved",
+  "bn": "",
+  "placeholder": false
  }
 ]

@@ -7,7 +7,7 @@ const scn={admin:true,profile:{},players:[
  {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1},
  {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',id_last4:'6789',old_level:'club'}],
  idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',id_number:'20041234567890123',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
- photoQueue:[],
+ photoQueue:[],history:[{id:'h1',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',status:'approved'}],awards:[{id:'a1',season_key:'vb-s3',category:'Girls, open age',award:'setter',status:'waiting'}],
  claimQueue:[{kind:'season',id:'c1',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:true,award:null,winner_name:null,created_at:'2026-11-30'},
   {kind:'award',id:'c2',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:null,award:'setter',winner_name:'Antara Labiba Sultana Zahin',created_at:'2026-11-30'}]};
 (async()=>{const b=await chromium.launch();
@@ -31,6 +31,7 @@ for(const w of [1280,375]){
  const ck=(await p.evaluate(()=>window.__admin)).find(x=>x[0]==='admin_check_id');ok(ck&&ck[1].p_dob==='2004-05-01'&&ck[1].p_gender==='female',w+' ID approval sends name, DOB and gender');
  await p.click('[data-look="p2"]');await p.waitForTimeout(300);
  ok(/picked before/.test(await p.textContent('#admLook')),w+' look-up shows the old level');
+ ok(/Volleyball Season 3[\s\S]*Pythons/.test(await p.textContent('#admLookPast'))&&/Best setter[\s\S]*Waiting/i.test(await p.textContent('#admLookPast')),w+' look-up shows past seasons and awards',await p.textContent('#admLookPast'));
  const tr=await p.$('.adm-table-wrap');await tr.screenshot({path:`${O}/adm-table-${w}.png`});
  ok(errs.length===0,w+' no script errors',errs);await c.close();}
 console.log(out.join('\n'));await b.close();})();
