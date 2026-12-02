@@ -322,14 +322,19 @@
         li.classList.toggle('is-earned', b.earned());
       });
       if (window.ocStampSync) ocStampSync(list);
-      var head = $('.pp-badges-head'), all = list.querySelectorAll('.pp-badge');
-      if (head) {
-        var cnt = head.querySelector('.pp-badges-count');
-        if (!cnt) { cnt = document.createElement('p'); cnt.className = 'pp-badges-count'; head.querySelector('.pp-h').after(cnt); }
-        var bd = function (v) { v = String(v); return ocLang() === 'bn' ? v.replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : v; };
-        cnt.textContent = t('ppBadgesCount', { n: bd(list.querySelectorAll('.pp-badge.is-earned').length), total: bd(all.length) });
-      }
+      count();
     }
+    // "3 of 7 earned": worked out again whenever any badge changes, not only these three
+    function count() {
+      var list = $('.pp-badge-list'), head = $('.pp-badges-head'); if (!list || !head) return;
+      var all = list.querySelectorAll('.pp-badge');
+      var cnt = head.querySelector('.pp-badges-count');
+      if (!cnt) { cnt = document.createElement('p'); cnt.className = 'pp-badges-count'; head.querySelector('.pp-h').after(cnt); }
+      var bd = function (v) { v = String(v); return ocLang() === 'bn' ? v.replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : v; };
+      var text = t('ppBadgesCount', { n: bd(list.querySelectorAll('.pp-badge.is-earned').length), total: bd(all.length) });
+      if (cnt.textContent !== text) cnt.textContent = text;
+    }
+    window.ocBadgeCount = count;
     ['oc:language', 'oc:card'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(badges, 0); }); });
     document.addEventListener('oc:story', badges);
     setTimeout(badges, 0);

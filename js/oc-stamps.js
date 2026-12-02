@@ -224,6 +224,7 @@
       st.setAttribute('data-t', on ? 'ppEarned' : 'ppLocked');
       if (typeof ocApplyText === 'function') ocApplyText(btn);
     });
+    if (window.ocBadgeCount) window.ocBadgeCount();
   }
 
   window.ocStamp = stamp;

@@ -169,7 +169,7 @@ html.m-on .br .br-pagehead h1, html.m-on .br.hd .g-hero-full h1 { translate: 0 c
 /* ---------- "Glimpse of us" as a strip of film, a contact sheet (owner chose B, 1 Dec 2026; js/film.js) ---------- */
 .br.sc .g-gallery.fl-film { background: linear-gradient(180deg, rgba(5, 7, 8, 0) 0%, #050708 14%, #050708 86%, rgba(5, 7, 8, 0) 100%); padding-bottom: 104px; }
 .br.sc .fl-film .g-section-head { margin-bottom: clamp(12px, 1.6vw, 24px); }
-.br.sc .fl-film .g-h2 { padding-bottom: 0.12em; }
+.br.sc .fl-film .g-h2 { padding-top: 0.22em; padding-bottom: 0.2em; margin-top: -0.22em; }
 .br.sc .fl-film .g-gallery-track { --fh: clamp(190px, 26vw, 330px); position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 12px; height: auto;
   padding: 44px var(--gutter) 62px; scroll-padding-inline: var(--gutter); scroll-snap-type: none; perspective: none; overflow-x: auto; overflow-y: hidden;
   /* film base with square sprocket holes along both edges; they scroll with the frames */
