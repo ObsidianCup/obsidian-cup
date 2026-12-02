@@ -15,12 +15,19 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
-## Update 2 Dec 2026: perfection plan
+## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
-- Next session: run `docs/PERFECTION-PLAN.md` batch by batch (owner wants it all at once).
+The owner asked (2 Dec) for one big quality pass. `docs/PERFECTION-PLAN.md` holds two reviews
+merged: Part A (design, menu bar, profile picture, My account tabs, badges, holographic card,
+pages, WCAG 2.2, speed, search, processes) and Part B (must-fix before registration, page jumps,
+season procedures, test gate). Follow its merged run order; test gate after each batch; ask her
+questions one at a time without repeats.
+
+## Update 2 Dec 2026
+
 - Live 2 Dec: film-strip Glimpse of us, badge stamps you tap to flip (`js/oc-stamps.js`),
-  First tournament badge removed, wording fixes, menu links centred.
-- On the work branch, not live: text cut at the top fixed, "Find your game", badge counter fix.
+  First tournament badge removed, wording fixes, menu links centred, smaller stamps,
+  text no longer cut at the top, "Find your game", badge counter fix.
 
 ## Update 1 Dec 2026: teams and payments are live
 
