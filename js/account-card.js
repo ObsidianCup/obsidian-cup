@@ -321,6 +321,7 @@
         }
         li.classList.toggle('is-earned', b.earned());
       });
+      if (window.ocStampSync) ocStampSync(list);
       var head = $('.pp-badges-head'), all = list.querySelectorAll('.pp-badge');
       if (head) {
         var cnt = head.querySelector('.pp-badges-count');

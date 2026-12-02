@@ -93,6 +93,7 @@
 
     function update() {
       BADGES.forEach(function (b) { var li = list.querySelector('[data-badge="' + b.id + '"]'); li.classList.toggle('is-earned', b.earned()); });
+      if (window.ocStampSync) ocStampSync(list);   // the badges are stamps you can flip (js/oc-stamps.js)
       // only touch an attribute when it changes, or the observer below would wake itself forever
       if (go.hidden !== !!empty.hidden) go.hidden = !!empty.hidden;
     }

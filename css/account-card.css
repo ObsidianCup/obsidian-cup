@@ -241,3 +241,42 @@ html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-si
 .idc-hint { font-size: 2.8cqw !important; margin-top: 2.5cqw !important; }
 .idc-save .acct-chip input:checked + span { background: #d7e9ec; border-color: #d7e9ec; color: #0b1012; }
 .idc-save .acct-chip input:not(:checked) + span { opacity: 0.7; }
+
+/* ---------- Badges as stamps you can flip (owner, 2 Dec 2026; js/oc-stamps.js) ----------
+   Front: the pixel stamp. Tap it and it turns over: the back has the name, whether it is
+   earned and how to get it. The name stays under each stamp. */
+.pp .pp-badge-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; justify-items: center; }
+.pp .pp-badge.pp-stamp { gap: 10px; width: 100%; }
+.pp .pp-stamp > .pp-badge-how { display: none; }
+.pp .pp-flip { --w: 138px; display: block; width: var(--w); height: calc(var(--w) * 4 / 3); padding: 0; margin: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; }
+.pp .pp-flip:focus-visible { outline: 2px solid var(--ice); outline-offset: 6px; }
+.pp .pp-flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pp .pp-flip[aria-pressed="true"] .pp-flip-in { transform: rotateY(180deg); }
+.pp .pp-flip-face { position: absolute; inset: 0; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pp .pp-flip-face svg { display: block; width: 100%; height: 100%; }
+.pp .pp-flip-back { transform: rotateY(180deg); }
+.pp .pp-flip-paper { position: absolute; inset: 0; }
+.pp .pp-stamp.is-earned .pp-flip-face svg { filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)); }
+.pp .pp-flip:hover .pp-flip-in { transform: translateY(-3px); }
+.pp .pp-flip[aria-pressed="true"]:hover .pp-flip-in { transform: rotateY(180deg) translateY(-3px); }
+/* the words on the back sit inside the dark middle of the stamp */
+.pp .pp-flip-text { position: absolute; left: 13%; right: 13%; top: 11%; bottom: 21%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 6px; text-align: center; overflow: hidden; }
+.pp .pp-flip-text b { font-family: var(--font-display); font-weight: 600; font-size: 0.75rem; line-height: 1.25; color: var(--bone); }
+.pp .pp-flip-state { font-family: var(--font-display); font-weight: 500; font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
+.pp .pp-stamp.is-earned .pp-flip-state { color: var(--ice); }
+.pp .pp-stamp[data-badge="og"].is-earned .pp-flip-state, .pp .pp-stamp[data-badge="veteran"].is-earned .pp-flip-state,
+.pp .pp-stamp[data-badge="founding"].is-earned .pp-flip-state { color: var(--amber, #f2b84b); }
+.pp .pp-flip-text .pp-badge-how { display: block !important; font-size: 0.75rem; line-height: 1.35; color: var(--soft); max-width: none; }
+.pp .pp-stamp .pp-badge-name { font-size: 0.9375rem; color: var(--soft); }
+.pp .pp-stamp.is-earned .pp-badge-name { color: var(--bone); }
+@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .pp .pp-badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .pp .pp-flip { --w: 140px; }
+  .pp .pp-flip-text { gap: 4px; }
+  .pp .pp-flip-text .pp-badge-how, .pp .pp-flip-text b { font-size: 0.6875rem; }
+  .pp .pp-stamp .pp-badge-name { font-size: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pp .pp-flip-in { transition: none; } .pp .pp-flip:hover .pp-flip-in { transform: none; } .pp .pp-flip[aria-pressed="true"]:hover .pp-flip-in { transform: rotateY(180deg); } }
