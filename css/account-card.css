@@ -194,7 +194,7 @@ html[lang="bn"] .pp #playerCard .acct-pc-facts dt { letter-spacing: 0; text-tran
 .pp .pp-badge.is-earned .pp-badge-ic svg { stroke-width: 1.9; }
 .pp .pp-badge.is-earned .pp-badge-name { color: var(--bone); }
 .pp .pp-badge.is-earned .pp-badge-how { display: none; }
-@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 10px; }
   .pp .pp-badge-ic { width: 60px; height: 68px; }
@@ -248,7 +248,7 @@ html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-si
 .pp .pp-badge-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; justify-items: center; }
 .pp .pp-badge.pp-stamp { gap: 10px; width: 100%; }
 .pp .pp-stamp > .pp-badge-how { display: none; }
-.pp .pp-flip { --w: 138px; display: block; width: var(--w); height: calc(var(--w) * 4 / 3); padding: 0; margin: 0; border: 0; background: none;
+.pp .pp-flip { --w: 104px; display: block; width: var(--w); height: calc(var(--w) * 4 / 3); padding: 0; margin: 0; border: 0; background: none;
   color: inherit; font: inherit; cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; }
 .pp .pp-flip:focus-visible { outline: 2px solid var(--ice); outline-offset: 6px; }
 .pp .pp-flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -261,7 +261,7 @@ html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-si
 .pp .pp-flip:hover .pp-flip-in { transform: translateY(-3px); }
 .pp .pp-flip[aria-pressed="true"]:hover .pp-flip-in { transform: rotateY(180deg) translateY(-3px); }
 /* the words on the back sit inside the dark middle of the stamp */
-.pp .pp-flip-text { position: absolute; left: 13%; right: 13%; top: 11%; bottom: 21%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+.pp .pp-flip-text { position: absolute; left: 11%; right: 11%; top: 10%; bottom: 19%; display: flex; flex-direction: column; justify-content: center; align-items: center;
   gap: 6px; text-align: center; overflow: hidden; }
 .pp .pp-flip-text b { font-family: var(--font-display); font-weight: 600; font-size: 0.75rem; line-height: 1.25; color: var(--bone); }
 .pp .pp-flip-state { font-family: var(--font-display); font-weight: 500; font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
@@ -271,12 +271,25 @@ html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-si
 .pp .pp-flip-text .pp-badge-how { display: block !important; font-size: 0.75rem; line-height: 1.35; color: var(--soft); max-width: none; }
 .pp .pp-stamp .pp-badge-name { font-size: 0.9375rem; color: var(--soft); }
 .pp .pp-stamp.is-earned .pp-badge-name { color: var(--bone); }
-@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .pp .pp-badge-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
-  .pp .pp-badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .pp .pp-flip { --w: 140px; }
+  .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 8px; }
+  .pp .pp-flip { --w: 96px; }
   .pp .pp-flip-text { gap: 4px; }
   .pp .pp-flip-text .pp-badge-how, .pp .pp-flip-text b { font-size: 0.6875rem; }
   .pp .pp-stamp .pp-badge-name { font-size: 0.875rem; }
 }
 @media (prefers-reduced-motion: reduce) { .pp .pp-flip-in { transition: none; } .pp .pp-flip:hover .pp-flip-in { transform: none; } .pp .pp-flip[aria-pressed="true"]:hover .pp-flip-in { transform: rotateY(180deg); } }
+/* smaller stamps (owner, 2 Dec): the name is already under each stamp, so the back keeps
+   only earned or locked and how to get it */
+.pp .pp-flip-text b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pp .pp-badge-list { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.pp .pp-flip-text .pp-badge-how { font-size: 0.75rem; line-height: 1.3; }
+@media (max-width: 560px) { .pp .pp-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; } .pp .pp-flip { --w: 88px; } .pp .pp-flip-text .pp-badge-how { font-size: 0.75rem; } }
+@media (max-width: 560px) {
+  .pp .pp-badge-list { justify-items: center; gap: 22px 10px; }
+  .pp .pp-flip { --w: 84px; }
+  .pp .pp-flip-text { left: 9%; right: 9%; top: 8%; bottom: 17%; gap: 3px; }
+  .pp .pp-flip-text .pp-badge-how { line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+  .pp .pp-flip-state { font-size: 0.75rem; letter-spacing: 0; }
+}
