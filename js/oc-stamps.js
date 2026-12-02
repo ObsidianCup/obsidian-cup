@@ -1,7 +1,7 @@
 // Badges as retro postage stamps with pixel drawings (owner's idea, 1 Dec 2026).
 // Each drawing is a 16 x 16 grid: k = ink, m = middle tone, l = light, a = accent,
-// . = paper. Two stamp sets: the Player set (ice blue) and the Legacy set (amber).
-// ocStamp(id, n) returns the stamp's SVG; the words stay in the page, so Bangla works.
+// . = stone. Two stamp sets: the Player set (Ice ink) and the Legacy set (Amber ink).
+// ocStamp(id, n, earned) returns the stamp's SVG; the words stay in the page, so Bangla works.
 (function () {
   'use strict';
   var PIX = {
@@ -159,9 +159,10 @@
     ]
   };
   var SET = { og: 'legacy', veteran: 'legacy', founding: 'legacy' };
+  // One ink per set, on the site's dark stone: Ice for the Player set, Amber for Legacy.
   var INK = {
-    player: { k: '#16313a', m: '#5e8d98', l: '#d7e9ec', a: '#f2b84b', w: '#ffffff', p: '#eeeae3', band: '#16313a' },
-    legacy: { k: '#3b2608', m: '#b9822a', l: '#f6e2b3', a: '#f2b84b', w: '#fffaf0', p: '#f3ece0', band: '#3b2608' }
+    player: { k: '#d7e9ec', m: 'rgba(215,233,236,0.42)', w: 'rgba(215,233,236,0.14)', a: '#d7e9ec' },
+    legacy: { k: '#f2b84b', m: 'rgba(242,184,75,0.42)', w: 'rgba(242,184,75,0.14)', a: '#f2b84b' }
   };
 
   function pixels(rows, c) {
@@ -169,9 +170,8 @@
     rows.forEach(function (row, y) {
       for (var x = 0; x < row.length; x++) {
         var ch = row[x];
-        if (ch === '.') continue;
-        // runs of the same colour become one rectangle (fewer shapes)
-        var w = 1; while (row[x + w] === ch) w++;
+        if (ch === '.' || ch === 'l' || !c[ch]) continue;       // light parts are left as stone
+        var w = 1; while (row[x + w] === ch) w++;               // runs become one rectangle
         out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="1" fill="' + c[ch] + '"/>';
         x += w - 1;
       }
@@ -179,38 +179,25 @@
     return out;
   }
 
-  // The stamp: paper with punched edges, a coloured frame, the drawing, a net-pattern band.
-  function stamp(id, n, year) {
+  // The stamp: dark stone with punched edges, a hairline frame, the pixel drawing,
+  // its number and the name along the bottom. Locked stamps keep only a faint drawing.
+  function stamp(id, n, earned) {
     var rows = PIX[id]; if (!rows) return '';
-    var set = SET[id] || 'player', c = INK[set];
-    var holes = '', i;
-    for (i = 0; i < 9; i++) { holes += '<circle cx="' + (4 + i * 8.5) + '" cy="0" r="2.6"/><circle cx="' + (4 + i * 8.5) + '" cy="96" r="2.6"/>'; }
-    for (i = 0; i < 11; i++) { holes += '<circle cx="0" cy="' + (5 + i * 8.6) + '" r="2.6"/><circle cx="72" cy="' + (5 + i * 8.6) + '" r="2.6"/>'; }
-    var band = '';
-    for (i = 0; i < 26; i++) band += '<rect x="' + (9 + i * 2) + '" y="' + (i % 2 ? 77 : 78) + '" width="1" height="1"/>';
-    var num = String(n || '').padStart(2, '0');
-    return '<svg class="oc-stamp oc-stamp-' + set + '" viewBox="0 0 72 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges">' +
-      '<defs><mask id="ocsm-' + id + '"><rect width="72" height="96" fill="#fff"/><g fill="#000">' + holes + '</g></mask></defs>' +
-      '<g mask="url(#ocsm-' + id + ')"><rect class="oc-stamp-paper" width="72" height="96" fill="' + c.p + '"/></g>' +
-      '<rect x="6" y="7" width="60" height="82" fill="none" stroke="' + c.k + '" stroke-width="2"/>' +
-      '<rect class="oc-stamp-sky" x="9" y="10" width="54" height="64" fill="' + c.l + '"/>' +
-      '<g class="oc-stamp-px" transform="translate(12 18) scale(3)">' + pixels(rows, c) + '</g>' +
-      '<g fill="' + c.k + '">' + band + '</g>' +
-      '<text x="11" y="17" font-family="Unbounded, sans-serif" font-size="5" font-weight="600" fill="' + c.k + '">' + num + '</text>' +
-      '<text x="61" y="17" text-anchor="end" font-family="Unbounded, sans-serif" font-size="4" font-weight="600" fill="' + c.k + '">OC</text>' +
-      '<text x="36" y="86.5" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.6" font-weight="600" letter-spacing="0.5" fill="' + c.k + '">OBSIDIAN CUP</text>' +
-      (year ? mark(year, c.k) : '') +
+    var set = SET[id] || 'player', c = INK[set], i, holes = '';
+    for (i = 0; i < 9; i++) holes += '<rect x="' + (2.5 + i * 8.5) + '" y="-2" width="4" height="4"/><rect x="' + (2.5 + i * 8.5) + '" y="94" width="4" height="4"/>';
+    for (i = 0; i < 11; i++) holes += '<rect x="-2" y="' + (3.5 + i * 8.6) + '" width="4" height="4"/><rect x="70" y="' + (3.5 + i * 8.6) + '" width="4" height="4"/>';
+    var num = String(n || '').padStart(2, '0'), mid = 'ocs-' + id + (earned ? '-on' : '-off');
+    var line = earned ? c.m : 'rgba(167,176,178,0.28)';
+    return '<svg class="oc-stamp oc-stamp-' + set + (earned ? ' is-earned' : ' is-locked') + '" viewBox="0 0 72 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges">' +
+      '<defs><mask id="' + mid + '"><rect width="72" height="96" fill="#fff"/><g fill="#000">' + holes + '</g></mask>' +
+      '<linearGradient id="' + mid + '-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#172023"/><stop offset="1" stop-color="#0d1214"/></linearGradient></defs>' +
+      '<g mask="url(#' + mid + ')"><rect width="72" height="96" fill="url(#' + mid + '-g)"/></g>' +
+      '<rect x="5.5" y="5.5" width="61" height="85" fill="none" stroke="' + line + '" stroke-width="1"' + (earned ? '' : ' stroke-dasharray="2 2"') + '/>' +
+      '<g transform="translate(12 20) scale(3)" opacity="' + (earned ? 1 : 0.22) + '">' + pixels(rows, earned ? c : INK.player) + '</g>' +
+      '<text x="10" y="15" font-family="Unbounded, sans-serif" font-size="5" font-weight="600" fill="' + (earned ? c.k : '#6f7a7d') + '">' + num + '</text>' +
+      '<rect x="10" y="78" width="52" height="0.6" fill="' + line + '"/>' +
+      '<text x="36" y="85.5" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.4" font-weight="500" letter-spacing="0.9" fill="' + (earned ? '#a7b0b2' : '#5c6669') + '">OBSIDIAN CUP</text>' +
       '</svg>';
-  }
-
-  // The postmark printed over the stamp once it is earned (kept inside the paper).
-  function mark(y, ink) {
-    var w = '';
-    for (var i = 0; i < 3; i++) w += '<path d="M10 ' + (60 + i * 5) + ' q4 -2.5 8 0 t8 0 t8 0" />';
-    return '<g class="oc-postmark" opacity="0.6" transform="rotate(-12 44 64)"><g fill="none" stroke="' + ink + '" stroke-width="1.1">' +
-      '<circle cx="44" cy="64" r="13"/><circle cx="44" cy="64" r="9" stroke-width="0.6"/>' + w + '</g>' +
-      '<text x="44" y="63" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.6" font-weight="600" fill="' + ink + '">DHAKA</text>' +
-      '<text x="44" y="68" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.6" font-weight="600" fill="' + ink + '">' + y + '</text></g>';
   }
 
   window.ocStamp = stamp;
