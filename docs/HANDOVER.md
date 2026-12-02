@@ -105,7 +105,7 @@ Owner said build the design for the WHOLE site, screenshots only (no recordings)
 - My account: `css/account-player.css` + `js/account-player.js`: side menu with icons
   (from the Google sample), big player card (drawing as background, away from the
   photo), "Your numbers" tiles, badges (Player account, Profile complete, Face on
-  the card, ID checked, First tournament) worked out from the page, never invented.
+  the card, ID checked; First tournament removed 2 Dec 2026, owner) worked out from the page, never invented.
 - Fixed a live bug: card said "Jersey" without the number (`cardJersey` was defined
   twice in `js/oc-accounts.js`).
 - New account texts have empty Bangla (keys `pp*` in OC_TEXT).

@@ -14,15 +14,13 @@
     joined: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M9 12l2 2 4-4"/>',
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
     photo: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
-    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>',
-    team: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'
+    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>'
   };
   var BADGES = [
     { id: 'joined', name: 'ppBJoined', how: 'ppBJoinedHow', earned: function () { return !!($('#pcCode') && $('#pcCode').textContent.trim()); } },
     { id: 'profile', name: 'ppBProfile', how: 'ppBProfileHow', earned: function () { var c = $('#checklist'); return !!c && c.children.length > 0 && !c.querySelector('.acct-dot:not(.is-done):not(.is-soon)'); } },
     { id: 'photo', name: 'ppBPhoto', how: 'ppBPhotoHow', earned: function () { var i = $('#pcImg'); return !!i && !i.hidden; } },
-    { id: 'id', name: 'ppBId', how: 'ppBIdHow', earned: function () { var b = $('#pcId'); return !!b && b.classList.contains('is-ok'); } },
-    { id: 'team', name: 'ppBTeam', how: 'ppBTeamHow', earned: function () { return !!$('#pcTeams .acct-pc-teams'); } }
+    { id: 'id', name: 'ppBId', how: 'ppBIdHow', earned: function () { var b = $('#pcId'); return !!b && b.classList.contains('is-ok'); } }
   ];
 
   document.addEventListener('DOMContentLoaded', function () {

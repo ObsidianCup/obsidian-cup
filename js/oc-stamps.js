@@ -24,23 +24,23 @@
       '..kkkkkkkkkkkk..',
       '................'
     ],
-    // Profile complete: the old default profile picture, in pixels
+    // Profile complete: a plain blocky person, like an empty profile picture
     profile: [
-      '.....mmmmmm.....',
-      '...mmmmmmmmmm...',
-      '..mmmmmmmmmmmm..',
-      '.mmmmmkkkkmmmmm.',
-      '.mmmmkkkkkkmmmm.',
-      'mmmmkkkkkkkkmmmm',
-      'mmmmkkkkkkkkmmmm',
-      'mmmmkkkkkkkkmmmm',
-      'mmmmmkkkkkkmmmmm',
-      'mmmmmmkkkkmmmmmm',
-      '.mmmmmmmmmmmmmm.',
-      '.mmmkkkkkkkkmmm.',
-      '..mkkkkkkkkkkm..',
-      '...kkkkkkkkkk...',
+      '................',
+      '................',
+      '......kkkk......',
       '.....kkkkkk.....',
+      '.....kkkkkk.....',
+      '.....kkkkkk.....',
+      '......kkkk......',
+      '................',
+      '....kkkkkkkk....',
+      '...kkkkkkkkkk...',
+      '...kkkkkkkkkk...',
+      '...kkkkkkkkkk...',
+      '...kkkkkkkkkk...',
+      '...kkkkkkkkkk...',
+      '................',
       '................'
     ],
     // Face on the card: a camera
@@ -80,25 +80,6 @@
       '.........kkkkkk.',
       '..........kkkk..',
       '................'
-    ],
-    // First tournament: the ball above the net
-    team: [
-      '.....kkkkkk.....',
-      '....kwwwkwmk....',
-      '...kwwwwkwmmk...',
-      '...kkwwkwwmmk...',
-      '...kwkkwwmmkk...',
-      '...kwwwkkkkmk...',
-      '...kwwwwwwkak...',
-      '....kwwwwwak....',
-      '.....kkkkkk.....',
-      '................',
-      'kkkkkkkkkkkkkkkk',
-      'kmlmlmlmlmlmlmlk',
-      'klmlmlmlmlmlmlmk',
-      'kkkkkkkkkkkkkkkk',
-      'k..............k',
-      'k..............k'
     ],
     // OG: an obsidian stone, the first of everything
     og: [
@@ -199,8 +180,17 @@
       '<g transform="translate(12 20) scale(3)" shape-rendering="crispEdges" opacity="' + (earned ? 1 : 0.28) + '">' + pixels(rows, earned ? c : INK.player) + '</g>' +
       '<text x="12" y="17" font-family="Unbounded, sans-serif" font-size="5" font-weight="600" fill="' + (earned ? c.k : '#6f7a7d') + '">' + num + '</text>' +
       '<rect x="12" y="76" width="48" height="0.6" fill="' + line + '"/>' +
-      '<text x="36" y="83.5" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.4" font-weight="500" letter-spacing="0.9" fill="' + (earned ? '#a7b0b2' : '#5c6669') + '">OBSIDIAN CUP</text>' +
+      logo(36, 81, earned ? c.k : '#5c6669', mid) +
       '</svg>';
+  }
+
+  // The OC mark (assets/logo-oc.svg), small, centred at x, y.
+  function logo(x, y, ink, mid) {
+    var k = 0.075, w = 140 * k, h = 100 * k;
+    return '<g transform="translate(' + (x - w / 2) + ' ' + (y - h / 2) + ') scale(' + k + ')" opacity="0.85">' +
+      '<mask id="' + mid + '-oc" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="100"><rect width="140" height="100" fill="#fff"/><circle cx="47" cy="50" r="40" fill="#000"/><polygon points="123.7,26.0 110.1,14.9 114.0,34.7" fill="#000"/></mask>' +
+      '<path d="M113.68,67.36 A27,27 0 1 1 113.68,32.64" fill="none" stroke="' + ink + '" stroke-width="18" mask="url(#' + mid + '-oc)"/>' +
+      '<circle cx="47" cy="50" r="27" fill="none" stroke="' + ink + '" stroke-width="18"/></g>';
   }
 
   window.ocStamp = stamp;

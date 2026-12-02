@@ -67,8 +67,6 @@ const OC_TEXT = {
     ppBPhotoHow: "Add a photo of your face.",
     ppBId: "ID checked",
     ppBIdHow: "Organisers check your ID at your first event.",
-    ppBTeam: "First tournament",
-    ppBTeamHow: "Join a team for a tournament.",
     // account sections (18 Nov 2026)
     signupOwnEmail: "Each player needs their own email address, so brothers and sisters cannot share one account.",
     secOverview: "Overview",
@@ -814,7 +812,7 @@ const OC_TEXT = {
     school: "স্কুল", college: "কলেজ বা বিশ্ববিদ্যালয়", clubs: "ক্লাব", clubAdd: "আরেকটা ক্লাব যোগ করুন", clubRemove: "এই ক্লাব সরান", clubN: "ক্লাব {n}", clubsHint: "প্রতি ঘরে একটা ক্লাব, সর্বোচ্চ পাঁচটা।",
     ppStats: "পরিসংখ্যান", ppStatsEmpty: "প্রোফাইলে উচ্চতা, রিচ আর জাম্প যোগ করলে এখানে বড় করে দেখা যাবে।", ppStatsGo: "পরিসংখ্যান যোগ করুন", ppBadges: "ব্যাজ", ppBadgesNote: "সত্যিকারের কাজ থেকেই ব্যাজ মেলে। লক করা ব্যাজে লেখা আছে কীভাবে পাওয়া যাবে।", ppLocked: "লক করা",
     ppBJoined: "প্লেয়ার অ্যাকাউন্ট", ppBJoinedHow: "অ্যাকাউন্ট খুলুন।", ppBProfile: "প্রোফাইল সম্পূর্ণ", ppBProfileHow: "প্রোফাইলের সব অংশ পূরণ করুন।", ppBPhoto: "কার্ডে নিজের ছবি", ppBPhotoHow: "মুখের একটা ছবি যোগ করুন।",
-    ppBId: "আইডি যাচাই হয়েছে", ppBIdHow: "প্রথম ইভেন্টে আয়োজকেরা আইডি দেখে নেবেন।", ppBTeam: "প্রথম টুর্নামেন্ট", ppBTeamHow: "কোনো টুর্নামেন্টের দলে যোগ দিন।",
+    ppBId: "আইডি যাচাই হয়েছে", ppBIdHow: "প্রথম ইভেন্টে আয়োজকেরা আইডি দেখে নেবেন।",
     // account sections (18 Nov 2026)
     signupOwnEmail: "প্রত্যেক খেলোয়াড়ের জন্য আলাদা ইমেইল ঠিকানা লাগবে, তাই ভাইবোনেরা একটি অ্যাকাউন্ট ভাগাভাগি করতে পারবেন না।",
     secOverview: "সারসংক্ষেপ",
