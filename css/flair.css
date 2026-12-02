@@ -4,7 +4,7 @@
 .fl-marquee { overflow: hidden; margin-inline: calc(50% - 50vw); padding-block: 8px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .fl-track { display: flex; width: max-content; animation: fl-slide var(--fl-dur, 40s) linear infinite; }
-.fl-marquee:hover .fl-track { animation-play-state: paused; }
+@media (hover: hover) { .fl-marquee:hover .fl-track { animation-play-state: paused; } }
 .fl-marquee ul.g-partners { display: flex !important; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0; grid-template-columns: none !important; }
 .fl-marquee .g-partner { flex: 0 0 auto; width: clamp(180px, 18vw, 240px); padding: 20px 28px !important; margin: 0 !important; border: 0 !important;
   border-left: 1px solid rgba(215, 233, 236, 0.1) !important; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
@@ -216,13 +216,10 @@ html.m-on .br .br-pagehead h1, html.m-on .br.hd .g-hero-full h1 { translate: 0 c
 @media (max-width: 700px) { .br.sc .fl-film-on .g-gallery-track { padding: 40px 0 58px; gap: 10px; }
   .br.sc .fl-film-on .g-gallery-track > li::before, .br.sc .fl-film-on .g-gallery-track > li::after { right: -10px; inset-inline: 0 -10px; } }
 
-/* Partners on phones and tablets (owner, 3 Dec 2026): a row swiped by hand, logos in colour,
-   the next partner peeking in so it is clear there is more. */
+/* Partners on phones and tablets (owner, 3 Dec 2026): the strip keeps moving, in full colour.
+   A tap counts as hover on phones, so pausing on hover is for mice only (it froze the strip). */
 @media (hover: none) {
-  .br ul.g-partners { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
-    margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter);
-    scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-  .br ul.g-partners::-webkit-scrollbar { display: none; }
-  .br ul.g-partners > .g-partner { flex: 0 0 min(64vw, 240px); scroll-snap-align: start; }
-  .br .g-partner img, .fl-marquee .g-partner img { filter: none !important; }
+  .fl-marquee .g-partner img, .br .g-partner img { filter: none !important; }
+  .fl-marquee:hover .fl-track { animation-play-state: running; }
+  .fl-marquee .g-partner:hover { transform: none; }
 }
