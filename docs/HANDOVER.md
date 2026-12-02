@@ -15,6 +15,12 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
+
+The owner asked (2 Dec) for one big quality pass: work through `docs/PERFECTION-PLAN.md` top to
+bottom (must-fix, accessibility, page jumps and speed, words and Bangla, design harmony,
+season procedures), test gate after each batch, her questions one at a time (section 8).
+
 ## Update 1 Dec 2026: teams and payments are live
 
 - Migration **026** run by the owner (1 Dec). Live: My account -> Team (start a team,
