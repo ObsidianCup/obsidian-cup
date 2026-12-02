@@ -196,14 +196,15 @@
   const ID_KEYS = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
   const AWARD_KEYS = { mvp: 'awMvp', spiker: 'awSpiker', setter: 'awSetter', receiver: 'awReceiver' };
   // The level shown in the list, worked out like the database does (level_calc
-  // in migration 019); the database alone decides who may play.
+  // in migrations 019 and 027); the database alone decides who may play.
   function levelOf(p) {
     let a = null;
     if (p.lvl_answered_at) {
       const two = new Date(); two.setFullYear(two.getFullYear() - 2);
       const left = p.lvl_left_on ? new Date(p.lvl_left_on + 'T00:00:00') : null;
-      if (p.lvl_national || p.lvl_service || p.lvl_abroad || ['first', 'premier'].includes(p.lvl_league) || (left && left > two)) a = 'not_allowed';
-      else if (p.lvl_district || p.lvl_league === 'second' || ['current', 'former'].includes(p.lvl_bksp) || left) a = 'district';
+      // 027 (owner, 2 Dec 2026): only the main national team and service teams are not allowed
+      if (p.lvl_national || p.lvl_service || (left && left > two)) a = 'not_allowed';
+      else if (p.lvl_district || ['second', 'first', 'premier'].includes(p.lvl_league) || p.lvl_abroad || ['current', 'former'].includes(p.lvl_bksp) || left) a = 'district';
       else a = 'amateur';
     }
     const r = { amateur: 1, district: 2, not_allowed: 3 }, o = p.playing_level;

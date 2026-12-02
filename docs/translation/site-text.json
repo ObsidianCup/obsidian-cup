@@ -4748,28 +4748,28 @@
  {
   "id": "rules3-04",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Amateur: plays at school, college or university level, or for fun. Has never played for a district or division team, a federation league club or a service team, and has never been a BKSP volleyball student. School, college and university tournaments still count as amateur, even at national level.",
+  "en": "Amateur: plays at school, college or university level, or for fun. Has never played for a district or division team, a federation league club, a service team, a national team or a league abroad, and has never been a BKSP volleyball student. School, college and university tournaments still count as amateur, even at national level.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "rules3-05",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "District and divisional: has played for a district or division team, or plays for a Second Division league club.",
+  "en": "District and divisional: has played for a district or division team; plays for a Premier, First or Second Division league club; plays in a league abroad; has played for an age-group national team; or has been a BKSP volleyball student.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "rules3-06",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Not allowed in any category or age group: current national team players (any age group, indoor or beach); current players of Premier Division and First Division league clubs; players of service and department teams, such as Army, Navy, Air Force, BGB, Police, Ansar & VDP, Fire Service, Bangladesh Jail, Power Development Board, Water Development Board and Titas; and players from professional or semi-professional leagues abroad.",
+  "en": "Not allowed in any category or age group: current players of Bangladesh's main (senior) national team, indoor or beach; and players of service and department teams, such as Army, Navy, Air Force, BGB, Police, Ansar & VDP, Fire Service, Bangladesh Jail, Power Development Board, Water Development Board and Titas.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "rules3-07",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Former players of those teams may play again 2 years after their last match for that team, at the district and divisional level.",
+  "en": "Former players of the main national team or a service team may play again 2 years after their last match for that team, at the district and divisional level.",
   "bn": "",
   "placeholder": false
  },
@@ -4930,7 +4930,7 @@
  {
   "id": "acct.lvQNational",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Do you play for a Bangladesh national team now? Any age group, indoor or beach.",
+  "en": "Do you play for Bangladesh's main national team now? The senior team, indoor or beach. Age-group national teams do not count here.",
   "bn": "",
   "placeholder": false
  },
@@ -5007,7 +5007,7 @@
  {
   "id": "acct.lvQFormer",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Did you ever play for a national team, a Premier or First Division club, a service team or a league abroad?",
+  "en": "Did you ever play for Bangladesh's main national team or a service team?",
   "bn": "",
   "placeholder": false
  },
@@ -5133,7 +5133,7 @@
  {
   "id": "acct.lvMeanNotAllowed",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Current national team, Premier and First Division, service team and foreign league players cannot play Obsidian Cup. Players can come back 2 years after their last match for that team. If something here is wrong, email obsidiancup.official@gmail.com.",
+  "en": "Players of Bangladesh's main national team and of service teams cannot play Obsidian Cup. Former players can come back 2 years after their last match for that team. If something here is wrong, email obsidiancup.official@gmail.com.",
   "bn": "",
   "placeholder": false
  },

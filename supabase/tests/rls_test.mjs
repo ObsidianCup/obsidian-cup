@@ -655,13 +655,13 @@ ok((await lvlOf({ league: 'second' }))[1] === 'district', 'Second Division club 
 ok((await lvlOf({ district: true }))[1] === 'district', 'district team player is district level');
 ok((await lvlOf({ bksp: 'former' }))[1] === 'district', 'former BKSP student is district level');
 ok((await lvlOf({ national: true }))[1] === 'not_allowed', 'current national team player is not allowed');
-ok((await lvlOf({ league: 'premier' }))[1] === 'not_allowed', 'Premier Division player is not allowed');
-ok((await lvlOf({ league: 'first' }))[1] === 'not_allowed', 'First Division player is not allowed');
+ok((await lvlOf({ league: 'premier' }))[1] === 'district', 'Premier Division player is district level (027)');
+ok((await lvlOf({ league: 'first' }))[1] === 'district', 'First Division player is district level (027)');
 ok((await lvlOf({ service: true }))[1] === 'not_allowed', 'service team player is not allowed');
-ok((await lvlOf({ abroad: true }))[1] === 'not_allowed', 'player from a league abroad is not allowed');
+ok((await lvlOf({ abroad: true }))[1] === 'district', 'player from a league abroad is district level (027)');
 const recent = new Date(Date.now() - 300 * 864e5).toISOString().slice(0, 10);
 const longAgo = new Date(Date.now() - 900 * 864e5).toISOString().slice(0, 10);
-ok((await lvlOf({ left: recent }))[1] === 'not_allowed', 'left a not-allowed team less than 2 years ago: still not allowed');
+ok((await lvlOf({ left: recent }))[1] === 'not_allowed', 'left the main national team or a service team less than 2 years ago: still not allowed');
 const [OLDPRO, oldLevel] = await lvlOf({ left: longAgo });
 ok(oldLevel === 'district', 'left more than 2 years ago: district level');
 const [BKSPNOW] = await lvlOf({ bksp: 'current' });

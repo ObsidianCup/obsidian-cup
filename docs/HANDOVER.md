@@ -25,6 +25,12 @@ questions one at a time without repeats.
 
 ## Update 2 Dec 2026
 
+- **Migration 027 (levels): written, owner must run it.** New rule (owner, 2 Dec): only the main
+  national team and service teams are not allowed (2-year return after leaving); Premier, First,
+  Second Division, leagues abroad and age-group national teams are district level. Old answers
+  that may mean something else are unlocked once so those players answer the new questions.
+  Rules page, level questions, organiser view and tests updated (database 337 pass).
+
 - Live 2 Dec: film-strip Glimpse of us, badge stamps you tap to flip (`js/oc-stamps.js`),
   First tournament badge removed, wording fixes, menu links centred, smaller stamps,
   text no longer cut at the top, "Find your game", badge counter fix.
