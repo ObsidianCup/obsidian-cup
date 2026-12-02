@@ -1,6 +1,6 @@
 // Badges as retro postage stamps with pixel drawings (owner's idea, 1 Dec 2026).
 // Each drawing is a 16 x 16 grid: k = ink, m = middle tone, l = light, a = accent,
-// . = stone. Two stamp sets: the Player set (Ice ink) and the Legacy set (Amber ink).
+// . = stone (the retro paper border is kept). Two stamp sets: the Player set (Ice ink) and the Legacy set (Amber ink).
 // ocStamp(id, n, earned) returns the stamp's SVG; the words stay in the page, so Bangla works.
 (function () {
   'use strict';
@@ -24,23 +24,23 @@
       '..kkkkkkkkkkkk..',
       '................'
     ],
-    // Profile complete: a form with every line filled and a full bar
+    // Profile complete: the old default profile picture, in pixels
     profile: [
-      '................',
+      '.....mmmmmm.....',
+      '...mmmmmmmmmm...',
+      '..mmmmmmmmmmmm..',
+      '.mmmmmkkkkmmmmm.',
+      '.mmmmkkkkkkmmmm.',
+      'mmmmkkkkkkkkmmmm',
+      'mmmmkkkkkkkkmmmm',
+      'mmmmkkkkkkkkmmmm',
+      'mmmmmkkkkkkmmmmm',
+      'mmmmmmkkkkmmmmmm',
+      '.mmmmmmmmmmmmmm.',
+      '.mmmkkkkkkkkmmm.',
+      '..mkkkkkkkkkkm..',
       '...kkkkkkkkkk...',
-      '...kllllllllk...',
-      '...kl.kk.mmlk...',
-      '...kl.kk.mmlk...',
-      '...kllllllllk...',
-      '...klmmmmmmlk...',
-      '...kllllllllk...',
-      '...klmmmmmllk...',
-      '...kllllllllk...',
-      '...klmmmmmmlk...',
-      '...kllllllllk...',
-      '...klaaaaaalk...',
-      '...kllllllllk...',
-      '...kkkkkkkkkk...',
+      '.....kkkkkk.....',
       '................'
     ],
     // Face on the card: a camera
@@ -62,23 +62,23 @@
       '................',
       '................'
     ],
-    // ID checked: an ID card with a face and a tick
+    // ID checked: an ID card with a round tick badge on its corner
     id: [
       '................',
-      '................',
-      'kkkkkkkkkkkkkk..',
-      'kllllllllllllk..',
-      'klmmmllkkkkllk..',
-      'klmkmllllllllk..',
-      'klmmmllkkkllkkkk',
-      'klmmmllllllkaaak',
-      'kmmmmmllllkaakak',
-      'kllllllllllkakak',
-      'kkkkkkkkkkkkaaak',
-      '...........kkkk.',
-      '................',
-      '................',
-      '................',
+      'kkkkkkkkkkkkk...',
+      'k...........k...',
+      'k.mmm.kkkkk.k...',
+      'k.mkm.......k...',
+      'k.mmm.kkk...k...',
+      'kmmmmm......k...',
+      'k.........kkkk..',
+      'k.kkkkkk.kkkkkk.',
+      'k.......kkkkkk.k',
+      'kkkkkkkkkkkkk.kk',
+      '........k.kk.kkk',
+      '........kk..kkkk',
+      '.........kkkkkk.',
+      '..........kkkk..',
       '................'
     ],
     // First tournament: the ball above the net
@@ -179,24 +179,27 @@
     return out;
   }
 
-  // The stamp: dark stone with punched edges, a hairline frame, the pixel drawing,
-  // its number and the name along the bottom. Locked stamps keep only a faint drawing.
+  // The stamp: paper with round punched edges (the retro border), dark stone inside
+  // with a hairline frame, the pixel drawing, its number and the name along the bottom.
+  // Locked stamps: grey paper and only a faint drawing.
   function stamp(id, n, earned) {
     var rows = PIX[id]; if (!rows) return '';
     var set = SET[id] || 'player', c = INK[set], i, holes = '';
-    for (i = 0; i < 9; i++) holes += '<rect x="' + (2.5 + i * 8.5) + '" y="-2" width="4" height="4"/><rect x="' + (2.5 + i * 8.5) + '" y="94" width="4" height="4"/>';
-    for (i = 0; i < 11; i++) holes += '<rect x="-2" y="' + (3.5 + i * 8.6) + '" width="4" height="4"/><rect x="70" y="' + (3.5 + i * 8.6) + '" width="4" height="4"/>';
+    for (i = 0; i < 9; i++) holes += '<circle cx="' + (4 + i * 8) + '" cy="0" r="2.4"/><circle cx="' + (4 + i * 8) + '" cy="96" r="2.4"/>';
+    for (i = 0; i < 12; i++) holes += '<circle cx="0" cy="' + (4 + i * 8) + '" r="2.4"/><circle cx="72" cy="' + (4 + i * 8) + '" r="2.4"/>';
     var num = String(n || '').padStart(2, '0'), mid = 'ocs-' + id + (earned ? '-on' : '-off');
+    var paper = earned ? (set === 'legacy' ? '#efe4cc' : '#e4ecec') : '#3a4346';
     var line = earned ? c.m : 'rgba(167,176,178,0.28)';
-    return '<svg class="oc-stamp oc-stamp-' + set + (earned ? ' is-earned' : ' is-locked') + '" viewBox="0 0 72 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges">' +
+    return '<svg class="oc-stamp oc-stamp-' + set + (earned ? ' is-earned' : ' is-locked') + '" viewBox="0 0 72 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs><mask id="' + mid + '"><rect width="72" height="96" fill="#fff"/><g fill="#000">' + holes + '</g></mask>' +
       '<linearGradient id="' + mid + '-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#172023"/><stop offset="1" stop-color="#0d1214"/></linearGradient></defs>' +
-      '<g mask="url(#' + mid + ')"><rect width="72" height="96" fill="url(#' + mid + '-g)"/></g>' +
-      '<rect x="5.5" y="5.5" width="61" height="85" fill="none" stroke="' + line + '" stroke-width="1"' + (earned ? '' : ' stroke-dasharray="2 2"') + '/>' +
-      '<g transform="translate(12 20) scale(3)" opacity="' + (earned ? 1 : 0.22) + '">' + pixels(rows, earned ? c : INK.player) + '</g>' +
-      '<text x="10" y="15" font-family="Unbounded, sans-serif" font-size="5" font-weight="600" fill="' + (earned ? c.k : '#6f7a7d') + '">' + num + '</text>' +
-      '<rect x="10" y="78" width="52" height="0.6" fill="' + line + '"/>' +
-      '<text x="36" y="85.5" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.4" font-weight="500" letter-spacing="0.9" fill="' + (earned ? '#a7b0b2' : '#5c6669') + '">OBSIDIAN CUP</text>' +
+      '<g mask="url(#' + mid + ')"><rect width="72" height="96" fill="' + paper + '"/></g>' +
+      '<rect x="6" y="6" width="60" height="84" fill="url(#' + mid + '-g)"/>' +
+      '<rect x="8.5" y="8.5" width="55" height="79" fill="none" stroke="' + line + '" stroke-width="0.8"' + (earned ? '' : ' stroke-dasharray="2 2"') + '/>' +
+      '<g transform="translate(12 20) scale(3)" shape-rendering="crispEdges" opacity="' + (earned ? 1 : 0.28) + '">' + pixels(rows, earned ? c : INK.player) + '</g>' +
+      '<text x="12" y="17" font-family="Unbounded, sans-serif" font-size="5" font-weight="600" fill="' + (earned ? c.k : '#6f7a7d') + '">' + num + '</text>' +
+      '<rect x="12" y="76" width="48" height="0.6" fill="' + line + '"/>' +
+      '<text x="36" y="83.5" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="3.4" font-weight="500" letter-spacing="0.9" fill="' + (earned ? '#a7b0b2' : '#5c6669') + '">OBSIDIAN CUP</text>' +
       '</svg>';
   }
 
