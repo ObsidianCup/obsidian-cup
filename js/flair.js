@@ -10,6 +10,9 @@
   // Partner logos: one endless strip instead of a grid.
   function partners() {
     if (!moving()) return;
+    // phones and tablets: a tap counts as hover and froze the strip, and the logos stayed grey;
+    // there the row is swiped by hand instead (css/flair.css), in full colour (owner, 3 Dec 2026)
+    if (window.matchMedia && matchMedia('(hover: none)').matches) return;
     document.querySelectorAll('ul.g-partners').forEach(function (ul) {
       if (ul.closest('.fl-marquee')) return;
       var box = document.createElement('div'); box.className = 'fl-marquee';
@@ -112,8 +115,12 @@
     nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('mouseenter', function () { to(a); }); a.addEventListener('focus', function () { to(a); }); });
     nav.addEventListener('mouseleave', rest); nav.addEventListener('focusout', rest);
     rest();
-    if ('ResizeObserver' in window) new ResizeObserver(rest).observe(nav);   // new language, new widths
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
+    // measure again whenever a link changes size (late fonts, new language) and after load:
+    // some browsers report the fonts ready before they have swapped in
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(rest); ro.observe(nav); nav.querySelectorAll('a').forEach(function (a) { ro.observe(a); }); }
+    if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(rest); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', rest); }
+    window.addEventListener('load', rest);
+    window.addEventListener('pageshow', rest);
     requestAnimationFrame(function () { requestAnimationFrame(function () { ink.classList.add('fl-glide'); }); });
   }
 

@@ -197,3 +197,32 @@ html.m-on .br .br-pagehead h1, html.m-on .br.hd .g-hero-full h1 { translate: 0 c
   .br.sc .g-gallery.fl-film { padding-bottom: var(--s12); }
 }
 @media (prefers-reduced-motion: reduce) { .br.sc .fl-film .g-gl-photo { transition: none; } }
+/* the big footer name: room above for the i dots, which the gradient paint cut off (owner, 3 Dec 2026) */
+.g-footer p.fl-word { padding-top: 0.24em; margin-top: calc(clamp(24px, 4vw, 48px) - 0.24em); }
+
+/* Film strip, rebuilt 3 Dec 2026 (js/film.js): the belt glides with a transform inside a window.
+   Sprocket holes belong to each frame, so they move with the film and the loop has no seam. */
+.br.sc .fl-film-on .fl-film-window { position: relative; z-index: 1; overflow: hidden; background: #121719; touch-action: pan-y; cursor: grab;
+  -webkit-user-select: none; user-select: none; }
+.br.sc .fl-film-on .fl-film-window.is-dragging { cursor: grabbing; }
+.br.sc .fl-film-on .g-gallery-track { display: flex; width: max-content; overflow: visible; background: none; padding: 44px 0 62px; gap: 12px;
+  will-change: transform; backface-visibility: hidden; }
+.br.sc .fl-film-on .g-gallery-track > li::before, .br.sc .fl-film-on .g-gallery-track > li::after {
+  content: ""; display: block; position: absolute; left: 0; right: -12px; height: 11px; pointer-events: none; border: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 4px, #050708 4px 13px, transparent 13px 22px); }
+.br.sc .fl-film-on .g-gallery-track > li::before { top: -30px; }
+.br.sc .fl-film-on .g-gallery-track > li::after { bottom: -46px; top: auto; inset-inline: 0 -12px; border-radius: 0; opacity: 1; }
+.br.sc .fl-film-on .g-gl-photo { pointer-events: none; -webkit-user-drag: none; }
+@media (max-width: 700px) { .br.sc .fl-film-on .g-gallery-track { padding: 40px 0 58px; gap: 10px; }
+  .br.sc .fl-film-on .g-gallery-track > li::before, .br.sc .fl-film-on .g-gallery-track > li::after { right: -10px; inset-inline: 0 -10px; } }
+
+/* Partners on phones and tablets (owner, 3 Dec 2026): a row swiped by hand, logos in colour,
+   the next partner peeking in so it is clear there is more. */
+@media (hover: none) {
+  .br ul.g-partners { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+    margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter);
+    scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .br ul.g-partners::-webkit-scrollbar { display: none; }
+  .br ul.g-partners > .g-partner { flex: 0 0 min(64vw, 240px); scroll-snap-align: start; }
+  .br .g-partner img, .fl-marquee .g-partner img { filter: none !important; }
+}

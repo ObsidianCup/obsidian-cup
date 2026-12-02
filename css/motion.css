@@ -83,3 +83,21 @@ html.m-on .g-hero2 .g-actions { animation-delay: 260ms; }
 html.m-on .g-hero2 .g-nextup { animation-delay: 380ms; }
 html.m-on .br-stats { animation-delay: 480ms; }
 @keyframes m-rise { from { opacity: 0; transform: translateY(28px); } }
+
+/* The spike on Home (js/motion.js, 3 Dec 2026): hand -> Ice streak -> "Next up" dot */
+.m-spike-line { fill: none; stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+.m-spike.is-go .m-spike-line { opacity: 1; transition: stroke-dashoffset 420ms cubic-bezier(0.55, 0, 0.9, 0.45); }
+.m-spike.is-hit .m-spike-line { transition: stroke-dashoffset 260ms cubic-bezier(0.3, 0, 0.2, 1), opacity 260ms ease-out 120ms; opacity: 0; }
+.m-spike-ball { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; opacity: 0;
+  box-shadow: 0 0 0 2px rgba(215, 233, 236, 0.35), 0 0 18px 4px rgba(215, 233, 236, 0.55); }
+.m-spike.is-go .m-spike-ball { opacity: 1; animation: m-spike-fly 420ms cubic-bezier(0.55, 0, 0.9, 0.45) both; }
+.m-spike.is-hit .m-spike-ball { opacity: 0; transition: opacity 80ms linear; }
+@keyframes m-spike-fly { from { transform: translate(0, 0) scale(1.3); } to { transform: translate(var(--dx), var(--dy)) scale(0.7); } }
+.m-ring { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1.5px solid var(--amber); opacity: 0; transform: scale(0.2); }
+.m-spike.is-hit .m-ring { animation: m-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.m-spike.is-hit .m-ring-2 { animation-delay: 110ms; border-color: rgba(215, 233, 236, 0.7); }
+@keyframes m-ring { 0% { opacity: 0.9; transform: scale(0.2); } 100% { opacity: 0; transform: scale(1.6); } }
+/* the box takes the hit: a 3px nudge with the translate property, so its own entrance animation is untouched */
+html.m-on .g-hero2 .g-next2 { transition: translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+html.m-on .g-hero2 .g-next2.m-hit { translate: 2px 3px; transition-duration: 70ms; }
+@media (prefers-reduced-motion: reduce) { .m-spike { display: none; } html.m-on .g-hero2 .g-next2.m-hit { translate: none; } }

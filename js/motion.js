@@ -112,62 +112,63 @@
     frame();
   }
 
-  // ---------- Home: the ball that lands on "Next up" ----------
+  // ---------- Home: the spike that lands on "Next up" (rebuilt 3 Dec 2026) ----------
+  // The ball leaves the spiker's hand in the opening photo, cuts down through the
+  // page as an Ice streak and lands as the "Next up" dot: the dot pops, two rings
+  // ripple out and the box takes the hit. Once, under a second; never in calm mode
+  // or under reduced motion (css/motion.css hides .m-arc there).
   function arc() {
     var hero = document.querySelector('.g-hero2');
     var tag = hero && hero.querySelector('.g-nextup');
-    if (!tag) return;
+    var img = hero && hero.querySelector('.g-herobg img');
+    if (!tag || !img) return;
     var NS = 'http://www.w3.org/2000/svg';
     var wrap = document.createElement('div');
-    wrap.className = 'm-arc';
+    wrap.className = 'm-arc m-spike';
     wrap.setAttribute('aria-hidden', 'true');
-    var svg = document.createElementNS(NS, 'svg');
-    var line = document.createElementNS(NS, 'path');
-    line.setAttribute('class', 'm-arc-line');
-    svg.appendChild(line);
-    wrap.appendChild(svg);
-    var canFly = window.CSS && CSS.supports && CSS.supports('offset-path', 'path("M0 0 L1 1")');
-    var ball = document.createElement('div');
-    ball.className = 'm-ball';
-    if (canFly) wrap.appendChild(ball);
+    wrap.innerHTML = '<svg><defs><linearGradient id="mSpikeG" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d7e9ec" stop-opacity="0"/>' +
+      '<stop offset="0.75" stop-color="#d7e9ec" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>' +
+      '<line class="m-spike-line" stroke="url(#mSpikeG)"/></svg><span class="m-spike-ball"></span><span class="m-ring"></span><span class="m-ring m-ring-2"></span>';
     hero.appendChild(wrap);
     tag.classList.add('m-wait');
+    var line = wrap.querySelector('line'), grad = wrap.querySelector('linearGradient'), ball = wrap.querySelector('.m-spike-ball');
+    var rings = wrap.querySelectorAll('.m-ring');
 
-    function shape() {
-      var h = hero.getBoundingClientRect(), t = tag.getBoundingClientRect();
-      var ex = t.left - h.left + 4, ey = t.top - h.top + t.height / 2, W = h.width;
-      // wide screens: in from the left, over the headline; narrow: a low lob in from the right, above the card
-      return ex > W * 0.4
-        ? 'M -24 ' + Math.round(Math.min(72, ey * 0.4)) + ' Q ' + Math.round(W * 0.42) + ' -96 ' + ex.toFixed(1) + ' ' + ey.toFixed(1)
-        : 'M ' + Math.round(W + 14) + ' ' + Math.round(ey - 46) + ' Q ' + Math.round(W * 0.5) + ' ' + Math.round(ey - 70) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+    // where the hand is: a fixed point in each photo, mapped through object-fit: cover
+    function hand() {
+      var tall = /tall/.test(img.currentSrc || img.src), fx = tall ? 0.25 : 0.594, fy = 0.122;
+      var r = img.getBoundingClientRect(), nw = img.naturalWidth || (tall ? 640 : 1280), nh = img.naturalHeight || 853;
+      var k = Math.max(r.width / nw, r.height / nh), w = nw * k, h = nh * k;
+      var pos = getComputedStyle(img).objectPosition.split(' ').map(function (v) { return parseFloat(v) / 100; });
+      return { x: r.left + (r.width - w) * (pos[0] || 0) + fx * w, y: r.top + (r.height - h) * (isNaN(pos[1]) ? 0.5 : pos[1]) + fy * h };
     }
-    function place() {
-      var d = shape();
-      line.setAttribute('d', d);
-      ball.style.offsetPath = 'path("' + d + '")';
+    function go() {
+      var hb = hero.getBoundingClientRect(), t = tag.getBoundingClientRect(), s = hand();
+      var sx = s.x - hb.left, sy = s.y - hb.top, ex = t.left - hb.left + 4, ey = t.top - hb.top + t.height / 2;
+      var len = Math.hypot(ex - sx, ey - sy);
+      if (!(len > 40)) { done(); return; }
+      [['x1', sx], ['y1', sy], ['x2', ex], ['y2', ey]].forEach(function (a) { line.setAttribute(a[0], a[1].toFixed(1)); grad.setAttribute(a[0], a[1].toFixed(1)); });
+      line.style.strokeDasharray = len + ' ' + len;
+      line.style.strokeDashoffset = len;
+      ball.style.left = sx + 'px'; ball.style.top = sy + 'px';
+      ball.style.setProperty('--dx', (ex - sx).toFixed(1) + 'px'); ball.style.setProperty('--dy', (ey - sy).toFixed(1) + 'px');
+      rings.forEach(function (r) { r.style.left = ex + 'px'; r.style.top = ey + 'px'; });
+      line.getBoundingClientRect();
+      wrap.classList.add('is-go');                          // streak and ball: 420 ms, speeding up like a spike
+      line.style.strokeDashoffset = 0;
+      setTimeout(function () {                              // impact
+        wrap.classList.add('is-hit');
+        line.style.strokeDashoffset = -len;                 // the tail follows the ball into the dot
+        tag.classList.remove('m-wait'); tag.classList.add('m-land');
+        var box = tag.closest('.g-next2'); if (box) { box.classList.add('m-hit'); setTimeout(function () { box.classList.remove('m-hit'); }, 90); }
+        setTimeout(function () { wrap.remove(); }, 900);
+      }, 420);
     }
-
+    function done() { tag.classList.remove('m-wait'); wrap.remove(); }
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     ready.then(function () {
-      setTimeout(function () {
-        place();
-        var len = line.getTotalLength();
-        line.style.strokeDasharray = len;
-        line.style.strokeDashoffset = len;
-        line.getBoundingClientRect();                 // take the start position before moving
-        line.classList.add('m-go');
-        line.style.strokeDashoffset = 0;
-        ball.classList.add('m-go');
-        setTimeout(function () {
-          ball.remove();
-          tag.classList.remove('m-wait');
-          tag.classList.add('m-land');
-          line.style.strokeDasharray = 'none';
-          line.classList.remove('m-go');
-          line.classList.add('m-rest');
-          if (window.ResizeObserver) new ResizeObserver(place).observe(hero);
-        }, 620);
-      }, 520);
+      // after the photo has mostly settled, and only if the top of the page is on screen
+      setTimeout(function () { if (window.scrollY > hero.offsetHeight * 0.5) done(); else go(); }, 900);
     });
   }
 
