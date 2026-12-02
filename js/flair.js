@@ -150,5 +150,7 @@
   // Copies of words must exist before the language is applied, so switching
   // English <-> Bangla changes them too (this script sits at the end of the page).
   partners(); ribbon(); seasonRail(); walls();
-  document.addEventListener('DOMContentLoaded', function () { footerWord(); navInk(); menuFoot(); depth(); });
+  // navInk() is no longer used (3 Dec 2026): some browsers measured the links wrongly and the line
+  // came out too wide; each link now draws its own underline in CSS (css/flair.css).
+  document.addEventListener('DOMContentLoaded', function () { footerWord(); menuFoot(); depth(); });
 })();

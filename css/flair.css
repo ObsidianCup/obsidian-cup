@@ -223,3 +223,12 @@ html.m-on .br .br-pagehead h1, html.m-on .br.hd .g-hero-full h1 { translate: 0 c
   .fl-marquee:hover .fl-track { animation-play-state: running; }
   .fl-marquee .g-partner:hover { transform: none; }
 }
+
+/* Menu bar underline (3 Dec 2026): each link draws its own line, so it is always exactly as wide
+   as its word in every browser (the measured gliding line came out too wide in some browsers).
+   It slides in from the left on hover and focus, and stays under the current page. */
+.br .g-header .g-nav a { position: relative; border-bottom-color: transparent !important; }
+.br .g-header .g-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #d7e9ec;
+  transform: scaleX(0); transform-origin: left center; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
+.br .g-header .g-nav a:hover::after, .br .g-header .g-nav a:focus-visible::after, .br .g-header .g-nav a[aria-current="page"]::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .br .g-header .g-nav a::after { transition: none; } }
