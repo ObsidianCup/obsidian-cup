@@ -15,6 +15,13 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## Update 2 Dec 2026: perfection plan
+
+- Next session: run `docs/PERFECTION-PLAN.md` batch by batch (owner wants it all at once).
+- Live 2 Dec: film-strip Glimpse of us, badge stamps you tap to flip (`js/oc-stamps.js`),
+  First tournament badge removed, wording fixes, menu links centred.
+- On the work branch, not live: text cut at the top fixed, "Find your game", badge counter fix.
+
 ## Update 1 Dec 2026: teams and payments are live
 
 - Migration **026** run by the owner (1 Dec). Live: My account -> Team (start a team,
