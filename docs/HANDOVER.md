@@ -17,7 +17,16 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 
 ## 7 Dec 2026
 
-- Owner ran migration 027. Perfection plan started; next question to her: the one official bKash number (B8 q1).
+- Owner ran migration 027. Perfection plan started; she will give the official bKash number later (B8 q1 still open).
+- Batch A part 1 (hidden fixes) LIVE 7 Dec, her yes + "live when done". Page jumps: Legal 0.57-0.71 -> under 0.1
+  (room kept for the document, title shown at once from `TITLES` in js/page-legal.js, text column fixed);
+  Home in Bangla on phones 0.32 -> 0.08 and About 0.11 -> 0.02 (js/components.js now puts the menu, footer
+  and language in place as soon as it runs, and once more on DOMContentLoaded). Season rail labels 12px and
+  brighter (#7f8a8d, contrast 5.3:1). axe (WCAG 2.2 AA + best practice) 0 issues on 14 pages, EN laptop + BN
+  phone; Past seasons already had its <main>. Site tests all pass; database/email untouched, not re-run.
+  Left as is on purpose: 9px film-edge numbers and 5px pattern digits on My account (decorative, aria-hidden).
+  Next in the plan: rest of batch A (B2 manual checks), then batch B (menu bar, profile picture, footer).
+  She said she is done for this week (7 Dec).
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 

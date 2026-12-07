@@ -389,7 +389,7 @@ Android is about 91% of phones. Assume a mid-range Android on a busy 4G connecti
 Automated tools only catch part of WCAG 2.2: target size and some of "focus not obscured".
 The rest needs a person, so each item says how to check.
 
-1. **Past seasons**: wrap the content in `<main>` (fixes both scan issues). Re-run axe.
+1. **done (checked 7 Dec, axe 0 issues)** **Past seasons**: wrap the content in `<main>` (fixes both scan issues). Re-run axe.
 2. **Text under 12px**: find each flagged element (film-strip frame numbers on Home, spans on
    Tournaments/Volleyball, 4 on My account). Make them ≥ 12px or mark them decorative
    (`aria-hidden`) if they carry no meaning. Profile rule: nothing under 12px.
@@ -417,9 +417,9 @@ The rest needs a person, so each item says how to check.
 
 ## B3. Page jumps and speed (aim: every page < 0.1 shift; phones load fast on slow 4G)
 
-1. **Legal page (0.59 to 0.73)**: the document is fetched and dropped in, pushing the footer.
+1. **done 7 Dec (now < 0.1)** **Legal page (0.59 to 0.73)**: the document is fetched and dropped in, pushing the footer.
    Reserve space (min-height ≈ one screen) and show the table of contents skeleton while loading.
-2. **Home in Bangla on phones (0.42)**: `.g-wrap` sections move at 0.2 to 0.5 s; likely the
+2. **done 7 Dec (now 0.08)** **Home in Bangla on phones (0.42)**: `.g-wrap` sections move at 0.2 to 0.5 s; likely the
    Bangla font or the copied moving strips (ribbon/partner strip) being built after first paint.
    Reserve their height in CSS; build copies before showing.
 3. **Questions (0.20 laptop) and Rules (0.18 Bangla phone)**: the drawing art (`.br-art`,
