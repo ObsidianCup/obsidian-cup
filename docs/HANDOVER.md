@@ -15,6 +15,10 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## 7 Dec 2026
+
+- Owner ran migration 027. Perfection plan started; next question to her: the one official bKash number (B8 q1).
+
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
 The owner asked (2 Dec) for one big quality pass. `docs/PERFECTION-PLAN.md` holds two reviews
@@ -25,7 +29,7 @@ questions one at a time without repeats.
 
 ## Update 2 Dec 2026
 
-- **Migration 027 (levels): written, owner must run it.** New rule (owner, 2 Dec): only the main
+- **Migration 027 (levels): run by the owner 7 Dec 2026.** New rule (owner, 2 Dec): only the main
   national team and service teams are not allowed (2-year return after leaving); Premier, First,
   Second Division, leagues abroad and age-group national teams are district level. Old answers
   that may mean something else are unlocked once so those players answer the new questions.
