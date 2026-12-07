@@ -27,6 +27,8 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   Left as is on purpose: 9px film-edge numbers and 5px pattern digits on My account (decorative, aria-hidden).
   Next in the plan: rest of batch A (B2 manual checks), then batch B (menu bar, profile picture, footer).
   She said she is done for this week (7 Dec).
+- Note: the Cloudflare "Workers Builds" check fails on every push (already before 7 Dec); Vercel (live) deploys fine.
+  Look at it before moving hosts.
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
