@@ -15,6 +15,21 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## 7 Dec 2026
+
+- Owner ran migration 027. Perfection plan started; she will give the official bKash number later (B8 q1 still open).
+- Batch A part 1 (hidden fixes) LIVE 7 Dec, her yes + "live when done". Page jumps: Legal 0.57-0.71 -> under 0.1
+  (room kept for the document, title shown at once from `TITLES` in js/page-legal.js, text column fixed);
+  Home in Bangla on phones 0.32 -> 0.08 and About 0.11 -> 0.02 (js/components.js now puts the menu, footer
+  and language in place as soon as it runs, and once more on DOMContentLoaded). Season rail labels 12px and
+  brighter (#7f8a8d, contrast 5.3:1). axe (WCAG 2.2 AA + best practice) 0 issues on 14 pages, EN laptop + BN
+  phone; Past seasons already had its <main>. Site tests all pass; database/email untouched, not re-run.
+  Left as is on purpose: 9px film-edge numbers and 5px pattern digits on My account (decorative, aria-hidden).
+  Next in the plan: rest of batch A (B2 manual checks), then batch B (menu bar, profile picture, footer).
+  She said she is done for this week (7 Dec).
+- Note: the Cloudflare "Workers Builds" check fails on every push (already before 7 Dec); Vercel (live) deploys fine.
+  Look at it before moving hosts.
+
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
 The owner asked (2 Dec) for one big quality pass. `docs/PERFECTION-PLAN.md` holds two reviews
@@ -25,7 +40,7 @@ questions one at a time without repeats.
 
 ## Update 2 Dec 2026
 
-- **Migration 027 (levels): written, owner must run it.** New rule (owner, 2 Dec): only the main
+- **Migration 027 (levels): run by the owner 7 Dec 2026.** New rule (owner, 2 Dec): only the main
   national team and service teams are not allowed (2-year return after leaving); Premier, First,
   Second Division, leagues abroad and age-group national teams are district level. Old answers
   that may mean something else are unlocked once so those players answer the new questions.

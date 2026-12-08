@@ -11,6 +11,9 @@
   const SHORT = {
     terms: ['Terms of use', 'ব্যবহারের শর্তাবলি'], privacy: ['Privacy', 'গোপনীয়তা'], media: ['Media consent', 'মিডিয়া সম্মতি'],
   };
+  // Full titles shown before the document arrives, so the heading does not grow and push the page.
+  // The document's own first line still wins (shape below), so keep these in step with legal/en/.
+  const TITLES = { terms: 'Obsidian Cup Account Terms of Use', privacy: 'Obsidian Cup Privacy Notice', media: 'Obsidian Cup Media Consent' };
   const $ = id => document.getElementById(id);
   const slug = (s, i) => 'sec-' + (i + 1) + '-' + s.toLowerCase().replace(/[^a-z0-9ঀ-৿]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
@@ -26,6 +29,7 @@
     const lang = AVAILABLE[want].includes(doc) ? want : 'en';
     $('legalNote').innerHTML = want !== lang ? `<p class="acct-msg acct-msg-info">${ocEscape(t('legalNoTranslation'))}</p>` : '';
     $('legalVersion').textContent = t('legalVersion', { version: VERSIONS[doc] });
+    if (!$('legalTitle').textContent) $('legalTitle').textContent = TITLES[doc];
     try {
       const res = await fetch(`/legal/${lang}/${doc}-${VERSIONS[doc]}.md`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
@@ -126,7 +130,9 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', render);
+  // Start at once (this script is the last one on the page): title, links and notes are in place
+  // before the first paint, so nothing jumps when they arrive.
+  if (document.readyState === 'loading') render(); else document.addEventListener('DOMContentLoaded', render);
   document.addEventListener('DOMContentLoaded', () => ocStickyFit(document.querySelector('.legal-toc'), 96));
   document.addEventListener('oc:language', render);
 })();

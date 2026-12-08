@@ -281,17 +281,20 @@ function injectGlassChrome() {
   document.body.appendChild(footer);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (document.body.classList.contains('theme-glass')) {
-    injectGlassChrome();
-    if (typeof initLanguage === 'function') initLanguage();
-    return;
+// Menu, footer and language are put in place as soon as this script runs (it sits after <main> on
+// every page), so the first paint already shows them and Bangla text: nothing jumps afterwards.
+// The language pass runs once more when the page is ready, for parts other scripts add later.
+let ocChromeDone = false;
+function ocBootChrome() {
+  if (!ocChromeDone && document.body) {
+    ocChromeDone = true;
+    if (document.body.classList.contains('theme-glass')) injectGlassChrome();
+    else { injectNav(); injectFooter(); injectBackToTop(); }
   }
-  injectNav();
-  injectFooter();
-  injectBackToTop();
   if (typeof initLanguage === 'function') initLanguage();
-});
+}
+if (document.readyState === 'loading' && document.querySelector('main')) ocBootChrome();
+document.addEventListener('DOMContentLoaded', ocBootChrome);
 
 // Log in or out in another tab (or on the account page): update the menu words.
 function ocRefreshAccountWords() {
