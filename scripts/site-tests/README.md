@@ -10,9 +10,11 @@ node scripts/site-tests/full-audit.js /tmp/oc-shots       # every page, EN and B
 node scripts/site-tests/account-flows.js /tmp/oc-shots    # log in, sign up, reset, agreement, sports, profile
 node scripts/site-tests/more-checks.js /tmp/oc-shots      # accounts switched on, reduced motion, keyboard, menu
 node scripts/site-tests/admin-checks.js /tmp/oc-shots     # organiser page: ID checks, new photos, played-before claims (019)
+node scripts/site-tests/home-me-checks.js                 # menu bar photo and the Home "Hi" strip (Dec 2026)
 ```
 
-They need Playwright (`npm i -g playwright`, or set `NODE_PATH` to where it is).
+They need Playwright (`npm i -g playwright`, or set `NODE_PATH` to where it is; in cloud sessions
+`NODE_PATH=/opt/node-tools/node_modules`).
 `full-audit.js` prints nothing but the link count when all is well. The two
 "broken [null]" lines for account and admin are hidden photo placeholders.
 

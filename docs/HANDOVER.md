@@ -15,6 +15,31 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## 9 Dec 2026 (later): roadmap week 1 built, waiting for her "live"
+
+Branch `claude/admiring-cannon-5jyps4` (has the 9 Dec notes merged). NOT live yet: she approves with "live",
+then merge to main and `git push origin main && git push origin main:redesign`.
+- **Profile photo in the menu bar** (circle, on every public page) and **"Hi, <first name>" strip** on Home
+  (team + status or "no team yet", one next step: finish profile / add photo / check ID, "Open my account").
+  `js/components.js` reads the saved login and, while it is still valid, asks the database (REST, the
+  player's own token, RLS) for profile, `my_teams`, own `id_submissions` row and the avatar; keeps a 96px
+  copy in localStorage `oc_me` on that device only; forgotten on log out. The account page refreshes it.
+  `js/motion-boot.js` marks `html.oc-signed` in the head so Home keeps room for the strip (no jump).
+  Strip Bangla written by Claude (ask her to check); "Open my account" uses her own wording "অ্যাকাউন্ট দেখুন".
+- **Bangla bug fixed:** "Open my account" now keyed (`gOpenAccount`); menu button label for screen readers
+  follows the language ("আমার অ্যাকাউন্ট, <name>").
+- **Speed:** Bangla text (`js/lang-site.js`, 224 KB) loads only for Bangla readers (`js/lang.js`; account and
+  organiser pages still load it themselves, `data-bn="page"`). AVIF copies of every photo (`<picture class="oc-pic">`,
+  `display: contents`), WebP/AVIF opening photo, sizes on every photo (lazy loading works again), line drawings
+  half the size (`scripts/compact_svg.py`, pixel-identical), fonts preloaded, a width-matched stand-in font for
+  Unbounded, account-only parts on Home shown from the start. Phone, slow 4G: Home 2.1 MB/11.0 s/LCP 3.3 s ->
+  0.77 MB/4.1 s/1.6 s; Futsal LCP 4.7 -> 2.3 s; Questions in Bangla jump 0.28 -> 0.01. My account still ~6 s
+  (supabase-js + phone-number library): later.
+- **320px / 400% zoom:** logo only, no sideways scroll.
+- Tests: new `scripts/site-tests/home-me-checks.js` (13), all other site tests pass, axe 0 issues (11 pages x
+  EN/BN x phone/laptop x logged in/out). Privacy policy does not yet mention what the browser keeps
+  (`oc_me`, `oc_lang`): add in week 3 (legal texts).
+
 ## 7 Dec 2026
 
 - Owner ran migration 027. Perfection plan started; she will give the official bKash number later (B8 q1 still open).

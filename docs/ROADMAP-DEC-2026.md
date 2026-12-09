@@ -30,7 +30,7 @@ Sources: `docs/DESIGN-PASS-DEC-2026.md`, `docs/LEGAL-SECURITY-AUDIT-DEC-2026.md`
 - **Bangla numbers and dates:** show dates and numbers in Bangla digits on the Bangla site.
 - **Photo credits and rights:** who took each photo; permission noted.
 
-## Week 1 (14-20 Dec): agreed first three
+## Week 1 (14-20 Dec): agreed first three — BUILT 9 Dec, waiting for her "live" (see HANDOVER)
 - Profile photo in the menu bar; "Hi, <name>" strip on Home with team and next step.
 - Bangla "Open my account" bug and English button label for screen readers.
 - Speed: Bangla text loaded only when chosen, photos load when scrolled to, smaller images,
@@ -45,6 +45,7 @@ Sources: `docs/DESIGN-PASS-DEC-2026.md`, `docs/LEGAL-SECURITY-AUDIT-DEC-2026.md`
 - Organiser access log; "log out of all devices"; abuse limits (teams, joins, uploads).
 
 ## Week 3 (28 Dec-3 Jan): legal texts and trust
+- Privacy: say what the browser keeps on the player's device (`oc_me` name/team/photo copy, `oc_lang`).
 - Payment policy: refunds within 10 days to the same number; complaints answered in 72 hours.
 - Privacy additions (Turnstile, email service); register of processing; breach plan.
 - Safeguarding and code of conduct page; "report a problem" and "remove my photo" requests.

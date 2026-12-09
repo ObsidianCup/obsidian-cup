@@ -127,23 +127,117 @@ function glassLinks() {
     `<li><a href="${p(f)}" data-key="${key}"${here.endsWith(f) ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
 }
 
-// Is someone logged in on this device? The public pages do not load the
-// login library, so read what it keeps in the browser: a saved session with a
-// refresh token means the account page will open logged in. Nothing is sent
-// anywhere; this only changes the words on the menu button.
-// Logged in on this device: the menu bar shows the player's initial in a circle
-// instead of "My account". The account page saves just that one letter.
+// Logged in on this device: the menu bar shows the player's photo in a circle (or their initial
+// when there is no photo) instead of "My account". The public pages do not load the login
+// library; they read the saved session the account page keeps in this browser and, while it is
+// still valid, ask the database for the player's own first name, photo and team (the database's
+// rules let a player read only their own). The answer is kept on this device only ("oc_me") and
+// forgotten when they log out. Nothing is sent anywhere else.
+const OC_ME_KEY = 'oc_me';
+function ocSession() {
+  try {
+    if (!SITE_CONFIG.supabaseUrl) return null;
+    const key = 'sb-' + new URL(SITE_CONFIG.supabaseUrl).hostname.split('.')[0] + '-auth-token';
+    const s = JSON.parse(localStorage.getItem(key) || 'null');
+    const ses = s && (s.currentSession || s);
+    return ses && ses.refresh_token ? ses : null;
+  } catch (e) { return null; }
+}
+function ocMeForget() { try { localStorage.removeItem(OC_ME_KEY); localStorage.removeItem('oc_initial'); } catch (e) { /* private mode */ } }
+function ocMe() {
+  const ses = ocSession();
+  if (!ses) { ocMeForget(); return null; }
+  try {
+    const me = JSON.parse(localStorage.getItem(OC_ME_KEY) || 'null');
+    if (me && ses.user && me.uid === ses.user.id) return me;
+  } catch (e) { /* unreadable: start again */ }
+  return null;
+}
+function ocFirstName(me) { return ((me && me.name) || '').trim().split(/\s+/)[0] || ''; }
+function ocAccountLabel() { return ocLangNow() === 'bn' ? 'আমার অ্যাকাউন্ট' : 'My account'; }
+function ocLangNow() { try { return localStorage.getItem('oc_lang') === 'bn' ? 'bn' : 'en'; } catch (e) { return 'en'; } }
+
 function ocHeaderInitial() {
   const btn = document.querySelector('.g-header .g-login');
   if (!btn || !ocSignedIn()) return;
-  let letter = '';
-  try { letter = (localStorage.getItem('oc_initial') || '').trim().charAt(0); } catch (e) { /* private mode */ }
-  if (!letter) return;
-  const long = btn.querySelector('.g-login-long');
-  btn.setAttribute('aria-label', long ? long.textContent : 'My account');
-  btn.title = btn.getAttribute('aria-label');
+  const me = ocMe();
+  let letter = ocFirstName(me).charAt(0);
+  if (!letter) { try { letter = (localStorage.getItem('oc_initial') || '').trim().charAt(0); } catch (e) { /* private mode */ } }
+  if (!letter && !(me && me.photo)) return;
+  const label = ocAccountLabel() + (ocFirstName(me) ? ', ' + ocFirstName(me) : '');
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
   btn.classList.add('g-initial');
-  btn.innerHTML = '<span aria-hidden="true">' + letter.replace(/[<>&"]/g, '') + '</span>';
+  btn.classList.toggle('g-has-photo', !!(me && me.photo));
+  btn.textContent = '';
+  if (me && me.photo && /^data:image\/(webp|jpeg|png);base64,/.test(me.photo)) {
+    const img = document.createElement('img');
+    img.src = me.photo; img.alt = ''; img.width = 44; img.height = 44; img.decoding = 'async';
+    btn.appendChild(img);
+  } else {
+    const span = document.createElement('span');
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = letter.toUpperCase();
+    btn.appendChild(span);
+  }
+}
+document.addEventListener('oc:site-language', ocHeaderInitial);
+document.addEventListener('oc:me', ocHeaderInitial);
+
+// Ask the database for the player's own details, at most every 5 minutes, only while the saved
+// login is still valid (the account page renews it). Works without the login library.
+async function ocMeRefresh(force) {
+  const ses = ocSession();
+  if (!ses || !ses.access_token || !ses.user || !SITE_CONFIG.supabasePublishableKey) return;
+  if (!ses.expires_at || ses.expires_at * 1000 < Date.now() + 30000) return;   // expired: keep what we have
+  const old = ocMe();
+  if (!force && old && Date.now() - (old.at || 0) < 5 * 60 * 1000) return;
+  const base = SITE_CONFIG.supabaseUrl, uid = ses.user.id;
+  const h = { apikey: SITE_CONFIG.supabasePublishableKey, Authorization: 'Bearer ' + ses.access_token };
+  const get = (path, opt) => fetch(base + path, Object.assign({ headers: h, cache: 'no-store' }, opt || {}))
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  const [prof, teams, idSub] = await Promise.all([
+    get('/rest/v1/profiles?select=display_name,legal_name,avatar_version,verified_at,date_of_birth,guardian_consent_at&id=eq.' + encodeURIComponent(uid)),
+    get('/rest/v1/rpc/my_teams', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: '{}' }),
+    get('/rest/v1/id_submissions?select=submitted_at&player_id=eq.' + encodeURIComponent(uid)),
+  ]);
+  const p = prof && prof[0];
+  if (!p) return;
+  const me = {
+    uid, at: Date.now(),
+    name: p.display_name || p.legal_name || '',
+    v: p.avatar_version || 0,
+    photo: old && old.v === (p.avatar_version || 0) ? old.photo || '' : '',
+    checked: !!p.verified_at,
+    idSent: !!(idSub && idSub.length),
+    under13: !!(p.date_of_birth && ocAgeYears(p.date_of_birth) < 13 && !p.guardian_consent_at),
+    hasDob: !!p.date_of_birth,
+    team: Array.isArray(teams) && teams[0] ? { name: teams[0].team_name, event: teams[0].event_name, status: teams[0].status, mine: teams[0].my_status, problem: teams[0].ready_problem } : null,
+  };
+  if (me.v && !me.photo) me.photo = await ocThumb(base + '/storage/v1/object/authenticated/avatars/' + encodeURIComponent(uid) + '/avatar.webp', h);
+  try { localStorage.setItem(OC_ME_KEY, JSON.stringify(me)); } catch (e) { /* private mode or full */ }
+  if (me.name) { try { localStorage.setItem('oc_initial', me.name.trim().charAt(0).toUpperCase()); } catch (e) { /* private mode */ } }
+  document.dispatchEvent(new CustomEvent('oc:me', { detail: me }));
+}
+function ocAgeYears(dob) {
+  const d = new Date(dob + 'T00:00:00'), n = new Date();
+  let a = n.getFullYear() - d.getFullYear();
+  if (n.getMonth() < d.getMonth() || (n.getMonth() === d.getMonth() && n.getDate() < d.getDate())) a--;
+  return a;
+}
+// A small copy of the photo (96 x 96, a few KB) for the menu bar circle.
+async function ocThumb(url, headers) {
+  try {
+    const r = await fetch(url, { headers, cache: 'no-store' });
+    if (!r.ok) return '';
+    const bmp = await createImageBitmap(await r.blob());
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    const side = Math.min(bmp.width, bmp.height);
+    c.getContext('2d').drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96);
+    let out = c.toDataURL('image/webp', 0.8);
+    if (!/^data:image\/webp/.test(out)) out = c.toDataURL('image/jpeg', 0.8);
+    return out;
+  } catch (e) { return ''; }
 }
 
 function ocSignedIn() {
@@ -293,7 +387,12 @@ function ocBootChrome() {
   }
   if (typeof initLanguage === 'function') initLanguage();
 }
-if (document.readyState === 'loading' && document.querySelector('main')) ocBootChrome();
+// Parts about player accounts are in the page from the start (accounts are on), so nothing jumps;
+// if accounts are ever switched off in js/config.js, they are hidden here.
+function ocShowAccountParts() {
+  if (typeof SITE_CONFIG !== 'undefined' && !SITE_CONFIG.accountsEnabled) document.querySelectorAll('[data-needs-accounts]').forEach(el => { el.hidden = true; });
+}
+if (document.readyState === 'loading' && document.querySelector('main')) { ocBootChrome(); ocShowAccountParts(); }
 document.addEventListener('DOMContentLoaded', ocBootChrome);
 
 // Log in or out in another tab (or on the account page): update the menu words.
@@ -303,12 +402,18 @@ function ocRefreshAccountWords() {
   document.querySelectorAll('[data-key="navAccountShort"],[data-key="navMyAccountShort"]').forEach(el => { el.dataset.key = w.short; el.textContent = w.shortText; });
   if (typeof setLanguage === 'function') { try { setLanguage(localStorage.getItem('oc_lang') || 'en'); } catch (e) { /* language stays as it is */ } }
 }
-// Home: someone already logged in does not need "Create your player account".
+// Home: someone already logged in does not need "Create your player account". The words are
+// keyed (gOpenAccount) so they follow the language like everything else.
 document.addEventListener('DOMContentLoaded', () => {
   if (!ocSignedIn()) return;
-  document.querySelectorAll('.g-hero2 a[href*="account.html"]').forEach(a => { a.textContent = 'Open my account'; });
+  document.querySelectorAll('.g-hero2 a[href*="account.html"]').forEach(a => { if (typeof OC_ORIG !== 'undefined') OC_ORIG.delete(a); a.removeAttribute('data-oc-tr'); a.dataset.key = 'gOpenAccount'; a.textContent = 'Open my account'; });
+  if (typeof setLanguage === 'function') setLanguage(ocLangNow());
+  ocMeRefresh();
 });
-window.addEventListener('storage', e => { if (!e.key || /-auth-token$/.test(e.key)) ocRefreshAccountWords(); });
+window.addEventListener('storage', e => {
+  if (!e.key || /-auth-token$/.test(e.key)) { ocRefreshAccountWords(); if (!ocSignedIn()) ocMeForget(); }
+  if (!e.key || e.key === OC_ME_KEY) document.dispatchEvent(new CustomEvent('oc:me', { detail: ocMe() }));
+});
 
 // The menu bar slides away while scrolling down and comes back on the way up,
 // so phones get the whole screen for reading (owner, 29 Nov 2026). Never while

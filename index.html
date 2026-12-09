@@ -51,7 +51,11 @@
 
     <section class="g-hero2 g-hero-full" aria-labelledby="heroTitle">
       <picture class="g-herobg">
+        <source media="(max-width: 700px)" type="image/avif" srcset="assets/photos/hero-spike-tall.avif" width="640" height="853" />
+        <source media="(max-width: 700px)" type="image/webp" srcset="assets/photos/hero-spike-tall.webp" width="640" height="853" />
         <source media="(max-width: 700px)" srcset="assets/photos/hero-spike-tall.jpg" width="640" height="853" />
+        <source type="image/avif" srcset="assets/photos/hero-spike.avif" width="1280" height="853" />
+        <source type="image/webp" srcset="assets/photos/hero-spike.webp" width="1280" height="853" />
         <img src="assets/photos/hero-spike.jpg" alt="A player leaps to spike the ball over two blockers at the net" width="1280" height="853" fetchpriority="high" decoding="async" />
       </picture>
       <div class="g-wrap g-hero2-grid">
@@ -61,7 +65,7 @@
           <p class="g-lead">Volleyball and futsal tournaments at every level, from school teams to open age.</p>
           <div class="g-actions">
             <a class="g-btn g-btn-main" href="/pages/tournaments.html" data-key="gHeroCta">See Season 4 results</a>
-            <a class="g-btn g-btn-second" href="/pages/account.html" data-needs-accounts hidden>Create your player account</a>
+            <a class="g-btn g-btn-second" href="/pages/account.html" data-needs-accounts>Create your player account</a>
           </div>
         </div>
         <aside class="g-next2" aria-labelledby="nextTitle">
@@ -108,24 +112,24 @@
         </div>
       </div>
       <ul class="g-gallery-track" tabindex="0" aria-label="Photos from Obsidian Cup tournaments">
-        <li><img class="g-gl-photo" src="assets/photos/sm/jump-at-net.webp" alt="A player jumps for the ball at the net while a teammate watches from behind" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/champion.webp" alt="A player smiling with the champions trophy behind a Season 4 champions board" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/ball-over-net.webp" alt="The ball hangs above the net as a player waits to receive it" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/boys-champions.webp" alt="A team with gold medals behind the Season 4 champions board" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/face-off.webp" alt="Two players face each other across the net" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/trophy-shoes.webp" alt="A runners-up trophy, a medal, a best setter award and a pair of volleyball shoes on the court" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/huddle.webp" alt="A team huddles on the court before a match" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/setter.webp" alt="A player sets the ball above the net during a match" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/champions-team.webp" alt="A team sitting on the court with their medals and trophies" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/stadium-sunset.webp" alt="A match at the indoor stadium in the late afternoon, with sunlight coming in under the roof" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/trophies.webp" alt="Trophies and medals laid out on a table before the prize giving" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/handshake.webp" alt="Players shake hands under the net after a match" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/team-celebrating.webp" alt="A team celebrating on the court floor with a trophy" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/ball-on-court.webp" alt="A volleyball resting on the wooden court" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/runners-up.webp" alt="A team with medals behind the Season 4 runners-up board" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/indoor-match.webp" alt="Players in position at the net during a match at an indoor court" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/girls-team-coach.webp" alt="A team and their coach holding a trophy on court" loading="lazy" decoding="async" /></li>
-        <li><img class="g-gl-photo" src="assets/photos/sm/award-winners.webp" alt="Seven players standing in a line with a trophy and individual awards" loading="lazy" decoding="async" /></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/jump-at-net.avif" /><img width="1000" height="666" class="g-gl-photo" src="assets/photos/sm/jump-at-net.webp" alt="A player jumps for the ball at the net while a teammate watches from behind" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/champion.avif" /><img width="750" height="1000" class="g-gl-photo" src="assets/photos/sm/champion.webp" alt="A player smiling with the champions trophy behind a Season 4 champions board" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/ball-over-net.avif" /><img width="1000" height="666" class="g-gl-photo" src="assets/photos/sm/ball-over-net.webp" alt="The ball hangs above the net as a player waits to receive it" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/boys-champions.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/boys-champions.webp" alt="A team with gold medals behind the Season 4 champions board" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/face-off.avif" /><img width="1000" height="666" class="g-gl-photo" src="assets/photos/sm/face-off.webp" alt="Two players face each other across the net" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/trophy-shoes.avif" /><img width="1000" height="562" class="g-gl-photo" src="assets/photos/sm/trophy-shoes.webp" alt="A runners-up trophy, a medal, a best setter award and a pair of volleyball shoes on the court" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/huddle.avif" /><img width="750" height="1000" class="g-gl-photo" src="assets/photos/sm/huddle.webp" alt="A team huddles on the court before a match" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/setter.avif" /><img width="1000" height="666" class="g-gl-photo" src="assets/photos/sm/setter.webp" alt="A player sets the ball above the net during a match" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/champions-team.avif" /><img width="750" height="1000" class="g-gl-photo" src="assets/photos/sm/champions-team.webp" alt="A team sitting on the court with their medals and trophies" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/stadium-sunset.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/stadium-sunset.webp" alt="A match at the indoor stadium in the late afternoon, with sunlight coming in under the roof" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/trophies.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/trophies.webp" alt="Trophies and medals laid out on a table before the prize giving" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/handshake.avif" /><img width="1000" height="562" class="g-gl-photo" src="assets/photos/sm/handshake.webp" alt="Players shake hands under the net after a match" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/team-celebrating.avif" /><img width="827" height="620" class="g-gl-photo" src="assets/photos/sm/team-celebrating.webp" alt="A team celebrating on the court floor with a trophy" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/ball-on-court.avif" /><img width="1000" height="666" class="g-gl-photo" src="assets/photos/sm/ball-on-court.webp" alt="A volleyball resting on the wooden court" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/runners-up.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/runners-up.webp" alt="A team with medals behind the Season 4 runners-up board" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/indoor-match.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/indoor-match.webp" alt="Players in position at the net during a match at an indoor court" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/girls-team-coach.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/girls-team-coach.webp" alt="A team and their coach holding a trophy on court" loading="lazy" decoding="async" /></picture></li>
+        <li><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/award-winners.avif" /><img width="1000" height="750" class="g-gl-photo" src="assets/photos/sm/award-winners.webp" alt="Seven players standing in a line with a trophy and individual awards" loading="lazy" decoding="async" /></picture></li>
       </ul>
       <div class="g-wrap g3-foot"><div class="g-gallery-time" aria-hidden="true"><span></span></div></div>
     </section>
@@ -137,7 +141,7 @@
         <div class="g-section-head"><h2 class="g-h2" id="sportsTitle">Find your game</h2></div>
         <div class="br-sports">
           <a class="br-sport" href="/pages/volleyball.html">
-            <img class="br-sport-photo" src="assets/photos/sm/indoor-match.webp" alt="" loading="lazy" decoding="async" />
+            <picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/indoor-match.avif" /><img width="1000" height="750" class="br-sport-photo" src="assets/photos/sm/indoor-match.webp" alt="" loading="lazy" decoding="async" /></picture>
             <span class="br-art br-art-jump" aria-hidden="true"></span>
             <span class="br-sport-kicker">Since January 2026</span>
             <span class="br-sport-name" data-key="navVolleyball">Volleyball</span>
@@ -145,7 +149,7 @@
             <span class="br-sport-go"><span class="br-go-label">Volleyball results</span> <span class="br-go-arrow" aria-hidden="true">&rarr;</span></span>
           </a>
           <a class="br-sport br-sport-fb" href="/pages/futsal.html">
-            <img class="br-sport-photo" src="assets/photos/sm/futsal-team.webp" alt="" loading="lazy" decoding="async" />
+            <picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/futsal-team.avif" /><img width="1000" height="750" class="br-sport-photo" src="assets/photos/sm/futsal-team.webp" alt="" loading="lazy" decoding="async" /></picture>
             <span class="br-art br-art-fb" aria-hidden="true"></span>
             <span class="br-sport-kicker">Since June 2026</span>
             <span class="br-sport-name" data-key="navFutsal">Futsal</span>
@@ -202,7 +206,7 @@
       </div>
     </section>
 
-    <section class="g-section" aria-labelledby="flowTitle" data-needs-accounts hidden>
+    <section class="g-section" aria-labelledby="flowTitle" data-needs-accounts>
       <div class="g-wrap">
         <div class="g-section-head"><h2 class="g-h2" id="flowTitle">From sign-up to match day</h2></div>
         <ol class="g-flow">
@@ -268,10 +272,10 @@
           <a class="g-btn g-btn-second" href="mailto:obsidiancup.official@gmail.com">Email us</a>
         </div>
         <div class="br-wall" aria-hidden="true">
-          <div class="br-wall-col br-wall-c1"><div class="br-wall-track"><img src="assets/photos/sm/champion.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/jump-at-net.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/trophies.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/huddle.webp" alt="" loading="lazy" decoding="async" /></div></div>
-          <div class="br-wall-col br-wall-c2"><div class="br-wall-track"><img src="assets/photos/sm/award-winners.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/setter.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/girls-team-coach.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/ball-over-net.webp" alt="" loading="lazy" decoding="async" /></div></div>
-          <div class="br-wall-col br-wall-c3"><div class="br-wall-track"><img src="assets/photos/sm/face-off.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/champions-team.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/stadium-sunset.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/futsal-bulbuli.webp" alt="" loading="lazy" decoding="async" /></div></div>
-          <div class="br-wall-col br-wall-c4"><div class="br-wall-track"><img src="assets/photos/sm/trophy-shoes.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/indoor-match.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/runners-up.webp" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/futsal-team.webp" alt="" loading="lazy" decoding="async" /></div></div>
+          <div class="br-wall-col br-wall-c1"><div class="br-wall-track"><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/champion.avif" /><img width="750" height="1000" src="assets/photos/sm/champion.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/jump-at-net.avif" /><img width="1000" height="666" src="assets/photos/sm/jump-at-net.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/trophies.avif" /><img width="1000" height="750" src="assets/photos/sm/trophies.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/huddle.avif" /><img width="750" height="1000" src="assets/photos/sm/huddle.webp" alt="" loading="lazy" decoding="async" /></picture></div></div>
+          <div class="br-wall-col br-wall-c2"><div class="br-wall-track"><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/award-winners.avif" /><img width="1000" height="750" src="assets/photos/sm/award-winners.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/setter.avif" /><img width="1000" height="666" src="assets/photos/sm/setter.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/girls-team-coach.avif" /><img width="1000" height="750" src="assets/photos/sm/girls-team-coach.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/ball-over-net.avif" /><img width="1000" height="666" src="assets/photos/sm/ball-over-net.webp" alt="" loading="lazy" decoding="async" /></picture></div></div>
+          <div class="br-wall-col br-wall-c3"><div class="br-wall-track"><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/face-off.avif" /><img width="1000" height="666" src="assets/photos/sm/face-off.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/champions-team.avif" /><img width="750" height="1000" src="assets/photos/sm/champions-team.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/stadium-sunset.avif" /><img width="1000" height="750" src="assets/photos/sm/stadium-sunset.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/futsal-bulbuli.avif" /><img width="1000" height="711" src="assets/photos/sm/futsal-bulbuli.webp" alt="" loading="lazy" decoding="async" /></picture></div></div>
+          <div class="br-wall-col br-wall-c4"><div class="br-wall-track"><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/trophy-shoes.avif" /><img width="1000" height="562" src="assets/photos/sm/trophy-shoes.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/indoor-match.avif" /><img width="1000" height="750" src="assets/photos/sm/indoor-match.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/runners-up.avif" /><img width="1000" height="750" src="assets/photos/sm/runners-up.webp" alt="" loading="lazy" decoding="async" /></picture><picture class="oc-pic"><source type="image/avif" srcset="assets/photos/sm/futsal-team.avif" /><img width="1000" height="750" src="assets/photos/sm/futsal-team.webp" alt="" loading="lazy" decoding="async" /></picture></div></div>
         </div>
       </div>
     </section>
@@ -280,7 +284,6 @@
 
   <script src="js/config.js"></script>
   <script src="js/lang.js"></script>
-  <script src="/js/lang-site.js"></script>
   <script src="js/components.js"></script>
   <script src="/js/flair.js"></script>
   <script src="js/page-home.js"></script>

@@ -1502,6 +1502,7 @@
       profile = data;
       await renderPhoto();
       msg('photoMsg', t('photoSaved'), 'ok');
+      if (typeof ocMeRefresh === 'function') ocMeRefresh(true);   // the menu bar photo follows
     } catch (e) {
       msg('photoMsg', /guardian_required_under_13|row-level/.test(String(e && e.message)) ? t('errUnder13Save') : t('photoError'), 'error');
     }
@@ -1516,6 +1517,7 @@
     if (!error && data) profile = data;
     await renderPhoto();
     msg('photoMsg', t('photoRemoved'), 'ok');
+    if (typeof ocMeRefresh === 'function') ocMeRefresh(true);
   }
 
   let cardBound = false;

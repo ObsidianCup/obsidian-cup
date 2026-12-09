@@ -8,6 +8,33 @@
 // changing it for anyone else, open any page with ?motion=showy (or
 // ?motion=calm) at the end of the address; the choice lasts until the tab is
 // closed. Visitors who have "reduce motion" switched on always get calm.
+// Logged in on this device? (a saved login with a refresh token). Marks the page at once, so the
+// home page can keep room for the "Hi" strip before its script arrives: nothing jumps.
+(function () {
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!/^sb-.+-auth-token$/.test(k)) continue;
+      var s = JSON.parse(localStorage.getItem(k) || 'null');
+      if (s && (s.refresh_token || (s.currentSession && s.currentSession.refresh_token))) { document.documentElement.classList.add('oc-signed'); break; }
+    }
+  } catch (e) { /* private mode */ }
+})();
+
+// Fonts are asked for straight away (before the style sheets find them), so text is drawn in its
+// own font from the start and does not jump when the font arrives (speed, Dec 2026). Bangla
+// readers also get the Bangla font early.
+(function () {
+  var fonts = ['figtree-latin-400-normal', 'figtree-latin-500-normal', 'unbounded-latin-500-normal', 'unbounded-latin-600-normal'];
+  try { if (localStorage.getItem('oc_lang') === 'bn') fonts.push('noto-sans-bengali-bengali-400-normal', 'noto-sans-bengali-bengali-500-normal'); } catch (e) { /* private mode */ }
+  fonts.forEach(function (f) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+    l.href = '/assets/fonts/' + f + '.woff2';
+    document.head.appendChild(l);
+  });
+})();
+
 (function () {
   var MOTION_DEFAULT = 'showy';   // owner said go live, 16 Nov 2026
 

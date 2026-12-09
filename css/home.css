@@ -130,3 +130,27 @@ html.m-on .hd .g-hero-full::after { animation: hx-grain 900ms steps(3) infinite;
 /* Next up: two links side by side, each a full tap target */
 .g-next2-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
 .g-next2-links .g-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* "Hi, <name>" strip for a logged-in player at the top of the opening screen (js/page-home.js) */
+.oc-hi { display: flex; align-items: center; gap: var(--s4); max-width: 34rem; margin: 0 0 var(--s8);
+  padding: var(--s3) var(--s4) var(--s3) var(--s3); background: rgba(11, 16, 18, 0.86);
+  border: 1px solid rgba(215, 233, 236, 0.16); border-radius: 18px; min-height: 134px; box-sizing: border-box; }
+.oc-hi-face { flex: none; display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  overflow: hidden; background: var(--facet); border: 1px solid var(--ice-edge);
+  font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; color: var(--bone); }
+.oc-hi-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.oc-hi-body { min-width: 0; }
+.oc-hi-name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; line-height: 1.3; color: var(--bone); }
+.oc-hi-meta { margin: 2px 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--soft); }
+.oc-hi-links { display: flex; flex-wrap: wrap; gap: 4px var(--s4); margin: 6px 0 0; font-size: 0.875rem; }
+.oc-hi-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.oc-hi-step { color: var(--ice); font-weight: 500; }
+/* the strip carries "Open my account", so the second button under the headline steps aside */
+.oc-has-hi .g-hero2 .g-actions .g-btn-second, .oc-signed .g-hero2 .g-actions .g-btn-second { display: none; }
+/* room kept for the strip while its script is still on the way (html.oc-signed is set in the page head) */
+.oc-signed:not(.oc-has-hi) .g-hero2-grid > div:first-child::before { content: ""; display: block; height: 134px; margin: 0 0 var(--s8); }
+@media (max-width: 600px) { .oc-signed:not(.oc-has-hi) .g-hero2-grid > div:first-child::before { margin-bottom: var(--s6); } }
+@media (max-width: 600px) {
+  .oc-hi { margin-bottom: var(--s6); gap: var(--s3); }
+  .oc-hi-face { width: 48px; height: 48px; font-size: 1.1rem; }
+}

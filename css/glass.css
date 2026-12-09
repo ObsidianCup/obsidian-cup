@@ -11,6 +11,10 @@
 
 /* Fonts are served from this site (assets/fonts, open licences inside), so a
    visit sends nothing to Google and works the same on any host. */
+/* Stand-in for Unbounded while it loads: a common phone/laptop font made as wide as Unbounded,
+   so headings keep their size and nothing jumps when the real font arrives (speed, Dec 2026). */
+@font-face { font-family: 'Unbounded Fallback'; src: local('Roboto'), local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 132%; font-weight: 400 700; unicode-range: U+0000-024F, U+2000-206F; }
 @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/unbounded-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/unbounded-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/unbounded-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
@@ -38,7 +42,7 @@
   --ice-tint: rgba(215, 233, 236, 0.10);
   --ice-edge: rgba(215, 233, 236, 0.45);
 
-  --font-display: 'Unbounded', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Unbounded Fallback', 'Noto Sans Bengali', system-ui, sans-serif;
   --font-text: 'Figtree', 'Noto Sans Bengali', system-ui, sans-serif;
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px;
@@ -386,6 +390,8 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 .g-hero2 h1 { font-weight: 600; font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; margin-bottom: var(--s6); }
 .g-hero2 .g-lead { margin-bottom: var(--s8); }
 .g-actions { display: flex; gap: var(--s3); flex-wrap: wrap; }
+/* phones: the opening buttons always sit one under the other, whatever the font (no jump) */
+@media (max-width: 480px) { .g-hero2 .g-actions { flex-direction: column; align-items: flex-start; } }
 /* The opening: one photo across the whole width, darkened toward the
    bottom and the left so the headline reads on top of it. */
 .g-hero-full { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(88svh, 880px); padding: var(--s24) 0 var(--s12); }
@@ -517,4 +523,21 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 @media (min-width: 961px) {
   .g-header-inner { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
   .g-header-inner > .g-tools { justify-self: end; }
+}
+
+/* Menu bar: the player's own photo in the circle when they have one (js/components.js) */
+.g-login.g-initial { overflow: hidden; }
+.g-login.g-has-photo { padding: 0; border-color: var(--ice-edge); }
+.g-login.g-has-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.theme-glass .g-header .g-login.g-initial { border-radius: 50% !important; }   /* a true circle, like all photos of people */
+
+/* <picture> wrappers that offer the smaller AVIF copy of a photo: they take no part in the layout,
+   so the photo is styled exactly as before (speed, Dec 2026) */
+picture.oc-pic { display: contents; }
+
+/* Very narrow screens and 400% zoom (320px): the logo alone stands for the name (the link is still
+   read out as "Obsidian Cup home"), so Log in and the menu button fit without sideways scrolling. */
+@media (max-width: 360px) {
+  .g-brand span { display: none; }
+  .g-tools { gap: var(--s2); }
 }

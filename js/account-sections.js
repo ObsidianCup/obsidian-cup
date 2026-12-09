@@ -124,7 +124,7 @@
 
     // logging out forgets the initial shown in the menu bar
     document.addEventListener('click', function (e) {
-      if (e.target.closest('[data-action="signout"]')) { try { localStorage.removeItem('oc_initial'); } catch (x) { /* private mode */ } }
+      if (e.target.closest('[data-action="signout"]')) { try { localStorage.removeItem('oc_initial'); localStorage.removeItem('oc_me'); } catch (x) { /* private mode */ } }
     }, true);
 
     // "Finish my profile" and the checklist lead into Profile first
@@ -136,7 +136,7 @@
     panels.settings.addEventListener('click', function (e) {
       var l = e.target.closest('[data-acctx-lang]');
       if (l) { var b = document.querySelector('.lang-btn[data-lang="' + l.dataset.acctxLang + '"]'); if (b) b.click(); }
-      if (e.target.closest('[data-acctx-signout]')) { try { localStorage.removeItem('oc_initial'); } catch (x) { /* private mode */ } var s = app.querySelector('[data-action="signout"]'); if (s) s.click(); }
+      if (e.target.closest('[data-acctx-signout]')) { try { localStorage.removeItem('oc_initial'); localStorage.removeItem('oc_me'); } catch (x) { /* private mode */ } var s = app.querySelector('[data-action="signout"]'); if (s) s.click(); }
     });
 
     // ---------- menu bar: the player's initial instead of "Account" ----------
@@ -144,6 +144,7 @@
       var letter = ($('#pcInitials') && $('#pcInitials').textContent.trim().charAt(0)) || '';
       if (!letter || app.hidden) return false;
       try { localStorage.setItem('oc_initial', letter.toUpperCase()); } catch (e) { /* private mode */ }
+      if (typeof ocMeRefresh === 'function') ocMeRefresh(true);
       if (typeof ocHeaderInitial === 'function') ocHeaderInitial();
       return true;
     }

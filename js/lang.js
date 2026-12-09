@@ -27,6 +27,7 @@ const TRANSLATIONS = {
     gRunnerUp: "Runner-up", gChampions: "Champions", gRunnersUp: "Runners-up",
     gNextTitle: "Season 5 is next",
     gNextAccount: "Create your player account",
+    gOpenAccount: "Open my account",
     gNextBody: "Volleyball returns. Dates and venue will be announced on Instagram first. Player accounts are open now, so your team can sign up in minutes when registration starts.",
     gSeasonsTitle: "Every season so far",
     gSeasonsMeta: "Five events, 48 teams and more than 575 players since January 2026",
@@ -229,6 +230,7 @@ const TRANSLATIONS = {
     gRunnerUp: "রানার্স-আপ", gChampions: "চ্যাম্পিয়ন", gRunnersUp: "রানার্স-আপ",
     gNextTitle: "এরপর ৫ম আসর",
     gNextAccount: "খেলোয়াড় অ্যাকাউন্ট খুলুন",
+    gOpenAccount: "অ্যাকাউন্ট দেখুন",
     gNextBody: "আবার ফিরছে ভলিবল। তারিখ ও ভেন্যুর ঘোষণা আসবে প্রথমে ইনস্টাগ্রামে। খেলোয়াড় অ্যাকাউন্ট এখনই খোলা যায়, তাই নিবন্ধন শুরু হলে কয়েক মিনিটেই দল সাইন আপ করা যাবে।",
     gSeasonsTitle: "এ পর্যন্ত প্রতিটি আসর",
     gSeasonsMeta: "জানুয়ারি ২০২৬ থেকে ৫টি ইভেন্ট, ৪৮টি দল এবং ৫৭৫ জনেরও বেশি খেলোয়াড়",
@@ -267,9 +269,38 @@ function ocPutBn(el, bn) {
 }
 const OC_TEXT_TARGETS = 'h1,h2,h3,h4,p,li,summary,label,button,a,span,option,dt,dd,figcaption,b';
 
+// The full Bangla text (js/lang-site.js, about 220 KB) is loaded only for visitors who read in
+// Bangla (speed, Dec 2026). If Bangla was chosen on an earlier visit, it is written into the page
+// right here, so it arrives before the menu and the page text and nothing jumps. If someone taps
+// বাংলা now, it is fetched then and the page switches as soon as it arrives.
+const OC_BN_SRC = '/js/lang-site.js';
+let ocBnLoading = false, ocWantLang = 'en';
+function ocBnReady() { return typeof OC_BN_TEXT !== 'undefined'; }
+function ocLoadBangla(then) {
+  if (ocBnReady()) { if (then) then(); return; }
+  document.addEventListener('oc:bn-ready', () => { if (then) then(); }, { once: true });
+  if (ocBnLoading) return;
+  ocBnLoading = true;
+  const s = document.createElement('script');
+  s.src = OC_BN_SRC;
+  s.onload = () => document.dispatchEvent(new Event('oc:bn-ready'));
+  s.onerror = () => { ocBnLoading = false; };   // offline: try again on the next tap
+  document.head.appendChild(s);
+}
+(function () {
+  const me = document.currentScript;
+  if (me && me.dataset.bn === 'page') return;   // account and organiser pages load it themselves
+  let saved = null; try { saved = localStorage.getItem('oc_lang'); } catch (e) { /* private mode */ }
+  if (saved === 'bn' && !ocBnReady() && document.readyState === 'loading') {
+    document.write('<script src="' + OC_BN_SRC + '"><\/script>');
+  }
+})();
+
 function setLanguage(lang) {
   const selected = TRANSLATIONS[lang] ? lang : 'en';
   const bn = selected === 'bn';
+  ocWantLang = selected;
+  if (bn && !ocBnReady()) ocLoadBangla(() => { if (ocWantLang === 'bn') setLanguage('bn'); });
   const byText = (typeof OC_BN_TEXT !== 'undefined') ? OC_BN_TEXT : {};
 
   // 1. Elements with a key.
