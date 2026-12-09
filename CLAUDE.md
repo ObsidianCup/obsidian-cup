@@ -26,6 +26,7 @@ Plan and every decision so far: `docs/PLAYER-ACCOUNTS-PLAN.md`.
 Legal/consent texts (English source): `docs/legal/legal-texts-en-v1.md`.
 Season 5 launch plan (research, emails, history, handbook, setup steps): `docs/SEASON-5-LAUNCH-PLAN.md`.
 Whole-site perfection plan to run in one go (2 Dec 2026): `docs/PERFECTION-PLAN.md`.
+Design pass (9 Dec 2026: winners stand out, motion, layout): `docs/DESIGN-PASS-DEC-2026.md`.
 Keep both files updated as work progresses and decisions change.
 
 ## Moving hosts
