@@ -119,3 +119,95 @@ confirmed by the owner (never guessed).
 - Terms: a refund/cancellation rule for team payments if a tournament is cancelled or a
   team is removed (check payment 1.2 covers it).
 - Accessibility statement page and a contact for problems (optional, good practice).
+
+---
+
+# Round 2 (9 Dec 2026): areas not researched before
+
+Owner: more integrations, add-ons, security, accessibility, UX, legal; find what we have
+not researched and research it. Still plain-words research, not legal advice.
+
+## New sources
+- Digital Commerce Operation Guidelines 2021 (Ministry of Commerce): Daily Star overview,
+  Mahbub Law summary, refund guide (advmdshahalam.me). Cyber Security Ordinance 2025 /
+  Cyber Protection Act 2026 (TRW, AIN-BD, Amnesty Nov 2026).
+- bKash payment gateway (bKash tokenized checkout terms, Antom guide, developer guide).
+- bKash fraud guidance (bkash.com "avoid fraud", cyber.bd first-10-minutes guide).
+- WCAG 2.2 new criteria (accessiblemetrics, hemispheredm, a11y-resources, W3C).
+- Cookieless analytics comparisons (Plausible, Umami, Fathom, Cloudflare, Vercel).
+- Safe sport / minor athlete policies (USA Swimming MAAPP, US Rowing, Young Citizens).
+- Bangladesh SMS gateways (BulkSMSBD, iSMSBD, Sunssd: about Tk 0.28-0.55 per SMS).
+
+## Legal (new)
+1. **Online payments = digital commerce rules apply (very likely).** The 2021 guidelines ask
+   for: terms, refunds and conditions **in Bangla** (other languages extra); a clear
+   complaint channel (phone/email) with complaints recorded and answered within **72 hours**;
+   refunds paid back **through the same payment channel within about 10 days** (no forcing
+   credit). Our payment policy 1.2 has a refund table but no refund deadline, no complaint
+   timeline, and the legal texts exist only in English. Fix: add "refunds within 10 days to
+   the same bKash number", "we answer complaints within 72 hours", and Bangla versions of
+   Terms, Privacy and Payment (Claude drafts, owner checks). Possible later: DBID (Digital
+   Business ID) if registration becomes a regular paid service; owner to decide, no lawyer.
+2. **Cyber law (2025/2026):** online sexual harassment of women and children and
+   blackmail are offences. We publish girls' and under-18 players' names and photos, and
+   accept player stories. Fix: a report button / email for harmful content, a promise to
+   remove reported photos fast, stories stay pre-approved (they already are: organiser
+   review), and no player contact details ever public.
+3. **Safeguarding policy (sport good practice for minors):** a one-page Obsidian Cup
+   safeguarding and code of conduct: who to tell, no private one-to-one messaging between
+   adults and under-18 players by organisers, photo rules (no changing areas, remove on
+   request), parent contact for minors. Link it from Rules and the footer.
+4. **Photo consent:** media consent text exists; add a simple "remove this photo" request
+   path on the site and an opt-out tick for under-18s' names on public results.
+
+## Security and anti-scam (new)
+5. **Payment scams are the real-world threat.** In Bangladesh, fake pages ask for "advance
+   payments" to other bKash numbers, and fake payment SMS are common. Fix: one official
+   "How to pay safely" box everywhere payment appears: the ONE official bKash number (on
+   hold until the owner gives it), "we never ask for your PIN or OTP", "we never message you
+   first asking for money", "only pay inside your account page", and a list of official
+   Instagram/Facebook/email accounts. Organisers check the transaction ID in the bKash app,
+   never trust an SMS screenshot.
+6. **Impersonation of organisers:** official accounts list on the About page and in the
+   footer; report fakes to us.
+7. GitHub (public repo): turn on secret scanning push protection and Dependabot alerts
+   (free for public repos) so a key can never be pushed by mistake.
+
+## Accessibility (manual WCAG 2.2 checks, run 9 Dec)
+- Tap targets: no control smaller than 24x24 px on Home, Past seasons, Questions, Account. Pass.
+- Keyboard focus never hidden under the sticky menu bar (scroll padding works). Pass.
+- Visible focus ring on every focusable item tested. Pass.
+- Passwords can be pasted; autocomplete set on login/sign-up fields. Pass.
+- Film strip dragging has arrow buttons and arrow keys as an alternative. Pass.
+- **Fail: reflow at 320 px (= 400% zoom on a laptop).** The menu bar is 5 px too wide on
+  every page, pushing the menu button partly off screen; My account is 32 px too wide.
+  Fix the header tools row at very narrow widths.
+- Still to do by hand: a full screen-reader pass (TalkBack on Android, VoiceOver on iPhone)
+  through sign-up, join team, pay, ID check, in English and Bangla; Bangla font size and
+  line height for readability; text spacing override test; "consistent help" (put the same
+  help/contact link in the same place on every account step).
+
+## Integrations and add-ons (options, owner's choice)
+- **WhatsApp:** "Message us on WhatsApp" button (click-to-chat link, no tracking), share
+  buttons that open WhatsApp with the team join link, and a WhatsApp Channel for news.
+  WhatsApp is where Bangladeshi teams already organise.
+- **SMS reminders** (about Tk 0.3-0.5 each): payment due, match tomorrow, ID check result.
+  Optional; email first, SMS for the important ones. Needs a provider account (owner).
+- **bKash payment gateway (automatic payments):** needs a trade licence, TIN, bank account
+  and approval by bKash. Removes manual transaction-ID checking and fake-SMS risk. Later,
+  once Obsidian Cup has the papers; until then manual checks with the safety box above.
+- **Cookieless visitor counting** instead of Google Analytics: Cloudflare Web Analytics
+  (free) or Vercel Web Analytics (free tier) or Plausible/Umami: no cookies, no consent
+  banner, no data sold. Owner would see visits per page and where visitors come from.
+- **Uptime and error alerts:** free uptime monitor; error reporting without personal data.
+- **Calendar:** "Add to calendar" (.ics file) for each season and match.
+- **YouTube live** for finals (privacy-enhanced youtube-nocookie embed, load on tap).
+- **Instagram:** link to posts rather than embedding the feed (embeds track visitors).
+- **Install as an app** (manifest + offline player card), web push notifications later.
+- **Feedback button** on every page ("Something wrong? Tell us") feeding the organiser page.
+
+## UX (new)
+- One "Help" link in the same place on every page and account step (WCAG consistent help).
+- A status page for each team: paid / waiting / confirmed, with what to do next.
+- Plain error messages in Bangla and English for every failed action (no raw errors).
+- Empty Fixtures page between seasons: show "Season 5 coming" with follow buttons instead.
