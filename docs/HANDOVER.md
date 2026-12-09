@@ -30,6 +30,17 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Note: the Cloudflare "Workers Builds" check fails on every push (already before 7 Dec); Vercel (live) deploys fine.
   Look at it before moving hosts.
 
+## On hold until end of this week or next week (owner, 9 Dec 2026)
+
+Run in this order when she says go:
+1. Profile photo in the menu bar + "Hi" strip on Home; Bangla "Open my account" bug; speed
+   fixes (Bangla text only when chosen, lazy photos, smaller images). See `docs/DESIGN-PASS-DEC-2026.md`.
+2. Backups (weekly encrypted export or Supabase Pro) and nightly clean-up job for what the
+   privacy policy promises to delete. See `docs/LEGAL-SECURITY-AUDIT-DEC-2026.md`.
+3. Rest of the legal/security list, design pass (winners sample: she has not said go yet),
+   then `docs/PERFECTION-PLAN.md`.
+Also on hold until she says: Google Search Console, bKash number, Season 5 details.
+
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
 The owner asked (2 Dec) for one big quality pass. `docs/PERFECTION-PLAN.md` holds two reviews
