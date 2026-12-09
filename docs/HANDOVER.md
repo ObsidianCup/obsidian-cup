@@ -17,6 +17,9 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 
 ## 9 Dec 2026 (later): roadmap week 1 built, waiting for her "live"
 
+**Owner, 9 Dec: NOT live yet.** Change first (kept for later, part of week 1): the "Hi, <name>" box
+should be a notification at the side, not a box in the opening screen. Then screenshots, then "live".
+
 Branch `claude/admiring-cannon-5jyps4` (has the 9 Dec notes merged). NOT live yet: she approves with "live",
 then merge to main and `git push origin main && git push origin main:redesign`.
 - **Profile photo in the menu bar** (circle, on every public page) and **"Hi, <first name>" strip** on Home

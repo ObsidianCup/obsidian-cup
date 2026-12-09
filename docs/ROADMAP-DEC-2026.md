@@ -36,6 +36,9 @@ Sources: `docs/DESIGN-PASS-DEC-2026.md`, `docs/LEGAL-SECURITY-AUDIT-DEC-2026.md`
 - Speed: Bangla text loaded only when chosen, photos load when scrolled to, smaller images,
   lighter line drawings, Questions page jump fixed.
 - Menu bar too wide at 400% zoom (320 px).
+- **To do (owner, 9 Dec, before week 1 goes live):** the "Hi, <name>" box on Home should be a
+  notification at the side, not a box sitting in the opening screen. Same content (photo, team,
+  next step, Open my account). Build it, show screenshots, and only then ask for "live".
 
 ## Week 2 (21-27 Dec): keep player data safe
 - Weekly encrypted database backup (or Supabase Pro decision) and a restore test.
