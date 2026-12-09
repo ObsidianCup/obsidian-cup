@@ -28,6 +28,7 @@ Season 5 launch plan (research, emails, history, handbook, setup steps): `docs/S
 Whole-site perfection plan to run in one go (2 Dec 2026): `docs/PERFECTION-PLAN.md`.
 Design pass (9 Dec 2026: winners stand out, motion, layout): `docs/DESIGN-PASS-DEC-2026.md`.
 Legal, privacy, Google, maps and security check (9 Dec 2026): `docs/LEGAL-SECURITY-AUDIT-DEC-2026.md`.
+Week-by-week roadmap to 31 Jan 2027 (9 Dec 2026): `docs/ROADMAP-DEC-2026.md`.
 Keep both files updated as work progresses and decisions change.
 
 ## Moving hosts
