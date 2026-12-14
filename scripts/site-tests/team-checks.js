@@ -42,7 +42,7 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  ok(p.__e.length===0,'join: no script errors',p.__e);await p.context().close();
  // an organiser's own Honours list shows only their own seasons and awards (organisers can read everyone's rows)
  p=await open(b,{history:[{id:'h1',player_id:'u1',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',status:'approved'},{id:'h2',player_id:'u9',season_key:'vb-s3',category:'Boys, open age',team_name:'Zenith',status:'approved'}],
-  awards:[{id:'a9',player_id:'u9',season_key:'vb-s3',category:'Girls, open age',award:'mvp',status:'approved'}]},null,'#overview');
+  awards:[{id:'a9',player_id:'u9',season_key:'vb-s3',category:'Girls, open age',award:'mvp',status:'approved'}]},null,'#trophies');
  const hon=await p.textContent('#trophyShelf');ok(/Pythons/.test(hon)&&!/Zenith/.test(hon)&&!/MVP/.test(hon),'Honours shows only my own seasons and awards',hon);
  ok(p.__e.length===0,'honours: no script errors',p.__e);await p.context().close();
  console.log(out.join('\n'));await b.close();})();

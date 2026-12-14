@@ -9,12 +9,13 @@
   'use strict';
   // labels are text keys in js/oc-accounts.js (English and Bangla)
   var SECTIONS = [
-    { id: 'overview', key: 'secOverview' },
+    { id: 'overview', key: 'secHome' },        // "Home" (the address stays #overview so old links work)
     { id: 'profile', key: 'secProfile' },
     { id: 'team', key: 'secTeam' },
-    { id: 'settings', key: 'secSettings' },
-    { id: 'privacy', key: 'secPrivacy' }
+    { id: 'trophies', key: 'secTrophies' },    // Trophy room: badges, honours, story, numbers (14 Dec 2026)
+    { id: 'settings', key: 'secSettings' }     // Settings and privacy together; #privacy still opens it
   ];
+  var ALIAS = { privacy: 'settings' };
   function T(key) { return '<span data-t="' + key + '"></span>'; }
 
   function $(q, root) { return (root || document).querySelector(q); }
@@ -74,8 +75,7 @@
       '<button type="button" class="acct-btn acct-btn-ghost acct-btn-small" data-acctx-signout data-t="signOut"></button>'
     ].join('')));
 
-    panels.privacy.appendChild(el('h2', 'acctx-panel-title', T('secPrivacy')));
-    panels.privacy.appendChild(el('div', 'acct-card', [
+    panels.settings.appendChild(el('div', 'acct-card', [
       '<h2 data-t="privWho"></h2>',
       '<ul class="acctx-facts">',
       '<li><strong data-t="privPhotoT"></strong> ' + T('privPhoto') + '</li>',
@@ -84,7 +84,9 @@
       '</ul>',
       '<p class="acct-muted">' + T('privMoreA') + ' <a href="legal.html" data-t="privMoreLink"></a>' + T('privMoreB') + '</p>'
     ].join('')));
-    move('privacy', ['#deleteCard']);
+    var pv = panels.settings.querySelector('[data-t="privWho"]'); if (pv) pv.parentNode.id = 'x-privacy';
+    move('settings', ['#deleteCard']);
+    panels.trophies.appendChild(el('h2', 'acctx-panel-title', T('secTrophies')));
 
     // place: links, then the sections, after the welcome and messages
     var after = $('#appMsg');
@@ -93,10 +95,25 @@
     SECTIONS.forEach(function (s) { holder.appendChild(panels[s.id]); });
     nav.insertAdjacentElement('afterend', holder);
     ocApplyText(nav); ocApplyText(holder);
+    // Phones and tablets: the tabs are a bar fixed along the bottom. <main> is its own layer, so the bar
+    // lives directly in <body> there (otherwise the tilting player card can cover it).
+    var phoneBar = window.matchMedia('(max-width: 1023px)');
+    function placeNav() {
+      if (phoneBar.matches && nav.parentNode !== document.body) { document.body.appendChild(nav); nav.classList.add('acctx-bar'); }
+      else if (!phoneBar.matches && nav.parentNode === document.body) { holder.insertAdjacentElement('beforebegin', nav); nav.classList.remove('acctx-bar'); }
+      nav.hidden = app.hidden;
+    }
+    placeNav();
+    if (phoneBar.addEventListener) phoneBar.addEventListener('change', placeNav);
+    new MutationObserver(placeNav).observe(app, { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('oc:language', function () { nav.setAttribute('aria-label', t('secNavLabel')); SECTIONS.forEach(function (s) { panels[s.id].setAttribute('aria-label', t(s.key)); }); });
 
     // ---------- show one section ----------
-    function current() { var h = (location.hash || '').slice(1); return panels[h] ? h : 'overview'; }
+    function current() { var h = (location.hash || '').slice(1); h = ALIAS[h] || h; return panels[h] ? h : 'overview'; }
+    // Trophy room: the pieces other scripts build on Home are moved in once they exist.
+    setTimeout(function () {
+      ['.pp-badges', '.pp-stats', '#trophyCard', '#storyCard'].forEach(function (q) { var n = $(q); if (n) panels.trophies.appendChild(n); });
+    }, 0);
     function showSection(id, focus) {
       SECTIONS.forEach(function (s) {
         var on = s.id === id;
@@ -113,7 +130,7 @@
       if (focus) panels[id].focus({ preventScroll: true });
     }
     window.addEventListener('hashchange', function () {
-      var h = (location.hash || '').slice(1);
+      var h = (location.hash || '').slice(1); h = ALIAS[h] || h;
       if (panels[h]) { showSection(h, true); window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.scrollY - 80)); }
       else if (h) {   // a link to something inside a section, e.g. #x-contact
         var target = document.getElementById(h), p = target && target.closest('.acctx-panel');
