@@ -438,7 +438,7 @@ body.br::before { content: ""; position: fixed; left: 0; top: 0; width: 100%; he
 
 /* season list on home: no panel, rows with fading lines */
 .br .g-seasons { background: none !important; border: 0 !important; }
-.br .br-seasons .g-season a { padding-inline: 0 !important; }
+.br .br-seasons .g-season a { padding-inline: 0 var(--s3, 12px) !important; }   /* room on the right for "Results" sliding 4px on hover */
 .br .br-seasons .g-season a:hover { background: linear-gradient(90deg, rgba(215, 233, 236, 0), rgba(215, 233, 236, 0.05) 30%, rgba(215, 233, 236, 0.05) 70%, rgba(215, 233, 236, 0)); }
 
 /* season blocks on the sport pages: open, a fading line on top */

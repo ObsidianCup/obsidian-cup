@@ -99,8 +99,10 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   colour contrast 0 issues; password fields allow paste and password managers; keyboard focus is never hidden
   under the menu bar (About, Questions, Home). One thing to look at: on Home at 1280px, tabbing to the photo
   gallery's "Next photo" button can leave it below the screen (the pinned gallery does not scroll it into view).
+- Home "Every season" list (14 Dec late, owner screenshot): "Results" slid 4px on hover and was cut off; rows
+  now have 12px room on the right. A hover test over every link on the 10 public pages found no other cut-offs.
 - Owner stopped here 14 Dec ("stop after this"). LEFT TO DO, in order:
-  1. Home gallery "Next photo" focus (above).
+  1. (Done 14 Dec late: gallery buttons scroll into view on keyboard focus, js/film.js.)
   2. Rest of docs/PERFECTION-PLAN.md: B2 manual checks (TalkBack pass, drag alternatives, consistent help),
      B3.5 My account JS size (libphonenumber lazy-load judged risky), B4 Bangla read-through by owner
      (new drafts: Home/Trophy room/Next steps, privPhoto, aboutPartnerAsk, stories-25/26, acct.aqStor*,

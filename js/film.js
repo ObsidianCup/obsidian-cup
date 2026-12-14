@@ -75,6 +75,8 @@
     function stepBy(n) { glideTo((Math.round(x / step) - n) * step); }
     box.querySelectorAll('[data-gallery]').forEach(function (b) {
       b.addEventListener('click', function () { stepBy(b.dataset.gallery === 'next' ? 1 : -1); });
+      // keyboard users: the buttons sit at the bottom of a tall section, so bring them into view
+      b.addEventListener('focus', function () { if (b.matches(':focus-visible')) b.scrollIntoView({ block: 'nearest' }); });
     });
     belt.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
