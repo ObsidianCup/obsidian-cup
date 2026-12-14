@@ -71,6 +71,8 @@ const OC_TEXT = {
     // account sections (18 Nov 2026)
     signupOwnEmail: "Each player needs their own email address, so brothers and sisters cannot share one account.",
     secOverview: "Overview",
+    secHome: "Home",
+    secTrophies: "Trophy room",
     secProfile: "Profile",
     secTeam: "Team",
     secSettings: "Settings",
