@@ -334,3 +334,9 @@ body.pp #playerCard { border-radius: 28px !important; }
   .acctx .acctx-tabs.acctx-bar a[aria-current="page"]::after { display: none; }
   body.acctx:has([data-view="app"]:not([hidden])) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
+/* "Next steps": the profile checklist and "Before your first tournament" as one box */
+body.pp .acctx-next > .acctx-part { border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+body.pp .acctx-next > .acctx-part + .acctx-part:not([hidden]) { margin-top: 28px !important; padding-top: 24px !important; border-top: 1px solid var(--soft-line, rgba(215, 233, 236, 0.08)) !important; }
+body.pp .acctx-next > .acctx-part[hidden] + .acctx-part { margin-top: 8px !important; }
+body.pp .acctx-part-title { font-family: var(--font-body, 'Figtree', sans-serif); font-weight: 500; font-size: 1.0625rem; margin: 12px 0 6px; color: var(--soft, #c9cfd0); }
+.acctx-next:not(:has(> .acctx-part:not([hidden]))) { display: none; }

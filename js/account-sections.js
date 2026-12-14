@@ -45,6 +45,20 @@
     function move(id, ids) { ids.forEach(function (q) { var n = typeof q === 'string' ? $(q) : q; if (n) panels[id].appendChild(n); }); }
 
     move('overview', ['#unfinishedCard', '#playerCard', '#trophyCard', '#storyCard', '#checklistCard', '#laterCard', '#ageNote']);
+    // One "Next steps" box on Home (14 Dec 2026): the profile checklist, then "Before your first
+    // tournament" underneath, instead of two separate cards. js/account.js still fills and hides each part.
+    (function () {
+      var cl = $('#checklistCard', panels.overview), later = $('#laterCard', panels.overview);   // not in the page yet
+      if (!cl || !later) return;
+      var box = el('section', 'acct-card acctx-next');
+      box.setAttribute('aria-labelledby', 'nextStepsTitle');
+      box.appendChild(el('h2', null, T('nextSteps'))).id = 'nextStepsTitle';
+      cl.parentNode.insertBefore(box, cl);
+      box.appendChild(cl); box.appendChild(later);
+      cl.classList.add('acctx-part'); later.classList.add('acctx-part');
+      var h = cl.querySelector('h2'); if (h) { var h3 = el('h3', 'acctx-part-title'); h3.setAttribute('data-t', h.getAttribute('data-t')); h.replaceWith(h3); }
+      h = later.querySelector('h2'); if (h) { var h4 = el('h3', 'acctx-part-title'); h4.setAttribute('data-t', h.getAttribute('data-t')); h.replaceWith(h4); }
+    })();
     move('profile', ['#idCard', '#profileForm']);
 
     panels.team.appendChild(el('div', 'acct-card acctx-team', [
