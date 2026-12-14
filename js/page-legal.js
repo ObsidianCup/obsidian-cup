@@ -90,7 +90,7 @@
     if (strong) {
       const name = strong.textContent.replace(/\s*—\s*version.*$/i, '');
       $('legalTitle').textContent = name;
-      document.title = 'Obsidian Cup | ' + name.replace(/^Obsidian Cup /, '');
+      document.title = name.replace(/^Obsidian Cup /, '') + ' | Obsidian Cup';
       first.remove();
     }
     const heads = [];

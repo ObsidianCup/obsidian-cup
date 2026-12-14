@@ -291,7 +291,7 @@ paints it), and a real phone with TalkBack on.
   each season = `SportsEvent`).
 - Bangla pages with their own addresses and `hreflang` (bigger job; after the Bangla is read).
 - Share images exist per page (`assets/og/`); remake when headings change ("Find your game").
-- Titles in one order: "Page | Obsidian Cup" everywhere.
+- Titles in one order: "Page | Obsidian Cup" everywhere. **Done 14 Dec, with structured data on About, Rules, Register, Fixtures, Stories.**
 - After the domain: update `site.json` with `scripts/move_site.py`, Search Console, sitemap.
 
 ---

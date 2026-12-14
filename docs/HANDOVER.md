@@ -89,6 +89,9 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   stays as the source). `vercel.json` caches fonts 1 year (immutable) and photos/line art 7 days; if a photo
   is replaced under the same name, visitors may see the old one for up to a week, so give new photos new
   names. `build_host_files.py` now understands whole-folder rules like `/assets/fonts/(.*)`.
+- Search and sharing (14 Dec): every title is "Page | Obsidian Cup" (account, organiser, legal fixed;
+  share titles match page titles). Share previews added to My account and Legal; og:site_name and locales on all
+  pages. Structured data (WebPage/AboutPage + breadcrumbs) on About, Rules, Register, Fixtures, Player stories.
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
