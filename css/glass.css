@@ -129,6 +129,10 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 .g-menu ul { list-style: none; margin: 0 0 var(--s6); padding: 0; }
 .g-menu li a { display: block; padding: var(--s3) 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; text-decoration: none; border-bottom: 1px solid var(--line); }
 
+/* menu words that do not fit: the menu button instead (js/components.js ocFitNav) */
+.g-header.is-compact .g-nav, .g-header.is-compact .g-tools .g-lang { display: none; }
+.g-header.is-compact .g-menu-wrap { display: inline-flex; }
+.g-header.is-compact .g-header-inner { display: flex !important; justify-content: space-between; }
 @media (max-width: 960px) {
   .g-nav, .g-tools .g-lang { display: none; }
   .g-menu-wrap { display: inline-flex; }

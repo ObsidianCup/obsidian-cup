@@ -289,6 +289,23 @@ function injectGlassChrome() {
 // Menu, footer and language are put in place as soon as this script runs (it sits after <main> on
 // every page), so the first paint already shows them and Bangla text: nothing jumps afterwards.
 // The language pass runs once more when the page is ready, for parts other scripts add later.
+// The menu words switch to the menu button whenever they do not fit on one line (longer Bangla words,
+// an extra link such as Rules, mid-size screens). Measured, not guessed from the screen width.
+function ocFitNav() {
+  const header = document.querySelector('.g-header');
+  const inner = header && header.querySelector('.g-header-inner');
+  if (!inner || !header.querySelector('.g-nav')) return;
+  header.classList.remove('is-compact');
+  if (inner.scrollWidth > inner.clientWidth + 1) header.classList.add('is-compact');
+}
+window.addEventListener('resize', ocFitNav);
+document.addEventListener('oc:site-language', () => requestAnimationFrame(ocFitNav));
+if (document.fonts) {
+  if (document.fonts.ready) document.fonts.ready.then(ocFitNav);
+  if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', ocFitNav);   // a late Bangla font widens the words
+}
+window.addEventListener('load', ocFitNav);
+
 let ocChromeDone = false;
 function ocBootChrome() {
   if (!ocChromeDone && document.body) {
@@ -297,6 +314,7 @@ function ocBootChrome() {
     else { injectNav(); injectFooter(); injectBackToTop(); }
   }
   if (typeof initLanguage === 'function') initLanguage();
+  ocFitNav();
 }
 if (document.readyState === 'loading' && document.querySelector('main')) ocBootChrome();
 document.addEventListener('DOMContentLoaded', ocBootChrome);

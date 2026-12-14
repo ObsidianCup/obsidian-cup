@@ -4237,7 +4237,7 @@
  {
   "id": "acct.privPhoto",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "only you and Obsidian Cup organisers.",
+  "en": "only you and Obsidian Cup organisers. A tiny copy stays on this device to show it in the menu bar, and is deleted when you log out.",
   "bn": "শুধু খেলোয়াড় নিজে এবং Obsidian Cup-এর আয়োজকেরা।",
   "placeholder": false
  },

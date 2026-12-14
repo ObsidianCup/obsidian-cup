@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   // ---- SEASON TOGGLES ----
   tournamentActive: false,
   registrationOpen: false,
-  rulesVisible: false,
+  rulesVisible: true,   // shown in the menu since 14 Dec 2026 (owner: "do whatever is best")
 
   // ---- CURRENT SEASON INFO ----
   currentSeasonName: "Obsidian Volleyball Cup Season 4",
