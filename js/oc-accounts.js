@@ -819,6 +819,8 @@ const OC_TEXT = {
     // account sections (18 Nov 2026)
     signupOwnEmail: "প্রত্যেক খেলোয়াড়ের জন্য আলাদা ইমেইল ঠিকানা লাগবে, তাই ভাইবোনেরা একটি অ্যাকাউন্ট ভাগাভাগি করতে পারবেন না।",
     secOverview: "সারসংক্ষেপ",
+    secHome: "হোম",
+    secTrophies: "ট্রফি রুম",
     secProfile: "প্রোফাইল",
     secTeam: "দল",
     secSettings: "সেটিংস",

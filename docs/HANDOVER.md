@@ -56,10 +56,14 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   tokens (--r-s 10, --r-m 18, --r-l 24 in css/glass.css), .ux-profile.md rewritten. Exceptions kept on
   purpose: film-strip frames, taped futsal prints. Sample waiting for her yes: picture in the menu bar
   (branch `sample-menu-photo`; merge main into it before going live).
-- Decision 3 (14 Dec): she asked for a sample of the new My account tabs. Branch `sample-account-tabs`:
-  Home/Profile/Team/Trophy room/Settings (privacy merged into Settings, #privacy still works), bottom bar
-  on phones (nav moved into <body> below 1024px). Waiting for her yes and Bangla for secHome/secTrophies.
-  Not done yet from plan section 5: merging the two checklists on Home, empty states, focus on tab change.
+- Decision 3 LIVE 14 Dec ("life" = live): My account tabs Home/Profile/Team/Trophy room/Settings (privacy merged
+  into Settings, #privacy still works), floating rounded tab bar on phones (nav moved into <body> below 1024px,
+  js/account-sections.js). Softer look after her feedback "too sharp and too bold": headings in Figtree 500
+  except Welcome and the player name, nested corners 24/16, faint lines, 32px card padding (end of
+  css/account-player.css). Bangla secHome হোম, secTrophies ট্রফি রুম are Claude drafts: she checks them.
+  Still to do from plan section 5: merge the two checklists on Home, short empty states, focus on tab change.
+  Same softness may be wanted on public pages later: ask.
+- Sample still waiting: picture in the menu bar (branch `sample-menu-photo`).
 - Decision 2 answered 14 Dec: keep the few all-caps retro details (written in .ux-profile.md).
 - Asked her decision 1 (corners) on a card; next questions one at a time: all caps, My account tabs,
   badge look, home opening, Rules in the menu, Bangla review (plan section 1 + B8, no repeats).

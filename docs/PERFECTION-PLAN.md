@@ -43,7 +43,7 @@ heading, badge counter fix. Publish with batch A.
 2. **answered 14 Dec: keep them as a retro touch** **All caps.** Her profile bans all-caps text, but recent work uses it on purpose: the film edge
    print ("OBSIDIAN CUP"), "EARNED/LOCKED" on the badge backs, "NOT YET". Keep as a deliberate retro
    detail, or switch to small sentence case?
-3. **My account tabs** (section 5): agree the five tabs and the bottom tab bar on phones.
+3. **done 14 Dec (live)** **My account tabs** (section 5): agree the five tabs and the bottom tab bar on phones.
 4. **Badges look** (section 6): agree the calm one-colour look with colour on hover/tap.
 5. **Opening animation on Home** (section 7): spike line, quiet glow dot, or nothing.
 6. **Rules page in the menu.** `rulesVisible` is still `false` in `js/config.js`. Show it now
