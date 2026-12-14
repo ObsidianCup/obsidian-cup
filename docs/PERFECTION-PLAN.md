@@ -272,14 +272,14 @@ paints it), and a real phone with TalkBack on.
 
 - **Bangla file on every page** (224 KB): split `js/lang-site.js` per page, or load it only when
   Bangla is chosen (keep English instant; show Bangla after a short load with no flash).
-- **My account:** `assets/lineart/pattern.svg` 236 KB: simplify the paths or turn it into a
+- **My account:** (pattern done 14 Dec: 50 KB WebP) `assets/lineart/pattern.svg` 236 KB: simplify the paths or turn it into a
   small WebP; load the phone-number library (175 KB) only when the profile form opens.
 - **Photos:** serve 2 sizes (phone and laptop) with `srcset`; target under 120 KB each for the
   big ones; the Futsal page photos are 150 to 244 KB.
 - **Home:** 51 files; the film strip loads frames as they come close (done); check the hero image
   size for phones.
 - **Fonts:** already self-hosted; check that only the used weights load on each page.
-- **Caching:** long cache times for photos, fonts and versioned scripts in `vercel.json`
+- **Caching (done 14 Dec for fonts, photos, line art):** long cache times for photos, fonts and versioned scripts in `vercel.json`
   (then run `scripts/build_host_files.py`).
 - Measure before and after with Lighthouse on a "slow 4G" phone profile.
 

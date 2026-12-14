@@ -27,6 +27,8 @@ def glob_paths(source):
     """'/(.*)' -> ['/*'];  '/pages/(account|admin).html' -> two plain paths."""
     if source == "/(.*)":
         return ["/*"]
+    if re.fullmatch(r"(/[A-Za-z0-9_-]+)+/\(\.\*\)", source):     # a whole folder: '/assets/fonts/(.*)'
+        return [source[:-4] + "*"]
     m = re.fullmatch(r"([^()]*)\(([^()*.+?]+)\)([^()]*)", source)
     if m:
         return [m.group(1) + alt + m.group(3) for alt in m.group(2).split("|")]
@@ -81,6 +83,10 @@ def htaccess_file(redirects, headers):
             lines.append(f'Header always set {h["key"]} "{value}"')
         if paths == ["/*"]:
             out += lines
+        elif len(paths) == 1 and paths[0].endswith("/*"):
+            out.append(f'<If "%{{REQUEST_URI}} =~ m#^{paths[0][:-1]}#">')
+            out += ["  " + l for l in lines]
+            out.append("</If>")
         else:
             names = "|".join(re.escape(p.rsplit("/", 1)[-1]) for p in paths)
             out.append(f'<FilesMatch "^({names})$">')

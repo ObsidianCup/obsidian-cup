@@ -41,6 +41,15 @@ Header always set Origin-Agent-Cluster "?1"
   Header always set Cache-Control "no-store"
   Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 </FilesMatch>
+<If "%{REQUEST_URI} =~ m#^/assets/fonts/#">
+  Header always set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<If "%{REQUEST_URI} =~ m#^/assets/photos/#">
+  Header always set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+</If>
+<If "%{REQUEST_URI} =~ m#^/assets/lineart/#">
+  Header always set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+</If>
 </IfModule>
 
 # Folders that are not part of the website

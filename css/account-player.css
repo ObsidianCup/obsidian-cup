@@ -126,7 +126,7 @@ body.pp::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-ev
 
 /* ---------- log in: a wallpaper of the owner's sketches, evenly spread ---------- */
 .acctx #main:has(> [data-view="auth"]:not([hidden]), > [data-view="forgot"]:not([hidden]), > [data-view="newpass"]:not([hidden]), > [data-view="checkemail"]:not([hidden]))::before {
-  background: url("../assets/lineart/pattern.svg") center top / 720px auto repeat; opacity: 0.07;
+  background: url("../assets/lineart/pattern.webp") center top / 720px auto repeat; opacity: 0.07;
   -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0.25) 30%, #000 75%);
           mask-image: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0.25) 30%, #000 75%); }
 @media (max-width: 700px) { .acctx #main::before { background-size: 520px auto !important; } }

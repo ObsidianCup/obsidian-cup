@@ -85,6 +85,10 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Bangla home jump fixed (14 Dec): the film grain layer on the opening photo used `inset: -50%`, so its
   top edge moved every time the hero text changed height (English -> Bangla -> fonts). Now `inset: -120px`
   and the grain moves in px. Bangla phone CLS 0.16 -> 0.00.
+- Speed (14 Dec): log-in wallpaper is now `assets/lineart/pattern.webp` (50 KB, was the 242 KB SVG; the SVG
+  stays as the source). `vercel.json` caches fonts 1 year (immutable) and photos/line art 7 days; if a photo
+  is replaced under the same name, visitors may see the old one for up to a week, so give new photos new
+  names. `build_host_files.py` now understands whole-folder rules like `/assets/fonts/(.*)`.
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
