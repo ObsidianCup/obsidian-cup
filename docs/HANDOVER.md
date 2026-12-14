@@ -30,6 +30,23 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Note: the Cloudflare "Workers Builds" check fails on every push (already before 7 Dec); Vercel (live) deploys fine.
   Look at it before moving hosts.
 
+## 14 Dec 2026
+
+- Owner: "u can proceed". Batch A part 2 (speed, hidden) LIVE 14 Dec:
+  - `js/lang-site.js` (229 KB Bangla list) is no longer a script tag on the pages. `js/lang.js` loads it:
+    for a visitor who saved Bangla with document.write right after lang.js (same order as before);
+    on switching to Bangla with `ocLoadBn()` first (setLanguage waits for it, merges OC_SITE_BN_ACCT).
+    English visitors never download it. `build_bn.py` is unchanged.
+  - Home photos: phone copies in `assets/photos/xs/` (680px, from sm/), `srcset`/`sizes` on every sm/ image
+    in index.html. Home on a phone (EN) 2.1 MB -> 1.6 MB. Hero photo left as is (the .webp copies differ
+    from the graded .jpg; ask her before swapping).
+  - Bangla home on phones still jumps (0.27 -> about 0.16, goal < 0.1): `html.oc-bn-wait` (set in
+    js/motion-boot.js, removed by setLanguage once the Noto Bengali font is in, CSS shows anyway after
+    2.5 s) hides the opening words until Bangla is in. What is left comes from the hero section changing
+    height (photo/overlay); not solved yet.
+  - The 7 Dec work was merged with branch claude/eloquent-galileo-uhqzpe on 8 Dec (menu underline in CSS).
+- Still waiting for her: the official bKash number.
+
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
 The owner asked (2 Dec) for one big quality pass. `docs/PERFECTION-PLAN.md` holds two reviews

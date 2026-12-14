@@ -267,7 +267,41 @@ function ocPutBn(el, bn) {
 }
 const OC_TEXT_TARGETS = 'h1,h2,h3,h4,p,li,summary,label,button,a,span,option,dt,dd,figcaption,b';
 
+// The Bangla word list (js/lang-site.js, about 229 KB) is only loaded for Bangla: English visitors
+// never download it. A visitor who already chose Bangla gets it right here, before the menu and page
+// scripts run, so the first paint is already in Bangla (nothing jumps). Switching later loads it first.
+const OC_BN_SRC = '/js/lang-site.js';
+function ocBnReady() { return typeof OC_BN_TEXT !== 'undefined'; }
+(function () {
+  let saved = null; try { saved = localStorage.getItem('oc_lang'); } catch (e) { /* private mode */ }
+  if (saved === 'bn' && !ocBnReady() && document.readyState === 'loading') {
+    document.write('<script src="' + OC_BN_SRC + '"><\/script>');
+  }
+})();
+let ocBnLoading = null;
+function ocLoadBn() {
+  if (ocBnReady()) return Promise.resolve();
+  if (!ocBnLoading) {
+    ocBnLoading = new Promise(resolve => {
+      const s = document.createElement('script');
+      s.src = OC_BN_SRC;
+      s.onload = () => {
+        // Account texts are merged when oc-accounts.js loads; a late list needs the same step.
+        if (typeof OC_TEXT !== 'undefined' && typeof OC_SITE_BN_ACCT !== 'undefined') Object.assign(OC_TEXT.bn, OC_SITE_BN_ACCT);
+        resolve();
+      };
+      s.onerror = () => resolve();   // offline: the shorter keyed Bangla in this file still works
+      document.head.appendChild(s);
+    });
+  }
+  return ocBnLoading;
+}
+
 function setLanguage(lang) {
+  if (lang === 'bn' && !ocBnReady() && !ocBnLoading) {   // asked once per page; a failed load is not retried
+    ocLoadBn().then(() => setLanguage(lang));   // the global one: account pages wrap it
+    return;
+  }
   const selected = TRANSLATIONS[lang] ? lang : 'en';
   const bn = selected === 'bn';
   const byText = (typeof OC_BN_TEXT !== 'undefined') ? OC_BN_TEXT : {};
@@ -320,6 +354,11 @@ function setLanguage(lang) {
     btn.classList.toggle('lang-btn-active', btn.getAttribute('data-lang') === selected);
   });
   document.documentElement.lang = bn ? 'bn' : 'en';
+  // Show the home page's opening words once the Bangla font is in too (a late font would move them).
+  const show = () => document.documentElement.classList.remove('oc-bn-wait');
+  if (bn && document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load('400 1em "Noto Sans Bengali"', 'বাংলা'), document.fonts.load('500 1em "Noto Sans Bengali"', 'বাংলা')]).then(show, show);
+  } else show();
   document.dispatchEvent(new CustomEvent('oc:site-language', { detail: selected }));
 }
 

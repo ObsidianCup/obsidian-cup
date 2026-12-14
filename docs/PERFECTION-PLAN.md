@@ -419,16 +419,16 @@ The rest needs a person, so each item says how to check.
 
 1. **done 7 Dec (now < 0.1)** **Legal page (0.59 to 0.73)**: the document is fetched and dropped in, pushing the footer.
    Reserve space (min-height ≈ one screen) and show the table of contents skeleton while loading.
-2. **done 7 Dec (now 0.08)** **Home in Bangla on phones (0.42)**: `.g-wrap` sections move at 0.2 to 0.5 s; likely the
+2. **better, not done (14 Dec: about 0.16)** **Home in Bangla on phones (0.42)**: `.g-wrap` sections move at 0.2 to 0.5 s; likely the
    Bangla font or the copied moving strips (ribbon/partner strip) being built after first paint.
    Reserve their height in CSS; build copies before showing.
 3. **Questions (0.20 laptop) and Rules (0.18 Bangla phone)**: the drawing art (`.br-art`,
    `m-draw`) appears late and pushes text. Give the art a fixed box (aspect-ratio).
-4. **Bangla dictionary on every page (229 KB)**: load `lang-site.js` only when Bangla is
+4. **done 14 Dec** **Bangla dictionary on every page (229 KB)**: load `lang-site.js` only when Bangla is
    chosen (or split by page). English visitors save ~229 KB on every page.
 5. **My account JavaScript (907 KB)**: check what is in it (database library, card, badges,
    ID card); load the full-screen ID card, story-image maker and badges only when opened.
-6. **Home images (971 KB)**: serve phone-sized versions (`srcset`) for the opening photo,
+6. **partly done 14 Dec (phone copies in assets/photos/xs; hero not changed)** **Home images (971 KB)**: serve phone-sized versions (`srcset`) for the opening photo,
    film strip and partner logos; lazy-load everything below the first screen.
 7. **Budget to keep from now on**: public page ≤ 800 KB first load and ≤ 30 requests on a
    phone; My account ≤ 500 KB of JavaScript before the user opens extras. Add the weight
