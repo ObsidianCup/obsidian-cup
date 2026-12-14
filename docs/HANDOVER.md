@@ -82,6 +82,9 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   Organiser page: "Waiting for you" -> "Stories" tab (reply by email, remove). Test:
   `scripts/site-tests/stories-checks.js` (24 ok). **Owner must run 028 in Supabase SQL Editor**
   (until then stories still go by email). New Bangla drafts: stories-25/26 and acct.aqStor*.
+- Bangla home jump fixed (14 Dec): the film grain layer on the opening photo used `inset: -50%`, so its
+  top edge moved every time the hero text changed height (English -> Bangla -> fonts). Now `inset: -120px`
+  and the grain moves in px. Bangla phone CLS 0.16 -> 0.00.
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
