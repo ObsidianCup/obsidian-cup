@@ -20,6 +20,7 @@ Other tests: `supabase/tests/rls_test.mjs` (database rules),
 `scripts/email/sender_test.mjs` (emails and scheduled account deletion),
 `python3 scripts/build_host_files.py --check` (host files match vercel.json).
 
+`stories-checks.js`: the Player stories form saves to the database (falls back to email), organisers see and remove stories.
 `tilt-checks.js`: the holographic player card tilts smoothly, eases back, ID card too, nothing under reduced motion.
 
 `motion-checks.js`: the "showy" motion mode (`?motion=showy`) on every public

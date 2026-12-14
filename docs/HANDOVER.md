@@ -75,6 +75,13 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Decision 2 answered 14 Dec: keep the few all-caps retro details (written in .ux-profile.md).
 - Asked her decision 1 (corners) on a card; next questions one at a time: all caps, My account tabs,
   badge look, home opening, Rules in the menu, Bangla review (plan section 1 + B8, no repeats).
+- Player stories form (14 Dec): saves to a new table `player_stories` (migration
+  `supabase/migrations/028_player_stories.sql`: anyone may insert, only organisers with the
+  two-step code read/remove, 40 an hour site-wide). `js/page-experiences.js` posts with the
+  publishable key; if the table is missing or saving fails it falls back to the old mailto.
+  Organiser page: "Waiting for you" -> "Stories" tab (reply by email, remove). Test:
+  `scripts/site-tests/stories-checks.js` (24 ok). **Owner must run 028 in Supabase SQL Editor**
+  (until then stories still go by email). New Bangla drafts: stories-25/26 and acct.aqStor*.
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 

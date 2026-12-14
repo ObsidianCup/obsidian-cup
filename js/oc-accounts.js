@@ -723,6 +723,13 @@ const OC_TEXT = {
     tmWhyPhoto: "New photo waiting for approval.",
     // Organiser page: tournaments and payments (026)
     aqPayments: "Payments",
+    // Organiser page: player stories (028)
+    aqStories: "Stories",
+    aqStoryAnon: "No name given",
+    aqStoryReply: "Reply by email",
+    aqStoryRemove: "Remove",
+    aqStoryRemoveConfirm: "Remove this story? It cannot be brought back.",
+    aqStoriesNotReady: "Stories could not load. Has migration 028 been run in Supabase?",
     evTitle: "Tournaments",
     evNew: "New tournament",
     evNotReady: "Tournaments could not load. Has migration 026 been run in Supabase?",

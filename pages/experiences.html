@@ -63,11 +63,11 @@
           <p class="g-form-title" data-key="stories-14">Tell us about your time at Obsidian Cup</p>
           <div class="g-field">
             <label for="expName" data-key="stories-15">Your name</label>
-            <input type="text" id="expName" autocomplete="name" placeholder="Full name" data-key-ph="stories-27" />
+            <input type="text" id="expName" maxlength="120" autocomplete="name" placeholder="Full name" data-key-ph="stories-27" />
           </div>
           <div class="g-field">
             <label for="expEmail" data-key="stories-16">Email address</label>
-            <input type="email" id="expEmail" autocomplete="email" inputmode="email" placeholder="your@email.com" />
+            <input type="email" id="expEmail" maxlength="200" autocomplete="email" inputmode="email" placeholder="your@email.com" />
             <span class="g-field-error" id="expEmailErr" aria-live="polite"></span>
           </div>
           <div class="g-field">
@@ -84,12 +84,12 @@
           </div>
           <div class="g-field">
             <label for="expMessage" data-key="stories-11">Your experience</label>
-            <textarea id="expMessage" rows="5" placeholder="Tell us about your experience..." data-key-ph="stories-28"></textarea>
+            <textarea id="expMessage" rows="5" maxlength="4000" placeholder="Tell us about your experience..." data-key-ph="stories-28"></textarea>
             <span class="g-meta" id="charCount" aria-live="polite">0 / 20 minimum</span>
             <span class="g-field-error" id="expMessageErr" aria-live="polite"></span>
           </div>
-          <p class="g-meta" data-key="stories-25">This opens your email app with your message ready to send to us.</p>
-          <div><button type="submit" class="g-btn g-btn-main" data-key="stories-26">Send via email</button></div>
+          <p class="g-meta" data-key="stories-25">Your story goes straight to the organisers. Name and email are optional and only used to reply.</p>
+          <div><button type="submit" class="g-btn g-btn-main" data-key="stories-26">Send story</button></div>
           <div id="expDone" aria-live="polite"></div>
         </form>
       </section>

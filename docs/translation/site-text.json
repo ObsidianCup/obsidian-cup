@@ -2935,14 +2935,14 @@
  {
   "id": "stories-25",
   "section": "Player stories page",
-  "en": "This opens your email app with your message ready to send to us.",
+  "en": "Your story goes straight to the organisers. Name and email are optional and only used to reply.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "stories-26",
   "section": "Player stories page",
-  "en": "Send via email",
+  "en": "Send story",
   "bn": "",
   "placeholder": false
  },
@@ -7017,6 +7017,48 @@
   "id": "acct.aqPayments",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
   "en": "Payments",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqStories",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Stories",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqStoryAnon",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "No name given",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqStoryReply",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Reply by email",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqStoryRemove",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Remove",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqStoryRemoveConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Remove this story? It cannot be brought back.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqStoriesNotReady",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Stories could not load. Has migration 028 been run in Supabase?",
   "bn": "",
   "placeholder": false
  },

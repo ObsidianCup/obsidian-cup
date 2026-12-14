@@ -471,3 +471,4 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 .ev-form .acct-input, .cat-form .acct-input { max-width: 100%; }
 @media (max-width: 560px) { .ev-form .acct-row, .cat-form .acct-row { grid-template-columns: 1fr; flex-direction: column; } }
 .adm-look .acct-pc-now { border-bottom: 0; margin-bottom: 0; }
+.adm-story-text { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 65ch; }

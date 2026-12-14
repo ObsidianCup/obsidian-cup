@@ -35,8 +35,39 @@
     setInterval(showColour, 60000);
     await load();
     wireQueues();
+    await loadStories();
     await loadQueues();
   });
+
+  // Player stories sent from the Player stories page (028). Organisers read them here
+  // and remove them once handled; the database lets only organisers read or remove.
+  async function loadStories() {
+    const panel = document.querySelector('[data-qpanel="stories"]'); if (!panel) return;
+    const r = await db.from('player_stories').select('id, created_at, name, email, tournament, message').order('created_at', { ascending: false }).limit(200);
+    if (r.error) { panel.innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('aqStoriesNotReady'))}</p>`; $('#aqStoriesN').textContent = '0'; return; }
+    const S = r.data || [];
+    $('#aqStoriesN').textContent = S.length;
+    panel.innerHTML = S.length ? S.map(x => `
+      <article class="adm-qitem adm-qstory" data-story="${ocEscape(x.id)}">
+        <div class="adm-qbody">
+          <p><strong>${ocEscape(x.name || t('aqStoryAnon'))}</strong> · ${ocEscape(x.tournament)} · ${ocEscape(fmtDate(x.created_at))}</p>
+          <p class="adm-story-text">${ocEscape(x.message)}</p>
+          <div class="adm-qbtns">${x.email ? `<a class="acct-btn acct-btn-ghost acct-btn-small" href="mailto:${encodeURIComponent(x.email).replace(/%40/g, '@')}?subject=${encodeURIComponent('Your Obsidian Cup story')}">${ocEscape(t('aqStoryReply'))}</a>` : ''}
+            <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-story-remove>${ocEscape(t('aqStoryRemove'))}</button></div>
+          <div class="adm-qmsg"></div>
+        </div></article>`).join('') : `<p class="acct-muted">${ocEscape(t('aqNone'))}</p>`;
+  }
+  async function onStoryRemove(e) {
+    const b = e.target.closest('[data-story-remove]'); if (!b) return;
+    const item = b.closest('[data-story]');
+    if (!window.confirm(t('aqStoryRemoveConfirm'))) return;
+    b.disabled = true;
+    const { error } = await db.from('player_stories').delete().eq('id', item.dataset.story);
+    b.disabled = false;
+    if (error) { item.querySelector('.adm-qmsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(error))}</p>`; return; }
+    await loadStories();
+    await loadQueues();
+  }
 
   // Resolves true once this login has passed the second step.
   async function twoStep() {
@@ -221,6 +252,7 @@
       document.querySelectorAll('[data-qpanel]').forEach(pn => { pn.hidden = pn.dataset.qpanel !== b.dataset.qtab; });
     }));
     $('#admQueue').addEventListener('click', onQueueClick);
+    $('#admQueue').addEventListener('click', onStoryRemove);
   }
   const docCache = new Map();
   const docOf = (bucket, path) => {
@@ -245,7 +277,7 @@
     const I = ids.data || [], P = photos.data || [], C = claims.data || [];
     queuedIds = new Set(I.map(x => x.player_id));
     $('#aqIdsN').textContent = I.length; $('#aqPhotosN').textContent = P.length; $('#aqClaimsN').textContent = C.length;
-    const n = I.length + P.length + C.length + (Number(($('#aqPaymentsN') || {}).textContent) || 0);
+    const n = I.length + P.length + C.length + (Number(($('#aqPaymentsN') || {}).textContent) || 0) + (Number(($('#aqStoriesN') || {}).textContent) || 0);
     $('#aqCount').textContent = n ? t('aqWaitingN', { n }) : t('aqNone');
     $('#aqCount').className = 'acct-badge ' + (n ? 'is-wait' : 'is-ok');
     const none = `<p class="acct-muted">${ocEscape(t('aqNone'))}</p>`;

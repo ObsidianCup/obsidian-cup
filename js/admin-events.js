@@ -93,7 +93,7 @@
     var r = await db.rpc('admin_payment_queue');
     var rows = r.error ? [] : (r.data || []);
     var n = $('#aqPaymentsN'); if (n) n.textContent = rows.length;
-    var tot = ['#aqIdsN', '#aqPhotosN', '#aqClaimsN', '#aqPaymentsN'].reduce(function (a, q) { var el = $(q); return a + (el ? Number(el.textContent) || 0 : 0); }, 0);
+    var tot = ['#aqIdsN', '#aqPhotosN', '#aqClaimsN', '#aqPaymentsN', '#aqStoriesN'].reduce(function (a, q) { var el = $(q); return a + (el ? Number(el.textContent) || 0 : 0); }, 0);
     var badge = $('#aqCount'); if (badge) { badge.textContent = tot ? T('aqWaitingN', { n: tot }) : T('aqNone'); badge.className = 'acct-badge ' + (tot ? 'is-wait' : 'is-ok'); }
     panel.innerHTML = rows.length ? rows.map(function (p) {
       return '<article class="adm-qitem" data-pay="' + p.payment_id + '"><div class="adm-qbody"><p><strong>' + esc(p.team_name) + '</strong> · ' + esc(p.event_name) + ' · ' + esc(p.category) + '</p>' +

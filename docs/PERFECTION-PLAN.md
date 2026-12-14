@@ -234,7 +234,7 @@ Causes found in `js/account-card.js` and `css/account-card.css`:
 - **Fixtures:** empty until Season 5; make the empty state say when fixtures appear.
 - **Player stories:** heading promises stories that are hidden; either publish real ones (owner
   confirms) or keep "Share your experience". The form opens the mail app, which fails on many
-  phones: save stories to the database instead.
+  phones: save stories to the database instead. **Done 14 Dec (028; owner must run it).**
 - **Legal / privacy:** add a line about the profile picture kept in the browser (section 4).
 - **404:** fine (cut-off fixed on branch).
 

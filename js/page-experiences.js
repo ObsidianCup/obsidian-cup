@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     email: ['Check the email address, for example name@gmail.com.', 'ইমেইল ঠিকানাটি দেখে নিন, যেমন name@gmail.com।'],
     tourney: ['Choose the tournament you were at.', 'আপনি যে টুর্নামেন্টে ছিলেন, সেটি বেছে নিন।'],
     message: ['Write at least 20 characters so we know what it was like.', 'কমপক্ষে ২০টি অক্ষর লিখুন, যাতে আমরা আপনার অভিজ্ঞতাটা বুঝতে পারি।'],
-    done: to => [`Your email app should open with the message ready. If it does not, email it to ${to}.`, `আপনার ইমেইল অ্যাপে বার্তাটি তৈরি অবস্থায় খোলার কথা। না খুললে ${to} ঠিকানায় ইমেইল করুন।`],
+    done: ['Thanks. Your story reached the organisers.', 'ধন্যবাদ, গল্পটা আয়োজকদের কাছে পৌঁছে গেছে।'],
+    mail: to => [`Could not send it from here, so your email app should open with the message ready. If it does not, email it to ${to}.`, `এখান থেকে পাঠানো গেল না, তাই ইমেইল অ্যাপে মেসেজটা তৈরি অবস্থায় খোলার কথা। না খুললে ${to} ঠিকানায় ইমেইল করুন।`],
   };
   const say = m => m[bn() ? 1 : 0];
   const bnDigits = n => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -47,14 +48,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tourney) { setErr('expTourney', say(MSG.tourney)); ok = false; }
     if (message.length < 20) { setErr('expMessage', say(MSG.message)); ok = false; }
     if (!ok) return;
-    const to = SITE_CONFIG.contactEmail;
-    const subject = `Player story: ${tourney}`;
-    const body = `${message}\n\nName: ${name || 'Not given'}\nEmail: ${email || 'Not given'}\nTournament: ${tourney}`;
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $('expDone').innerHTML = '';
-    const p = document.createElement('p');
-    p.className = 'g-note';
-    p.textContent = say(MSG.done(to));
-    $('expDone').appendChild(p);
+    const btn = form.querySelector('button[type="submit"]');
+    const note = (text) => {
+      $('expDone').innerHTML = '';
+      const p = document.createElement('p');
+      p.className = 'g-note';
+      p.textContent = text;
+      $('expDone').appendChild(p);
+    };
+    const byEmail = () => {
+      const to = SITE_CONFIG.contactEmail;
+      const subject = `Player story: ${tourney}`;
+      const body = `${message}\n\nName: ${name || 'Not given'}\nEmail: ${email || 'Not given'}\nTournament: ${tourney}`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note(say(MSG.mail(to)));
+    };
+    // Save the story to the database (organisers read it on their page, see
+    // supabase/migrations/028_player_stories.sql). If that fails, fall back to email.
+    const url = SITE_CONFIG.supabaseUrl, key = SITE_CONFIG.supabasePublishableKey;
+    if (!url || !key || !window.fetch) { byEmail(); return; }
+    btn.disabled = true;
+    fetch(`${url}/rest/v1/player_stories`, {
+      method: 'POST',
+      headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ name: name.slice(0, 120) || null, email: email || null, tournament: tourney, message: message.slice(0, 4000) }),
+    }).then(r => {
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset();
+      showCount();
+      note(say(MSG.done));
+    }).catch(byEmail).finally(() => { btn.disabled = false; });
   });
 });
