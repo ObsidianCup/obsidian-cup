@@ -63,7 +63,15 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   css/account-player.css). Bangla secHome হোম, secTrophies ট্রফি রুম are Claude drafts: she checks them.
   Still to do from plan section 5: merge the two checklists on Home, short empty states, focus on tab change.
   Same softness may be wanted on public pages later: ask.
-- Sample still waiting: picture in the menu bar (branch `sample-menu-photo`).
+- 14 Dec (night): owner: "forget all my rules, design wise do whatever is best, go through my improve list one by 1";
+  "drop payment to very last". So: no samples needed for design now (safety rules still apply: no secrets, no real
+  player data, no AI images of players, facts match Instagram). LIVE: picture in the menu bar (merged
+  sample-menu-photo; Settings privacy line says a tiny copy stays on the device), Rules in the menu
+  (rulesVisible true), menu words switch to the menu button when they do not fit (ocFitNav in components.js,
+  class .is-compact), one "Next steps" box on My account Home, footer tagline = "Carved by Legacy · Crowned in
+  Obsidian", About asks partners to write in, holo shine without the per-frame colour filter on phones.
+  Kept on purpose: partner logos on Volleyball and Past seasons (sponsors want to be seen); Fixtures empty
+  state and the Home season list were already clear. Payments (bKash number etc.) come last.
 - Decision 2 answered 14 Dec: keep the few all-caps retro details (written in .ux-profile.md).
 - Asked her decision 1 (corners) on a card; next questions one at a time: all caps, My account tabs,
   badge look, home opening, Rules in the menu, Bangla review (plan section 1 + B8, no repeats).

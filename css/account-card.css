@@ -294,3 +294,6 @@ html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-si
   .pp .pp-flip-text .pp-badge-how { line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
   .pp .pp-flip-state { font-size: 0.75rem; letter-spacing: 0; }
 }
+
+/* Phones: the shine keeps its colours still (no colour turn every frame), much lighter to draw */
+@media (pointer: coarse) { .holo-shine, .idc-card::after { filter: none; } }

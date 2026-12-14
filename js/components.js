@@ -280,7 +280,7 @@ function injectGlassChrome() {
       </div>
       <div class="g-footer-bottom">
         <span>© ${year} Obsidian Cup, Bangladesh</span>
-        <span data-key="footerTagline2">Carved by legacy, crowned in obsidian</span>
+        <span data-key="footerTagline2">Carved by Legacy · Crowned in Obsidian</span>
       </div>
     </div>`;
   document.body.appendChild(footer);
