@@ -46,6 +46,14 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
     height (photo/overlay); not solved yet.
   - The 7 Dec work was merged with branch claude/eloquent-galileo-uhqzpe on 8 Dec (menu underline in CSS).
 - Still waiting for her: the official bKash number.
+- 14 Dec (later): she said do "all the other things we planned too". LIVE: smooth tilt on the holographic
+  player card and the ID card (`makeTilt` in js/account-card.js: box measured once, eased per frame, eases
+  back; finger tilts only after resting 200 ms; phone tilt smoothed, recentres slowly, ~30 updates/s; no CSS
+  transform transition while tilting). Test: `scripts/site-tests/tilt-checks.js`. Footer links 44px tall on
+  phones. Registration-day plan: `docs/REGISTRATION-DAY-PLAN.md` (Bangla posts are Claude drafts).
+  Logged-in My account: axe 0 issues on every tab (EN laptop, BN phone).
+- Asked her decision 1 (corners) on a card; next questions one at a time: all caps, My account tabs,
+  badge look, home opening, Rules in the menu, Bangla review (plan section 1 + B8, no repeats).
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 

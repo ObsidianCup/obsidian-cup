@@ -172,7 +172,7 @@ first tournament"), so it reads as one long page.
 - Fix done on branch: the "x of 7 earned" counter updates whenever any badge changes.
 - Code: `js/oc-stamps.js` (drawings, `ocStampSync`), `css/account-card.css` (stamps section).
 
-### Holographic card feels rough (owner, 2 Dec: "rusty on laptop, touch maybe rusty on phone")
+### Holographic card feels rough (fixes 1, 2, 4, 5, 6 done 14 Dec; 3 (shine layer) left: changes the look slightly, sample first) (owner, 2 Dec: "rusty on laptop, touch maybe rusty on phone")
 Causes found in `js/account-card.js` and `css/account-card.css`:
 1. **Feedback wobble:** every frame it measures the card with `getBoundingClientRect()` while the
    card is already rotated, so the measured box changes with the tilt and the angle jitters.
@@ -380,7 +380,7 @@ Android is about 91% of phones. Assume a mid-range Android on a busy 4G connecti
 8. **Things that expire**: GitHub email token in Supabase Vault (29 Nov 2027),
    `/.well-known/security.txt` (renew before 1 Nov 2027), Apple developer fee if the app ships.
    Put all three in her calendar.
-9. **Registration-day emergency plan** (one page in docs): if the site or database is down,
+9. **done 14 Dec: docs/REGISTRATION-DAY-PLAN.md** **Registration-day emergency plan** (one page in docs): if the site or database is down,
    what she posts on Instagram (ready text EN + BN), who checks what, how slots stay fair
    (first verified payment still wins; timestamps come from the database).
 

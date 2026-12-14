@@ -71,25 +71,52 @@
     setTimeout(face, 0);
 
     // ---- tilt and shine ----
-    var raf = 0, pending = null;
-    function apply() {
-      raf = 0; if (!pending) return;
-      var r = card.getBoundingClientRect();
-      var x = Math.min(1, Math.max(0, (pending.x - r.left) / r.width));
-      var y = Math.min(1, Math.max(0, (pending.y - r.top) / r.height));
-      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      card.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
-      card.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
-      card.style.setProperty('--hue', Math.round(x * 140 + y * 80) + 'deg');
+    // Smooth tilt (owner, 2 Dec: "rusty"): the card's box is measured once when the pointer arrives
+    // (measuring a tilted card every frame made the angle wobble), each frame moves part of the way
+    // to the target angle instead of restarting a CSS transition, and leaving eases back.
+    function makeTilt(el, amt) {
+      var cur = { x: 0.5, y: 0.3 }, goal = { x: 0.5, y: 0.3 }, box = null, raf = 0, on = false;
+      function put() {
+        el.style.setProperty('--mx', (cur.x * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (cur.y * 100).toFixed(1) + '%');
+        el.style.setProperty('--rx', ((0.5 - cur.y) * amt.rx).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((cur.x - 0.5) * amt.ry).toFixed(2) + 'deg');
+        el.style.setProperty('--hue', Math.round(cur.x * 140 + cur.y * 80) + 'deg');
+      }
+      function step() {
+        raf = 0;
+        cur.x += (goal.x - cur.x) * 0.18; cur.y += (goal.y - cur.y) * 0.18;
+        put();
+        var settled = Math.abs(goal.x - cur.x) < 0.002 && Math.abs(goal.y - cur.y) < 0.002;
+        if (!settled) raf = requestAnimationFrame(step);
+        else if (!on) el.classList.remove('is-tilting');
+      }
+      function kick() { el.classList.add('is-tilting'); if (!raf) raf = requestAnimationFrame(step); }
+      function measure() { box = el.getBoundingClientRect(); }
+      window.addEventListener('scroll', function () { box = null; }, { passive: true });
+      window.addEventListener('resize', function () { box = null; });
+      return {
+        to: function (clientX, clientY) {   // pointer position on screen
+          if (!box) measure();
+          on = true;
+          goal.x = Math.min(1, Math.max(0, (clientX - box.left) / box.width));
+          goal.y = Math.min(1, Math.max(0, (clientY - box.top) / box.height));
+          kick();
+        },
+        set: function (x, y) { on = true; goal.x = x; goal.y = y; kick(); },   // 0..1 (phone tilt)
+        rest: function () { on = false; box = null; goal.x = 0.5; goal.y = 0.3; kick(); }
+      };
     }
+    var tilt = makeTilt(card, { rx: 10, ry: 12 });
+    var touchAt = 0;
     function move(e) {
-      if (still || e.target.closest('button, a, label, input, select')) return;
-      pending = { x: e.clientX, y: e.clientY };
-      card.classList.add('is-tilting');
-      if (!raf) raf = requestAnimationFrame(apply);
+      if (still || gyroOn || e.target.closest('button, a, label, input, select')) return;
+      // A finger only tilts the card while it rests on it, never at the start of a scroll.
+      if (e.pointerType === 'touch' && Date.now() - touchAt < 200) return;
+      tilt.to(e.clientX, e.clientY);
     }
-    function leave() { card.classList.remove('is-tilting'); ['--rx', '--ry'].forEach(function (k) { card.style.setProperty(k, '0deg'); }); }
+    function leave() { if (!gyroOn) tilt.rest(); }
+    card.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') touchAt = Date.now(); });
     card.addEventListener('pointermove', move);
     card.addEventListener('pointerleave', leave);
     card.addEventListener('pointercancel', leave);
@@ -128,20 +155,22 @@
     }
     // Phones: the card follows how the phone is tilted (iPhones ask once for
     // permission; this only runs after a tap, as the browser requires).
-    var gyroOn = false, base = null;
+    var gyroOn = false, base = null, gyroRaw = null, gyroCount = 0;
     function onTilt(e) {
-      if (e.beta == null || e.gamma == null) return;
+      if (e.beta == null || e.gamma == null || document.hidden) return;
       if (!base) base = { b: e.beta, g: e.gamma };
+      // The resting position follows the phone slowly, so holding it at a new angle recentres the card.
+      base.b += (e.beta - base.b) * 0.01; base.g += (e.gamma - base.g) * 0.01;
       var dx = Math.max(-1, Math.min(1, (e.gamma - base.g) / 22)), dy = Math.max(-1, Math.min(1, (e.beta - base.b) / 22));
-      [big, card].forEach(function (el) {
-        el.style.setProperty('--rx', (-dy * 9).toFixed(2) + 'deg'); el.style.setProperty('--ry', (dx * 11).toFixed(2) + 'deg');
-        el.style.setProperty('--mx', (50 + dx * 45).toFixed(1) + '%'); el.style.setProperty('--my', (40 + dy * 45).toFixed(1) + '%');
-        el.style.setProperty('--hue', Math.round(80 + dx * 70 + dy * 40) + 'deg');
-      });
-      card.classList.add('is-tilting');
+      // Readings are noisy: keep a smoothed value, and let the cards' own easing do the rest.
+      gyroRaw = gyroRaw ? { x: gyroRaw.x + (dx - gyroRaw.x) * 0.3, y: gyroRaw.y + (dy - gyroRaw.y) * 0.3 } : { x: dx, y: dy };
+      if ((gyroCount++) % 2) return;   // about 30 updates a second is plenty
+      var x = 0.5 + gyroRaw.x * 0.9, y = 0.5 + gyroRaw.y * 0.9;
+      tilt.set(Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y)));
+      if (bigTilt) bigTilt.set(Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y)));
     }
     function enableGyro() {
-      base = null;
+      base = null; gyroRaw = null;
       if (gyroOn || still || !window.DeviceOrientationEvent || !window.matchMedia('(pointer: coarse)').matches) return;
       var start = function () { gyroOn = true; window.addEventListener('deviceorientation', onTilt); };
       if (typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -294,13 +323,12 @@
     window.ocMakeCardImage = makeImage;   // for the site tests
     // the ID card tilts too
     var big = $('#idcCard');
+    var bigTilt = makeTilt(big, { rx: 8, ry: 10 });
     big.addEventListener('pointermove', function (e) {
-      if (still) return;
-      var r = big.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      big.style.setProperty('--mx', (x * 100) + '%'); big.style.setProperty('--my', (y * 100) + '%');
-      big.style.setProperty('--rx', ((0.5 - y) * 8) + 'deg'); big.style.setProperty('--ry', ((x - 0.5) * 10) + 'deg');
-      big.style.setProperty('--hue', Math.round(x * 140 + y * 80) + 'deg');
+      if (still || gyroOn || e.pointerType === 'touch') return;
+      bigTilt.to(e.clientX, e.clientY);
     });
+    big.addEventListener('pointerleave', function () { if (!gyroOn) bigTilt.rest(); });
 
     // ---- more badges, from approved seasons only ----
     var EXTRA = [
