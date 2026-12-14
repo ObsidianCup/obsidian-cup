@@ -95,6 +95,19 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Bangla page jumps (14 Dec): `html.oc-bn-wait #main` stays hidden until the Bangla text and font are in
   (lang.js removes the class; motion-boot.js removes it after 2.5 s at the latest). Bangla phone CLS is 0.000 on
   all 10 public pages (Rules was 0.18). Season numbers on Volleyball checked: not clipped.
+- Accessibility check (14 Dec, last item of the night): no text under 12px on 12 pages (EN+BN, 390px); axe
+  colour contrast 0 issues; password fields allow paste and password managers; keyboard focus is never hidden
+  under the menu bar (About, Questions, Home). One thing to look at: on Home at 1280px, tabbing to the photo
+  gallery's "Next photo" button can leave it below the screen (the pinned gallery does not scroll it into view).
+- Owner stopped here 14 Dec ("stop after this"). LEFT TO DO, in order:
+  1. Home gallery "Next photo" focus (above).
+  2. Rest of docs/PERFECTION-PLAN.md: B2 manual checks (TalkBack pass, drag alternatives, consistent help),
+     B3.5 My account JS size (libphonenumber lazy-load judged risky), B4 Bangla read-through by owner
+     (new drafts: Home/Trophy room/Next steps, privPhoto, aboutPartnerAsk, stories-25/26, acct.aqStor*,
+     registration-day posts), B5 design inventory, B6/section 12 procedures, B1 dry run, email capacity,
+     second organiser account, things that expire.
+  3. PAYMENTS LAST: official bKash number (owner), Season 5 set up in Tournaments, Payment Policy 1.2 seed
+     (`supabase/seed/legal_documents.sql`).
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
