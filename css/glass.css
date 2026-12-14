@@ -489,7 +489,7 @@ html.oc-bn-wait .g-hero-full .g-wrap { visibility: hidden; animation: oc-bn-show
    everywhere, on public pages, My account and the organiser page alike.
    Small controls 10px, cards, panels and photos 18px, chips and tabs are
    pills, photos of people are circles. */
-:root { --r-s: 10px; --r-m: 18px; }
+:root { --r-s: 10px; --r-m: 18px; --r-l: 24px; }   /* controls, cards and photos, big panels (owner chose soft corners again, 14 Dec 2026) */
 .theme-glass :is(.g-btn, .g-lang, .lang-btn, .g-login:not(.g-initial), .g-iconbtn, .g-menu-btn, .g-menu-close, .g-tip, .g-skip,
   .g-field input, .g-field select, .g-field textarea, .acct-btn, .acct-input, .acct-select) { border-radius: var(--r-s) !important; }
 .theme-glass :is(.g-panel, .g-contact li, .g-quote-card, .g-form, .g-steps > div, .g-menu, .acct-card, .pp-block) { border-radius: var(--r-m) !important; }

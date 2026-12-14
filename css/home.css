@@ -73,7 +73,7 @@ html.m-on .hd .g-hero-full::after { animation: hx-grain 900ms steps(3) infinite;
 
 /* one card shape for every photo */
 .sc .g-gallery-track > li { position: relative; flex: 0 0 var(--cw); width: var(--cw); height: auto; aspect-ratio: 3 / 2;
-  scroll-snap-align: center; overflow: hidden; border-radius: 20px;
+  scroll-snap-align: center; overflow: hidden; border-radius: var(--r-m, 18px);
   background: var(--facet); opacity: 1; transform: none; transition: none;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); transform-origin: 50% 50%; backface-visibility: hidden; }
 .sc .g-gallery-track > li:hover { opacity: 1; }
@@ -97,7 +97,7 @@ html.m-on .hd .g-hero-full::after { animation: hx-grain 900ms steps(3) infinite;
 
 @media (max-width: 700px) {
   .sc .g-gallery { --cw: calc(100vw - 2 * var(--gutter) - 32px); padding-block: var(--s12) var(--s8); }
-  .sc .g-gallery-track > li { aspect-ratio: 1 / 1; border-radius: 16px; }
+  .sc .g-gallery-track > li { aspect-ratio: 1 / 1; border-radius: var(--r-m, 18px); }
   .sc .g-gallery .g-h2 { font-size: 1.75rem; }
   .sc .g-gallery .g-section-head { flex-direction: row; flex-wrap: nowrap; align-items: baseline; justify-content: space-between; gap: var(--s4); }
   .sc .g-gallery [data-gallery] { display: none; }

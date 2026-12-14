@@ -37,7 +37,7 @@ heading, badge counter fix. Publish with batch A.
 
 ## 1. Decisions the owner must make first
 
-1. **Corners on public pages.** `.ux-profile.md` (29 Nov) says square on public pages; the handover
+1. **answered 14 Dec: soft corners everywhere** **Corners on public pages.** `.ux-profile.md` (29 Nov) says square on public pages; the handover
    (30 Nov) says "soft corners everywhere, her choice A". Today the site mixes both (square menu,
    soft photos). Pick one rule: (a) soft corners everywhere, (b) square public pages, rounded account.
 2. **All caps.** Her profile bans all-caps text, but recent work uses it on purpose: the film edge

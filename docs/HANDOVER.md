@@ -52,6 +52,10 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   transform transition while tilting). Test: `scripts/site-tests/tilt-checks.js`. Footer links 44px tall on
   phones. Registration-day plan: `docs/REGISTRATION-DAY-PLAN.md` (Bangla posts are Claude drafts).
   Logged-in My account: axe 0 issues on every tab (EN laptop, BN phone).
+- Decision 1 answered 14 Dec: SOFT CORNERS EVERYWHERE. Already true on the live site; corner sizes now three
+  tokens (--r-s 10, --r-m 18, --r-l 24 in css/glass.css), .ux-profile.md rewritten. Exceptions kept on
+  purpose: film-strip frames, taped futsal prints. Sample waiting for her yes: picture in the menu bar
+  (branch `sample-menu-photo`; merge main into it before going live).
 - Asked her decision 1 (corners) on a card; next questions one at a time: all caps, My account tabs,
   badge look, home opening, Rules in the menu, Bangla review (plan section 1 + B8, no repeats).
 
