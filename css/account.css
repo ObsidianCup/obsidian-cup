@@ -281,9 +281,10 @@ textarea.acct-input { resize: vertical; min-height: 5.5rem; font-family: var(--f
 .legal-docs a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(245,240,232,0.8); text-decoration: none; font-weight: 500; border-bottom: 1px solid transparent; }
 .legal-docs a:hover { color: #fff; }
 .legal-docs a[aria-current="page"] { color: var(--cream); border-bottom-color: var(--cream); }
-.legal-layout { display: grid; gap: 2rem; min-height: 100vh; }   /* room kept for the document while it loads: the footer does not jump */
+.legal-layout { display: grid; gap: 2rem; min-height: 100vh; align-content: start; }   /* room kept for the document while it loads: the footer does not jump */
 .legal-head h1:empty::before { content: "\a0"; }   /* one line kept for the title before it arrives */
 .legal-docs:empty { min-height: 44px; }
+.legal-page:has(#legalTitle:empty) { visibility: hidden; }   /* until the title is in, so it does not push the page down */
 @media (min-width: 961px) {
   .legal-layout-toc { grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem; align-items: start; }
   .legal-layout-toc > .legal-body { grid-column: 2; }   /* text stays in its column while the list of sections loads */

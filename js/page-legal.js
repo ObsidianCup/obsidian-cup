@@ -112,7 +112,8 @@
     $('legalToc').innerHTML = items.map(x => `<li><a href="#${x.el.id}">${ocEscape(x.label)}</a></li>`).join('');
     $('legalTocWrap').hidden = items.length < 3;
     $('legalLayout').classList.toggle('legal-layout-toc', items.length >= 3);
-    if (window.matchMedia('(max-width: 960px)').matches) $('legalTocBox').open = false;
+    // Starts closed (its place is kept while the document loads); open beside the text on wide screens.
+    if (!window.matchMedia('(max-width: 960px)').matches) $('legalTocBox').open = true;
 
     // A tick box inside a document is only a picture of the real choice in the profile.
     body.querySelectorAll('input[type="checkbox"]').forEach(box => {

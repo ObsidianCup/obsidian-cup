@@ -101,6 +101,9 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   gallery's "Next photo" button can leave it below the screen (the pinned gallery does not scroll it into view).
 - Home "Every season" list (14 Dec late, owner screenshot): "Results" slid 4px on hover and was cut off; rows
   now have 12px room on the right. A hover test over every link on the 10 public pages found no other cut-offs.
+- Page jumps re-measured 15 Dec on all public pages, EN at 1280 and 390: all under 0.05 except Legal on phones
+  (0.11, varied by run). Fixed: legal page hidden until its title is set, contents box kept in place (closed on
+  phones, opened by JS on wide screens), grid `align-content: start`. Legal now 0.000 in 6 runs.
 - Owner stopped here 14 Dec ("stop after this"). LEFT TO DO, in order:
   1. (Done 14 Dec late: gallery buttons scroll into view on keyboard focus, js/film.js.)
   2. Rest of docs/PERFECTION-PLAN.md: B2 manual checks (TalkBack pass, drag alternatives, consistent help),
