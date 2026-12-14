@@ -40,7 +40,7 @@ heading, badge counter fix. Publish with batch A.
 1. **answered 14 Dec: soft corners everywhere** **Corners on public pages.** `.ux-profile.md` (29 Nov) says square on public pages; the handover
    (30 Nov) says "soft corners everywhere, her choice A". Today the site mixes both (square menu,
    soft photos). Pick one rule: (a) soft corners everywhere, (b) square public pages, rounded account.
-2. **All caps.** Her profile bans all-caps text, but recent work uses it on purpose: the film edge
+2. **answered 14 Dec: keep them as a retro touch** **All caps.** Her profile bans all-caps text, but recent work uses it on purpose: the film edge
    print ("OBSIDIAN CUP"), "EARNED/LOCKED" on the badge backs, "NOT YET". Keep as a deliberate retro
    detail, or switch to small sentence case?
 3. **My account tabs** (section 5): agree the five tabs and the bottom tab bar on phones.
