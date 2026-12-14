@@ -404,8 +404,9 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
     linear-gradient(to top, var(--glass) 0%, rgba(11, 16, 18, 0.78) 20%, rgba(11, 16, 18, 0.22) 52%, rgba(11, 16, 18, 0.12) 80%, rgba(11, 16, 18, 0.45) 100%),
     linear-gradient(90deg, rgba(11, 16, 18, 0.55) 0%, rgba(11, 16, 18, 0.1) 50%, rgba(11, 16, 18, 0) 70%); }
 .g-hero-full .g-wrap { width: 100%; }
-/* Bangla visitors: opening words hidden until the Bangla text is in (js/motion-boot.js), shown after 2.5 s at the latest. */
-html.oc-bn-wait .g-hero-full .g-wrap { visibility: hidden; animation: oc-bn-show 0s 2.5s forwards; }
+/* Bangla visitors: the page text is swapped to Bangla and its font loads just after the first paint;
+   keep the content hidden until then (at most 2.5 s) so nothing jumps. */
+html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwards; }
 @keyframes oc-bn-show { to { visibility: visible; } }
 .g-hero-full .g-hero2-grid { align-items: end; }
 .g-hero-full h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.04; max-width: 15ch; text-shadow: 0 2px 24px rgba(11, 16, 18, 0.5); }

@@ -11,7 +11,7 @@
 // Bangla visitors: the home page's opening words are kept invisible (space still taken) until the
 // Bangla text is in, so the English words never flash and push the page about. lang.js removes the
 // class; CSS shows the words after 2.5 s anyway if a script fails.
-try { if (localStorage.getItem('oc_lang') === 'bn') document.documentElement.classList.add('oc-bn-wait'); } catch (e) { /* private mode */ }
+try { if (localStorage.getItem('oc_lang') === 'bn') { document.documentElement.classList.add('oc-bn-wait'); setTimeout(function () { document.documentElement.classList.remove('oc-bn-wait'); }, 2500); } } catch (e) { /* private mode */ }
 
 (function () {
   var MOTION_DEFAULT = 'showy';   // owner said go live, 16 Nov 2026

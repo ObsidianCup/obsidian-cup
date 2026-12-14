@@ -92,6 +92,9 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Search and sharing (14 Dec): every title is "Page | Obsidian Cup" (account, organiser, legal fixed;
   share titles match page titles). Share previews added to My account and Legal; og:site_name and locales on all
   pages. Structured data (WebPage/AboutPage + breadcrumbs) on About, Rules, Register, Fixtures, Player stories.
+- Bangla page jumps (14 Dec): `html.oc-bn-wait #main` stays hidden until the Bangla text and font are in
+  (lang.js removes the class; motion-boot.js removes it after 2.5 s at the latest). Bangla phone CLS is 0.000 on
+  all 10 public pages (Rules was 0.18). Season numbers on Volleyball checked: not clipped.
 
 ## Next week (from 7 Dec 2026): run docs/PERFECTION-PLAN.md
 
