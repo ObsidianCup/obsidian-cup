@@ -124,7 +124,7 @@
 
     // logging out forgets the initial shown in the menu bar
     document.addEventListener('click', function (e) {
-      if (e.target.closest('[data-action="signout"]')) { try { localStorage.removeItem('oc_initial'); } catch (x) { /* private mode */ } }
+      if (e.target.closest('[data-action="signout"]')) { try { localStorage.removeItem('oc_initial'); localStorage.removeItem('oc_avatar'); } catch (x) { /* private mode */ } }
     }, true);
 
     // "Finish my profile" and the checklist lead into Profile first
@@ -136,14 +136,34 @@
     panels.settings.addEventListener('click', function (e) {
       var l = e.target.closest('[data-acctx-lang]');
       if (l) { var b = document.querySelector('.lang-btn[data-lang="' + l.dataset.acctxLang + '"]'); if (b) b.click(); }
-      if (e.target.closest('[data-acctx-signout]')) { try { localStorage.removeItem('oc_initial'); } catch (x) { /* private mode */ } var s = app.querySelector('[data-action="signout"]'); if (s) s.click(); }
+      if (e.target.closest('[data-acctx-signout]')) { try { localStorage.removeItem('oc_initial'); localStorage.removeItem('oc_avatar'); } catch (x) { /* private mode */ } var s = app.querySelector('[data-action="signout"]'); if (s) s.click(); }
     });
 
     // ---------- menu bar: the player's initial instead of "Account" ----------
+    // The profile picture is kept as a tiny 96 x 96 copy on this device only (about 4 KB), so
+    // public pages can show it without loading the login library. Nothing new is sent anywhere.
+    function saveAvatar() {
+      var img = $('#pcImg');
+      try {
+        if (!img || img.hidden || !img.src || !img.complete || !img.naturalWidth) { localStorage.removeItem('oc_avatar'); return; }
+        var c = document.createElement('canvas'); c.width = c.height = 96;
+        var s = Math.min(img.naturalWidth, img.naturalHeight);
+        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 96, 96);
+        var data = c.toDataURL('image/webp', 0.8);
+        if (data.indexOf('data:image/webp') !== 0) data = c.toDataURL('image/jpeg', 0.8);
+        if (localStorage.getItem('oc_avatar') !== data) { localStorage.setItem('oc_avatar', data); if (typeof ocHeaderInitial === 'function') ocHeaderInitial(); }
+      } catch (e) { /* private mode or a picture that cannot be read: the letter stays */ }
+    }
+    var pc = $('#pcImg');
+    if (pc) {
+      pc.addEventListener('load', saveAvatar);
+      new MutationObserver(saveAvatar).observe(pc, { attributes: true, attributeFilter: ['hidden', 'src'] });
+    }
     function initialBadge() {
       var letter = ($('#pcInitials') && $('#pcInitials').textContent.trim().charAt(0)) || '';
       if (!letter || app.hidden) return false;
       try { localStorage.setItem('oc_initial', letter.toUpperCase()); } catch (e) { /* private mode */ }
+      saveAvatar();
       if (typeof ocHeaderInitial === 'function') ocHeaderInitial();
       return true;
     }

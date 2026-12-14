@@ -143,7 +143,12 @@ function ocHeaderInitial() {
   btn.setAttribute('aria-label', long ? long.textContent : 'My account');
   btn.title = btn.getAttribute('aria-label');
   btn.classList.add('g-initial');
-  btn.innerHTML = '<span aria-hidden="true">' + letter.replace(/[<>&"]/g, '') + '</span>';
+  let pic = '';
+  try { pic = localStorage.getItem('oc_avatar') || ''; } catch (e) { /* private mode */ }
+  btn.classList.toggle('has-photo', /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(pic));
+  btn.innerHTML = btn.classList.contains('has-photo')
+    ? '<img src="' + pic + '" alt="" width="44" height="44" />'
+    : '<span aria-hidden="true">' + letter.replace(/[<>&"]/g, '') + '</span>';
 }
 
 function ocSignedIn() {
