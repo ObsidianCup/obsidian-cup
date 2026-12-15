@@ -415,8 +415,10 @@ html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwar
 .g-next2 { display: grid; gap: var(--s3); justify-items: start; }
 .g-next2 h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.25; margin: 0; }
 .g-next2 .g-prose { color: var(--soft); max-width: 52ch; margin: 0; }
-.g-nextup { display: flex; align-items: center; gap: 10px; color: var(--amber); font-weight: 500; font-size: 0.9375rem; }
-.g-nextup::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+/* "Next up": a quiet outlined label, no dot and no animation (owner, 15 Dec 2026: the yellow dot and
+   the spike that landed on it are gone). A dot reads as "live now"; nothing is live yet. */
+.g-nextup { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border: 1px solid rgba(215, 233, 236, 0.32);
+  border-radius: 999px; color: var(--ice); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.02em; }
 @media (max-width: 860px) {
   .g-hero2 { padding: var(--s12) 0 var(--s12); }
   .g-hero-full { min-height: 92svh; padding: var(--s16) 0 var(--s8); }

@@ -106,6 +106,12 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
   phones, opened by JS on wide screens), grid `align-content: start`. Legal now 0.000 in 6 runs.
 - 15 Dec: home "Next up" box now on a solid dark rounded panel at every width (was phones only), so it reads
   over the jumping player on laptops (plan section 7).
+- 15 Dec, owner: rethink the "Next up" box (yellow dot + spike animation "not that great"; "forget my design
+  rules"). Removed the amber dot, the spike/rings animation (js/motion.js arc(), css/motion.css m-spike/m-ring)
+  and the duplicate "Create your player account" link (the hero already has that button). Added a 3-part
+  progress bar "Season 5 so far": Player accounts open (done), Team registration (next), Match days
+  (index.html .g-season-steps, css/home.css, keys gStep* + gNextBody2 in js/lang.js with Bangla drafts).
+  "Next up" label is now an outlined pill. Update the steps as the season moves on.
 - Owner stopped here 14 Dec ("stop after this"). LEFT TO DO, in order:
   1. (Done 14 Dec late: gallery buttons scroll into view on keyboard focus, js/film.js.)
   2. Rest of docs/PERFECTION-PLAN.md: B2 manual checks (TalkBack pass, drag alternatives, consistent help),

@@ -130,3 +130,13 @@ html.m-on .hd .g-hero-full::after { animation: hx-grain 900ms steps(3) infinite;
 /* Next up: two links side by side, each a full tap target */
 .g-next2-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
 .g-next2-links .g-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* "Next up" (rethought 15 Dec 2026): where the season stands, as a three-part bar. No dot, no animation. */
+.g-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.g-season-steps { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.g-season-steps li { display: grid; gap: 10px; align-content: start; font-size: 0.8125rem; line-height: 1.35; color: var(--mist); }
+.g-season-steps li::before { content: ""; height: 4px; border-radius: 2px; background: rgba(215, 233, 236, 0.16); }
+.g-season-steps li.is-done { color: var(--soft); }
+.g-season-steps li.is-done::before { background: var(--ice); }
+.g-season-steps li.is-next { color: var(--bone, #f5f0e8); font-weight: 500; }
+.g-season-steps li.is-next::before { background: linear-gradient(90deg, var(--ice) 0 35%, rgba(215, 233, 236, 0.16) 35%); }
