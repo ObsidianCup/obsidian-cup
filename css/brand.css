@@ -541,8 +541,9 @@ body.br::after { mix-blend-mode: normal; opacity: 0.025; }
   .br .br-champs .g-champ-runner { margin-top: var(--s4); padding-top: var(--s3); }
   .br .br-champs .br-art { height: 100%; top: 0; right: -6%; opacity: 0.09; }
 }
-/* Phones: "Next up" sits on a solid panel so it reads over the busy photo (owner, 2 Dec 2026) */
-@media (max-width: 700px) {
-  .br .g-hero-full .g-next2 { background: rgba(11, 16, 18, 0.86); border: 1px solid rgba(215, 233, 236, 0.14); padding: var(--s5, 20px); margin-top: var(--s6); }
-  .br .g-hero-full .g-next2 .g-prose { color: var(--soft); }
-}
+/* "Next up" sits on a solid dark panel at every width so it reads over the busy photo
+   (owner, 2 Dec 2026, phones; plan section 7, laptops too 15 Dec) */
+.br .g-hero-full .g-next2 { background: rgba(11, 16, 18, 0.86); border: 1px solid rgba(215, 233, 236, 0.14); border-image: none;
+  border-radius: var(--r-m, 18px); padding: var(--s6, 24px); }
+.br .g-hero-full .g-next2 .g-prose { color: var(--soft); }
+@media (max-width: 700px) { .br .g-hero-full .g-next2 { padding: var(--s5, 20px); margin-top: var(--s6); } }

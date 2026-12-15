@@ -204,7 +204,7 @@ Causes found in `js/account-card.js` and `css/account-card.css`:
   hardly visible and meaningless. Options for the owner (decision 5): a sharp Ice "spike" line from
   the spiker's hand through the headline, once, under 1 second; or a quiet glowing "Next up" dot;
   or nothing.
-- **"Next up" box** sits on top of the player in the photo and is hard to read: put it in a solid
+- **"Next up" box** (done 15 Dec) sits on top of the player in the photo and is hard to read: put it in a solid
   dark panel joined to the numbers row.
 - **Numbers** (5 / 48 / 575+ / 2) count up once when they come into view (showy mode only).
   "2 sports so far" is on the branch.

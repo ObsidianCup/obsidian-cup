@@ -104,6 +104,8 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 - Page jumps re-measured 15 Dec on all public pages, EN at 1280 and 390: all under 0.05 except Legal on phones
   (0.11, varied by run). Fixed: legal page hidden until its title is set, contents box kept in place (closed on
   phones, opened by JS on wide screens), grid `align-content: start`. Legal now 0.000 in 6 runs.
+- 15 Dec: home "Next up" box now on a solid dark rounded panel at every width (was phones only), so it reads
+  over the jumping player on laptops (plan section 7).
 - Owner stopped here 14 Dec ("stop after this"). LEFT TO DO, in order:
   1. (Done 14 Dec late: gallery buttons scroll into view on keyboard focus, js/film.js.)
   2. Rest of docs/PERFECTION-PLAN.md: B2 manual checks (TalkBack pass, drag alternatives, consistent help),
