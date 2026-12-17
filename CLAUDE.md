@@ -1,67 +1,94 @@
-# Obsidian Cup website — notes for Claude
+# Obsidian Cup website
 
-Read this first in any new session, then `docs/HANDOVER.md`.
+Official site of Obsidian Cup, a volleyball and futsal tournament organiser in Dhaka,
+Bangladesh. Static HTML, CSS and vanilla JS, no build step, no framework. Player accounts,
+teams and payments run on Supabase. Every push to `main` deploys live to
+https://obsidiancup.vercel.app.
 
-## What this is
+At the start of every session read this file, then `docs/HANDOVER.md` (where things stand
+now). Topic rules load from `.claude/rules/` when you touch matching files. `docs/HISTORY.md`
+holds old dated notes: look things up there, but this file and `.claude/rules/` win.
 
-Official website of Obsidian Cup, a volleyball and futsal tournament
-organiser in Dhaka, Bangladesh. Static site (HTML, CSS, vanilla JS) on
-Vercel; every push to `main` deploys to https://obsidiancup.vercel.app.
-The site owner is not a developer: explain things in plain words, show
-previews, and confirm before big or irreversible changes.
+## The owner
 
-**Design rule (owner, 17 Dec 2026; replaces "sample first for every design change"
-and "forget my design rules" of 14-15 Dec):** small fixes and polish go live
-without a sample. New looks get a sample first and go live only after her yes:
-a new page, the home page layout, colours, fonts, the logo, or anything players
-will clearly notice.
+Uriana, founder and head organiser. Not a developer.
+
+- Write to her in plain words and short answers. Show screenshots or videos, not code.
+- Give her ONE task at a time and wait for "done" (she often writes "don").
+- When she must run SQL: give the raw GitHub link
+  (`https://raw.githubusercontent.com/ObsidianCup/obsidian-cup/main/supabase/migrations/<file>.sql`)
+  and say exactly where it goes: Supabase → SQL Editor → New query → paste → Run, then a new
+  query `notify pgrst, 'reload schema';` → Run. Edge Functions go in Edge Functions, not the
+  SQL Editor.
+- If something fails, try another way once. If still stuck, ask her. Do not loop.
+- Be careful with session limits: do not re-run checks that already passed with no change since.
+- 2FA is already on everywhere. Never ask about it.
+- Never suggest a lawyer. Point out legal risks plainly yourself instead.
+
+## Design changes (owner, 17 Dec 2026)
+
+- Small fixes and polish (spacing, contrast, a cut-off word, a bug): put live without a sample.
+- New looks: show a sample first (screenshots at 375px and 1280px, English and Bangla) and put
+  live only after her yes. A new look is a new page, the home page layout, colours, fonts, the
+  logo, or anything players will clearly notice.
+- Taste, colours, type, motion and banned styles: `.ux-profile.md`.
+
+## Rules that never change
+
+- The repo is public. Never put secrets, keys, passwords or real player data in the repo or in
+  chat. Only the Supabase Project URL and the publishable key may appear. Secret keys go
+  straight into Supabase or GitHub settings, entered by her.
+- Never copy player details from screenshots or from her Notion roster pages anywhere.
+- No AI-generated images of players. No tracing or copying other people's art. Her own
+  drawings (`assets/lineart/`) may be used only as line art.
+- Tournament facts (dates, venues, fees, results, team names) must match Instagram
+  @obsidian.volleyball and @obsidian.futsal (before Nov 2026: @obsidiancup). Ask when unsure.
+- No placeholder text or images on the live site.
+- Bangla follows `docs/translation/BANGLA-VOICE.md`: Prothom Alo sports style, no pronouns
+  (no আপনি/তুমি/আমরা), the idea not the words, spoken not textbook.
+- Permissions are enforced in the database (Row Level Security), never only in page code.
+- Never guess a person's gender from a photo. Never write "football" (the sport is futsal).
+- Commit messages end with the co-author lines the session provides.
+
+## Git
+
+- Clone with `--depth=1000` (a shallow clone breaks merges). Work on `main`.
+- After every push to `main` also run `git push origin main:redesign`.
+- `main` is protected: no force push, no deletion, no history rewrite.
 
 ## Where things are
 
-- Season settings (registration open, fixtures, rules visibility): `js/config.js`
-- Translations EN/BN: `js/lang.js` (Bangla is incomplete; the owner writes Bangla,
-  Claude writes English)
-- Navbar and footer are injected by `js/components.js`
-- Tournament details popups: `TOURNAMENTS` object in `js/main.js`
-- All pages except home live in `pages/`
-- See `README.md` for structure and season checklist
+- Season switches (registration open, fixtures, rules in the menu, accounts): `js/config.js`
+- Menu, footer, language switch: `js/components.js`
+- Translations: `docs/translation/site-text.json` → `python3 scripts/build_bn.py` → `js/lang-site.js`;
+  also `js/lang.js` and `js/oc-accounts.js` (OC_TEXT)
+- Pages other than home: `pages/`; each has its own `js/page-*.js` (no inline scripts or styles)
+- Database: `supabase/migrations/` (numbered), tests in `supabase/tests/`
+- Legal texts (English source): `docs/legal/legal-texts-en-v1.md`
+- Plans: `docs/PERFECTION-PLAN.md`, `docs/SEASON-5-LAUNCH-PLAN.md`, `docs/PLAYER-ACCOUNTS-PLAN.md`
+- Security state: `docs/SECURITY.md`
 
-## Active project: player accounts
+## Hosting
 
-Plan and every decision so far: `docs/PLAYER-ACCOUNTS-PLAN.md`.
-Legal/consent texts (English source): `docs/legal/legal-texts-en-v1.md`.
-Season 5 launch plan (research, emails, history, handbook, setup steps): `docs/SEASON-5-LAUNCH-PLAN.md`.
-Whole-site perfection plan to run in one go (2 Dec 2026): `docs/PERFECTION-PLAN.md`.
-Keep both files updated as work progresses and decisions change.
+The site must stay easy to move between hosts. The address lives only in `site.json`;
+`python3 scripts/move_site.py <new address>` changes it everywhere. Redirects and security
+headers live in `vercel.json`; after editing it run `python3 scripts/build_host_files.py`.
+In page scripts use `location.origin`, never a hard-coded address. Add nothing that works on
+only one host. A Cloudflare Worker copy is ready (`wrangler.jsonc`); steps in `docs/MOVING-HOSTS.md`.
 
-## Moving hosts
+## Privacy
 
-The site must stay easy to move (owner, 13 Nov 2026). The address lives in
-`site.json`; `python3 scripts/move_site.py <new address>` changes it everywhere.
-`vercel.json` is the one place for redirects and security headers; after editing
-it run `python3 scripts/build_host_files.py` (writes `_headers`, `_redirects`,
-`.htaccess`). Never hard-code the address in page scripts (use `location.origin`),
-and do not add anything that only works on one host. Steps: `docs/MOVING-HOSTS.md`.
+- Public pages set no cookies and contact no other company. Google Analytics stays off
+  (`analyticsEnabled: false`) unless the Privacy notice gets a new version and visitors get a
+  cookie choice first.
+- No new outside service, script or package without asking her first.
 
-## UI/UX skills
+## Before saying a change is done
 
-Taste, a11y, bans, voice, and icon library for this project live in `.ux-profile.md`.
-Run `setup-ui-ux-skills` again only to change those defaults.
-Before UI or microcopy work, read `.ux-profile.md`, then the matching domain skill (page-patterns, viewports, forms, surfaces, loaders, empty-states, copy, motion).
-Before creating a new page, read `page-patterns` and name the pattern. Do not write page markup until the pattern is named.
-Layouts must pass `viewports` at 375px and 1280px.
-Before finishing UI, run `ux-audit`.
-
-## Rules
-
-- This repo is **public**. Never commit secrets, the Supabase `service_role`
-  key, or any real player data.
-- Enforce permissions in the database (Supabase Row Level Security), never
-  only in page code.
-- Keep images small (logos under ~420px); compress new assets.
-- Motion follows `.ux-profile.md` ("Motion"): calm and showy modes for the public
-  pages, switched in `js/motion-boot.js`. Keep text readable; account, organiser
-  and legal pages stay calm; everything off under reduced motion.
-- Tournament facts (dates, venues, results) must match the owner's Instagram
-  @obsidian.volleyball and @obsidian.futsal (before Nov 2026: @obsidiancup); ask when unsure instead of guessing.
-- Commit messages end with the co-author line the session provides.
+1. Serve the site on `localhost:8765` and run the matching tests in `scripts/site-tests/`
+   (see its README). Database changes: run `supabase/tests/rls_test.mjs`.
+2. UI changes: check 375px and 1280px, English and Bangla; run `ux-audit`.
+3. Test logged out as well as logged in.
+4. After a database change, ask her to open Supabase → Advisors → Security Advisor and send a
+   screenshot.
+5. Update `docs/HANDOVER.md`: keep it under 150 lines; move finished items to `docs/HISTORY.md`.

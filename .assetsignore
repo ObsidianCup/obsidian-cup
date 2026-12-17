@@ -5,6 +5,7 @@
 .assetsignore
 .htaccess
 .ux-profile.md
+.claude
 node_modules
 docs
 scripts

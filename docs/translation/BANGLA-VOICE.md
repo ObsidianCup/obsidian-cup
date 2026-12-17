@@ -24,5 +24,5 @@ Tools: `docs/translation/site-text.json` (English + Bangla per line), then
 `node scripts/site-tests/bn-gaps.js [/page]` (site served on localhost:8765).
 Some Bangla also lives in `js/lang.js` (TRANSLATIONS.bn) and `js/oc-accounts.js` (OC_TEXT.bn).
 
-Progress: home page done 19 Nov (sample for the owner). Next: menu and footer, then the
+Progress as of 19 Nov (see docs/HANDOVER.md for what is left now): home page done 19 Nov (sample for the owner). Next: menu and footer, then the
 other pages, then the account pages (376 lines).

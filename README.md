@@ -2,61 +2,48 @@
 
 **Live site:** [obsidiancup.vercel.app](https://obsidiancup.vercel.app)
 
-Bangladesh's growing tournament brand. Home of Obsidian Cup futsal and volleyball events.
+Volleyball and futsal tournaments in Dhaka, Bangladesh. Player accounts, team registration and results.
 
 ---
 
-## Tech Stack
+## Tech stack
 
-| Layer | Technology | Why |
-|---|---|---|
-| Markup | HTML5 (semantic) | Clean, accessible structure with proper ARIA roles |
-| Styling | CSS3 with custom properties | No framework overhead, full design control, easy theming via CSS variables |
-| Behaviour | Vanilla JavaScript (ES6+) | No dependencies, fast load, full DOM control |
-| Hosting | Vercel | Free tier, auto-deploys on GitHub push, global CDN |
-| Version Control | GitHub | CI/CD pipeline — every commit auto-deploys |
-| Forms | Fillout.so | Multi-step forms with conditional logic, file uploads, autosave |
-| Analytics | Google Analytics 4 | Real-time visitor tracking |
+| Layer | Technology |
+|---|---|
+| Pages | Static HTML, CSS custom properties, vanilla JavaScript (no framework, no build step) |
+| Fonts | Unbounded, Figtree, Noto Sans Bengali, self-hosted in `assets/fonts` |
+| Accounts, teams, payments | Supabase (database with Row Level Security, Edge Function `login-with-code`) |
+| Emails | GitHub Action `send-emails.yml` (Gmail SMTP) |
+| Hosting | Vercel (live); a Cloudflare Worker copy is ready (`wrangler.jsonc`) |
+| Analytics | Off. The public site sets no cookies and contacts no other company |
 
----
-
-## Design Decisions
-
-**Why no framework (React, Vue, etc)?**
-The site is content-driven and mostly static. A JavaScript framework would add significant bundle size with no real benefit. Vanilla JS delivers sub-second load times on mobile connections in Bangladesh.
-
-**Why Cormorant Garamond + DM Sans?**
-The tournament brand is built on a dark, editorial aesthetic with a premium sports feel. Cormorant Garamond brings a legacy, almost stone-carved quality to headings. DM Sans keeps body text clean and highly readable at small sizes on mobile.
-
-**Why CSS custom properties over a preprocessor?**
-CSS variables are native, require no build step, and allow runtime theming. The bilingual toggle (EN/BN) and any future dark/light switching can be handled purely in JS by swapping variable values — no Sass or Less needed.
-
-**Why Vercel over Netlify or GitHub Pages?**
-Vercel's edge network performs better in South Asia than Netlify's free tier. Zero-config deployment and instant preview URLs make iteration fast.
+Design rules: `.ux-profile.md`. Rules for Claude: `CLAUDE.md` and `.claude/rules/`.
+Where things stand: `docs/HANDOVER.md`.
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
 obsidian-cup/
-├── index.html              # Homepage
-├── 404.html                # Custom error page
-├── robots.txt / sitemap.xml
-├── vercel.json             # Redirects from old URLs + headers
-├── assets/                 # Logos, partner logos, icons, og-image-v2.jpg (share preview)
-├── css/style.css           # All styles, organised by component
+├── index.html, 404.html     # Home and error page
+├── pages/                   # All other pages
+├── css/                     # glass.css (base), brand.css (public pages), account*.css, motion.css
 ├── js/
-│   ├── config.js           # Season control panel (no-code edits)
-│   ├── lang.js             # EN/BN bilingual translations
-│   ├── components.js       # Navbar + footer injection
-│   └── main.js             # Animations, interactions, tournament details
-└── pages/                  # All other pages (tournaments, volleyball, futsal,
-                            # about, faq, experiences, register, rules, fixtures)
+│   ├── config.js            # Season switches (no-code edits)
+│   ├── components.js        # Menu bar and footer
+│   ├── lang.js, lang-site.js# English / Bangla (lang-site.js is built, do not edit)
+│   └── page-*.js            # One script per page (no inline scripts)
+├── assets/                  # Photos, line art, logos, fonts
+├── supabase/                # Database migrations, tests, Edge Function
+├── scripts/                 # Build helpers and site tests
+├── docs/                    # Plans, handover, history, legal and translation sources
+├── site.json                # The site address (change with scripts/move_site.py)
+└── vercel.json              # Redirects and security headers
 ```
 
-Images are kept small for mobile data: logos at most ~420px wide. Resize new
-partner logos before adding them.
+Images are kept small for mobile data: logos at most ~420px wide, phone copies of photos in
+`assets/photos/xs/`.
 
 ---
 
@@ -74,24 +61,6 @@ When opening registration for a new season:
 1. Set `registrationOpen: true` in `js/config.js`.
 2. Update the event details, fee, dates and form links in `pages/register.html`.
 3. Remove the `<meta name="robots" content="noindex" />` line at the top of `pages/register.html` so Google can list it.
-
----
-
-## Features
-
-- Cinematic hero entrance animation with curtain lift sequence
-- Bilingual support: English and Bengali, user preference saved to localStorage
-- Countdown timer to registration deadline (register page)
-- Experience form opens the visitor's email app with their message addressed to the team
-- Impact numbers section showing tournament scale
-- Semantic HTML5 with ARIA roles and labels
-- Keyboard navigable with visible focus states
-- Touch-friendly — all interactive elements minimum 44×44px
-- Lazy loading on all non-critical images
-- Google Analytics 4 integrated
-- Open Graph meta tags for WhatsApp and Facebook sharing
-- Custom 404 page
-- Auto-deploying CI/CD via GitHub + Vercel
 
 ---
 

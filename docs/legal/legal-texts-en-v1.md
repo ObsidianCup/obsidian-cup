@@ -8,8 +8,8 @@ This is the English source for every legal text players will see in the Obsidian
 
 - **Placeholders** are in square brackets, for example \[Organiser legal name\]. Fill these before launch.
 - **Version:** all texts below are version 1.0. When a text changes, its version number goes up and players are asked to agree again.
-- **Controlling language:** these drafts say the English version applies if the two versions differ. Decide this with your lawyer; some organisers make the Bangla version controlling for local participants.
-- **Lawyer review:** these texts are written to be thorough, but I am not a lawyer. Have a Bangladeshi lawyer review them once before launch, especially the liability waiver (Event Participation Agreement, part 6) and the guardian consent. A one-time review is the single best step toward making them hold up.
+- **Controlling language:** these drafts say the English version applies if the two versions differ. The owner decides this; some organisers make the Bangla version controlling for local participants.
+- **Law check:** keep these texts in line with Bangladesh's Personal Data Protection Act 2026 (Act 63 of 2026): consent that is clear and can be withdrawn, anyone under 18 counts as a child and needs a guardian's consent, requests to see, fix or delete data answered within 30 days.
 
 **Open questions for you:**
 
