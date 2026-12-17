@@ -1208,8 +1208,15 @@
   function needsRequired() {
     const p = profile;
     if (!(p.legal_name || '').trim() || !p.date_of_birth || !p.gender) return true;
+    if (needsParentOk(p.date_of_birth)) return true;
     if (isYoung(p.date_of_birth)) return false;
     return !p.phone || !((p.school || '').trim() || (p.college || '').trim());
+  }
+  // Under 18: the player ticks "my parent or guardian agrees" (029, owner 17 Dec 2026).
+  // Only once the column exists, so the form keeps working before 029 is run.
+  function needsParentOk(dob) {
+    const age = ocAge(dob);
+    return !!profile && 'parent_ok_at' in profile && !profile.parent_ok_at && age !== null && age < 18;
   }
   function reqErr(name, text) {
     const el = document.querySelector('[data-rerr="' + name + '"]');
@@ -1219,6 +1226,7 @@
     const young = isYoung($('#r_dob').value || null);
     $('#reqMore').hidden = young;
     $('#reqU13Note').innerHTML = young ? `<p class="acct-msg acct-msg-info">${ocEscape(t('reqU13'))}</p>` : '';
+    $('#reqParentWrap').hidden = !needsParentOk($('#r_dob').value || null);
   }
   function fillRequired() {
     const p = profile;
@@ -1235,7 +1243,8 @@
       sel.addEventListener('blur', () => ccShort(sel));
     } else if (!LP) { $('#f_rphone_cc').hidden = true; }
     phoneFill('rphone', p.phone);
-    ['name', 'dob', 'gender', 'phone', 'study'].forEach(k => reqErr(k, ''));
+    $('#r_parent').checked = false;
+    ['name', 'dob', 'gender', 'phone', 'study', 'parent'].forEach(k => reqErr(k, ''));
     msg('reqMsg', '');
     reqYoungView();
   }
@@ -1243,6 +1252,7 @@
     $('#r_dob').addEventListener('change', reqYoungView);
     ['r_name', 'r_gender', 'f_rphone'].forEach(id => $('#' + id).addEventListener('input', () => reqErr({ r_name: 'name', r_gender: 'gender', f_rphone: 'phone' }[id], '')));
     ['r_school', 'r_college'].forEach(id => $('#' + id).addEventListener('input', () => reqErr('study', '')));
+    $('#r_parent').addEventListener('change', () => reqErr('parent', ''));
     $('#reqForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('#reqBtn');
@@ -1265,6 +1275,10 @@
         const school = $('#r_school').value.trim(), college = $('#r_college').value.trim();
         if (!school && !college) bad('study', t('reqStudyNeed'), $('#r_school'));
         payload.school = school || null; payload.college = college || null;
+      }
+      if (needsParentOk(dob || null)) {
+        if (!$('#r_parent').checked) bad('parent', t('reqParentNeed'), $('#r_parent'));
+        else payload.parent_ok_at = new Date().toISOString();   // the database stores its own time
       }
       if (first) { first.focus(); msg('reqMsg', t('reqFix'), 'error'); return; }
       ocBusy(btn, true);

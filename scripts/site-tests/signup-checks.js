@@ -27,4 +27,20 @@ async function ctx(b,scn,w=1280){const c=await b.newContext({viewport:{width:w,h
  {const c=await ctx(b,{profile:{player_code:'OC-RA427',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',playing_level:'amateur',school:'Viqarunnisa Noon School',sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();
   await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('[data-view="app"]:not([hidden])');await p.waitForTimeout(300);
   say(await p.locator('#unfinishedCard').isHidden(),'a finished account does not see the card');await c.close();}
+ {const c=await ctx(b,{profile:{player_code:'OC-SA101',legal_name:'Sami Teen',parent_ok_at:null,sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();
+  await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('[data-view="required"]:not([hidden])');await p.waitForTimeout(300);
+  say(await p.locator('#reqParentWrap').isHidden(),'no date of birth yet: no parent tick');
+  await p.fill('#r_dob','2010-06-06');await p.dispatchEvent('#r_dob','change');await p.waitForTimeout(100);
+  say(await p.locator('#reqParentWrap').isVisible(),'under 18: the "my parent or guardian agrees" tick appears (029)');
+  await p.selectOption('#r_gender','male');await p.fill('#f_rphone','1711000000');await p.fill('#r_school','Test School');
+  await p.click('#reqBtn');await p.waitForTimeout(300);
+  say(/parent/i.test(await p.textContent('[data-rerr="parent"]'))&&await p.locator('[data-view="required"]').isVisible(),'without the tick the account does not open, with a clear message');
+  await p.screenshot({path:'/tmp/srv/su-parent.png'});
+  await p.check('#r_parent');await p.click('#reqBtn');await p.waitForSelector('[data-view="app"]:not([hidden])');
+  say(true,'with the tick the account opens');
+  await c.close();}
+ {const c=await ctx(b,{profile:{player_code:'OC-SA102',legal_name:'Adult One',parent_ok_at:null,sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();
+  await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('[data-view="required"]:not([hidden])');
+  await p.fill('#r_dob','2000-01-01');await p.dispatchEvent('#r_dob','change');await p.waitForTimeout(100);
+  say(await p.locator('#reqParentWrap').isHidden(),'18 or over: no parent tick');await c.close();}
  console.log('failures',bad);await b.close()})();

@@ -898,5 +898,20 @@ await db.exec('reset role');
 await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/026_team_registration_and_payments.sql'), 'utf8'));
 ok(true, '026 can be run again');
 
+// --- 029: "my parent or guardian agrees" tick ---
+await as(null);
+const TEEN = await mkp('teen29@example.com', 'Sami Teen', '2011-06-06', 'male');
+await as(TEEN);
+await db.query(`update public.profiles set parent_ok_at = '2000-01-01' where id = $1`, [TEEN]);
+const pok = (await db.query(`select parent_ok_at from public.profiles where id = $1`, [TEEN])).rows[0].parent_ok_at;
+ok(pok && new Date(pok).getFullYear() >= 2026, 'the parent tick stores the real time, not a chosen date');
+await db.query(`update public.profiles set parent_ok_at = null where id = $1`, [TEEN]);
+ok((await db.query(`select parent_ok_at from public.profiles where id = $1`, [TEEN])).rows[0].parent_ok_at !== null, 'the parent tick cannot be taken back');
+await as(null);
+ok((await db.query(`select guardian_consent_at from public.profiles where id = $1`, [TEEN])).rows[0].guardian_consent_at === null, 'the parent tick does not count as guardian consent');
+await db.exec('reset role');
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/029_parent_ok_tick.sql'), 'utf8'));
+ok(true, '029 can be run again');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

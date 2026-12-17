@@ -16,6 +16,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Teams and bKash transaction IDs are built (migration 026, 1 Dec). Payments wait for the
   official bKash number.
 - Levels: only the main national team and service teams are not allowed (027, run 7 Dec).
+- Under-18 "my parent or guardian agrees" tick on the required-details step (migration 029,
+  17 Dec). Inert until she runs 029 (the page checks the column exists). Full guardian consent
+  (private link to the parent) comes AFTER payments (owner, 17 Dec). Organiser page does not
+  show the tick yet.
 - Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
   still go by email. Ask her if she ran it.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = test. Switching to live is pending.
@@ -26,14 +30,12 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
-1. Guardian consent for all under-18s (PDPA 2026 says under 18 = child). Today 13 to 17 year
-   olds can sign up and fill their profile alone. Move guardian consent before payments?
-2. Is the `redesign` branch still needed? If not, drop the extra push from CLAUDE.md and her
+1. Is the `redesign` branch still needed? If not, drop the extra push from CLAUDE.md and her
    project settings.
-3. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
+2. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
    Depends on fee × number of teams paying on one day.
-4. Under-18 players on public pages: first name and team only, unless a guardian agreed?
-5. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
+3. Under-18 players on public pages: first name and team only, unless a guardian agreed?
+4. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
 
 Older open questions:
 
@@ -77,3 +79,5 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   Rule files rewritten to Anthropic's CLAUDE.md guide: short `CLAUDE.md`, topic rules in
   `.claude/rules/` (bangla, design, database), old handover moved to `docs/HISTORY.md`,
   outdated lines fixed in `.ux-profile.md`, legal texts and README.
+- 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
+  run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
