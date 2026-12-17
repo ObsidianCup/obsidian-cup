@@ -15,6 +15,13 @@ or say: "read docs/HANDOVER.md in ObsidianCup/obsidian-cup and continue".
 4. `main` is protected by the "Protect main" ruleset: no force push, no deletion.
    Normal pushes work.
 
+## 17 Dec 2026
+
+- Rules review (doc for the owner, not in repo). Owner chose the design rule: small fixes live
+  without a sample, new looks sample first (CLAUDE.md). Other proposed rule changes wait for her
+  yes one at a time: rule-file cleanup and HANDOVER split, guardian consent for all under-18s
+  (PDPA 2026), whether `redesign` is still needed, bKash account type.
+
 ## 7 Dec 2026
 
 - Owner ran migration 027. Perfection plan started; she will give the official bKash number later (B8 q1 still open).
@@ -415,7 +422,9 @@ Vercel until the domain is bought.
   then `notify pgrst, 'reload schema';`). She once pasted an Edge Function into
   the SQL Editor: say exactly where each thing goes.
 - She often says "dont make changes yet" or "show me first": discuss or sample
-  first, build only on "go". **Design changes: sample first, then commit.**
+  first, build only on "go". **Design (17 Dec 2026): small fixes go live without a sample;
+  new looks (new page, home layout, colours, fonts, logo, anything players clearly notice)
+  get a sample first.** See CLAUDE.md.
 - She runs the UX skills (vectorlab-ux-skills, `ux-audit`, frontend-design,
   site-audit). Follow `.ux-profile.md` in all UI.
 - Security, no compromises: the repo is public. Never put secrets, the Supabase

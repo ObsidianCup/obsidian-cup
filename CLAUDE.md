@@ -10,6 +10,12 @@ Vercel; every push to `main` deploys to https://obsidiancup.vercel.app.
 The site owner is not a developer: explain things in plain words, show
 previews, and confirm before big or irreversible changes.
 
+**Design rule (owner, 17 Dec 2026; replaces "sample first for every design change"
+and "forget my design rules" of 14-15 Dec):** small fixes and polish go live
+without a sample. New looks get a sample first and go live only after her yes:
+a new page, the home page layout, colours, fonts, the logo, or anything players
+will clearly notice.
+
 ## Where things are
 
 - Season settings (registration open, fixtures, rules visibility): `js/config.js`
