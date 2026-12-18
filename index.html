@@ -42,65 +42,66 @@
   </script>
   <link rel="stylesheet" href="css/glass.css" />
   <link rel="stylesheet" href="/css/motion.css" />
-  <link rel="stylesheet" href="/css/home.css" />
   <link rel="stylesheet" href="/css/brand.css" />
   <link rel="stylesheet" href="/css/flair.css" />
+  <link rel="stylesheet" href="/css/home-v2.css" />
   <script src="/js/motion-boot.js"></script>
   <script src="/js/analytics.js"></script>
 </head>
-<body class="theme-glass hd sc br">
+<body class="theme-glass hd sc br v2">
 
   <main id="main">
 
-    <section class="g-hero2 g-hero-full" aria-labelledby="heroTitle">
-      <picture class="g-herobg">
+    <section class="v2-hero" aria-labelledby="heroTitle">
+      <picture class="v2-hero-bg">
         <source media="(max-width: 700px)" srcset="assets/photos/hero-spike-tall-v2.jpg" width="640" height="853" />
         <img src="assets/photos/hero-spike-v2.jpg" alt="A player leaps to spike the ball over two blockers at the net" width="1280" height="853" fetchpriority="high" decoding="async" />
       </picture>
-      <div class="g-wrap g-hero2-grid">
-        <div>
-          <p class="fl-tagline" data-key="heroTagline">Carved by Legacy · Crowned in Obsidian</p>
-          <h1 id="heroTitle">A stage for players from every corner of Bangladesh</h1>
-          <p class="g-lead">Volleyball and futsal tournaments at every level, from school teams to open age.</p>
-          <div class="g-actions">
-            <a class="g-btn g-btn-main" href="/pages/tournaments.html" data-key="gHeroCta">See Season 4 results</a>
-            <a class="g-btn g-btn-second" href="/pages/account.html" data-needs-accounts hidden>Create your player account</a>
-          </div>
+      <div class="g-wrap v2-hero-inner">
+        <p class="v2-kicker">Volleyball and futsal · Dhaka</p>
+        <h1 id="heroTitle">A stage for players from every corner of Bangladesh</h1>
+        <div class="v2-hero-row">
+          <p class="v2-lead">Volleyball and futsal tournaments at every level, from school teams to open age.</p>
+          <a class="v2-btn" href="/pages/tournaments.html" data-key="gHeroCta">See Season 4 results</a>
         </div>
-        <aside class="g-next2" aria-labelledby="nextTitle">
-          <p class="g-nextup">Next up</p>
-          <h2 id="nextTitle">Obsidian Volleyball Cup, Season 5</h2>
-          <ol class="g-season-steps" aria-label="Season 5 so far">
-            <li class="is-done"><span class="g-vh" data-key="gStepDone">Done:</span> <span data-key="gStepAccounts">Player accounts open</span></li>
-            <li class="is-next" aria-current="step"><span data-key="gStepRegister">Team registration</span></li>
-            <li><span data-key="gStepMatch">Match days</span></li>
-          </ol>
-          <p class="g-prose" data-key="gNextBody2">Dates and venue will be announced on Instagram first.</p>
-          <p class="g-next2-links"><a class="g-link" href="https://www.instagram.com/obsidian.volleyball/" target="_blank" rel="noopener">Follow @obsidian.volleyball</a></p>
-        </aside>
-      </div>
-      <div class="g-wrap">
-        <ul class="br-stats" aria-label="Obsidian Cup so far">
-          <li><b>5</b><span>tournaments</span></li>
-          <li><b>48</b><span>teams</span></li>
-          <li><b>575+</b><span>players</span></li>
-          <li><b>2</b><span>sports so far</span></li>
-        </ul>
       </div>
     </section>
 
-    <section class="g-section" aria-labelledby="champsTitle">
-      <div class="g-wrap">
-        <div class="g-section-head">
-          <h2 class="g-h2" id="champsTitle" data-key="gChampsTitle">Season 4 champions</h2>
-          <p class="g-meta" data-key="gChampsMeta">Volleyball, 1 to 4 July 2026, 17 teams, supported by the Bangladesh Volleyball Federation</p>
-        </div>
-        <div class="g-champs br-champs">
-          <div class="g-champ"><span class="br-art br-art-jump" aria-hidden="true"></span><span class="g-champ-cat" data-key="gCatU19">U19 boys</span><span class="g-champ-label" data-key="gChampions">Champions</span><span class="g-champ-name">Silhouette</span><span class="g-champ-runner"><span class="g-champ-label" data-key="gRunnersUp">Runners-up</span><span class="g-champ-rname">Fearless Flyers</span></span></div>
-          <div class="g-champ"><span class="br-art br-art-set" aria-hidden="true"></span><span class="g-champ-cat" data-key="gCatBoysOpen">Boys, open age</span><span class="g-champ-label" data-key="gChampions">Champions</span><span class="g-champ-name">Fearless Flyers</span><span class="g-champ-runner"><span class="g-champ-label" data-key="gRunnersUp">Runners-up</span><span class="g-champ-rname">Legend Hunters</span></span></div>
-          <div class="g-champ"><span class="br-art br-art-dig" aria-hidden="true"></span><span class="g-champ-cat" data-key="gCatGirlsOpen">Girls, open age</span><span class="g-champ-label" data-key="gChampions">Champions</span><span class="g-champ-name">Pythons</span><span class="g-champ-runner"><span class="g-champ-label" data-key="gRunnersUp">Runners-up</span><span class="g-champ-rname">Panthers</span></span></div>
+    <a class="v2-next" href="https://www.instagram.com/obsidian.volleyball/" target="_blank" rel="noopener">
+      <span class="g-wrap v2-next-inner">
+        <span class="v2-next-tag">Next up</span>
+        <span class="v2-next-title">Obsidian Volleyball Cup, Season 5</span>
+        <span class="v2-next-steps" aria-label="Season 5 so far"><i class="on"></i><i class="half"></i><i></i></span>
+        <span class="v2-next-note" data-key="gNextBody2">Dates and venue will be announced on Instagram first.</span>
+        <span class="v2-next-go" aria-hidden="true">&rarr;</span>
+      </span>
+    </a>
+
+    <section class="v2-fame" aria-labelledby="champsTitle">
+      <div class="g-wrap v2-fame-grid">
+        <div class="v2-fame-art" aria-hidden="true"></div>
+        <div>
+          <p class="v2-kicker">Volleyball · 1 to 4 July 2026</p>
+          <h2 class="v2-h2" id="champsTitle" data-key="gChampsTitle">Season 4 champions</h2>
+          <ol class="v2-fame-list">
+            <li><span class="v2-cat" data-key="gCatU19">U19 boys</span><b>Silhouette</b><span class="v2-ru"><span data-key="gRunnersUp">Runners-up</span>: Fearless Flyers</span></li>
+            <li><span class="v2-cat" data-key="gCatBoysOpen">Boys, open age</span><b>Fearless Flyers</b><span class="v2-ru"><span data-key="gRunnersUp">Runners-up</span>: Legend Hunters</span></li>
+            <li><span class="v2-cat" data-key="gCatGirlsOpen">Girls, open age</span><b>Pythons</b><span class="v2-ru"><span data-key="gRunnersUp">Runners-up</span>: Panthers</span></li>
+          </ol>
+          <a class="v2-link" href="/pages/volleyball.html">See every award and team &rarr;</a>
         </div>
       </div>
+    </section>
+
+    <section class="v2-sports" aria-label="Sports">
+      <a class="v2-sport" href="/pages/volleyball.html">
+        <img src="assets/photos/sm/setter.webp" srcset="assets/photos/xs/setter.webp 680w, assets/photos/sm/setter.webp 1000w" sizes="(max-width: 700px) 100vw, 50vw" alt="" loading="lazy" decoding="async" />
+        <span class="v2-sport-text"><span class="v2-kicker">Since January 2026 · 4 seasons</span><span class="v2-sport-name" data-key="navVolleyball">Volleyball</span></span>
+      </a>
+      <a class="v2-sport" href="/pages/futsal.html">
+        <img src="assets/photos/sm/futsal-team.webp" srcset="assets/photos/xs/futsal-team.webp 680w, assets/photos/sm/futsal-team.webp 1000w" sizes="(max-width: 700px) 100vw, 50vw" alt="" loading="lazy" decoding="async" />
+        <span class="v2-sport-text"><span class="v2-kicker">Since June 2026 · girls' futsal</span><span class="v2-sport-name" data-key="navFutsal">Futsal</span></span>
+      </a>
     </section>
 
     <section class="g-section g-gallery fl-film" aria-labelledby="galleryTitle">
@@ -137,148 +138,24 @@
       <div class="g-wrap g3-foot"><div class="g-gallery-time" aria-hidden="true"><span></span></div></div>
     </section>
 
-    <div class="fl-ribbon" aria-hidden="true"><div class="fl-band fl-band-1"><div class="fl-ribbon-row fl-ribbon-1"><span>Volleyball</span><i></i><span>Futsal</span><i></i><span class="o">Dhaka</span><i></i><span>Season 5</span><i></i><span class="o">Every corner of Bangladesh</span><i></i><span>Volleyball</span><i></i><span>Futsal</span><i></i><span class="o">Dhaka</span><i></i><span>Season 5</span><i></i><span class="o">Every corner of Bangladesh</span><i></i></div></div><div class="fl-band fl-band-2"><div class="fl-ribbon-row fl-ribbon-2"><span class="o">U19 volleyball</span><i></i><span>Girls’ futsal</span><i></i><span class="o">Open age</span><i></i><span>48 teams</span><i></i><span class="o">575+ players</span><i></i><span class="o">U19 volleyball</span><i></i><span>Girls’ futsal</span><i></i><span class="o">Open age</span><i></i><span>48 teams</span><i></i><span class="o">575+ players</span><i></i></div></div></div>
-
-    <section class="g-section br-sports-sec" aria-labelledby="sportsTitle">
-      <div class="g-wrap">
-        <div class="g-section-head"><h2 class="g-h2" id="sportsTitle">Find your game</h2></div>
-        <div class="br-sports">
-          <a class="br-sport" href="/pages/volleyball.html">
-            <img class="br-sport-photo" src="assets/photos/sm/indoor-match.webp" srcset="assets/photos/xs/indoor-match.webp 680w, assets/photos/sm/indoor-match.webp 1000w" sizes="(max-width: 700px) 88vw, 560px" alt="" loading="lazy" decoding="async" />
-            <span class="br-art br-art-jump" aria-hidden="true"></span>
-            <span class="br-sport-kicker">Since January 2026</span>
-            <span class="br-sport-name" data-key="navVolleyball">Volleyball</span>
-            <span class="br-sport-text">Four tournaments for school, under-19 and open-age teams. Season 5 is next.</span>
-            <span class="br-sport-go"><span class="br-go-label">Volleyball results</span> <span class="br-go-arrow" aria-hidden="true">&rarr;</span></span>
-          </a>
-          <a class="br-sport br-sport-fb" href="/pages/futsal.html">
-            <img class="br-sport-photo" src="assets/photos/sm/futsal-team.webp" srcset="assets/photos/xs/futsal-team.webp 680w, assets/photos/sm/futsal-team.webp 1000w" sizes="(max-width: 700px) 88vw, 560px" alt="" loading="lazy" decoding="async" />
-            <span class="br-art br-art-fb" aria-hidden="true"></span>
-            <span class="br-sport-kicker">Since June 2026</span>
-            <span class="br-sport-name" data-key="navFutsal">Futsal</span>
-            <span class="br-sport-text">Girls' futsal, on purpose: a stage of their own. Season 1 had five teams, won by Thaelor at JAFF Arena and Academy, Bashundhara.</span>
-            <span class="br-sport-go"><span class="br-go-label">Futsal results</span> <span class="br-go-arrow" aria-hidden="true">&rarr;</span></span>
-          </a>
-        </div>
-      </div>
+    
+    <section class="v2-numbers" aria-label="Obsidian Cup so far">
+      <ul class="g-wrap">
+        <li><b>5</b><span>tournaments</span></li>
+        <li><b>48</b><span>teams</span></li>
+        <li><b>575+</b><span>players</span></li>
+        <li><b>2</b><span>sports so far</span></li>
+      </ul>
     </section>
 
-    <section class="g-section" aria-labelledby="seasonsTitle">
+    <section class="v2-close" aria-labelledby="talkTitle">
+      <img class="v2-close-bg" src="assets/photos/sm/champions-team.webp" alt="" loading="lazy" decoding="async" />
       <div class="g-wrap">
-        <div class="g-section-head">
-          <h2 class="g-h2" id="seasonsTitle" data-key="gSeasonsTitle">Every season so far</h2>
-          <p class="g-meta" data-key="gSeasonsMeta">Five events, 48 teams and more than 575 players since January 2026</p>
-        </div>
-        <ul class="g-seasons br-seasons">
-          <li class="g-season"><a href="/pages/volleyball.html">
-            <span class="br-num" aria-hidden="true">04</span>
-            <span class="g-season-name">Volleyball Season 4</span>
-            <span class="g-season-date">Obsidian Volleyball Cup, 1 to 4 July 2026</span>
-            <span class="g-season-sum">Three categories and 17 teams, with support from the Bangladesh Volleyball Federation.</span>
-            <span class="g-season-go" aria-hidden="true">Results</span>
-          </a></li>
-          <li class="g-season"><a href="/pages/futsal.html">
-            <span class="br-num" aria-hidden="true">01</span>
-            <span class="g-season-name">Futsal Season 1</span>
-            <span class="g-season-date">Obsidian Futsal Cup, 23 June 2026</span>
-            <span class="g-season-sum">Our first futsal tournament, girls' futsal, won by Thaelor at JAFF Arena and Academy, Bashundhara.</span>
-            <span class="g-season-go" aria-hidden="true">Results</span>
-          </a></li>
-          <li class="g-season"><a href="/pages/tournaments.html">
-            <span class="br-num" aria-hidden="true">03</span>
-            <span class="g-season-name">Volleyball Season 3</span>
-            <span class="g-season-date">Obsidian Volleyball Super Cup, April 2026</span>
-            <span class="g-season-sum">Champions: Pythons (girls) and Pagla Baburchi (boys). Runners-up: Net Ninjas and Zenith.</span>
-            <span class="g-season-go" aria-hidden="true">Results</span>
-          </a></li>
-          <li class="g-season"><a href="/pages/tournaments.html">
-            <span class="br-num" aria-hidden="true">02</span>
-            <span class="g-season-name">Volleyball Season 2</span>
-            <span class="g-season-date">Obsidian Volleyball All Stars Cup, February 2026</span>
-            <span class="g-season-sum">Champions: Fearless Flyers. Runners-up: Dhaka Colonizers.</span>
-            <span class="g-season-go" aria-hidden="true">Results</span>
-          </a></li>
-          <li class="g-season"><a href="/pages/tournaments.html">
-            <span class="br-num" aria-hidden="true">01</span>
-            <span class="g-season-name">Volleyball Season 1</span>
-            <span class="g-season-date">Obsidian Volleyball Cup, January 2026</span>
-            <span class="g-season-sum">Where it started. Champions: Galactic Ganjas (interschool boys) and Pythons (open age girls).</span>
-            <span class="g-season-go" aria-hidden="true">Results</span>
-          </a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="g-section" aria-labelledby="flowTitle" data-needs-accounts hidden>
-      <div class="g-wrap">
-        <div class="g-section-head"><h2 class="g-h2" id="flowTitle">From sign-up to match day</h2></div>
-        <ol class="g-flow">
-          <li><b aria-hidden="true">1</b><h3>Create your account</h3><p>Fill in your profile once. It stays ready for every season.</p></li>
-          <li><b aria-hidden="true">2</b><h3>Join your team</h3><p>Your captain shares one link in the team's group. Tap it to join.</p></li>
-          <li><b aria-hidden="true">3</b><h3>Play on match day</h3><p>Your ID is already checked. Show your player card if an organiser asks.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="g-section" aria-labelledby="partnersTitle">
-      <div class="g-wrap">
-        <div class="g-section-head">
-          <h2 class="g-h2" id="partnersTitle" data-key="gPartnersTitle">Partners who believed early</h2>
-        </div>
-        <ul class="g-partners">
-          <li class="g-partner">
-            <div class="g-partner-logo g-partner-logo-wide"><img src="assets/partner-pheezes.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">PHEEZES</p>
-            <p class="g-partner-role">Stall partner, Volleyball Season 4</p>
-          </li>
-          <li class="g-partner">
-            <div class="g-partner-logo g-partner-logo-wide"><img src="assets/partner-croketopia.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">CROKETOPIA</p>
-            <p class="g-partner-role">Gifting partner, Volleyball Season 4</p>
-          </li>
-          <li class="g-partner">
-            <div class="g-partner-logo"><img src="assets/partner-hi-talha.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">HI. TALHA</p>
-            <p class="g-partner-role">Fragrance partner, Volleyball Season 4</p>
-          </li>
-          <li class="g-partner">
-            <div class="g-partner-logo"><img src="assets/partner-bvf.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">Bangladesh Volleyball Federation</p>
-            <p class="g-partner-role">Support, Volleyball Season 4</p>
-          </li>
-          <li class="g-partner">
-            <div class="g-partner-logo"><img src="assets/partner-smc.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">SMC Fruity</p>
-            <p class="g-partner-role">Hydration partner, Volleyball Season 2</p>
-          </li>
-          <li class="g-partner">
-            <div class="g-partner-logo"><img src="assets/partner-olyve.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">OLYVE</p>
-            <p class="g-partner-role">Apparel partner, Volleyball Season 2</p>
-          </li>
-          <li class="g-partner">
-            <div class="g-partner-logo"><img src="assets/partner-punch.png" alt="" loading="lazy" /></div>
-            <p class="g-partner-name">The Punch Company</p>
-            <p class="g-partner-role">Performance partner, Volleyball Season 3</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="g-section g-talk br-close" aria-labelledby="talkTitle">
-
-      <div class="g-wrap">
-        <h2 class="g-h2" id="talkTitle">Were you there?</h2>
-        <p class="g-lead">Tell us how it went, or write to us with a question.</p>
-        <div class="g-actions">
-          <a class="g-btn g-btn-main" href="/pages/experiences.html">Share your experience</a>
-          <a class="g-btn g-btn-second" href="mailto:obsidiancup.official@gmail.com">Email us</a>
-        </div>
-        <div class="br-wall" aria-hidden="true">
-          <div class="br-wall-col br-wall-c1"><div class="br-wall-track"><img src="assets/photos/sm/champion.webp" srcset="assets/photos/xs/champion.webp 680w, assets/photos/sm/champion.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/jump-at-net.webp" srcset="assets/photos/xs/jump-at-net.webp 680w, assets/photos/sm/jump-at-net.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/trophies.webp" srcset="assets/photos/xs/trophies.webp 680w, assets/photos/sm/trophies.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/huddle.webp" srcset="assets/photos/xs/huddle.webp 680w, assets/photos/sm/huddle.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /></div></div>
-          <div class="br-wall-col br-wall-c2"><div class="br-wall-track"><img src="assets/photos/sm/award-winners.webp" srcset="assets/photos/xs/award-winners.webp 680w, assets/photos/sm/award-winners.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/setter.webp" srcset="assets/photos/xs/setter.webp 680w, assets/photos/sm/setter.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/girls-team-coach.webp" srcset="assets/photos/xs/girls-team-coach.webp 680w, assets/photos/sm/girls-team-coach.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/ball-over-net.webp" srcset="assets/photos/xs/ball-over-net.webp 680w, assets/photos/sm/ball-over-net.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /></div></div>
-          <div class="br-wall-col br-wall-c3"><div class="br-wall-track"><img src="assets/photos/sm/face-off.webp" srcset="assets/photos/xs/face-off.webp 680w, assets/photos/sm/face-off.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/champions-team.webp" srcset="assets/photos/xs/champions-team.webp 680w, assets/photos/sm/champions-team.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/stadium-sunset.webp" srcset="assets/photos/xs/stadium-sunset.webp 680w, assets/photos/sm/stadium-sunset.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/futsal-bulbuli.webp" srcset="assets/photos/xs/futsal-bulbuli.webp 680w, assets/photos/sm/futsal-bulbuli.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /></div></div>
-          <div class="br-wall-col br-wall-c4"><div class="br-wall-track"><img src="assets/photos/sm/trophy-shoes.webp" srcset="assets/photos/xs/trophy-shoes.webp 680w, assets/photos/sm/trophy-shoes.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/indoor-match.webp" srcset="assets/photos/xs/indoor-match.webp 680w, assets/photos/sm/indoor-match.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/runners-up.webp" srcset="assets/photos/xs/runners-up.webp 680w, assets/photos/sm/runners-up.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /><img src="assets/photos/sm/futsal-team.webp" srcset="assets/photos/xs/futsal-team.webp 680w, assets/photos/sm/futsal-team.webp 1000w" sizes="160px" alt="" loading="lazy" decoding="async" /></div></div>
+        <h2 class="v2-h2" id="talkTitle">Were you there?</h2>
+        <p class="v2-lead">Tell us how it went, or write to us with a question.</p>
+        <div class="v2-actions">
+          <a class="v2-btn" href="/pages/experiences.html">Share your experience</a>
+          <a class="v2-btn v2-btn-ghost" href="mailto:obsidiancup.official@gmail.com">Email us</a>
         </div>
       </div>
     </section>
@@ -289,9 +166,7 @@
   <script src="js/lang.js"></script>
   <script src="js/components.js"></script>
   <script src="/js/flair.js"></script>
-  <script src="js/page-home.js"></script>
   <script src="/js/film.js"></script>
-  <script src="js/hero.js"></script>
   <script src="/js/motion.js"></script>
 </body>
 </html>

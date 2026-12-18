@@ -25,7 +25,7 @@ for(const lang of ['en','bn']) for(const w of [375,1280]) for(const pg of pages)
 {const c0=await b.newContext();const p0=await c0.newPage();await p0.goto('http://localhost:8765/index.html');await p0.waitForTimeout(600);
  say(await p0.evaluate(()=>document.documentElement.classList.contains('m-on')),'showy is not the default');await c0.close();}
 {const c=await b.newContext();const p=await c.newPage();await p.goto('http://localhost:8765/index.html?motion=calm');await p.waitForTimeout(600);
- const r=await p.evaluate(()=>({cls:document.documentElement.className,extra:document.querySelectorAll('.m-facets,.m-arc,.m-progress,[data-m]').length,anim:getComputedStyle(document.querySelector('.g-hero2 h1')).animationName}));
+ const r=await p.evaluate(()=>({cls:document.documentElement.className,extra:document.querySelectorAll('.m-facets,.m-arc,.m-progress,[data-m]').length,anim:getComputedStyle(document.querySelector('.g-hero2 h1, .v2-hero h1')).animationName}));
  say(r.cls===''&&r.extra===0&&r.anim==='none','calm mode changed the page: '+JSON.stringify(r));
  await p.goto('http://localhost:8765/index.html?motion=showy');await p.waitForTimeout(300);await p.goto('http://localhost:8765/pages/about.html');await p.waitForTimeout(400);
  say(await p.evaluate(()=>document.documentElement.classList.contains('m-on')),'preview choice not kept on next page');
@@ -36,7 +36,7 @@ for(const lang of ['en','bn']) for(const w of [375,1280]) for(const pg of pages)
  say(!(await p.evaluate(()=>document.documentElement.classList.contains('m-on'))),'on under reduced motion');await c.close();}
 // motion.js blocked: page must come back to normal
 {const c=await b.newContext();const p=await c.newPage();await p.route('**/js/motion.js',r=>r.abort());await p.goto('http://localhost:8765/index.html?motion=showy');await p.waitForTimeout(3400);
- const r=await p.evaluate(()=>({cls:document.documentElement.className,op:getComputedStyle(document.querySelector('.g-hero2 h1')).opacity}));
+ const r=await p.evaluate(()=>({cls:document.documentElement.className,op:getComputedStyle(document.querySelector('.g-hero2 h1, .v2-hero h1')).opacity}));
  say(r.cls===''&&r.op==='1','no fallback when motion.js is missing: '+JSON.stringify(r));await c.close();}
 // keyboard: tabbing into a hidden block shows it
 {const c=await b.newContext({viewport:{width:1280,height:800}});const p=await c.newPage();await p.goto('http://localhost:8765/index.html?motion=showy');await p.waitForTimeout(1500);
