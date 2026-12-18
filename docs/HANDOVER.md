@@ -17,13 +17,14 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   official bKash number.
 - Levels: only the main national team and service teams are not allowed (027, run 7 Dec).
 - Under-18 "my parent or guardian agrees" tick on the required-details step (migration 029,
-  17 Dec). Inert until she runs 029 (the page checks the column exists). Full guardian consent
+  17 Dec). 029 run 18 Dec. Full guardian consent
   (private link to the parent) comes AFTER payments (owner, 17 Dec). Organiser page does not
   show the tick yet.
 - Every profile photo goes to "Waiting for you → New photos" (migration 030, 18 Dec). Before,
   only photos of ID-checked players went there; a photo added at sign-up was only seen inside an
   ID check. Organisers can "Ask for a new photo" (in New photos or in a player's look-up): the
-  photo is removed and the player's Profile tab asks for a new one. Needs 030 run.
+  photo is removed and the player's Profile tab asks for a new one. 030 run 18 Dec; waiting for
+  her to confirm the player shows in New photos, then a Security Advisor screenshot.
 - Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
   still go by email. Ask her if she ran it.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = test. Switching to live is pending.
