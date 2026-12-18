@@ -153,3 +153,7 @@ body.br.v2::before { background:
 @media (max-width: 700px) {
   .v2 .v2-hero::before { background: linear-gradient(to top, rgba(13, 12, 10, 0.97) 0%, rgba(13, 12, 10, 0.8) 40%, rgba(13, 12, 10, 0.25) 72%, rgba(13, 12, 10, 0.1) 100%); }
 }
+/* the rolling ribbon (owner liked it, 18 Dec 2026), in the warm gold family */
+.v2 .fl-ribbon { margin: clamp(48px, 7vw, 104px) 0 0; }
+.v2 .fl-band-1 { background: var(--amber); color: var(--ink); box-shadow: 0 20px 60px -24px rgba(201, 161, 74, 0.35); }
+.v2 .fl-band-2 { background: var(--warm); color: var(--gold-soft); border-block: 1px solid rgba(201, 161, 74, 0.35); }
