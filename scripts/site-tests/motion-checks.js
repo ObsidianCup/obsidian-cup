@@ -40,6 +40,6 @@ for(const lang of ['en','bn']) for(const w of [375,1280]) for(const pg of pages)
  say(r.cls===''&&r.op==='1','no fallback when motion.js is missing: '+JSON.stringify(r));await c.close();}
 // keyboard: tabbing into a hidden block shows it
 {const c=await b.newContext({viewport:{width:1280,height:800}});const p=await c.newPage();await p.goto('http://localhost:8765/index.html?motion=showy');await p.waitForTimeout(1500);
- await p.evaluate(()=>{const a=document.querySelector('.g-seasons a');a.focus({preventScroll:true})});await p.waitForTimeout(900);
- say(await p.evaluate(()=>+getComputedStyle(document.querySelector('.g-seasons li')).opacity===1),'focused block stayed hidden');await c.close();}
+ await p.evaluate(()=>{const a=document.querySelector('.g-seasons a, .v2-link');a.focus({preventScroll:true})});await p.waitForTimeout(900);
+ say(await p.evaluate(()=>+getComputedStyle(document.querySelector('.g-seasons li, .v2-fame-grid > div:last-child')).opacity===1),'focused block stayed hidden');await c.close();}
 console.log('pages',pages.length,'failures',bad);await b.close()})();

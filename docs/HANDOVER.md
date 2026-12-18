@@ -59,7 +59,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 
@@ -77,6 +77,11 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - `css/motion.css` still has the unused `.m-ball` style (the ball was removed 15 Dec).
 
 ## Log
+
+- 18 Dec: NEW HOME LOOK LIVE (owner said yes after two samples): warm gold palette, see
+  `.ux-profile.md` "Home page, warm gold". `css/home-v2.css`; home.css, page-home.js and hero.js no
+  longer load on the home page. Volleyball panel uses her new photo `set-at-net.webp`. New Bangla
+  lines home-v2-01..06 (Claude drafts, for her to read). Next: offer the warm look for other pages.
 
 - 18 Dec: design review given to her (page by page, vs award-winning sites of any kind). Polish
   live (end of `css/brand.css`): brighter page-top photos on laptops (phones kept darker for
