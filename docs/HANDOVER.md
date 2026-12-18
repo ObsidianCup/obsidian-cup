@@ -20,6 +20,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   17 Dec). Inert until she runs 029 (the page checks the column exists). Full guardian consent
   (private link to the parent) comes AFTER payments (owner, 17 Dec). Organiser page does not
   show the tick yet.
+- Every profile photo goes to "Waiting for you → New photos" (migration 030, 18 Dec). Before,
+  only photos of ID-checked players went there; a photo added at sign-up was only seen inside an
+  ID check. Organisers can "Ask for a new photo" (in New photos or in a player's look-up): the
+  photo is removed and the player's Profile tab asks for a new one. Needs 030 run.
 - Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
   still go by email. Ask her if she ran it.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = test. Switching to live is pending.
@@ -57,7 +61,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 
@@ -75,6 +79,9 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - `css/motion.css` still has the unused `.m-ball` style (the ball was removed 15 Dec).
 
 ## Log
+
+- 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
+  Tests: database 355 pass, admin-checks and account-flows all ok.
 
 - 18 Dec: hero photo sharpened (small fix, live). She sent 10 new volleyball photos (all ~1280px);
   not on the site yet. Whole-site polish plan given to her (thread "Make the website look

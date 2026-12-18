@@ -5607,6 +5607,13 @@
   "placeholder": false
  },
  {
+  "id": "acct.photoRedo",
+  "section": "Player account: every photo checked (18 Dec 2026)",
+  "en": "The organisers asked for a new photo. Add a clear, recent photo of your face, looking at the camera.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.photoLockedAsk",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
   "en": "The photo is checked. A new photo needs an organiser's approval. Change it?",
@@ -5693,7 +5700,28 @@
  {
   "id": "acct.aqPhotoHint",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "This player's ID is already checked. Approve the new photo only if it is clearly the same person.",
+  "en": "Approve only a clear, recent photo of the player's own face. If the ID is already checked, it must be the same person.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqAskNew",
+  "section": "Organiser page: every photo checked (18 Dec 2026)",
+  "en": "Ask for a new photo",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqAskNewConfirm",
+  "section": "Organiser page: every photo checked (18 Dec 2026)",
+  "en": "Remove this photo and ask the player for a new one? Their account will tell them.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqAskedNew",
+  "section": "Organiser page: every photo checked (18 Dec 2026)",
+  "en": "Photo removed. The player's account now asks for a new one.",
   "bn": "",
   "placeholder": false
  },

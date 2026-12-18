@@ -127,6 +127,13 @@ for(const lang of ['en','bn']){
  ok((await txt(p,'[data-iderr="number"]')).length>5,`${lang} a short birth registration number is refused`);
  if(lang==='en')await p.screenshot({path:`${S}/shots2/flow-id-en.png`,fullPage:true});
  ok(p.__errs.length===0,`${lang} ID form no script errors`,p.__errs);await p.context().close();
+ // organisers asked for a new photo (030)
+ p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:0,photo_redo_at:'2026-12-18T10:00:00Z'})},lang});
+ await p.waitForSelector('[data-view="app"]:not([hidden])');await p.goto('http://localhost:8765/pages/account.html#profile');await p.waitForTimeout(600);
+ ok(/new photo|নতুন ছবি চেয়েছেন/.test(await txt(p,'#photoMsg')),`${lang} the player sees that organisers asked for a new photo`,await txt(p,'#photoMsg'));
+ await p.screenshot({path:`${S}/shots2/flow-photo-redo-${lang}-${(p.viewportSize()||{}).width}.png`,fullPage:false});
+ const pm=await p.$('.pp-photo-card');if(pm)await pm.screenshot({path:`${S}/shots2/photo-redo-card-${lang}.png`});
+ await p.context().close();
  p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1,date_of_birth:'2011-02-02'})},lang});
  await p.waitForSelector('[data-view="app"]:not([hidden])');
  ok(await p.$eval('#idForm',e=>e.hidden)&&(await txt(p,'#idState')).length>10,`${lang} under-18s are told they need consent first`);await p.context().close();

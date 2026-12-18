@@ -1468,7 +1468,8 @@
     $('#pcInitials').textContent = initials();
     $('#photoAddLabel').textContent = t(v ? 'photoChange' : 'photoAdd');
     $('#photoRemove').hidden = !v || !!profile.verified_at;   // after the ID check the face stays (019)
-    if (profile.verified_at && !profile.photo_ok && v) msg('photoMsg', t('photoWaiting'), 'info');
+    if (!profile.photo_ok && v) msg('photoMsg', t('photoWaiting'), 'info');
+    else if (!v && profile.photo_redo_at) msg('photoMsg', t('photoRedo'), 'error');
     const mayAdd = !!profile.date_of_birth && (ocAge(profile.date_of_birth) >= 13 || !!profile.guardian_consent_at);
     $('#photoCtl').hidden = !mayAdd;
     if (!v) { $('#pcImg').hidden = true; photoShownVersion = 0; return; }

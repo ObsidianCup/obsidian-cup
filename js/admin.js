@@ -312,7 +312,8 @@
         <div class="adm-qphotos"><figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp"></div><figcaption>${ocEscape(t('aqNewPhoto'))}</figcaption></figure></div>
         <div class="adm-qbody"><p><strong>${ocEscape(x.legal_name || '—')}</strong> · <code>${ocEscape(x.player_code || '')}</code></p>
           <p class="acct-hint">${ocEscape(t('aqPhotoHint'))}</p>
-          <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button></div>
+          <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
+            <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqAskNew'))}</button></div>
           <div class="adm-qmsg"></div></div>
       </article>`).join('') : none;
     panel('claims').innerHTML = C.length ? C.map(x => {
@@ -336,7 +337,7 @@
     const b = e.target.closest('[data-q]'); if (!b) return;
     const item = b.closest('.adm-qitem'), kind = item.dataset.kind, id = item.dataset.qid, ok = b.dataset.q === 'approve';
     const say = (text, k) => { item.querySelector('.adm-qmsg').innerHTML = `<p class="acct-msg acct-msg-${k || 'error'}">${ocEscape(text)}</p>`; };
-    if (!ok && !window.confirm(t('aqRejectConfirm'))) return;
+    if (!ok && !window.confirm(t(kind === 'photo' ? 'aqAskNewConfirm' : 'aqRejectConfirm'))) return;
     b.disabled = true;
     let res;
     if (kind === 'id') {
@@ -347,7 +348,7 @@
       } else res = await db.rpc('admin_reject_id', { p_player: id });
       if (!res.error) await db.storage.from('id-docs').remove(files);   // the ID photo is deleted either way
     } else if (kind === 'photo') {
-      res = await db.rpc('admin_approve_photo', { p_player: id, p_ok: true });
+      res = ok ? await db.rpc('admin_approve_photo', { p_player: id, p_ok: true }) : await askNewPhoto(id);
     } else {
       res = await db.rpc('admin_decide_claim', { p_kind: kind, p_id: id, p_approve: ok, p_note: null });
     }
@@ -355,7 +356,13 @@
     if (res.error) { say(ocErrorMessage(res.error)); return; }
     await load();
     await loadQueues();
-    $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t(ok ? 'aqApproved' : 'aqRejected'))}</p>`;
+    $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t(ok ? 'aqApproved' : kind === 'photo' ? 'aqAskedNew' : 'aqRejected'))}</p>`;
+  }
+  // Remove a player's photo and ask for a new one (030). The account tells the player.
+  async function askNewPhoto(id) {
+    const res = await db.rpc('admin_ask_new_photo', { p_player: id });
+    if (!res.error) await db.storage.from('avatars').remove([id + '/avatar.webp']);
+    return res;
   }
 
   // Live-card switch: on for event days, off the rest of the time.
@@ -469,6 +476,14 @@
       ? '<ul class="acct-pc-teams">' + list.map(x => `<li><strong>${ocEscape(x.team)}</strong><span>${ocEscape(x.event)} · ${ocEscape(x.category)}${x.jersey != null ? ' · #' + ocEscape(String(x.jersey)) : ''}</span>${x.status === 'approved' ? '' : `<span class="acct-tag">${ocEscape(t('cardWaiting'))}</span>`}</li>`).join('') + '</ul>'
       : `<p class="acct-muted">${ocEscape(t('cardNoTournament'))}</p>`;
     if (p.avatar_version) {
+      box.querySelector('.acct-pc-facts').insertAdjacentHTML('afterend', `<div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('aqProfilePhoto'))}</p><div class="adm-qbtns"><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" id="lookAskPhoto">${ocEscape(t('aqAskNew'))}</button></div><div id="lookPhotoMsg"></div></div>`);
+      $('#lookAskPhoto').addEventListener('click', async () => {
+        if (!window.confirm(t('aqAskNewConfirm'))) return;
+        const { error } = await askNewPhoto(id);
+        if (error) { $('#lookPhotoMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(error))}</p>`; return; }
+        await load(); await loadQueues(); lookUp(id);
+        $('#admLookBody').insertAdjacentHTML('afterbegin', `<p class="acct-msg acct-msg-ok" role="status">${ocEscape(t('aqAskedNew'))}</p>`);
+      });
       const url = await photoOf(p.id, Number(p.avatar_version));
       const img = $('#admLookImg');
       if (url && img) { img.src = url; img.hidden = false; }
