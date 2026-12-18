@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 17 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 18 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -69,11 +69,16 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Known small issues
 
-- Hero photo: the .webp copies differ from the graded .jpg; ask her before swapping.
+- Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
+  sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`). The .webp copies (share images only) are unsharpened.
 - Two old Dependabot PRs (#1, #2): merge after emails are live, then check the email job runs.
 - `css/motion.css` still has the unused `.m-ball` style (the ball was removed 15 Dec).
 
 ## Log
+
+- 18 Dec: hero photo sharpened (small fix, live). She sent 10 new volleyball photos (all ~1280px);
+  not on the site yet. Whole-site polish plan given to her (thread "Make the website look
+  award-winning"): sharp big photos, calmer home top, fewer sections, more space, phone first.
 
 - 17 Dec: rules review. Design rule decided (small fixes live, new looks sample first).
   Rule files rewritten to Anthropic's CLAUDE.md guide: short `CLAUDE.md`, topic rules in
