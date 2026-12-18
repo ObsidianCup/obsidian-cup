@@ -82,6 +82,8 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
   Tests: database 355 pass, admin-checks and account-flows all ok.
+- 18 Dec: film strip on phones: swiping now uses touch events (pointer events alone failed on
+  her phone). With "reduce motion" on, the strip doesn't drift by itself (by design); swiping still works.
 
 - 18 Dec: hero photo sharpened (small fix, live). She sent 10 new volleyball photos (all ~1280px);
   not on the site yet. Whole-site polish plan given to her (thread "Make the website look

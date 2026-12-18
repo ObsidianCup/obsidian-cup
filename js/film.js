@@ -86,7 +86,7 @@
     // ---- dragging with a finger or mouse; vertical swipes still scroll the page ----
     var down = null, vel = 0, lastX = 0, lastT = 0, coast = 0;
     win.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || e.pointerType === 'touch') return;   // fingers: touch events below
       glideId++; coast++;
       down = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: '' };
       lastX = e.clientX; lastT = performance.now(); vel = 0; held(Infinity);
@@ -117,6 +117,31 @@
         else glideTo(Math.round(x / step) * step);
       });
     }
+    // fingers (18 Dec 2026: pointer events alone did not move the strip on some phones).
+    // Touch events work everywhere; once the swipe is sideways, the page stops scrolling.
+    function touchOf(e, id) { for (var i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === id) return e.changedTouches[i]; return null; }
+    win.addEventListener('touchstart', function (e) {
+      if (down || e.touches.length > 1) return;
+      var t = e.changedTouches[0];
+      glideId++; coast++;
+      down = { id: 't' + t.identifier, tid: t.identifier, x: t.clientX, y: t.clientY, axis: '' };
+      lastX = t.clientX; lastT = performance.now(); vel = 0; held(Infinity);
+    }, { passive: true });
+    win.addEventListener('touchmove', function (e) {
+      if (!down || down.tid === undefined) return;
+      var t = touchOf(e, down.tid); if (!t) return;
+      var dx = t.clientX - down.x, dy = t.clientY - down.y;
+      if (!down.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) down.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (down.axis !== 'x') return;
+      if (e.cancelable) e.preventDefault();
+      var now = performance.now(), d = t.clientX - lastX;
+      x += d; paint();
+      vel = d / Math.max(1, now - lastT) * 16;
+      lastX = t.clientX; lastT = now;
+    }, { passive: false });
+    function touchDone(e) { if (down && down.tid !== undefined && touchOf(e, down.tid)) release({ pointerId: down.id }); }
+    win.addEventListener('touchend', touchDone);
+    win.addEventListener('touchcancel', touchDone);
     win.addEventListener('pointerup', release);
     win.addEventListener('pointercancel', release);
     win.addEventListener('lostpointercapture', release);
