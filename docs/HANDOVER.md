@@ -35,12 +35,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
-1. Is the `redesign` branch still needed? If not, drop the extra push from CLAUDE.md and her
-   project settings.
-2. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
+1. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
    Depends on fee × number of teams paying on one day.
-3. Under-18 players on public pages: first name and team only, unless a guardian agreed?
-4. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
+2. Under-18 players on public pages: first name and team only, unless a guardian agreed?
+3. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
 
 Older open questions:
 
@@ -96,3 +94,4 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   outdated lines fixed in `.ux-profile.md`, legal texts and README.
 - 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
   run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
+- 18 Dec: owner keeps the `redesign` branch (keep pushing main:redesign).
