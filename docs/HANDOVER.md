@@ -37,8 +37,7 @@ From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
 1. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
    Depends on fee × number of teams paying on one day.
-2. Under-18 players on public pages: first name and team only, unless a guardian agreed?
-3. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
+2. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
 
 Older open questions:
 
@@ -95,3 +94,5 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
   run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
 - 18 Dec: owner keeps the `redesign` branch (keep pushing main:redesign).
+- 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
+  public pages (owner); no school or contact details next to them.

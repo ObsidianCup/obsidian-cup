@@ -22,4 +22,5 @@ paths:
   (`assets/photos/xs/`), logos under ~420px wide. A replaced photo gets a new file name
   (photos are cached for 7 days).
 - No inline `<script>` or `<style>` and no inline event handlers (the security headers block them).
-- Never show a player under 18 with full name, photo and school together on a public page.
+- Players under 18 may be shown with their full name on public pages (owner, 18 Dec 2026), but
+  never with their school or contact details. Remove any photo within 7 days if asked.
