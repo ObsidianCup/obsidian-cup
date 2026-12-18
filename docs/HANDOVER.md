@@ -78,6 +78,12 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 18 Dec: design review given to her (page by page, vs award-winning sites of any kind). Polish
+  live (end of `css/brand.css`): brighter page-top photos on laptops (phones kept darker for
+  reading), bigger/lighter small labels, visible season numbers, grain no longer flickers.
+  Next: home page sample for a new look (big bright photos, one signature colour, calmer
+  headings, her drawings as a feature, less repetition) — sample only, live after her yes.
+
 - 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
   Tests: database 355 pass, admin-checks and account-flows all ok.
 - 18 Dec: film strip on phones: swiping now uses touch events (pointer events alone failed on

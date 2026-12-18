@@ -547,3 +547,27 @@ body.br::after { mix-blend-mode: normal; opacity: 0.025; }
   border-radius: var(--r-m, 18px); padding: var(--s6, 24px); }
 .br .g-hero-full .g-next2 .g-prose { color: var(--soft); }
 @media (max-width: 700px) { .br .g-hero-full .g-next2 { padding: var(--s5, 20px); margin-top: var(--s6); } }
+
+/* ---------- Polish, 18 Dec 2026 (owner: "start the fixes you can") ----------
+   Photos at the top of pages show more (less dark), small labels are easier to read,
+   season numbers are visible, the grain on the home photo stays still. */
+.br .br-pagehead-photo { filter: saturate(0.95) contrast(1.06) brightness(0.9); }
+.br .br-pagehead::before { background:
+    linear-gradient(to top, var(--glass) 0%, rgba(11, 16, 18, 0.7) 30%, rgba(11, 16, 18, 0.08) 68%, rgba(11, 16, 18, 0.4) 100%),
+    linear-gradient(90deg, rgba(11, 16, 18, 0.72) 0%, rgba(11, 16, 18, 0.3) 45%, rgba(11, 16, 18, 0) 68%); }
+.hd .g-herobg img { filter: contrast(1.06) saturate(0.95) brightness(0.96); }
+.br.hd .g-hero-full::before { background:
+    linear-gradient(to top, #0a0e10 0%, rgba(10, 14, 16, 0.8) 20%, rgba(10, 14, 16, 0.12) 55%, rgba(10, 14, 16, 0) 78%, rgba(10, 14, 16, 0.4) 100%),
+    linear-gradient(90deg, rgba(10, 14, 16, 0.74) 0%, rgba(10, 14, 16, 0.3) 46%, rgba(10, 14, 16, 0) 66%); }
+html.m-on .hd .g-hero-full::after { animation: none; }
+.br .g-champ-label, .br .br-champs .g-champ-label, .br .br-acat { font-size: 0.875rem; color: var(--soft); }
+.br .g-champ-cat, .br .br-champs .g-champ-cat { font-size: 0.9375rem; font-weight: 500; }
+.br .g-meta, .br .g-kicker, .br .g-partner-role { color: var(--soft); }
+.g-season-steps li { font-size: 0.875rem; color: var(--soft); }
+.br .br-seasons .br-num { -webkit-text-stroke-color: rgba(215, 233, 236, 0.45); }
+/* phones: the words cover the photo, so the photo stays darker behind them */
+@media (max-width: 700px) {
+  .hd .g-herobg img { filter: contrast(1.08) saturate(0.9) brightness(0.8); }
+  .br.hd .g-hero-full::before { background: linear-gradient(to top, #0a0e10 0%, rgba(10, 14, 16, 0.82) 30%, rgba(10, 14, 16, 0.5) 60%, rgba(10, 14, 16, 0.35) 100%); }
+  .br .br-pagehead::before { background: linear-gradient(to top, var(--glass) 0%, rgba(11, 16, 18, 0.78) 35%, rgba(11, 16, 18, 0.4) 70%, rgba(11, 16, 18, 0.5) 100%); }
+}
