@@ -37,3 +37,5 @@ body.br.v2p::before { background:
   .v2p .br-pagehead-plain .br-art { opacity: 0.16; }
   .v2p .br-pagehead-photo[src*="block-at-net"] { object-position: 62% 45%; }
 }
+/* showy mode: the heading's light-fill animation paints through the letters, never as a block (fix 20 Dec 2026) */
+html.m-on .v2p .br-pagehead h1 { -webkit-background-clip: text; background-clip: text; color: transparent; }
