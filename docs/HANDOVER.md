@@ -78,6 +78,10 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 20 Dec: all site photos gently sharpened into `assets/photos/s/` (full, s/sm, s/xs; new paths so
+  caches refresh); srcsets now offer the full size too. Old `photos/*.webp`, `sm/`, `xs/` kept for
+  the share-image script; can be removed later. No AI upscaling (would invent detail on players).
+
 - 20 Dec: Volleyball page new layout live (owner said yes): seasons in panels, award tabs per
   category with MVP tile (`js/awards-v2.js` replaces brand.js there), teams fold away, volleyball
   gallery (all non-futsal photos). Her 10 new photos added to Glimpse of us. Heading white-block bug
