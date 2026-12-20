@@ -158,3 +158,8 @@ body.br.v2::before { background:
 .v2 .fl-band-1 { background: var(--amber); color: var(--ink); box-shadow: 0 20px 60px -24px rgba(201, 161, 74, 0.35); }
 .v2 .fl-band-2 { background: var(--warm); color: var(--gold-soft); border-block: 1px solid rgba(201, 161, 74, 0.35); }
 .v2 .v2-sport img.v2-sport-vb { object-position: 50% 30%; }
+/* 20 Dec 2026: photos in the film strip keep their shape (home.css, which had this, no longer loads) */
+.v2.sc .g-gl-photo { object-fit: cover; display: block; }
+.v2.sc .g-gl-photo[src*="champion.webp"], .v2.sc .g-gl-photo[src*="huddle"], .v2.sc .g-gl-photo[src*="champions-team"] { object-position: 50% 30%; }
+/* the moving photo wall is back in "Were you there?" (owner, 20 Dec 2026) */
+.v2 .g-talk .g-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ivory, #f3eee4); filter: none; }
