@@ -78,6 +78,11 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 20 Dec: she found the gold cheap and the film photos stretched. Fixed the stretch (object-fit
+  lived in home.css), photo wall back, three-palette study, she chose Obsidian ice: home is ice now.
+  Next: sample of the other pages in the new home style (bright photo headers, no faint drawings
+  over photos, calmer headings, less repetition).
+
 - 18 Dec: NEW HOME LOOK LIVE (owner said yes after two samples): warm gold palette, see
   `.ux-profile.md` "Home page, warm gold". `css/home-v2.css`; home.css, page-home.js and hero.js no
   longer load on the home page. Volleyball panel uses her new photo `set-at-net.webp`. New Bangla

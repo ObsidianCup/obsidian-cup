@@ -1,27 +1,28 @@
-/* Home page, new look (owner said yes 18 Dec 2026): bright photos first, gold (amber) as the
-   signature colour (buttons and the Next up bar on this page), her jump drawing big beside the
-   champions, numbers once, the film strip the one moving thing. Body class `v2`. */
-.v2 { --amber: #f2b84b; --ink: #07090a; }
+/* Home page, new look (owner said yes 18 Dec 2026; colour changed to Obsidian ice 20 Dec 2026).
+   Bright photos first, her jump drawing big beside the champions, numbers once, the rolling
+   ribbon, the film strip and the photo wall. Body class `v2`. Accent = ice (the variable is still
+   called --amber here for history; it holds the ice colour). */
+.v2 { --amber: #cfe3e8; --ink: #0a0d0f; }
 .v2 main { overflow-x: clip; }
 .v2 .v2-kicker { display: block; font: 500 0.875rem/1.3 var(--font-text); letter-spacing: 0.01em; color: var(--amber); margin: 0 0 var(--s4); }
-.v2 .v2-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 var(--s8); color: #f6f3ec; }
-.v2 .v2-lead { font-size: 1.125rem; line-height: 1.55; color: #e4e0d8; max-width: 40ch; margin: 0; }
+.v2 .v2-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 var(--s8); color: #eef1f0; }
+.v2 .v2-lead { font-size: 1.125rem; line-height: 1.55; color: #eef1f0; max-width: 40ch; margin: 0; }
 .v2 .v2-btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--s6); border-radius: var(--r-s); background: var(--amber); color: var(--ink);
   font: 600 1rem/1 var(--font-text); text-decoration: none; transition: transform 150ms ease-out, background 150ms ease-out; white-space: nowrap; }
-.v2 .v2-btn:hover { background: #f6c96c; transform: translateY(-1px); }
+.v2 .v2-btn:hover { background: #e6f1f3; transform: translateY(-1px); }
 .v2 .v2-btn:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
-.v2 .v2-btn-ghost { background: none; color: #f6f3ec; box-shadow: inset 0 0 0 1px rgba(238, 234, 227, 0.4); }
-.v2 .v2-btn-ghost:hover { background: rgba(238, 234, 227, 0.08); }
-.v2 .v2-link { color: #f6f3ec; font-weight: 500; text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.v2 .v2-btn-ghost { background: none; color: #eef1f0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.v2 .v2-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.v2 .v2-link { color: #eef1f0; font-weight: 500; text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 /* 1. Opening: the photo at full strength, words low and to the left, one button */
 .v2 .v2-hero { position: relative; isolation: isolate; min-height: min(100svh, 940px); display: flex; align-items: flex-end; padding: 140px 0 clamp(48px, 7vh, 88px); }
 .v2 .v2-hero-bg { position: absolute; inset: 0; z-index: -2; }
 .v2 .v2-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; display: block; filter: contrast(1.05) saturate(1.05); }
 .v2 .v2-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(to top, rgba(7, 9, 10, 0.95) 0%, rgba(7, 9, 10, 0.6) 28%, rgba(7, 9, 10, 0) 58%),
-              linear-gradient(90deg, rgba(7, 9, 10, 0.55) 0%, rgba(7, 9, 10, 0) 55%); }
-.v2 .v2-hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 5.4vw, 5.25rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 16ch; margin: 0 0 var(--s8); color: #fbf9f4; text-wrap: balance; }
+  background: linear-gradient(to top, rgba(10, 13, 15, 0.95) 0%, rgba(10, 13, 15, 0.6) 28%, rgba(10, 13, 15, 0) 58%),
+              linear-gradient(90deg, rgba(10, 13, 15, 0.55) 0%, rgba(10, 13, 15, 0) 55%); }
+.v2 .v2-hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 5.4vw, 5.25rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 16ch; margin: 0 0 var(--s8); color: #eef1f0; text-wrap: balance; }
 .v2 .v2-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s8); flex-wrap: wrap; }
 
 /* 2. Next up: one slim bar instead of a box */
@@ -30,9 +31,9 @@
 .v2 .v2-next-tag { font: 600 0.875rem/1 var(--font-text); padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--amber); }
 .v2 .v2-next-title { font: 600 1rem/1.2 var(--font-display); }
 .v2 .v2-next-steps { display: inline-flex; gap: 4px; }
-.v2 .v2-next-steps i { width: 28px; height: 4px; border-radius: 2px; background: rgba(7, 9, 10, 0.22); }
+.v2 .v2-next-steps i { width: 28px; height: 4px; border-radius: 2px; background: rgba(10, 13, 15, 0.22); }
 .v2 .v2-next-steps i.on { background: var(--ink); }
-.v2 .v2-next-steps i.half { background: linear-gradient(90deg, var(--ink) 40%, rgba(7, 9, 10, 0.22) 40%); }
+.v2 .v2-next-steps i.half { background: linear-gradient(90deg, var(--ink) 40%, rgba(10, 13, 15, 0.22) 40%); }
 .v2 .v2-next-note { font-size: 0.9375rem; margin-left: auto; }
 .v2 .v2-next-go { font-size: 1.25rem; transition: transform 150ms ease-out; }
 .v2 .v2-next:hover .v2-next-go { transform: translateX(4px); }
@@ -43,17 +44,17 @@
 .v2 .v2-fame-art { aspect-ratio: 1407 / 2040; max-height: 640px; justify-self: center; width: 100%; background: var(--amber);
   -webkit-mask: url("../assets/lineart/jump.svg") center / contain no-repeat; mask: url("../assets/lineart/jump.svg") center / contain no-repeat; }
 .v2 .v2-fame-list { list-style: none; margin: 0 0 var(--s8); padding: 0; counter-reset: f; }
-.v2 .v2-fame-list li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid rgba(238, 234, 227, 0.14); counter-increment: f; }
+.v2 .v2-fame-list li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid rgba(255, 255, 255, 0.14); counter-increment: f; }
 .v2 .v2-fame-list li::before { content: counter(f, decimal-leading-zero); grid-row: 1 / span 3; font: 600 0.875rem/2 var(--font-display); color: var(--amber); }
 .v2 .v2-fame-list .v2-cat { font-size: 0.9375rem; color: var(--soft); }
-.v2 .v2-fame-list b { font: 600 clamp(1.75rem, 3.2vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: #fbf9f4; margin: 4px 0 6px; }
+.v2 .v2-fame-list b { font: 600 clamp(1.75rem, 3.2vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: #eef1f0; margin: 4px 0 6px; }
 .v2 .v2-fame-list .v2-ru { font-size: 0.9375rem; color: var(--mist); }
 
 /* 4. The two sports: big bright photos side by side, no drawings on top */
 .v2 .v2-sports { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.v2 .v2-sport { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(420px, 46vw, 640px); padding: var(--gutter); overflow: hidden; color: #fbf9f4; text-decoration: none; }
+.v2 .v2-sport { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(420px, 46vw, 640px); padding: var(--gutter); overflow: hidden; color: #eef1f0; text-decoration: none; }
 .v2 .v2-sport img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
-.v2 .v2-sport::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(7, 9, 10, 0.85), rgba(7, 9, 10, 0) 55%); }
+.v2 .v2-sport::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 13, 15, 0.85), rgba(10, 13, 15, 0) 55%); }
 .v2 .v2-sport:hover img { transform: scale(1.04); }
 .v2 .v2-sport-name { display: block; font: 600 clamp(3rem, 7vw, 6.5rem)/0.9 var(--font-display); letter-spacing: -0.045em; }
 .v2 .v2-sport:focus-visible { outline: 2px solid var(--ice); outline-offset: -4px; }
@@ -64,13 +65,13 @@
 /* 6. Numbers, once, big */
 .v2 .v2-numbers ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s8); margin: 0 auto; padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
 .v2 .v2-numbers li { border-top: 2px solid var(--amber); padding-top: var(--s4); }
-.v2 .v2-numbers b { display: block; font: 600 clamp(2.75rem, 6vw, 5.5rem)/1 var(--font-display); letter-spacing: -0.04em; color: #fbf9f4; }
+.v2 .v2-numbers b { display: block; font: 600 clamp(2.75rem, 6vw, 5.5rem)/1 var(--font-display); letter-spacing: -0.04em; color: #eef1f0; }
 .v2 .v2-numbers span { color: var(--soft); }
 
 /* 7. Close: one photo, one question */
 .v2 .v2-close { position: relative; isolation: isolate; padding: clamp(120px, 16vw, 240px) 0; overflow: hidden; }
 .v2 .v2-close-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.v2 .v2-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 9, 10, 0.9) 0%, rgba(7, 9, 10, 0.55) 55%, rgba(7, 9, 10, 0.25) 100%); }
+.v2 .v2-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 13, 15, 0.9) 0%, rgba(10, 13, 15, 0.55) 55%, rgba(10, 13, 15, 0.25) 100%); }
 .v2 .v2-actions { display: flex; gap: var(--s4); flex-wrap: wrap; margin-top: var(--s8); }
 
 @media (max-width: 900px) {
@@ -81,7 +82,7 @@
 @media (max-width: 700px) {
   .v2 .v2-hero { min-height: 88svh; padding-top: 120px; }
   .v2 .v2-hero-bg img { object-position: 30% 30%; }
-  .v2 .v2-hero::before { background: linear-gradient(to top, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.75) 38%, rgba(7, 9, 10, 0.1) 70%); }
+  .v2 .v2-hero::before { background: linear-gradient(to top, rgba(10, 13, 15, 0.96) 0%, rgba(10, 13, 15, 0.75) 38%, rgba(10, 13, 15, 0.1) 70%); }
   .v2 .v2-hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
   .v2 .v2-hero-row { flex-direction: column; align-items: flex-start; gap: var(--s6); }
   .v2 .v2-next-inner { gap: var(--s3) var(--s4); padding-top: var(--s4); padding-bottom: var(--s4); }
@@ -94,72 +95,71 @@
   .v2 .v2-numbers ul { grid-template-columns: 1fr 1fr; row-gap: var(--s10, 40px); }
 }
 @media (prefers-reduced-motion: reduce) { .v2 .v2-sport img, .v2 .v2-btn, .v2 .v2-next-go { transition: none; } }
-.v2.sc .fl-film .g-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #f6f3ec; filter: none;
+.v2.sc .fl-film .g-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #eef1f0; filter: none;
   font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; white-space: normal; text-align: left; }
 .v2.sc .g-gallery.fl-film .g-section-head { justify-content: space-between; margin-bottom: var(--s8); }
-.v2 .v2-sport::before { background: linear-gradient(to top, rgba(7, 9, 10, 0.92) 0%, rgba(7, 9, 10, 0.55) 30%, rgba(7, 9, 10, 0) 60%); }
-.v2 .v2-hero .v2-kicker { text-shadow: 0 1px 12px rgba(7, 9, 10, 0.9); }
+.v2 .v2-sport::before { background: linear-gradient(to top, rgba(10, 13, 15, 0.92) 0%, rgba(10, 13, 15, 0.55) 30%, rgba(10, 13, 15, 0) 60%); }
+.v2 .v2-hero .v2-kicker { text-shadow: 0 1px 12px rgba(10, 13, 15, 0.9); }
 
-/* ---------- Colour harmony (owner, 18 Dec 2026: "golden is fine but no colour harmony, looks cheap") ----------
-   One warm family on this page: warm black, warm ivory text, an antique gold used thinly
-   (lines, small words, one button). No big bright blocks. Photos get a light warm grade so the
-   kit yellows and court greens sit with the gold. */
-.v2 { --glass: #0d0c0a; --line: #2b2721; --line-strong: #3f392f; --amber: #c9a14a; --gold-soft: #dcc188; --ink: #0d0c0a; --warm: #0d0c0a; --warm-2: #15130f;
-  --ivory: #f3eee4; --soft: #cdc5b5; --mist: #a69e8f; background: var(--warm); color: var(--ivory); }
+/* ---------- Colour (owner chose Obsidian ice, 20 Dec 2026, after a three-palette study) ----------
+   Near-black, cool ivory text, ice used thinly (lines, small words, one button, the drawing,
+   the ribbon). No big bright blocks. */
+.v2 { --glass: #0a0d0f; --line: #26302f; --line-strong: #3a4648; --amber: #cfe3e8; --gold-soft: #e6f1f3; --ink: #0a0d0f; --warm: #0a0d0f; --warm-2: #12171a;
+  --ivory: #eef1f0; --soft: #c3cbcc; --mist: #9ba5a7; background: var(--warm); color: var(--ivory); }
 .v2 .g-header, .v2 .g-footer { background-color: var(--warm); }
 .v2 .v2-kicker { color: var(--gold-soft); }
 .v2 .v2-h2, .v2 .v2-hero h1, .v2 .v2-fame-list b, .v2 .v2-numbers b, .v2 .v2-sport-name { color: var(--ivory); }
-.v2 .v2-lead { color: #e6dfd1; }
-.v2 .v2-hero-bg img, .v2 .v2-sport img, .v2 .v2-close-bg, .v2 .fl-film .g-gl-photo { filter: sepia(0.12) saturate(0.88) contrast(1.05); }
-.v2 .v2-hero::before { background: linear-gradient(to top, rgba(13, 12, 10, 0.96) 0%, rgba(13, 12, 10, 0.62) 28%, rgba(13, 12, 10, 0) 58%),
-  linear-gradient(90deg, rgba(13, 12, 10, 0.55) 0%, rgba(13, 12, 10, 0) 55%); }
+.v2 .v2-lead { color: #eef1f0; }
+.v2 .v2-hero-bg img, .v2 .v2-sport img, .v2 .v2-close-bg, .v2 .fl-film .g-gl-photo { filter: sepia(0) saturate(0.88) contrast(1.05); }
+.v2 .v2-hero::before { background: linear-gradient(to top, rgba(10, 13, 15, 0.96) 0%, rgba(10, 13, 15, 0.62) 28%, rgba(10, 13, 15, 0) 58%),
+  linear-gradient(90deg, rgba(10, 13, 15, 0.55) 0%, rgba(10, 13, 15, 0) 55%); }
 .v2 .v2-btn { background: var(--amber); color: var(--ink); font-weight: 600; }
 .v2 .v2-btn:hover { background: var(--gold-soft); }
-.v2 .v2-btn-ghost { background: none; color: var(--ivory); box-shadow: inset 0 0 0 1px rgba(220, 193, 136, 0.45); }
-.v2 .v2-btn-ghost:hover { background: rgba(220, 193, 136, 0.08); }
-/* Next up: a quiet dark band with gold hairlines, not a yellow block */
-.v2 .v2-next { background: var(--warm-2); color: var(--ivory); border-top: 1px solid rgba(201, 161, 74, 0.35); border-bottom: 1px solid rgba(201, 161, 74, 0.35); }
-.v2 .v2-next-tag { background: none; color: var(--gold-soft); box-shadow: inset 0 0 0 1px rgba(220, 193, 136, 0.55); font-weight: 500; }
+.v2 .v2-btn-ghost { background: none; color: var(--ivory); box-shadow: inset 0 0 0 1px rgba(230, 241, 243, 0.45); }
+.v2 .v2-btn-ghost:hover { background: rgba(230, 241, 243, 0.08); }
+/* Next up: a quiet dark band with ice hairlines */
+.v2 .v2-next { background: var(--warm-2); color: var(--ivory); border-top: 1px solid rgba(207, 227, 232, 0.35); border-bottom: 1px solid rgba(207, 227, 232, 0.35); }
+.v2 .v2-next-tag { background: none; color: var(--gold-soft); box-shadow: inset 0 0 0 1px rgba(230, 241, 243, 0.55); font-weight: 500; }
 .v2 .v2-next-title { color: var(--ivory); }
 .v2 .v2-next-note { color: var(--soft); }
 .v2 .v2-next-go { color: var(--gold-soft); }
-.v2 .v2-next-steps i { background: rgba(243, 238, 228, 0.16); }
+.v2 .v2-next-steps i { background: rgba(255, 255, 255, 0.16); }
 .v2 .v2-next-steps i.on { background: var(--amber); }
-.v2 .v2-next-steps i.half { background: linear-gradient(90deg, var(--amber) 40%, rgba(243, 238, 228, 0.16) 40%); }
-/* the drawing: gold, a little softer, on a faint warm glow */
-.v2 .v2-fame { background: radial-gradient(45% 55% at 25% 50%, rgba(201, 161, 74, 0.07), rgba(201, 161, 74, 0) 70%); }
+.v2 .v2-next-steps i.half { background: linear-gradient(90deg, var(--amber) 40%, rgba(255, 255, 255, 0.16) 40%); }
+/* the drawing in ice, on a faint glow */
+.v2 .v2-fame { background: radial-gradient(45% 55% at 25% 50%, rgba(207, 227, 232, 0.07), rgba(207, 227, 232, 0) 70%); }
 .v2 .v2-fame-art { background: var(--amber); opacity: 0.9; }
-.v2 .v2-fame-list li { border-top-color: rgba(201, 161, 74, 0.22); }
+.v2 .v2-fame-list li { border-top-color: rgba(207, 227, 232, 0.22); }
 .v2 .v2-fame-list li::before { color: var(--amber); }
-.v2 .v2-link { color: var(--ivory); text-decoration-color: rgba(201, 161, 74, 0.7); text-decoration-thickness: 1px; display: inline-flex; align-items: center; min-height: 44px; }
-.v2 .v2-sport::before { background: linear-gradient(to top, rgba(13, 12, 10, 0.92) 0%, rgba(13, 12, 10, 0.5) 32%, rgba(13, 12, 10, 0) 62%); }
+.v2 .v2-link { color: var(--ivory); text-decoration-color: rgba(207, 227, 232, 0.7); text-decoration-thickness: 1px; display: inline-flex; align-items: center; min-height: 44px; }
+.v2 .v2-sport::before { background: linear-gradient(to top, rgba(10, 13, 15, 0.92) 0%, rgba(10, 13, 15, 0.5) 32%, rgba(10, 13, 15, 0) 62%); }
 .v2 .v2-sports { gap: 2px; background: var(--warm); }
-.v2 .v2-numbers li { border-top: 1px solid rgba(201, 161, 74, 0.5); }
-.v2 .v2-close::before { background: linear-gradient(90deg, rgba(13, 12, 10, 0.92) 0%, rgba(13, 12, 10, 0.6) 55%, rgba(13, 12, 10, 0.3) 100%); }
-/* film strip in the same warm family */
-.v2.sc .g-gallery.fl-film { background: linear-gradient(180deg, rgba(13, 12, 10, 0) 0%, #090807 14%, #090807 86%, rgba(13, 12, 10, 0) 100%); }
-.v2.sc .fl-film-on .fl-film-window { background: #1a1712; }
-.v2.sc .fl-film-on .g-gallery-track > li::before, .v2.sc .fl-film-on .g-gallery-track > li::after { background: repeating-linear-gradient(90deg, transparent 0 4px, #090807 4px 13px, transparent 13px 22px); }
-.v2 .fl-film .fl-edge { color: rgba(201, 161, 74, 0.8); }
-.v2 .fl-film .fl-edge i { color: rgba(201, 161, 74, 0.45); }
-/* the drifting page colours, in warm tones instead of teal */
-body.br.v2 { background: #0d0c0a; }
+.v2 .v2-numbers li { border-top: 1px solid rgba(207, 227, 232, 0.5); }
+.v2 .v2-close::before { background: linear-gradient(90deg, rgba(10, 13, 15, 0.92) 0%, rgba(10, 13, 15, 0.6) 55%, rgba(10, 13, 15, 0.3) 100%); }
+/* film strip in the same family */
+.v2.sc .g-gallery.fl-film { background: linear-gradient(180deg, rgba(10, 13, 15, 0) 0%, #07090b 14%, #07090b 86%, rgba(10, 13, 15, 0) 100%); }
+.v2.sc .fl-film-on .fl-film-window { background: #151b1e; }
+.v2.sc .fl-film-on .g-gallery-track > li::before, .v2.sc .fl-film-on .g-gallery-track > li::after { background: repeating-linear-gradient(90deg, transparent 0 4px, #07090b 4px 13px, transparent 13px 22px); }
+.v2 .fl-film .fl-edge { color: rgba(207, 227, 232, 0.8); }
+.v2 .fl-film .fl-edge i { color: rgba(207, 227, 232, 0.45); }
+/* the drifting page colours */
+body.br.v2 { background: #0a0d0f; }
 body.br.v2::before { background:
-    radial-gradient(42% 14% at 88% 6%, rgba(220, 193, 136, 0.05), rgba(220, 193, 136, 0) 70%),
-    radial-gradient(48% 15% at 6% 24%, rgba(120, 90, 40, 0.14), rgba(120, 90, 40, 0) 70%),
-    radial-gradient(44% 13% at 92% 46%, rgba(150, 110, 60, 0.08), rgba(150, 110, 60, 0) 70%),
-    radial-gradient(50% 16% at 14% 68%, rgba(110, 80, 40, 0.12), rgba(110, 80, 40, 0) 70%),
-    radial-gradient(46% 14% at 82% 90%, rgba(220, 193, 136, 0.04), rgba(220, 193, 136, 0) 70%); }
+    radial-gradient(42% 14% at 88% 6%, rgba(230, 241, 243, 0.05), rgba(230, 241, 243, 0) 70%),
+    radial-gradient(48% 15% at 6% 24%, rgba(60, 110, 130, 0.14), rgba(60, 110, 130, 0) 70%),
+    radial-gradient(44% 13% at 92% 46%, rgba(60, 110, 130, 0.08), rgba(60, 110, 130, 0) 70%),
+    radial-gradient(50% 16% at 14% 68%, rgba(60, 110, 130, 0.12), rgba(60, 110, 130, 0) 70%),
+    radial-gradient(46% 14% at 82% 90%, rgba(230, 241, 243, 0.04), rgba(230, 241, 243, 0) 70%); }
 @media (max-width: 700px) {
-  .v2 .v2-hero::before { background: linear-gradient(to top, rgba(13, 12, 10, 0.97) 0%, rgba(13, 12, 10, 0.8) 40%, rgba(13, 12, 10, 0.25) 72%, rgba(13, 12, 10, 0.1) 100%); }
+  .v2 .v2-hero::before { background: linear-gradient(to top, rgba(10, 13, 15, 0.97) 0%, rgba(10, 13, 15, 0.8) 40%, rgba(10, 13, 15, 0.25) 72%, rgba(10, 13, 15, 0.1) 100%); }
 }
-/* the rolling ribbon (owner liked it, 18 Dec 2026), in the warm gold family */
+/* the rolling ribbon (owner liked it, 18 Dec 2026), in ice */
 .v2 .fl-ribbon { margin: clamp(48px, 7vw, 104px) 0 0; }
-.v2 .fl-band-1 { background: var(--amber); color: var(--ink); box-shadow: 0 20px 60px -24px rgba(201, 161, 74, 0.35); }
-.v2 .fl-band-2 { background: var(--warm); color: var(--gold-soft); border-block: 1px solid rgba(201, 161, 74, 0.35); }
+.v2 .fl-band-1 { background: var(--amber); color: var(--ink); box-shadow: 0 20px 60px -24px rgba(207, 227, 232, 0.35); }
+.v2 .fl-band-2 { background: var(--warm); color: var(--gold-soft); border-block: 1px solid rgba(207, 227, 232, 0.35); }
 .v2 .v2-sport img.v2-sport-vb { object-position: 50% 30%; }
 /* 20 Dec 2026: photos in the film strip keep their shape (home.css, which had this, no longer loads) */
 .v2.sc .g-gl-photo { object-fit: cover; display: block; }
 .v2.sc .g-gl-photo[src*="champion.webp"], .v2.sc .g-gl-photo[src*="huddle"], .v2.sc .g-gl-photo[src*="champions-team"] { object-position: 50% 30%; }
 /* the moving photo wall is back in "Were you there?" (owner, 20 Dec 2026) */
-.v2 .g-talk .g-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ivory, #f3eee4); filter: none; }
+.v2 .g-talk .g-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ivory, #eef1f0); filter: none; }
