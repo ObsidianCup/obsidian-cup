@@ -7761,5 +7761,26 @@
   "en": "players",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "vb-v2-01",
+  "section": "Volleyball page, new look (20 Dec 2026)",
+  "en": "Gallery",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "vb-v2-02",
+  "section": "Volleyball page, new look (20 Dec 2026)",
+  "en": "From every volleyball season so far",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "vb-v2-03",
+  "section": "Volleyball page, new look (20 Dec 2026)",
+  "en": "Show all photos",
+  "bn": "",
+  "placeholder": false
  }
 ]

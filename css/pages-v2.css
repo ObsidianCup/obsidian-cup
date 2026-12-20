@@ -39,3 +39,74 @@ body.br.v2p::before { background:
 }
 /* showy mode: the heading's light-fill animation paints through the letters, never as a block (fix 20 Dec 2026) */
 html.m-on .v2p .br-pagehead h1 { -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Volleyball page, easier to read (sample 20 Dec 2026; js/awards-v2.js) ---------- */
+/* each season stands apart: a soft panel, a big ghost number, more air */
+.v2p .g-event { position: relative; isolation: isolate; padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 56px); margin: 0 0 clamp(24px, 4vw, 48px);
+  border-radius: var(--r-l, 24px); background: linear-gradient(180deg, rgba(207, 227, 232, 0.045), rgba(207, 227, 232, 0.015)); border: 1px solid rgba(207, 227, 232, 0.1); }
+.v2p .g-event .br-num { -webkit-text-stroke-color: rgba(207, 227, 232, 0.16); }
+.v2p .g-event-name { color: #cfe3e8; font-weight: 500; }
+/* awards: category tabs, then four tiles */
+.v2p .aw2 { margin-top: var(--s6); }
+.v2p .aw2-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s6); }
+.v2p .aw2-tab { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(207, 227, 232, 0.28); background: none; color: var(--soft);
+  font: 500 0.9375rem/1 var(--font-text); cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out; }
+.v2p .aw2-tab:hover { border-color: rgba(207, 227, 232, 0.6); color: var(--ivory); }
+.v2p .aw2-tab[aria-selected="true"] { background: #cfe3e8; border-color: #cfe3e8; color: #0a0d0f; }
+.v2p .aw2-tab:focus-visible { outline: 2px solid #cfe3e8; outline-offset: 3px; }
+.v2p .aw2-panel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.v2p .aw2-panel[hidden] { display: none; }
+.v2p .aw2-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 180px; padding: var(--s5, 20px);
+  border-radius: var(--r-m, 18px); background: rgba(10, 13, 15, 0.6); border: 1px solid rgba(207, 227, 232, 0.12); }
+.v2p .aw2-art { position: absolute; top: 14px; right: 14px; width: 64px; height: 88px; background: #cfe3e8; opacity: 0.55;
+  -webkit-mask: var(--art) right top / contain no-repeat; mask: var(--art) right top / contain no-repeat; }
+.v2p .aw2-tile.br-award-spike .aw2-art { --art: url("../assets/lineart/jump.svg"); }
+.v2p .aw2-tile.br-award-set .aw2-art { --art: url("../assets/lineart/set.svg"); }
+.v2p .aw2-tile.br-award-dig .aw2-art { --art: url("../assets/lineart/dig.svg"); }
+.v2p .aw2-tile.br-award-mvp .aw2-art { --art: url("../assets/lineart/jump.svg"); opacity: 0.85; width: 96px; height: 130px; }
+.v2p .aw2-award { font-size: 0.875rem; color: #cfe3e8; margin-bottom: 6px; }
+.v2p .aw2-name { font: 600 1.125rem/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ivory); overflow-wrap: anywhere; }
+.v2p .aw2-tile.br-award-mvp { grid-column: span 2; grid-row: span 2; min-height: 240px; background: linear-gradient(160deg, rgba(207, 227, 232, 0.14), rgba(10, 13, 15, 0.6) 60%); border-color: rgba(207, 227, 232, 0.3); }
+.v2p .aw2-tile.br-award-mvp .aw2-name { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.1; }
+.v2p .aw2-panel { grid-template-rows: auto auto; }
+/* teams fold away */
+.v2p .aw2-teams { margin-top: var(--s6); border-top: 1px solid rgba(207, 227, 232, 0.14); }
+.v2p .aw2-teams summary { display: flex; align-items: center; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; font: 600 1rem/1 var(--font-display); color: var(--ivory); }
+.v2p .aw2-teams summary::-webkit-details-marker { display: none; }
+.v2p .aw2-teams summary::after { content: "+"; margin-left: auto; font: 400 1.5rem/1 var(--font-text); color: #cfe3e8; transition: transform 150ms ease-out; }
+.v2p .aw2-teams[open] summary::after { transform: rotate(45deg); }
+.v2p .aw2-teams-n { font: 500 0.8125rem/1 var(--font-text); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(207, 227, 232, 0.3); color: #cfe3e8; }
+.v2p .aw2-teams summary:focus-visible { outline: 2px solid #cfe3e8; outline-offset: 2px; }
+/* gallery */
+.v2p .vb-gallery-sec { padding: clamp(48px, 7vw, 96px) 0; }
+.v2p .vb-gallery { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 12px; }
+.v2p .vb-gallery li { break-inside: avoid; margin: 0 0 12px; }
+.v2p .vb-gallery li[hidden] { display: none; }
+.v2p .vb-gallery img { display: block; width: 100%; height: auto; border-radius: var(--r-m, 18px); }
+.v2p .vb-more { margin-top: var(--s6); }
+@media (max-width: 900px) {
+  .v2p .aw2-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .v2p .g-event { padding: 32px 18px; border-radius: var(--r-m, 18px); }
+  .v2p .aw2-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
+  .v2p .aw2-tab { flex: 0 0 auto; }
+  .v2p .aw2-tile { min-height: 150px; padding: 16px; }
+  .v2p .aw2-art { width: 48px; height: 66px; }
+  .v2p .aw2-tile.br-award-mvp { min-height: 200px; }
+  .v2p .vb-gallery { columns: 2; column-gap: 8px; }
+  .v2p .vb-gallery li { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .v2p .aw2-tab, .v2p .aw2-teams summary::after { transition: none; } }
+/* awards layout: MVP across the top, the other three in a row below; one column on phones */
+.v2p .aw2-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+.v2p .aw2-tile.br-award-mvp { grid-column: 1 / -1; grid-row: auto; min-height: 200px; }
+.v2p .aw2-name { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 900px) { .v2p .aw2-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .v2p .aw2-panel { grid-template-columns: 1fr; gap: 8px; }
+  .v2p .aw2-tile { min-height: 0; padding: 16px 84px 16px 16px; }
+  .v2p .aw2-tile .aw2-art { top: 50%; transform: translateY(-50%); width: 44px; height: 60px; }
+  .v2p .aw2-tile.br-award-mvp { min-height: 170px; padding-right: 16px; }
+  .v2p .aw2-tile.br-award-mvp .aw2-art { top: 14px; transform: none; width: 80px; height: 110px; }
+}
