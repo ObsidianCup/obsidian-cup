@@ -78,6 +78,9 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
+  header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.
+
 - 20 Dec: she found the gold cheap and the film photos stretched. Fixed the stretch (object-fit
   lived in home.css), photo wall back, three-palette study, she chose Obsidian ice: home is ice now.
   Next: sample of the other pages in the new home style (bright photo headers, no faint drawings
