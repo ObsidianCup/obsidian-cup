@@ -78,6 +78,11 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 20 Dec: Volleyball page new layout live (owner said yes): seasons in panels, award tabs per
+  category with MVP tile (`js/awards-v2.js` replaces brand.js there), teams fold away, volleyball
+  gallery (all non-futsal photos). Her 10 new photos added to Glimpse of us. Heading white-block bug
+  in showy mode fixed. Next: offer the same layout for Past seasons and Futsal.
+
 - 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
   header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.
 
