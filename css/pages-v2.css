@@ -1,0 +1,39 @@
+/* Inner public pages in the new home style, Obsidian ice (sample 20 Dec 2026). Body class `v2p`.
+   Bright photo headers with no drawing on top, solid calm headings, the same near-black page. */
+.v2p { --glass: #0a0d0f; --line: #26302f; --line-strong: #3a4648; --ice-2: #e6f1f3; --ivory: #eef1f0; }
+body.br.v2p { background: #0a0d0f; }
+body.br.v2p::before { background:
+    radial-gradient(42% 14% at 88% 6%, rgba(230, 241, 243, 0.05), rgba(230, 241, 243, 0) 70%),
+    radial-gradient(48% 15% at 6% 24%, rgba(60, 110, 130, 0.12), rgba(60, 110, 130, 0) 70%),
+    radial-gradient(50% 16% at 14% 68%, rgba(60, 110, 130, 0.10), rgba(60, 110, 130, 0) 70%); }
+
+/* page heads with a photo: the photo leads */
+.v2p .br-pagehead:has(.br-pagehead-photo) { padding-top: clamp(220px, 28vw, 380px); }
+.v2p .br-pagehead-photo { filter: contrast(1.05) brightness(0.97); -webkit-mask-image: none; mask-image: none; }
+.v2p .br-pagehead::before { background:
+    linear-gradient(to top, rgba(10, 13, 15, 1) 0%, rgba(10, 13, 15, 0.7) 30%, rgba(10, 13, 15, 0) 62%, rgba(10, 13, 15, 0.35) 100%),
+    linear-gradient(90deg, rgba(10, 13, 15, 0.6) 0%, rgba(10, 13, 15, 0) 58%); }
+.v2p .br-pagehead:has(.br-pagehead-photo) .br-art { display: none; }
+.v2p .br-pagehead .g-kicker { color: var(--ice-2); font-weight: 500; text-shadow: 0 1px 12px rgba(10, 13, 15, 0.8); }
+
+/* plain page heads (questions, rules, register): her drawing crisp in ice, not a faint watermark */
+.v2p .br-pagehead-plain::before { background: radial-gradient(45% 60% at 80% 40%, rgba(207, 227, 232, 0.07), rgba(207, 227, 232, 0) 70%); }
+.v2p .br-pagehead-plain .br-art { color: #cfe3e8; opacity: 0.55; height: 105%; bottom: -4%; }
+
+/* headings: solid, calmer, one size family */
+.v2p .br-pagehead h1, .v2p .g-h2, .v2p .br-sport-name, .v2p .g-event-head h2 {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ivory); filter: none; text-shadow: none; }
+.v2p .br-pagehead h1 { font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: 0.95; letter-spacing: -0.035em; }
+.v2p .br-pagehead-plain h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+.v2p .g-h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; }
+.v2p .g-event-head h2 { font-size: clamp(2.25rem, 4.8vw, 4.25rem); }
+.v2p .g-kicker, .v2p .g-meta { color: var(--soft); }
+.v2p .br-stats { border-top-color: rgba(207, 227, 232, 0.35); }
+.v2p .br-stats b { color: var(--ivory); }
+
+@media (max-width: 700px) {
+  .v2p .br-pagehead:has(.br-pagehead-photo) { padding-top: 200px; }
+  .v2p .br-pagehead::before { background: linear-gradient(to top, rgba(10, 13, 15, 1) 0%, rgba(10, 13, 15, 0.82) 40%, rgba(10, 13, 15, 0.25) 75%, rgba(10, 13, 15, 0.3) 100%); }
+  .v2p .br-pagehead-plain .br-art { opacity: 0.16; }
+  .v2p .br-pagehead-photo[src*="block-at-net"] { object-position: 62% 45%; }
+}
