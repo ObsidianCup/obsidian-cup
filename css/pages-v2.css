@@ -110,3 +110,16 @@ html.m-on .v2p .br-pagehead h1 { -webkit-background-clip: text; background-clip:
   .v2p .aw2-tile.br-award-mvp { min-height: 170px; padding-right: 16px; }
   .v2p .aw2-tile.br-award-mvp .aw2-art { top: 14px; transform: none; width: 80px; height: 110px; }
 }
+
+/* Past seasons: jump row to each season (22 Dec 2026) */
+.v2p .sx-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(24px, 4vw, 40px) 0 0; }
+.v2p .sx-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong, #3a4648); border-radius: 999px; color: var(--ivory, #eef1f0); text-decoration: none; font-size: 0.9375rem; transition: background-color .2s ease, color .2s ease; }
+.v2p .sx-jump a:hover { background: #cfe3e8; color: #0a0d0f; border-color: #cfe3e8; }
+.v2p .sx-jump a:focus-visible { outline: 2px solid #cfe3e8; outline-offset: 2px; }
+.v2p .g-event { scroll-margin-top: 88px; }
+@media (max-width: 600px) {
+  .v2p .sx-jump { flex-wrap: nowrap; overflow-x: auto; margin-left: calc(-1 * var(--gutter, 20px)); margin-right: calc(-1 * var(--gutter, 20px)); padding: 0 var(--gutter, 20px) 4px; scrollbar-width: none; }
+  .v2p .sx-jump a { flex: none; }
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

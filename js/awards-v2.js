@@ -69,9 +69,11 @@
       s.appendChild(el('span', 'aw2-teams-t', h.textContent.trim()));
       s.appendChild(el('span', 'aw2-teams-n', String(n)));
       d.appendChild(s);
-      h.remove();
+      // the heading stays for screen readers (the summary shows its text), so the outline keeps h2, h3, h4
+      h.className = 'fl-sr';
       while (t.firstChild) d.appendChild(t.firstChild);
       t.appendChild(d);
+      t.insertBefore(h, d);
     });
   }
   function gallery() {
