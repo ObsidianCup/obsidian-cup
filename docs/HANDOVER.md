@@ -124,3 +124,5 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - 18 Dec: owner keeps the `redesign` branch (keep pushing main:redesign).
 - 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
   public pages (owner); no school or contact details next to them.
+
+- 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. Open: she will check the set-at-net photo (banner may be from a non-Obsidian event).
