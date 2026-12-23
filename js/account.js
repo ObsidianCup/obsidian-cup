@@ -78,7 +78,12 @@
     db.auth.onAuthStateChange((event, session) => {
       setTimeout(() => { if (typeof ocRefreshAccountWords === 'function') ocRefreshAccountWords(); }, 0);   // menu: "My account" / "Log in"
       if (event === 'PASSWORD_RECOVERY') { recovering = true; show('newpass'); return; }
+      // Coming back to the page from another app fires "signed in" again. The account is
+      // already open: loading it again would empty half-filled boxes and jump to the top.
+      const open = $('[data-view="loading"]').hidden && $('[data-view="auth"]').hidden;
+      const same = !!(user && session && profile && user.id === session.user.id && open);
       user = session ? session.user : null;
+      if (same && !recovering && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED')) return;
       if (recovering) {
         if (session) { show('newpass'); history.replaceState(null, '', location.pathname); }
         else if (event === 'INITIAL_SESSION') { recovering = false; setTimeout(route, 0); }
@@ -97,7 +102,7 @@
         linkNoticeShown = true;
         msg('authMsg', LINK.error ? t('linkExpired') : t('emailConfirmed'), LINK.error ? 'error' : 'ok');
         history.replaceState(null, '', location.pathname);
-      }
+      } else if (window.ocHasTeamInvite && ocHasTeamInvite() && !$('#authMsg').textContent) msg('authMsg', t('tmJoinLogin'), 'info');
       return;
     }
     if (LINK.error || LINK.fromEmail) history.replaceState(null, '', location.pathname);
@@ -1516,6 +1521,7 @@
       if (error) throw error;
       profile = data;
       await renderPhoto();
+      renderIdCard();   // the ID form opens once there is a photo
       msg('photoMsg', t('photoSaved'), 'ok');
     } catch (e) {
       msg('photoMsg', /guardian_required_under_13|row-level/.test(String(e && e.message)) ? t('errUnder13Save') : t('photoError'), 'error');
@@ -1530,6 +1536,7 @@
     const { data, error } = await db.from('profiles').update({ avatar_version: 0 }).eq('id', user.id).select('*').single();
     if (!error && data) profile = data;
     await renderPhoto();
+    renderIdCard();
     msg('photoMsg', t('photoRemoved'), 'ok');
   }
 

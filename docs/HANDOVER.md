@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 18 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 23 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -31,7 +31,22 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
 - Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
 
+- Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
+  players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
+  Page fixes are live. **Migration 031 (team list shows who is really ready) waits for her to run.**
+
 ## Decisions waiting for her (ask one at a time)
+
+From the 23 Dec practice run:
+
+- Under-18 players can join a team but cannot send an ID (no parent consent step yet), so a team
+  with even one of them is never confirmed. U19 cannot work until the consent step exists. She
+  chose "after payments" on 17 Dec; it must at least be ready before registration opens.
+- No email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
+  down, or a place was released. A released team just disappears from the Team tab.
+- A payment turned down after the 48 hours are over: the place can be released within minutes, with
+  no time to correct the transaction ID. Suggest 24 more hours.
+
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
@@ -108,13 +123,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
   Tests: database 355 pass, admin-checks and account-flows all ok.
-- 18 Dec: film strip on phones: swiping now uses touch events (pointer events alone failed on
-  her phone). With "reduce motion" on, the strip doesn't drift by itself (by design); swiping still works.
-
-- 18 Dec: hero photo sharpened (small fix, live). She sent 10 new volleyball photos (all ~1280px);
-  not on the site yet. Whole-site polish plan given to her (thread "Make the website look
-  award-winning"): sharp big photos, calmer home top, fewer sections, more space, phone first.
-
 - 17 Dec: rules review. Design rule decided (small fixes live, new looks sample first).
   Rule files rewritten to Anthropic's CLAUDE.md guide: short `CLAUDE.md`, topic rules in
   `.claude/rules/` (bangla, design, database), old handover moved to `docs/HISTORY.md`,
@@ -124,5 +132,12 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - 18 Dec: owner keeps the `redesign` branch (keep pushing main:redesign).
 - 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
   public pages (owner); no school or contact details next to them.
+
+- 23 Dec: practice run fixes (`js/account.js`, `js/account-team.js`): coming back from another app no
+  longer reloads the account and empties the details form; a team link survives sign-up (kept 7 days
+  in localStorage, the confirmation email opens a new tab); the ID form opens right after the photo is
+  saved; no pay form without a bKash number; clearer words for players and after paying.
+  Tests: database 357 pass, team, sign-up and account checks pass. Bangla drafts for her to read:
+  tmJoinLogin, tmPlaceLeft, tmRdCaptainPays.
 
 - 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. Open: she will check the set-at-net photo (banner may be from a non-Obsidian event).

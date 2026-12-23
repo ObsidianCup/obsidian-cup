@@ -606,3 +606,12 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
 - Notion source for past seasons: "Obsidian Volleyball Database" (Season 1–4
   pages; Notion's "Season 4" page was a copy of Season 3, her own text is the
   source for Season 4 awards).
+
+## Moved from the handover, 23 Dec 2026
+
+- 18 Dec: film strip on phones: swiping now uses touch events (pointer events alone failed on
+  her phone). With "reduce motion" on, the strip doesn't drift by itself (by design); swiping still works.
+
+- 18 Dec: hero photo sharpened (small fix, live). She sent 10 new volleyball photos (all ~1280px);
+  not on the site yet. Whole-site polish plan given to her (thread "Make the website look
+  award-winning"): sharp big photos, calmer home top, fewer sections, more space, phone first.

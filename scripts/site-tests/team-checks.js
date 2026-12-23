@@ -40,6 +40,12 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  await p.click('[data-tm="join"]');await p.waitForTimeout(400);
  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='request_join'&&x[1].p_join_code==='T-ABC234'),'joining sends the request');
  ok(p.__e.length===0,'join: no script errors',p.__e);await p.context().close();
+ // a team link opened before logging in is kept until the player has an account (23 Dec 2026)
+ p=await open(b,{joinTeam:{team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',status:'forming'}},null,'?join=T-ABC234');
+ await p.goto('http://localhost:8765/pages/account.html');await p.waitForSelector('.tm-join',{state:'attached'});await p.waitForURL(/#team/,{timeout:5000}).catch(()=>{});
+ ok(/#team/.test(p.url())&&/Night Owls/.test(await p.textContent('.tm-join')),'the invite is still there when the link is gone from the address, and the Team tab opens',p.url()+' '+await p.textContent('.tm-join'));
+ await p.click('[data-tm="join-cancel"]');await p.waitForTimeout(300);await p.goto('http://localhost:8765/pages/account.html');await p.waitForTimeout(1800);
+ ok(!(await p.$('.tm-join')),'Cancel forgets the invite');await p.context().close();
  // an organiser's own Honours list shows only their own seasons and awards (organisers can read everyone's rows)
  p=await open(b,{history:[{id:'h1',player_id:'u1',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',status:'approved'},{id:'h2',player_id:'u9',season_key:'vb-s3',category:'Boys, open age',team_name:'Zenith',status:'approved'}],
   awards:[{id:'a9',player_id:'u9',season_key:'vb-s3',category:'Girls, open age',award:'mvp',status:'approved'}]},null,'#trophies');

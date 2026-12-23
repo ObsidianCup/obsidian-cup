@@ -6517,6 +6517,13 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmJoinLogin",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Your team invite is saved. Log in, or sign up if this is your first time, and it opens by itself.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmStartTitle",
   "section": "Team tab (30 Nov 2026)",
   "en": "Start a team",
@@ -6562,6 +6569,13 @@
   "id": "acct.tmPlacesLeft",
   "section": "Team tab (30 Nov 2026)",
   "en": "{n} places left",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPlaceLeft",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "1 place left",
   "bn": "",
   "placeholder": false
  },
@@ -6674,6 +6688,13 @@
   "id": "acct.tmRdNotPaid",
   "section": "Team tab (30 Nov 2026)",
   "en": "Next step: pay the entry fee.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRdCaptainPays",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Next step: the captain pays the entry fee.",
   "bn": "",
   "placeholder": false
  },

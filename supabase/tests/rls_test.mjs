@@ -327,9 +327,14 @@ await expectError(`select public.captain_set_player($1, $2, 7::smallint, false)`
 const roster = (await db.query(`select * from public.team_roster($1)`, [TEAM])).rows;
 ok(roster.length === 4 && !('phone' in roster[0]) && !('date_of_birth' in roster[0]), 'captain roster has no phone or date of birth');
 ok(roster.find(r => r.player_id === P1).guardian_needed === false, 'roster says who still needs guardian consent');
+ok(roster.every(r => r.problem !== null), 'captain sees "ID not checked" for unchecked players, not "Ready" (031)');
 await as(null); const SECOND = (await db.query(`select id from public.event_categories where id = $1`, [CATG])).rows[0].id;
 await as(P3);
 await expectError(`select public.create_team($1, 'Night Owls')`, [codes[1]], /already_in_team/, 'a player waiting on one team cannot captain another in the same event');
+await as(CAP); await db.query(`select public.captain_remove($1, $2)`, [TEAM, P3]);
+await as(P3); await db.query(`select public.request_join($1)`, [JC]);
+await as(CAP); ok((await db.query(`select * from public.team_roster($1)`, [TEAM])).rows.some(r => r.player_id === P3 && r.status === 'requested'), 'a removed player can ask again and the captain sees it (031)');
+await as(P3);
 await db.query(`select public.leave_team($1)`, [TEAM]);
 await expectError(`select public.create_team($1, 'night owls ')`, [codes[1]], /team_name_taken/, 'team names are unique in a category (case and spaces ignored)');
 ok((await db.query(`select * from public.teams`)).rows.length === 0, 'a player outside a team cannot see it');

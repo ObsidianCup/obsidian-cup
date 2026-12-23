@@ -280,7 +280,7 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 .tm-prob { font-size: 0.875rem; color: #f2b3a5; }
 .tm-ok { font-size: 0.875rem; color: #a8e0bc; }
 .tm-btns { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; }
-.tm-link { margin-top: 20px; }
+.tm-link { margin: 20px 0 16px; }
 .tm-link label { display: block; margin-bottom: 8px; font-size: 0.875rem; color: #c9cfd0; }
 .tm-linkrow { display: flex; gap: 8px; }
 .tm-linkrow .acct-input { flex: 1; min-width: 0; font-size: 0.875rem; }
@@ -288,7 +288,7 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 .tm-steps { margin: 0 0 16px; padding-left: 1.25rem; color: #c9cfd0; display: grid; gap: 6px; line-height: 1.5; }
 .tm-paid { margin: 16px 0 0; color: #a8e0bc; font-weight: 500; }
 .tm-join-name { margin: 0 0 16px; color: #eeeae3; }
-.tm-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.tm-actions { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
 .tm-start form { margin-top: 12px; }
 @media (max-width: 560px) { .tm-head { flex-direction: column; } .tm-roster li { flex-direction: column; align-items: flex-start; } }
 
