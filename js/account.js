@@ -1106,7 +1106,7 @@
     const p = profile, age = ocAge(p.date_of_birth);
     const state = $('#idState'), form = $('#idForm');
     let text = '', kind = 'info', showForm = false;
-    if (p.verified_at) { text = t('idDone', { type: t(ID_TYPES[p.id_type] || 'idChecked'), last4: p.id_last4 || '' }); kind = 'ok'; }
+    if (p.verified_at) { text = t('idDone', { type: t(ID_TYPES[p.id_type] || 'idChecked') }); kind = 'ok'; }
     else if (!p.date_of_birth) text = t('idNeedDob');
     else if (age < 13 && !p.guardian_consent_at) text = t('under13');
     else if (asksParent() && !parentReady && !p.guardian_consent_at) text = t('idUnder18');
@@ -1125,9 +1125,6 @@
   function idTypeView() {
     const bc = $('#idType').value === 'birth_certificate';
     $('#idFile2Wrap').hidden = !bc;
-    $('#idNumberLabel').textContent = t(bc ? 'idBrn' : 'idNumber');
-    $('#idNumberHint').textContent = bc ? t('idBrnHint') : '';
-    $('#idNumber').inputMode = ($('#idType').value === 'passport' || $('#idType').value === 'student_id') ? 'text' : 'numeric';
   }
   async function shrinkId(file) {
     // Readable but small: longest side 1600 px, WebP (about 300 KB).
@@ -1140,14 +1137,13 @@
   }
   function wireIdCard() {
     $('#idType').addEventListener('change', () => { idErr('type', ''); idTypeView(); });
-    $('#idNumber').addEventListener('input', () => idErr('number', ''));
     $('#paTick').addEventListener('change', () => idErr('paTick', ''));
     $('#paEmail').addEventListener('input', () => idErr('paEmail', ''));
     ['idFile1', 'idFile2'].forEach((id, i) => $('#' + id).addEventListener('change', () => idErr('file' + (i + 1), '')));
     $('#idForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('#idSend'); if (ocIsBusy(btn)) return;
-      const type = $('#idType').value, num = $('#idNumber').value.trim();
+      const type = $('#idType').value;
       const f1 = $('#idFile1').files[0], f2 = $('#idFile2').files[0];
       let first = null; const bad = (k, text, el) => { idErr(k, text); if (!first) first = el; };
       const paEmail = $('#paEmail').value.trim().toLowerCase(), withParent = asksParent() && parentReady;
@@ -1157,9 +1153,6 @@
         else if (paEmail === (profile.email || user.email || '').toLowerCase()) bad('paEmail', t('paErrOwn'), $('#paEmail'));
       }
       if (!type) bad('type', t('idErrType'), $('#idType'));
-      if (!num) bad('number', t('idErrNumber'), $('#idNumber'));
-      else if (type === 'birth_certificate' && num.replace(/\D/g, '').length !== 17) bad('number', t('idErrBrn'), $('#idNumber'));
-      else if (type === 'nid' && ![10, 13, 17].includes(num.replace(/\D/g, '').length)) bad('number', t('idErrNid'), $('#idNumber'));
       if (!f1) bad('file1', t('idErrFile'), $('#idFile1'));
       if (type === 'birth_certificate' && !f2) bad('file2', t('idErrFile'), $('#idFile2'));
       if (first) { first.focus(); msg('idMsg', t('reqFix'), 'error'); return; }
@@ -1177,7 +1170,7 @@
           const up = await db.storage.from('id-docs').upload(user.id + '/' + name, blob, { upsert: true, contentType: 'image/webp', cacheControl: '0' });
           if (up.error) throw up.error;
         }
-        const { error } = await db.rpc('send_id_for_check', { p_type: type, p_number: num, p_photos: files.length });
+        const { error } = await db.rpc('send_id_for_check', { p_type: type, p_number: '', p_photos: files.length });
         if (error) throw error;
         idSub = { id_type: type, submitted_at: new Date().toISOString() };
         $('#idForm').reset();

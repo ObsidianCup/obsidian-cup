@@ -43,13 +43,14 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 23 Dec practice run:
 
-- Under 18 (032): the parent page with a link, and then the phone call, were both turned down (24 Dec). Now on
-  branch `parent-consent`, sample shown, waiting for her yes: the player (13 to 17) ticks "my parent agrees" and
-  gives the parent's email in the ID form; the parent gets one email ("write to us if you do not agree"); times of
-  tick and email are kept (`parent_notices`); organiser button "The parent does not agree". Under 13 stays closed.
-  After her yes: merge into `main`, she runs `032_parent_email.sql`, Security Advisor, then `EMAIL_MODE` = live
-  (without it no parent email goes out). Terms 1.2 say the parent gives consent; a tick is the player's word.
-- No email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
+- Under 18 + photo ID only (032), branch `parent-consent`, sample shown 24 Dec, waiting for her yes. Player of 13
+  to 17 ticks "my parent agrees" and gives the parent's email in the ID form; the parent gets one email; times kept
+  in `parent_notices`; organiser button "The parent does not agree". Under 13 stays closed. ID numbers are no longer
+  asked for. Tournament details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`).
+  After her yes, in this order: put only the 032 file on `main`, she runs it, THEN merge the pages (the new ID form
+  needs 032), Security Advisor, `EMAIL_MODE` = live. Then ask her about erasing old ID numbers (waiting IDs: full
+  number; checked players: last 4 digits and a fingerprint). Turned down before: parent page with a link, phone call.
+- Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
 - A payment turned down after the 48 hours are over: the place can be released within minutes, with
   no time to correct the transaction ID. Suggest 24 more hours.
@@ -80,7 +81,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 
@@ -135,7 +136,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   outdated lines fixed in `.ux-profile.md`, legal texts and README.
 - 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
   run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
-- 18 Dec: owner keeps the `redesign` branch (keep pushing main:redesign).
 - 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
   public pages (owner); no school or contact details next to them.
 

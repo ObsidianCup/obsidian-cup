@@ -542,23 +542,17 @@ const OC_TEXT = {
     idPassport: "Passport",
     idStudent: "Student ID card",
     idBirth: "Birth certificate",
-    idNumber: "ID number",
-    idBrn: "Birth registration number",
-    idBrnHint: "17 digits. We check it on the government's birth registration website.",
     idPhoto: "Photo of the ID",
     idPhoto2: "Photo of a school or college ID card",
-    idPhotoHint: "A clear photo where the date of birth can be read. Only organisers see it.",
+    idPhotoHint: "Any valid ID that shows the date of birth clearly. Only organisers see the photo, and it is deleted after the check.",
     idSend: "Send for checking",
     idWaiting: "Sent on {date}. Waiting for an organiser to check it.",
-    idDone: "Checked: {type} ending in {last4}.",
+    idDone: "Checked: {type}.",
     idChecked: "ID",
     idNeedPhoto: "Add a profile photo first: organisers compare it with the ID.",
     idNeedDob: "Add the date of birth first.",
     idUnder18: "Players under 18 need a parent or guardian's consent before sending an ID.",
     idErrType: "Choose the type of ID.",
-    idErrNumber: "Add the ID number.",
-    idErrBrn: "A birth registration number has 17 digits.",
-    idErrNid: "A national ID number has 10, 13 or 17 digits.",
     idErrFile: "Add a photo.",
     idSent: "Sent. The result shows here.",
     idResend: "Send again",
@@ -582,9 +576,10 @@ const OC_TEXT = {
     aqAskNewConfirm: "Remove this photo and ask the player for a new one? Their account will tell them.",
     aqAskedNew: "Photo removed. The player's account now asks for a new one.",
     aqSentOn: "sent {date}",
-    aqEverify: "Check this birth registration number on the government website",
-    aqEverifyHint: "Type the 17 digits and the date of birth there. The name it shows must match the ID.",
-    aqAsOnId: "Fill these in exactly as on the ID. They lock for the player, and the ID number is deleted after approval.",
+    aqEverify: "Not sure it is real? Check it on the government website",
+    aqEverifyHint: "Type the 17 digits from the photo and the date of birth there. The name it shows must match the ID.",
+    aqSame: "Another account has the same name and date of birth: {codes}. Check it is not the same person.",
+    aqAsOnId: "Fill these in exactly as on the ID. They lock for the player, and the ID photo is deleted after approval.",
     aqApprove: "Approve",
     aqReject: "Turn down",
     aqRejectConfirm: "Turn this down? The player can send it again.",
@@ -613,7 +608,6 @@ const OC_TEXT = {
     idSentWait: "ID sent, waiting",
     idUndo: "Undo check",
     idUndoConfirm: "Undo this ID check? The player has to send the ID again.",
-    errIdUsed: "This ID is already checked on another account.",
     errAwardTaken: "Another player already has this award. Turn theirs down first if it was wrong.",
     errPhotoRequired: "The player needs a profile photo first, so the face can be compared on match day.",
     errDetailsRequired: "Fill in the name, date of birth and gender exactly as on the ID.",
@@ -1211,8 +1205,6 @@ function ocErrorMessage(err) {
   if (/sports_required/.test(m)) return t('errSportsRequired');
   if (/level_locked/.test(m)) return t('lvLocked');
   if (/promise_required/.test(m)) return t('lvNeedPromise');
-  if (/brn_17_digits/.test(m)) return t('idErrBrn');
-  if (/nid_digits/.test(m)) return t('idErrNid');
   if (/id_not_allowed/.test(m)) return t('idUnder18');
   if (/parent_email_invalid/.test(m)) return t('paErrEmail');
   if (/parent_email_own/.test(m)) return t('paErrOwn');
@@ -1221,7 +1213,6 @@ function ocErrorMessage(err) {
   if (/parent_first/.test(m)) return t('paFirst');
   if (/photo_locked/.test(m)) return t('errPhotoLocked');
   if (/claim_decided/.test(m)) return t('hiDecided');
-  if (/id_already_used/.test(m)) return t('errIdUsed');
   if (/award_taken/.test(m)) return t('errAwardTaken');
   if (/photo_required/.test(m)) return t('errPhotoRequired');
   if (/details_required/.test(m)) return t('errDetailsRequired');

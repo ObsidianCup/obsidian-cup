@@ -4804,7 +4804,7 @@
  {
   "id": "rules3-12",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also gives its 17-digit birth registration number, which we check on the government's birth registration website, and a school or college ID card with a photo. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We keep only the type of ID, its last 4 digits, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
+  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also adds a photo of a school or college ID card. We may check the certificate on the government's birth registration website. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We do not ask for or keep the ID number, only the type of ID, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
   "bn": "",
   "placeholder": false
  },
@@ -5460,27 +5460,6 @@
   "placeholder": false
  },
  {
-  "id": "acct.idNumber",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "ID number",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idBrn",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Birth registration number",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idBrnHint",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "17 digits. We check it on the government's birth registration website.",
-  "bn": "",
-  "placeholder": false
- },
- {
   "id": "acct.idPhoto",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
   "en": "Photo of the ID",
@@ -5497,8 +5476,8 @@
  {
   "id": "acct.idPhotoHint",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "A clear photo where the date of birth can be read. Only organisers see it.",
-  "bn": "",
+  "en": "Any valid ID that shows the date of birth clearly. Only organisers see the photo, and it is deleted after the check.",
+  "bn": "যেকোনো বৈধ আইডি, যেখানে জন্মতারিখ স্পষ্ট পড়া যায়। ছবিটা শুধু আয়োজকেরা দেখবেন, যাচাইয়ের পর মুছে ফেলা হবে।",
   "placeholder": false
  },
  {
@@ -5518,8 +5497,8 @@
  {
   "id": "acct.idDone",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Checked: {type} ending in {last4}.",
-  "bn": "",
+  "en": "Checked: {type}.",
+  "bn": "যাচাই হয়েছে: {type}।",
   "placeholder": false
  },
  {
@@ -5554,27 +5533,6 @@
   "id": "acct.idErrType",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
   "en": "Choose the type of ID.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idErrNumber",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Add the ID number.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idErrBrn",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "A birth registration number has 17 digits.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idErrNid",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "A national ID number has 10, 13 or 17 digits.",
   "bn": "",
   "placeholder": false
  },
@@ -5735,22 +5693,22 @@
  {
   "id": "acct.aqEverify",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Check this birth registration number on the government website",
-  "bn": "",
+  "en": "Not sure it is real? Check it on the government website",
+  "bn": "আসল কি না সন্দেহ হলে সরকারের ওয়েবসাইটে যাচাই করুন",
   "placeholder": false
  },
  {
   "id": "acct.aqEverifyHint",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Type the 17 digits and the date of birth there. The name it shows must match the ID.",
-  "bn": "",
+  "en": "Type the 17 digits from the photo and the date of birth there. The name it shows must match the ID.",
+  "bn": "ছবিতে থাকা ১৭ সংখ্যা আর জন্মতারিখ সেখানে দিন। দেখানো নাম আইডির সঙ্গে মিলতে হবে।",
   "placeholder": false
  },
  {
   "id": "acct.aqAsOnId",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Fill these in exactly as on the ID. They lock for the player, and the ID number is deleted after approval.",
-  "bn": "",
+  "en": "Fill these in exactly as on the ID. They lock for the player, and the ID photo is deleted after approval.",
+  "bn": "আইডিতে যেমন আছে ঠিক তেমন লিখুন। খেলোয়াড়ের জন্য এগুলো লক হবে, আর অনুমোদনের পর আইডির ছবি মুছে যাবে।",
   "placeholder": false
  },
  {
@@ -5946,13 +5904,6 @@
   "id": "acct.idUndoConfirm",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
   "en": "Undo this ID check? The player has to send the ID again.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.errIdUsed",
-  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "This ID is already checked on another account.",
   "bn": "",
   "placeholder": false
  },
@@ -7914,6 +7865,13 @@
   "section": "Player account pages (log in, profile, admin)",
   "en": "This ID shows an age under 18, but there is no parent's yes. Reject it and ask the player to correct their date of birth and send it again.",
   "bn": "আইডিতে বয়স ১৮-র কম, কিন্তু অভিভাবকের সম্মতি নেই। আইডিটা বাতিল করে জন্মতারিখ ঠিক করে আবার পাঠাতে বলুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqSame",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Another account has the same name and date of birth: {codes}. Check it is not the same person.",
+  "bn": "একই নাম ও জন্মতারিখের আরেকটা অ্যাকাউন্ট আছে: {codes}। একই মানুষ কি না দেখে নিন।",
   "placeholder": false
  }
 ]

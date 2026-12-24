@@ -202,7 +202,7 @@
         <td>${new Date(p.created_at).toLocaleDateString()}</td>
         <td>${lvl(p)}</td>
         <td>${p.verified_at
-          ? `${ocEscape(t('idChecked', { type: t(ID_KEYS[p.id_type] || 'idChecked'), last4: p.id_last4 || '' }))} <button class="acct-link" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
+          ? `${ocEscape(t('idChecked', { type: t(ID_KEYS[p.id_type] || 'idChecked') }))} <button class="acct-link" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
           : ocEscape(t(queuedIds.has(p.id) ? 'idSentWait' : 'idNotChecked'))}</td>
         <td><button class="acct-btn acct-btn-ghost acct-btn-small" data-look="${p.id}">${ocEscape(t('adminLookup'))}</button></td>
       </tr>`).join('');
@@ -293,7 +293,7 @@
         </div>
         <div class="adm-qbody">
           <p><code>${ocEscape(x.player_code || '—')}</code> · ${ocEscape(t('aqSentOn', { date: fmtDate(x.submitted_at) }))}</p>
-          <p>${ocEscape(t(ID_KEYS[x.id_type]))}: <code class="adm-idnum">${ocEscape(x.id_number)}</code></p>
+          ${sameAs(x)}
           ${x.id_type === 'birth_certificate' ? `<p><a href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener">${ocEscape(t('aqEverify'))}</a><br><span class="acct-hint">${ocEscape(t('aqEverifyHint'))}</span></p>` : ''}
           <div class="acct-row">
             <div class="acct-field"><label>${ocEscape(t('legalName'))}</label><input class="acct-input" data-f="name" value="${ocEscape(x.legal_name || '')}" maxlength="120" /></div>
@@ -336,6 +336,12 @@
     fillImgs($('#admQueue'));
     I.forEach(x => parentBox(document.querySelector(`[data-parent="${x.player_id}"]`), x.player_id));
     render();
+  }
+  // One person, two accounts: another account with the same name and date of birth.
+  function sameAs(x) {
+    const key = p => (p.legal_name || '').toLowerCase().replace(/\s+/g, ' ').trim() + '|' + p.date_of_birth;
+    const twins = players.filter(p => p.id !== x.player_id && p.date_of_birth && key(p) === key(x)).map(p => p.player_code);
+    return twins.length ? `<p class="acct-msg acct-msg-error">${ocEscape(t('aqSame', { codes: twins.join(', ') }))}</p>` : '';
   }
   // Under 18 (032): the parent's email, when the player ticked and when our email went out, and one
   // button if the parent writes back. Nothing shows for adults or before 032 is run.

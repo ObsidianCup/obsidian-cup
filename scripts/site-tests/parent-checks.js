@@ -47,7 +47,7 @@ let bad = 0; const say = (ok, m, x) => { console.log(ok ? 'ok  ' : 'FAIL', m, ok
   }
   const p = global.kidPage;
   await p.click('#idSend'); say(await p.evaluate(() => document.activeElement.id) === 'paTick' && /Ask your parent/.test(await p.textContent('[data-iderr=paTick]')), 'empty: the tick is named first and gets the focus');
-  await p.check('#paTick'); await p.fill('#paEmail', 'not an email'); await p.selectOption('#idType', 'passport'); await p.fill('#idNumber', 'T7654321');
+  await p.check('#paTick'); await p.fill('#paEmail', 'not an email'); await p.selectOption('#idType', 'passport');
   const pic = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
   await p.setInputFiles('#idFile1', { name: 'id.png', mimeType: 'image/png', buffer: pic });
   await p.click('#idSend'); say(/Check this email/.test(await p.textContent('[data-iderr=paEmail]')), 'a wrong email is refused');
@@ -59,7 +59,8 @@ let bad = 0; const say = (ok, m, x) => { console.log(ok ? 'ok  ' : 'FAIL', m, ok
   say(q && q.to_email === 'parent@example.com', 'the email to the parent is ready to go');
   await db.query(`select public.email_done($1, true)`, [q.id]); say((await got())[0].s, 'the time it went out is kept');
   const { render } = await import(ROOT + '/scripts/email/templates.mjs');
-  for (const lang of ['en', 'bn']) { const e = await b.newPage({ viewport: { width: 600, height: 700 }, deviceScaleFactor: 2 }); await e.route('**/email-logo.png', r => r.fulfill({ path: ROOT + '/assets/email-logo.png' })); await e.setContent(render('parent_notice', lang, q.data).html); await e.waitForTimeout(300); await e.screenshot({ path: `${OUT}/email-${lang}.png`, fullPage: true }); await e.close(); }
+  const cup = [{ id: 'x', name: 'Example Cup (sample)', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Example Gym, Dhaka' }];
+  for (const [shot, lang, tournaments] of [['en', 'en', cup], ['bn', 'bn', cup], ['bare', 'en', []]]) { const e = await b.newPage({ viewport: { width: 600, height: 700 }, deviceScaleFactor: 2 }); await e.route('**/email-logo.png', r => r.fulfill({ path: ROOT + '/assets/email-logo.png' })); await e.setContent(render('parent_notice', lang, { ...q.data, tournaments }).html); await e.waitForTimeout(300); await e.screenshot({ path: `${OUT}/email-${shot}.png`, fullPage: true }); await e.close(); }
 
   const a = await open(adm, { aal: 'aal2', w: 1280, scn: { admin: true, players: [{ ...profile, id: kid, email: 'kid@example.com', created_at: '2026-12-01T00:00:00Z' }] } });
   await a.goto(U + '/pages/admin.html'); await a.waitForSelector('.adm-parent [data-pa]');

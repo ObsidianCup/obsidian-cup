@@ -68,13 +68,15 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
   const mailer = transport || nodemailer.createTransport({
     host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: GMAIL_USER, pass: GMAIL_PASS },
   });
+  // Tournament details for the emails that show them; without them the emails still go out.
+  const tournaments = await rpc('email_tournaments', {}).catch(() => []) || [];
   let sent = 0, failed = 0;
   for (const row of rows) {
     try {
       // One plain address and nothing else: no lists, names, comments, quotes
       // or line breaks that a mail server could read as a second recipient.
       if (!plainAddress(row.to_email)) throw Object.assign(new Error('address not accepted'), { code: 'EADDRESS' });
-      const m = render(row.template, row.lang, row.data);
+      const m = render(row.template, row.lang, { ...row.data, tournaments });
       await mailer.sendMail({
         from: { name: 'Obsidian Cup', address: GMAIL_USER },
         to: row.to_email, subject: String(m.subject).replace(/[\r\n]+/g, ' ').slice(0, 200), html: m.html, text: m.text,
