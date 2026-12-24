@@ -216,7 +216,7 @@ const OC_TEXT = {
     laterAgreement: 'Event agreement and media consent for that event',
     laterAgreementWhy: 'The rules, safety and photo terms for that specific tournament.',
     laterGuardian: 'Parent or guardian consent',
-    laterGuardianWhy: "Needed because you are under 18. Add their name and phone number with your ID; an organiser calls them.",
+    laterGuardianWhy: "Needed because you are under 18. When you send your ID, tick that they agree and add their email. We let them know.",
     laterId: 'A photo of your ID',
     laterIdWhy: 'To confirm your age for the category. It is private and deleted 30 days after the event.',
     laterTeam: 'Join a team',
@@ -296,8 +296,8 @@ const OC_TEXT = {
     language: 'Language for emails',
     mediaFeature: 'Feature me individually in promotional posts, such as player spotlights and posters. You can change this any time.',
     mediaFeatureLink: 'Media Consent',
-    under13: "You are under 13. A parent or guardian must agree before you can add more details or play. Ask them to email obsidiancup.official@gmail.com with their phone number.",
-    under18: "You are under 18. When you send your ID, add a parent or guardian's phone number. An organiser calls them before you play.",
+    under13: 'You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.',
+    under18: "You are under 18, so your parent or guardian must agree before you play. You add their email when you send your ID.",
     lockedNote: "Your name, date of birth and gender are checked and locked. Email obsidiancup.official@gmail.com to change them.",
     errPhone: 'This does not look like a valid phone number for the chosen country.',
     errInstagram: 'Letters, numbers, dots and underscores only.',
@@ -382,7 +382,7 @@ const OC_TEXT = {
     checkAge: "Age {n}",
     checkIdOk: "ID checked and verified",
     checkIdNo: "ID not verified yet: check their ID now",
-    checkGuardianOk: "Under 18: parent or guardian has consented",
+    checkGuardianOk: "Under 18: the player says a parent or guardian agrees",
     checkGuardianNo: "Under 18: no parent or guardian consent yet",
     checkTeams: "Teams in upcoming events",
     checkNoTeam: "Not in a team for an upcoming event.",
@@ -554,7 +554,7 @@ const OC_TEXT = {
     idChecked: "ID",
     idNeedPhoto: "Add a profile photo first: organisers compare it with the ID.",
     idNeedDob: "Add the date of birth first.",
-    idUnder18: "Players under 18 need a parent or guardian's consent before sending an ID. This comes with team registration.",
+    idUnder18: "Players under 18 need a parent or guardian's consent before sending an ID.",
     idErrType: "Choose the type of ID.",
     idErrNumber: "Add the ID number.",
     idErrBrn: "A birth registration number has 17 digits.",
@@ -728,22 +728,23 @@ const OC_TEXT = {
     tmWhyLevelMissing: "Answer the playing-level questions first (Profile).",
     tmWhyProfile: "Finish the profile first (name, date of birth, gender).",
     tmWhyGuardian: "Needs a parent or guardian's consent.",
-    // Parent by phone (032)
-    paIntro: "You are under 18, so an organiser will call a parent or guardian before approving your ID.",
-    paName: "Parent or guardian's name",
-    paPhone: "Their phone number",
-    paErrName: "Write their full name.",
-    paErrPhone: "Check the phone number. For example 01711 000000.",
-    paErrOwn: "This is your own number. Write your parent or guardian's.",
-    paWait: "An organiser will call {name} first.",
-    paUnder13: "Players under 13: ask a parent or guardian to email obsidiancup.official@gmail.com with their phone number. An organiser calls them, and then the rest opens.",
-    paAdmTitle: "Under 18: call a parent first",
-    paAdmAsk: "Ask: can {name} play, have the ID checked, be in event photos, and get first aid or hospital care if hurt?",
-    paAdmYes: "I called, the parent agrees",
-    paAdmDone: "{name} agreed on the phone on {date}.",
-    paAdmOff: "The parent changed their mind",
-    paAdmOffAsk: "Take back the parent's yes? The player cannot play until a parent agrees again.",
-    paCallFirst: "This player is under 18. Call the parent first, then approve.",
+    // Parent tick and email (032)
+    paTick: "My parent or guardian agrees that I can send my ID and play in Obsidian Cup.",
+    paEmail: "Parent or guardian's email",
+    paEmailHint: "We send them one short email saying you are taking part.",
+    paErrTick: "Ask your parent or guardian first, then tick this box.",
+    paErrEmail: "Check this email address. For example name@gmail.com.",
+    paErrOwn: "This is your own email. Write your parent or guardian's.",
+    paErrLimit: "The parent's email was changed too many times. Write to obsidiancup.official@gmail.com.",
+    paRefused: "Your parent or guardian told us they do not agree, so you cannot play for now. Questions: obsidiancup.official@gmail.com.",
+    paAdmTicked: "Player ticked: {date}",
+    paAdmSent: "Email sent: {date}",
+    paAdmNotSent: "Email not sent yet",
+    paAdmNo: "The parent does not agree",
+    paAdmNoAsk: "Take this player off? They cannot play until you change it back. An ID waiting for a check is deleted.",
+    paAdmRefused: "The parent said no: {date}",
+    paFirst: "This ID shows an age under 18, but there is no parent's yes. Reject it and ask the player to correct their date of birth and send it again.",
+    paAdmYes: "The parent agrees now",
     // end parent
     tmWhyId: "ID not checked yet.",
     tmWhyPhoto: "New photo waiting for approval.",
@@ -1213,10 +1214,11 @@ function ocErrorMessage(err) {
   if (/brn_17_digits/.test(m)) return t('idErrBrn');
   if (/nid_digits/.test(m)) return t('idErrNid');
   if (/id_not_allowed/.test(m)) return t('idUnder18');
-  if (/parent_call_first/.test(m)) return t('paCallFirst');
-  if (/parent_name_required/.test(m)) return t('paErrName');
-  if (/parent_phone_own/.test(m)) return t('paErrOwn');
-  if (/parent_phone_invalid/.test(m)) return t('paErrPhone');
+  if (/parent_email_invalid/.test(m)) return t('paErrEmail');
+  if (/parent_email_own/.test(m)) return t('paErrOwn');
+  if (/parent_email_limit/.test(m)) return t('paErrLimit');
+  if (/parent_refused/.test(m)) return t('paRefused');
+  if (/parent_first/.test(m)) return t('paFirst');
   if (/photo_locked/.test(m)) return t('errPhotoLocked');
   if (/claim_decided/.test(m)) return t('hiDecided');
   if (/id_already_used/.test(m)) return t('errIdUsed');

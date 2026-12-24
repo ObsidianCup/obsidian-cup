@@ -1086,23 +1086,16 @@
   // ---------- ID check (database 019) ----------
   const ID_TYPES = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
   let idSub = null;
-  let parent = null, parentReady = false;   // under 18: the parent an organiser will phone (032)
-  const asksParent = () => { const a = ocAge(profile.date_of_birth); return a !== null && a < 18 && !profile.guardian_consent_at; };
-  function parentPhone() {   // Bangla digits are fine; a Bangladeshi number needs no country code
-    const s = $('#paPhone').value.trim().replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-    if (!LP) return /^\+?[0-9 ()-]{7,20}$/.test(s) ? s : null;
-    const n = LP.parsePhoneNumberFromString(s.replace(/^00/, '+'), 'BD');
-    return n && n.isValid() ? n.number : null;
-  }
+  let parent = null, parentReady = false;   // under 18: the tick and the parent's email (032)
+  const asksParent = () => { const a = ocAge(profile.date_of_birth); return a !== null && a >= 13 && a < 18; };
   async function loadIdSubmission() {
     const { data, error } = await db.from('id_submissions').select('id_type, submitted_at').eq('player_id', user.id).maybeSingle();
     idSub = (!error && data && !Array.isArray(data) && data.submitted_at) ? data : null;
-    const age = ocAge(profile.date_of_birth);
     parent = null; parentReady = false;
-    if (age !== null && age < 18) {
-      const r = await db.from('guardian_contacts').select('guardian_name, phone').eq('player_id', user.id).maybeSingle();
+    if (asksParent()) {
+      const r = await db.from('parent_notices').select('parent_email, refused_at').eq('player_id', user.id).order('id', { ascending: false }).limit(1).maybeSingle();
       parentReady = !r.error;          // false while the database does not have 032 yet
-      parent = (!r.error && r.data && r.data.guardian_name) ? r.data : null;
+      parent = (!r.error && r.data && r.data.parent_email) ? r.data : null;
     }
   }
   function idErr(k, text) { const el = document.querySelector('[data-iderr="' + k + '"]'); if (el) el.textContent = text || ''; }
@@ -1115,16 +1108,17 @@
     let text = '', kind = 'info', showForm = false;
     if (p.verified_at) { text = t('idDone', { type: t(ID_TYPES[p.id_type] || 'idChecked'), last4: p.id_last4 || '' }); kind = 'ok'; }
     else if (!p.date_of_birth) text = t('idNeedDob');
-    else if (asksParent() && !parentReady) text = t('idUnder18');
-    else if (asksParent() && age < 13) text = t('paUnder13');
+    else if (age < 13 && !p.guardian_consent_at) text = t('under13');
+    else if (asksParent() && !parentReady && !p.guardian_consent_at) text = t('idUnder18');
+    else if (asksParent() && parent && parent.refused_at) text = t('paRefused');
     else if (!p.avatar_version) text = t('idNeedPhoto');
-    else if (idSub) text = t('idWaiting', { date: new Date(idSub.submitted_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long' }) }) + (asksParent() && parent ? ' ' + t('paWait', { name: parent.guardian_name }) : '');
+    else if (idSub) text = t('idWaiting', { date: new Date(idSub.submitted_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long' }) });
     else showForm = true;
     state.innerHTML = text ? `<p class="acct-msg acct-msg-${kind === 'ok' ? 'ok' : 'info'}">${ocEscape(text)}</p>` : '';
     if (idSub && !p.verified_at) state.innerHTML += `<p><button class="acct-link" type="button" id="idResend">${ocEscape(t('idResend'))}</button></p>`;
     form.hidden = !showForm;
-    $('#idParent').hidden = !asksParent();
-    if (parent && !$('#paName').value) { $('#paName').value = parent.guardian_name; $('#paPhone').value = parent.phone; }
+    $('#idParent').hidden = !(asksParent() && parentReady);
+    if (parent && !$('#paEmail').value) { $('#paEmail').value = parent.parent_email; $('#paTick').checked = true; }
     const r = $('#idResend'); if (r) r.addEventListener('click', () => { form.hidden = false; r.parentNode.remove(); });
     idTypeView();
   }
@@ -1147,7 +1141,8 @@
   function wireIdCard() {
     $('#idType').addEventListener('change', () => { idErr('type', ''); idTypeView(); });
     $('#idNumber').addEventListener('input', () => idErr('number', ''));
-    ['paName', 'paPhone'].forEach(k => $('#' + k).addEventListener('input', () => idErr(k, '')));
+    $('#paTick').addEventListener('change', () => idErr('paTick', ''));
+    $('#paEmail').addEventListener('input', () => idErr('paEmail', ''));
     ['idFile1', 'idFile2'].forEach((id, i) => $('#' + id).addEventListener('change', () => idErr('file' + (i + 1), '')));
     $('#idForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1155,11 +1150,11 @@
       const type = $('#idType').value, num = $('#idNumber').value.trim();
       const f1 = $('#idFile1').files[0], f2 = $('#idFile2').files[0];
       let first = null; const bad = (k, text, el) => { idErr(k, text); if (!first) first = el; };
-      const paName = $('#paName').value.trim(), paPhone = asksParent() ? parentPhone() : null;
-      if (asksParent()) {
-        if (paName.length < 3) bad('paName', t('paErrName'), $('#paName'));
-        if (!paPhone) bad('paPhone', t('paErrPhone'), $('#paPhone'));
-        else if (paPhone === profile.phone) bad('paPhone', t('paErrOwn'), $('#paPhone'));
+      const paEmail = $('#paEmail').value.trim().toLowerCase(), withParent = asksParent() && parentReady;
+      if (withParent) {
+        if (!$('#paTick').checked) bad('paTick', t('paErrTick'), $('#paTick'));
+        if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(paEmail)) bad('paEmail', t('paErrEmail'), $('#paEmail'));
+        else if (paEmail === (profile.email || user.email || '').toLowerCase()) bad('paEmail', t('paErrOwn'), $('#paEmail'));
       }
       if (!type) bad('type', t('idErrType'), $('#idType'));
       if (!num) bad('number', t('idErrNumber'), $('#idNumber'));
@@ -1170,10 +1165,11 @@
       if (first) { first.focus(); msg('idMsg', t('reqFix'), 'error'); return; }
       ocBusy(btn, true);
       try {
-        if (asksParent()) {   // first: the database takes an ID from an under-18 only with a parent to phone
-          const r = await db.rpc('set_my_parent', { p_name: paName, p_phone: paPhone });
+        if (withParent) {   // first: the database takes an ID from an under-18 only after this
+          const r = await db.rpc('parent_agrees', { p_email: paEmail });
           if (r.error) throw r.error;
-          parent = { guardian_name: paName, phone: paPhone };
+          parent = { parent_email: paEmail, refused_at: null };
+          profile.guardian_consent_at = profile.guardian_consent_at || new Date().toISOString();
         }
         const files = [[f1, 'id-1.webp']].concat(type === 'birth_certificate' ? [[f2, 'id-2.webp']] : []);
         for (const [f, name] of files) {
@@ -1369,7 +1365,7 @@
     $('#progressText').textContent = t('progress', { done, total: actionable.length });
     renderCard(age);
     const later = [['laterTeam', 'laterTeamWhy'], ['laterAgreement', 'laterAgreementWhy']];
-    if (age === null || (age < 18 && !profile.guardian_consent_at)) later.push(['laterGuardian', 'laterGuardianWhy']);
+    if (age === null || (age >= 13 && age < 18 && !profile.guardian_consent_at)) later.push(['laterGuardian', 'laterGuardianWhy']);
     later.push(['laterId', 'laterIdWhy']);
     $('#laterList').innerHTML = later.map(([a, b]) => `<li><strong>${ocEscape(t(a))}</strong><span>${ocEscape(t(b))}</span></li>`).join('');
     $('#checklist').innerHTML = items.map(i => `

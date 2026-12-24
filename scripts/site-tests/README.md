@@ -28,5 +28,6 @@ page in both languages at 375 and 1280: nothing stays hidden, no sideways
 scroll, calm mode untouched, off under reduced motion, falls back if the
 script is missing. Run it like the others, with the site on localhost:8765.
 
-`parent-checks.js`: under-18 players (032), end to end: parent's phone in the ID form, the organiser's call, the
-approval. Runs the real migrations in an in-memory Postgres (`PGLITE=<folder with @electric-sql/pglite>`).
+`parent-checks.js`: under-18 players (032), end to end: the tick and parent's email in the ID form, what the
+organiser sees, a parent's no, the email text. Runs the real migrations in an in-memory Postgres
+(`PGLITE=<folder with @electric-sql/pglite>`).

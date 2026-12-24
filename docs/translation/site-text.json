@@ -1619,8 +1619,8 @@
  {
   "id": "acct.laterGuardianWhy",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Needed because you are under 18. Add their name and phone number with your ID; an organiser calls them.",
-  "bn": "বয়স ১৮-র কম হলে এটা লাগে। আইডির সঙ্গে অভিভাবকের নাম ও ফোন নম্বর দিতে হবে, আয়োজক তাঁকে ফোন করবেন।",
+  "en": "Needed because you are under 18. When you send your ID, tick that they agree and add their email. We let them know.",
+  "bn": "বয়স ১৮-র কম হলে এটা লাগে। আইডি পাঠানোর সময় অভিভাবক রাজি আছেন বলে টিক আর অভিভাবকের ইমেইল দিতে হবে। খেলার কথা ইমেইলে জানানো হবে।",
   "placeholder": false
  },
  {
@@ -2172,15 +2172,15 @@
  {
   "id": "acct.under13",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 13. A parent or guardian must agree before you can add more details or play. Ask them to email obsidiancup.official@gmail.com with their phone number.",
-  "bn": "বয়স ১৩-র কম। আরও তথ্য যোগ করা বা খেলার আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে। তাঁদের নিজের ফোন নম্বরসহ obsidiancup.official@gmail.com ঠিকানায় ইমেইল করতে হবে।",
+  "en": "You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.",
+  "bn": "আপনার বয়স ১৩ বছরের কম। আরও তথ্য যোগ করতে বা অংশ নিতে হলে অভিভাবকের সম্মতি প্রয়োজন। অভিভাবকের সম্মতির সুবিধা শিগগিরই এখানে চালু হবে।",
   "placeholder": false
  },
  {
   "id": "acct.under18",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 18. When you send your ID, add a parent or guardian's phone number. An organiser calls them before you play.",
-  "bn": "বয়স ১৮-র কম। আইডি পাঠানোর সময় মা-বাবা বা অভিভাবকের ফোন নম্বর দিতে হবে। খেলার আগে একজন আয়োজক তাঁকে ফোন করবেন।",
+  "en": "You are under 18, so your parent or guardian must agree before you play. You add their email when you send your ID.",
+  "bn": "বয়স ১৮-র কম, তাই খেলার আগে অভিভাবকের সম্মতি লাগবে। আইডি পাঠানোর সময় অভিভাবকের ইমেইল দিতে হবে।",
   "placeholder": false
  },
  {
@@ -2739,8 +2739,8 @@
  {
   "id": "acct.checkGuardianOk",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Under 18: parent or guardian has consented",
-  "bn": "",
+  "en": "Under 18: the player says a parent or guardian agrees",
+  "bn": "১৮ বছরের কম: অভিভাবক রাজি আছেন বলে জানিয়েছে খেলোয়াড়",
   "placeholder": false
  },
  {
@@ -5546,8 +5546,8 @@
  {
   "id": "acct.idUnder18",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Players under 18 need a parent or guardian's consent before sending an ID. This comes with team registration.",
-  "bn": "",
+  "en": "Players under 18 need a parent or guardian's consent before sending an ID.",
+  "bn": "১৮ বছরের কম বয়সীদের আইডি পাঠানোর আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে।",
   "placeholder": false
  },
  {
@@ -7805,108 +7805,115 @@
   "placeholder": false
  },
  {
-  "id": "acct.paIntro",
+  "id": "acct.paTick",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 18, so an organiser will call a parent or guardian before approving your ID.",
-  "bn": "বয়স ১৮-র কম, তাই আইডি অনুমোদনের আগে একজন আয়োজক মা-বাবা বা অভিভাবককে ফোন করবেন।",
+  "en": "My parent or guardian agrees that I can send my ID and play in Obsidian Cup.",
+  "bn": "আইডি পাঠানো আর Obsidian Cup-এ খেলায় অভিভাবক রাজি আছেন।",
   "placeholder": false
  },
  {
-  "id": "acct.paName",
+  "id": "acct.paEmail",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Parent or guardian's name",
-  "bn": "মা-বাবা বা অভিভাবকের নাম",
+  "en": "Parent or guardian's email",
+  "bn": "অভিভাবকের ইমেইল",
   "placeholder": false
  },
  {
-  "id": "acct.paPhone",
+  "id": "acct.paEmailHint",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Their phone number",
-  "bn": "অভিভাবকের ফোন নম্বর",
+  "en": "We send them one short email saying you are taking part.",
+  "bn": "খেলার কথা জানিয়ে অভিভাবকের কাছে ছোট একটা ইমেইল যাবে।",
   "placeholder": false
  },
  {
-  "id": "acct.paErrName",
+  "id": "acct.paErrTick",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Write their full name.",
-  "bn": "পুরো নাম লিখুন।",
+  "en": "Ask your parent or guardian first, then tick this box.",
+  "bn": "আগে অভিভাবককে জানাতে হবে, তারপর টিক।",
   "placeholder": false
  },
  {
-  "id": "acct.paErrPhone",
+  "id": "acct.paErrEmail",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Check the phone number. For example 01711 000000.",
-  "bn": "ফোন নম্বরটা আবার দেখুন। যেমন 01711 000000।",
+  "en": "Check this email address. For example name@gmail.com.",
+  "bn": "ইমেইলটা আবার দেখুন। যেমন name@gmail.com।",
   "placeholder": false
  },
  {
   "id": "acct.paErrOwn",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "This is your own number. Write your parent or guardian's.",
-  "bn": "এটা খেলোয়াড়ের নিজের নম্বর। অভিভাবকের নম্বর লিখুন।",
+  "en": "This is your own email. Write your parent or guardian's.",
+  "bn": "এটা অ্যাকাউন্টের নিজের ইমেইল। অভিভাবকের ইমেইল লিখুন।",
   "placeholder": false
  },
  {
-  "id": "acct.paWait",
+  "id": "acct.paErrLimit",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "An organiser will call {name} first.",
-  "bn": "আগে {name}-কে ফোন করবেন একজন আয়োজক।",
+  "en": "The parent's email was changed too many times. Write to obsidiancup.official@gmail.com.",
+  "bn": "অভিভাবকের ইমেইল অনেকবার বদলানো হয়েছে। obsidiancup.official@gmail.com ঠিকানায় লিখুন।",
   "placeholder": false
  },
  {
-  "id": "acct.paUnder13",
+  "id": "acct.paRefused",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Players under 13: ask a parent or guardian to email obsidiancup.official@gmail.com with their phone number. An organiser calls them, and then the rest opens.",
-  "bn": "বয়স ১৩-র কম হলে মা-বাবা বা অভিভাবককে নিজের ফোন নম্বরসহ obsidiancup.official@gmail.com ঠিকানায় ইমেইল করতে হবে। আয়োজক ফোন করার পর বাকিটা খুলবে।",
+  "en": "Your parent or guardian told us they do not agree, so you cannot play for now. Questions: obsidiancup.official@gmail.com.",
+  "bn": "অভিভাবক রাজি নন বলে জানিয়েছেন, তাই আপাতত খেলা যাবে না। প্রশ্ন থাকলে লিখুন obsidiancup.official@gmail.com ঠিকানায়।",
   "placeholder": false
  },
  {
-  "id": "acct.paAdmTitle",
+  "id": "acct.paAdmTicked",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Under 18: call a parent first",
-  "bn": "১৮-র কম: আগে অভিভাবককে ফোন",
+  "en": "Player ticked: {date}",
+  "bn": "খেলোয়াড় টিক দিয়েছে: {date}",
   "placeholder": false
  },
  {
-  "id": "acct.paAdmAsk",
+  "id": "acct.paAdmSent",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Ask: can {name} play, have the ID checked, be in event photos, and get first aid or hospital care if hurt?",
-  "bn": "যা জানতে হবে: {name} কি খেলতে পারবে? আইডি যাচাই, ইভেন্টের ছবি, আর চোট পেলে প্রাথমিক চিকিৎসা বা হাসপাতালে নেওয়ায় কি রাজি?",
+  "en": "Email sent: {date}",
+  "bn": "ইমেইল গেছে: {date}",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmNotSent",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Email not sent yet",
+  "bn": "ইমেইল এখনো যায়নি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmNo",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent does not agree",
+  "bn": "অভিভাবক রাজি নন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmNoAsk",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Take this player off? They cannot play until you change it back. An ID waiting for a check is deleted.",
+  "bn": "খেলোয়াড়কে বাদ দেওয়া হবে? আবার না বদলানো পর্যন্ত খেলা যাবে না। যাচাইয়ের অপেক্ষায় থাকা আইডি মুছে যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmRefused",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent said no: {date}",
+  "bn": "অভিভাবক না করেছেন: {date}",
   "placeholder": false
  },
  {
   "id": "acct.paAdmYes",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "I called, the parent agrees",
-  "bn": "ফোন করেছি, অভিভাবক রাজি",
+  "en": "The parent agrees now",
+  "bn": "অভিভাবক এখন রাজি",
   "placeholder": false
  },
  {
-  "id": "acct.paAdmDone",
+  "id": "acct.paFirst",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "{name} agreed on the phone on {date}.",
-  "bn": "{date} তারিখে ফোনে রাজি হয়েছেন {name}।",
-  "placeholder": false
- },
- {
-  "id": "acct.paAdmOff",
-  "section": "Player account pages (log in, profile, admin)",
-  "en": "The parent changed their mind",
-  "bn": "অভিভাবক মত বদলেছেন",
-  "placeholder": false
- },
- {
-  "id": "acct.paAdmOffAsk",
-  "section": "Player account pages (log in, profile, admin)",
-  "en": "Take back the parent's yes? The player cannot play until a parent agrees again.",
-  "bn": "অভিভাবকের সম্মতি তুলে নেওয়া হবে? আবার রাজি না হওয়া পর্যন্ত খেলা যাবে না।",
-  "placeholder": false
- },
- {
-  "id": "acct.paCallFirst",
-  "section": "Player account pages (log in, profile, admin)",
-  "en": "This player is under 18. Call the parent first, then approve.",
-  "bn": "খেলোয়াড়ের বয়স ১৮-র কম। আগে অভিভাবককে ফোন করে তারপর অনুমোদন দিন।",
+  "en": "This ID shows an age under 18, but there is no parent's yes. Reject it and ask the player to correct their date of birth and send it again.",
+  "bn": "আইডিতে বয়স ১৮-র কম, কিন্তু অভিভাবকের সম্মতি নেই। আইডিটা বাতিল করে জন্মতারিখ ঠিক করে আবার পাঠাতে বলুন।",
   "placeholder": false
  }
 ]

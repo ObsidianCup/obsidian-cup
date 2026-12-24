@@ -362,20 +362,15 @@
         <p class="acct-muted" data-t="idIntro"></p>
         <div id="idState"></div>
         <form id="idForm" novalidate hidden>
-          <!-- Under 18: an organiser phones a parent (database 032) -->
+          <!-- Under 18: the parent agrees, and gets an email about it (database 032) -->
           <div id="idParent" hidden>
-            <p class="acct-muted id-parent-note" data-t="paIntro"></p>
-            <div class="acct-row">
-              <div class="acct-field">
-                <label for="paName" data-t="paName">Parent or guardian's name</label>
-                <input class="acct-input" id="paName" autocomplete="off" maxlength="120" />
-                <span class="acct-err" data-iderr="paName"></span>
-              </div>
-              <div class="acct-field">
-                <label for="paPhone" data-t="paPhone">Their phone number</label>
-                <input class="acct-input" id="paPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" />
-                <span class="acct-err" data-iderr="paPhone"></span>
-              </div>
+            <label class="acct-check"><input type="checkbox" id="paTick" /> <span data-t="paTick">My parent or guardian agrees that I can send my ID and play in Obsidian Cup.</span></label>
+            <span class="acct-err" data-iderr="paTick"></span>
+            <div class="acct-field">
+              <label for="paEmail" data-t="paEmail">Parent or guardian's email</label>
+              <input class="acct-input" id="paEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" maxlength="254" aria-describedby="paEmailHint" />
+              <span class="acct-hint" id="paEmailHint" data-t="paEmailHint"></span>
+              <span class="acct-err" data-iderr="paEmail"></span>
             </div>
           </div>
           <div class="acct-row">

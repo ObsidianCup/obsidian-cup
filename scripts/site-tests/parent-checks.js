@@ -1,4 +1,4 @@
-// Under-18 players (032), end to end on made-up people: parent's phone with the ID, the call, the approval.
+// Under-18 players (032), end to end on made-up people: the tick and the parent's email with the ID, the approval, a parent's no.
 // Run: PGLITE=/folder/with/pglite node scripts/site-tests/parent-checks.js /tmp/oc-shots   (site on localhost:8765)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const { createRequire } = require('module');
@@ -24,14 +24,14 @@ let bad = 0; const say = (ok, m, x) => { console.log(ok ? 'ok  ' : 'FAIL', m, ok
   });
   const b = await chromium.launch();
   const open = async (who, { scn, lang = 'en', w = 375, aal = 'aal1', sql = true }) => {
-    const c = await b.newContext({ viewport: { width: w, height: 850 }, deviceScaleFactor: 2 });
+    const c = await b.newContext({ viewport: { width: w, height: 1300 }, deviceScaleFactor: 2 });
     await c.addInitScript(([l, s]) => { localStorage.setItem('oc_lang', l); window.__scn = s; }, [lang, scn]);
     await c.route('**/supabase-js-2.118.0.js', r => r.fulfill({ contentType: 'application/javascript', body: fake }));
     await c.route('**/js/config.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/turnstileSiteKey:\s*"[^"]*"/, 'turnstileSiteKey: ""') }); });
     await c.route(/googletagmanager|challenges/, r => r.abort());
     if (sql) {
       await c.exposeFunction('__sql', async (n, a) => { const k = Object.keys(a), r = await run(who, aal, `select * from public.${n}(${k.map((x, i) => `${x} => $${i + 1}`).join(', ')})`, k.map(x => a[x])); return r; });
-      await c.exposeFunction('__parentRow', async () => ((await run(who, aal, 'select * from public.guardian_contacts where player_id = $1', [kid])).data || [])[0] || null);
+      await c.exposeFunction('__parentRow', async () => ((await run(who, aal, 'select * from public.parent_notices where player_id = $1 order by id desc limit 1', [kid])).data || [])[0] || null);
     }
     const p = await c.newPage(); p.on('pageerror', e => say(false, 'page error', e.message)); p.on('dialog', d => d.accept()); return p;
   };
@@ -39,33 +39,40 @@ let bad = 0; const say = (ok, m, x) => { console.log(ok ? 'ok  ' : 'FAIL', m, ok
   const account = async (o = {}) => { const p = await open(kid, { ...o, scn: { profile: { ...profile, ...o.profile } } }); await p.goto(U + '/pages/account.html#profile'); await p.waitForSelector('[data-view="app"]:not([hidden])'); await p.waitForTimeout(400); return p; };
   for (const [lang, w] of [['en', 375], ['bn', 375], ['en', 1280], ['bn', 1280]]) {
     const p = await account({ lang, w });
-    say(await p.isVisible('#paName') && await p.isVisible('#idType') && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${w}: the ID form opens with the parent's two boxes, no sideways scroll`);
+    say(await p.isVisible('#paTick') && await p.isVisible('#paEmail') && await p.isVisible('#idType') && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${w}: the ID form opens with the tick and the parent's email, no sideways scroll`);
     await p.addStyleTag({ content: '.acctx-tabs { visibility: hidden }' });   // the phone tab bar would cover the picture
     await p.locator('#idCard').screenshot({ path: `${OUT}/id-${lang}-${w}.png` });
     if (w !== 375 || lang !== 'en') await p.context().close();
     else global.kidPage = p;
   }
   const p = global.kidPage;
-  await p.click('#idSend'); say(await p.evaluate(() => document.activeElement.id) === 'paName' && /full name/.test(await p.textContent('[data-iderr=paName]')), 'empty: the first missing box is named and gets the focus');
-  await p.fill('#paName', 'Rahima Begum'); await p.fill('#paPhone', '০১৭১১০০০০০০'); await p.selectOption('#idType', 'passport'); await p.fill('#idNumber', 'T7654321');
+  await p.click('#idSend'); say(await p.evaluate(() => document.activeElement.id) === 'paTick' && /Ask your parent/.test(await p.textContent('[data-iderr=paTick]')), 'empty: the tick is named first and gets the focus');
+  await p.check('#paTick'); await p.fill('#paEmail', 'not an email'); await p.selectOption('#idType', 'passport'); await p.fill('#idNumber', 'T7654321');
   const pic = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
   await p.setInputFiles('#idFile1', { name: 'id.png', mimeType: 'image/png', buffer: pic });
-  await p.click('#idSend'); say(/own number/.test(await p.textContent('[data-iderr=paPhone]')), "the player's own number is refused");
-  await p.fill('#paPhone', '01999 888777'); await p.click('#idSend'); await p.waitForTimeout(900);
-  say(/will call Rahima Begum first/.test(await p.textContent('#idState')), 'sent: the player is told who will be called', await p.textContent('#idCard'));
-  await p.locator('#idCard').screenshot({ path: OUT + '/id-sent.png' });
+  await p.click('#idSend'); say(/Check this email/.test(await p.textContent('[data-iderr=paEmail]')), 'a wrong email is refused');
+  await p.fill('#paEmail', 'Parent@Example.com'); await p.click('#idSend'); await p.waitForTimeout(900);
+  const got = async () => (await db.query(`select n.parent_email e, n.ticked_at t, n.emailed_at s, p.guardian_consent_at g, p.verified_at v, (select count(*)::int from public.id_submissions where player_id = p.id) ids from public.profiles p left join public.parent_notices n on n.player_id = p.id where p.id = $1`, [kid])).rows;
+  let g = await got(); say(g.length === 1 && g[0].e === 'parent@example.com' && g[0].t && g[0].g && g[0].ids === 1 && await p.locator('#idForm').isHidden(), 'sent: the tick, its time and the ID are saved', [g, await p.textContent('#idCard')]);
+
+  const q = (await db.query(`select * from public.email_claim()`)).rows.find(r => r.template === 'parent_notice');
+  say(q && q.to_email === 'parent@example.com', 'the email to the parent is ready to go');
+  await db.query(`select public.email_done($1, true)`, [q.id]); say((await got())[0].s, 'the time it went out is kept');
+  const { render } = await import(ROOT + '/scripts/email/templates.mjs');
+  for (const lang of ['en', 'bn']) { const e = await b.newPage({ viewport: { width: 600, height: 700 }, deviceScaleFactor: 2 }); await e.route('**/email-logo.png', r => r.fulfill({ path: ROOT + '/assets/email-logo.png' })); await e.setContent(render('parent_notice', lang, q.data).html); await e.waitForTimeout(300); await e.screenshot({ path: `${OUT}/email-${lang}.png`, fullPage: true }); await e.close(); }
 
   const a = await open(adm, { aal: 'aal2', w: 1280, scn: { admin: true, players: [{ ...profile, id: kid, email: 'kid@example.com', created_at: '2026-12-01T00:00:00Z' }] } });
-  await a.goto(U + '/pages/admin.html'); await a.waitForSelector('.adm-parent [data-pa=yes]');
-  say(/Rahima Begum · \+8801999888777/.test(await a.textContent('.adm-parent')), 'the organiser sees the parent beside the ID');
+  await a.goto(U + '/pages/admin.html'); await a.waitForSelector('.adm-parent [data-pa]');
+  say(/parent@example\.com/.test(await a.textContent('.adm-parent')) && /Player ticked: .*Email sent: /s.test(await a.textContent('.adm-parent')), 'the organiser sees the email and both times', await a.textContent('.adm-parent'));
   await a.locator('.adm-qitem').first().screenshot({ path: OUT + '/organiser.png' });
-  await a.click('.adm-qitem [data-q=approve]'); await a.waitForTimeout(400);
-  say(/Call the parent first/.test(await a.textContent('.adm-qmsg')), 'the ID cannot be approved before the call', await a.textContent('.adm-qmsg'));
-  await a.click('[data-pa=yes]'); await a.waitForSelector('.adm-parent .acct-msg-ok'); await a.click('.adm-qitem [data-q=approve]'); await a.waitForTimeout(600);
-  say((await db.query('select verified_at v, guardian_consent_at g from public.profiles where id=$1', [kid])).rows.every(r => r.v && r.g), 'one press after the call, then it is approved');
+  await a.click('.adm-qitem [data-q=approve]'); await a.waitForTimeout(600);
+  say((await got())[0].v, 'the ID can be approved straight away, no call');
+  await db.query(`update public.profiles set verified_at = null where id = $1`, [kid]);
+  await run(adm, 'aal2', `select public.admin_parent_answer($1, false)`, [kid]);
+  const no = await account(); say(/do not agree/.test(await no.textContent('#idState')) && await no.locator('#idForm').isHidden() && !(await got())[0].g, 'a parent who says no: the player is told and cannot send an ID', await no.textContent('#idState'));
 
-  const young = await account({ profile: { date_of_birth: (new Date().getFullYear() - 11) + '-01-05' } }); say(/Players under 13/.test(await young.textContent('#idState')) && await young.locator('#idForm').isHidden(), 'under 13: told that a parent emails the organisers');
-  const adult = await account({ profile: { date_of_birth: '2000-01-01' } }); say(await adult.locator('#idParent').isHidden() && await adult.isVisible('#idType'), 'an adult sees no parent boxes');
+  const young = await account({ profile: { date_of_birth: (new Date().getFullYear() - 11) + '-01-05' } }); say(/under 13/.test(await young.textContent('#idState')) && await young.locator('#idForm').isHidden(), 'under 13: stays closed, as before');
+  const adult = await account({ profile: { date_of_birth: '2000-01-01' } }); say(await adult.locator('#idParent').isHidden() && await adult.isVisible('#idType'), 'an adult sees no tick');
   const old = await account({ sql: false }); say(await old.locator('#idForm').isHidden(), 'before 032 is run the page works as it does today');
   console.log('failures', bad); await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -29,7 +29,7 @@
       if(table==='player_history') return {data:hist.filter(mine),error:null};
       if(table==='player_awards') return {data:awards.filter(mine),error:null};
       if(table==='events'||table==='event_categories'){ if(st.op!=='select') (window.__ev=window.__ev||[]).push([table,st.op,st.payload]); return {data:st.op==='select'?(scn.events||[]).slice():null,error:null}; }
-      if(table==='guardian_contacts') return window.__parentRow ? {data:await window.__parentRow(),error:null} : {data:null,error:{message:'no such table'}};
+      if(table==='parent_notices') return window.__parentRow ? {data:await window.__parentRow(),error:null} : {data:null,error:{message:'no such table'}};
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       if(table==='player_stories'){ if(st.op==='delete') scn.stories=(scn.stories||[]).filter(x=>x.id!==(st.eq||{}).id); return {data:st.op==='select'?(scn.stories||[]).slice():null,error:null}; }
       return {data:[],error:null}; };

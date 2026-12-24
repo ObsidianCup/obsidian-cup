@@ -149,7 +149,33 @@ export const TEMPLATES = {
       };
     },
   },
+  // To the parent of a player under 18 (032): both languages in one email, the player's language first.
+  parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
 };
+
+function parentNotice(d, bnFirst) {
+  const name = String(d.name || '').trim();
+  const mail = 'obsidiancup.official@gmail.com';
+  const en = [
+    `${name || 'Your child'} is taking part in Obsidian Cup, a volleyball and futsal tournament organiser in Bangladesh, and told us that you, their parent or guardian, agree.`,
+    'This means they can send a photo of their ID so we can check their age, and play in our tournaments. We take photos and videos at our events.',
+    `If you agree, there is nothing to do. If you do not agree, or this is not your child, reply to this email or write to ${mail} and we will take them off.`,
+  ];
+  const bn = [
+    `বাংলাদেশের ভলিবল ও ফুটসাল টুর্নামেন্ট Obsidian Cup-এ অংশ নিচ্ছে ${name || 'পরিবারের একজন খেলোয়াড়'}। অভিভাবক এতে রাজি আছেন বলে জানিয়েছে।`,
+    'এর মানে, বয়স যাচাইয়ের জন্য আইডির ছবি পাঠানো যাবে আর টুর্নামেন্টে খেলা যাবে। ইভেন্টে ছবি ও ভিডিও তোলা হয়।',
+    `রাজি থাকলে কিছুই করতে হবে না। রাজি না থাকলে, বা খেলোয়াড় অচেনা হলে, এই ইমেইলের রিপ্লাই দিন অথবা ${mail} ঠিকানায় লিখুন। তাহলে নাম বাদ দেওয়া হবে।`,
+  ];
+  const blocks = bnFirst ? [bn, en] : [en, bn];
+  const line = '<hr style="border:0;border-top:1px solid #e4e0d8;margin:8px 0 24px;" />';
+  const title = bnFirst ? 'অভিভাবকের জন্য' : 'For a parent or guardian';
+  return {
+    subject: bnFirst ? `Obsidian Cup-এ খেলছে ${name || 'পরিবারের একজন'}` : `${name || 'Your child'} is taking part in Obsidian Cup`,
+    html: frame(title, blocks.map((b) => b.map((x) => p(esc(x))).join('')).join(line)
+      + button(`${SITE}/pages/legal.html?doc=privacy`, bnFirst ? 'প্রাইভেসি নোটিশ দেখুন' : 'Read our Privacy Notice'), bnFirst ? 'bn' : 'en'),
+    text: blocks.map((b) => b.join('\n\n')).join('\n\n---\n\n') + `\n\n${SITE}/pages/legal.html?doc=privacy\n`,
+  };
+}
 
 export function render(template, lang, data) {
   const t = TEMPLATES[template];
