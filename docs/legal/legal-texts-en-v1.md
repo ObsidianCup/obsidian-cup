@@ -241,32 +241,30 @@ We announce changes by email to captains and players, in the website account, an
 
 ## 6. Parent / Guardian Consent (players under 18)
 
-The guardian completes this themselves, not the player. The player's profile creates a private one-time link, which the player sends to their guardian by WhatsApp or SMS. The guardian opens it on their own phone, fills in their details, ticks each box and types their full name as a signature. The link expires after 7 days or once used. A paper copy of the same form is kept at check-in for guardians who cannot use the link.
+The guardian completes this themselves, not the player. The player's profile creates a private one-time link, which the player sends to their guardian by WhatsApp or SMS. The guardian opens it on their own phone (`pages/parent.html`), gives the player's year of birth as a check, fills in their details, ticks each box and types their full name as a signature. The link expires after 7 days or once used. The box texts below are the same words as on the page (`gcBox*` in `js/oc-accounts.js`); the Bangla version is in `legal-texts-bn-v1.md`. Change one, change all, with a new version number.
 
-**Obsidian Cup Parent / Guardian Consent — version 1.0**
+**Obsidian Cup Parent / Guardian Consent — version 1.1**
 
-I am the parent or legal guardian of the player named below, who is under 18.
+I am the parent or legal guardian of the player whose Obsidian Cup account made this link. The player is under 18.
 
-Player's full name: \[filled in automatically\] · Date of birth: \[filled in automatically\]
-
-My full name: \_\_\_\_\_\_ · Relationship to player: \_\_\_\_\_\_ · Phone: \_\_\_\_\_\_ · Email (optional): \_\_\_\_\_\_
+I give my full name, my relationship to the player, my phone number and the player's year of birth.
 
 **Each box must be ticked separately:**
 
 - [ ] **Account and data.** I allow my child to hold an Obsidian Cup account and allow Obsidian Cup to collect and use my child's information, including a photo of their ID, as described in the Privacy Notice, which I have read.
-- [ ] **Taking part.** I allow my child to take part in Obsidian Cup events. I have read the Event Participation Agreement, including the parts on risks, liability and event changes, and I agree to it on my child's behalf.
+- [ ] **Taking part.** I allow my child to take part in Obsidian Cup events. I have read the Event Participation Agreement, including the parts on risks, liability and event changes, and I agree to it on my child's behalf. If my child is a team captain, I also agree to the Captain Declaration and the Payment, Refund and Event Change Policy on their behalf.
 - [ ] **Health.** To my knowledge, my child is fit to take part in competitive sport. I will tell Obsidian Cup about any medical condition that could affect their safety.
 - [ ] **Emergency care.** If my child is injured or unwell and I cannot be reached in time, I allow Obsidian Cup to give first aid, arrange transport to hospital, and allow doctors to give emergency treatment they judge necessary.
-- [ ] **Event coverage.** I agree to part A of the Media Consent for my child.
-- [ ] **Individual feature (optional).** I agree that my child may be featured individually in promotional posts (part B of the Media Consent).
+- [ ] **Event photos and video.** I agree to part A of the Media Consent for my child: events are photographed and filmed, and the photos and videos may be published with my child's name, team and results.
 - [ ] **Contact.** I will be reachable at the phone number above during each event my child plays in.
-- [ ] **Authority.** I confirm I am the parent or legal guardian of this player and have the right to give this consent.
+- [ ] **Parent or guardian.** I confirm I am the parent or legal guardian of this player and have the right to give this consent.
+- [ ] **Posts about my child alone (optional).** I agree that my child may be featured individually in promotional posts (part B of the Media Consent).
 
-Signature (type full name): \_\_\_\_\_\_ · Date: \[filled in automatically\]
+Signature: my full name, typed by me. The date is filled in automatically.
 
 **How long it lasts**
 
-This consent covers all Obsidian Cup events until the player turns 18, unless I withdraw it. I can withdraw it, or change the optional media choice, at any time by emailing obsidiancup.official@gmail.com. If I withdraw it, my child cannot take part in further events until 18.
+This consent covers all Obsidian Cup events until the player turns 18, unless I withdraw it. I can withdraw it, or change the optional choice, at any time by emailing obsidiancup.official@gmail.com. If I withdraw it, my child cannot take part in further events until 18, or until I give consent again.
 
 **What the system records:** the guardian's details, each box ticked, the typed signature, the date and time, the document version and language, and the device used. Organisers may phone the guardian to confirm before the first event.
 
@@ -312,7 +310,7 @@ These short labels sit next to each checkbox, with a link to the full text. No b
 | Each event | Yes | I am fit to take part, and I have told the organisers about any medical condition that affects my safety. |
 | Entering a captain code | Yes | I agree to the Captain Code Terms. |
 | Team registration (captain) | Yes | I have read and agree to the Captain Declaration and the Payment, Refund and Event Change Policy. |
-| Guardian form | Yes, each | The eight boxes in section 6, shown one by one. |
+| Guardian form | Seven yes, one optional | The eight boxes in section 6, shown one by one. |
 
 **Messages shown when something is missing** (also need translating):
 

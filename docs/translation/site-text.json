@@ -1619,8 +1619,8 @@
  {
   "id": "acct.laterGuardianWhy",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Needed because you are under 18. We email your parent or guardian a private link; they fill it in themselves. Ask them to check their spam folder too.",
-  "bn": "আপনার বয়স ১৮ বছরের কম হওয়ায় এটি প্রয়োজন। আমরা আপনার অভিভাবককে একটি ব্যক্তিগত লিংক পাঠাব; তিনি নিজেই সেটি পূরণ করবেন।",
+  "en": "Needed because you are under 18. Make a private link in your Profile tab and send it to your parent or guardian; they fill it in themselves.",
+  "bn": "বয়স ১৮-র কম হলে এটা লাগে। প্রোফাইল ট্যাবে একটা ব্যক্তিগত লিংক বানিয়ে অভিভাবককে পাঠাতে হবে, তাঁরা নিজেরাই পূরণ করবেন।",
   "placeholder": false
  },
  {
@@ -2172,15 +2172,15 @@
  {
   "id": "acct.under13",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.",
-  "bn": "আপনার বয়স ১৩ বছরের কম। আরও তথ্য যোগ করতে বা অংশ নিতে হলে অভিভাবকের সম্মতি প্রয়োজন। অভিভাবকের সম্মতির সুবিধা শিগগিরই এখানে চালু হবে।",
+  "en": "You are under 13. A parent or guardian must agree before you can add more details or take part.",
+  "bn": "বয়স ১৩-র কম। আরও তথ্য যোগ করা বা খেলার আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে।",
   "placeholder": false
  },
  {
   "id": "acct.under18",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 18. Your account works as normal, but a parent or guardian must give consent before you can join a team for a tournament.",
-  "bn": "আপনার বয়স ১৮ বছরের কম। আপনার অ্যাকাউন্ট স্বাভাবিকভাবেই কাজ করবে, তবে টুর্নামেন্টের জন্য কোনো দলে যোগ দেওয়ার আগে অভিভাবকের সম্মতি প্রয়োজন।",
+  "en": "You are under 18. A parent or guardian must agree before you can send your ID and play.",
+  "bn": "বয়স ১৮-র কম। আইডি পাঠানো আর খেলার আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে।",
   "placeholder": false
  },
  {
@@ -5546,8 +5546,8 @@
  {
   "id": "acct.idUnder18",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Players under 18 need a parent or guardian's consent before sending an ID. This comes with team registration.",
-  "bn": "",
+  "en": "First, a parent or guardian must agree. Send them the link in the box above.",
+  "bn": "আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে। ওপরের বক্স থেকে তাঁদের লিংক পাঠান।",
   "placeholder": false
  },
  {
@@ -7802,6 +7802,671 @@
   "section": "Volleyball page, new look (20 Dec 2026)",
   "en": "Show all photos",
   "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Parent or guardian consent",
+  "bn": "অভিভাবকের সম্মতি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Players under 18 need a parent or guardian to agree before sending an ID and playing. Make a private link and send it to them. They fill it in on their own phone, without an account.",
+  "bn": "বয়স ১৮-র কম হলে আইডি পাঠানো আর খেলার আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে। একটা ব্যক্তিগত লিংক বানিয়ে তাঁদের পাঠাতে হবে। তাঁরা নিজের ফোনেই পূরণ করবেন, অ্যাকাউন্ট লাগবে না।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcMake",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Make the link",
+  "bn": "লিংক বানান",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcMakeNew",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Make a new link",
+  "bn": "নতুন লিংক বানান",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcWaiting",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Waiting for your parent or guardian. The link works once, until {date}. They will be asked for your year of birth.",
+  "bn": "অভিভাবকের সম্মতির অপেক্ষা। লিংক একবারই কাজ করবে, {date} পর্যন্ত। ফর্মে খেলোয়াড়ের জন্মসাল দিতে হবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcLinkLabel",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Link for your parent or guardian",
+  "bn": "অভিভাবকের জন্য লিংক",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcSend",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Send the link",
+  "bn": "লিংক পাঠান",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcCopy",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Copy",
+  "bn": "কপি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcShareText",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Obsidian Cup needs a parent or guardian's consent before I can play. Please open this link and fill it in:",
+  "bn": "Obsidian Cup-এ খেলার আগে অভিভাবকের সম্মতি লাগবে। এই লিংক খুলে ফর্মটা পূরণ করতে হবে:",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcExpired",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The last link has run out. Make a new one and send it again.",
+  "bn": "আগের লিংকের মেয়াদ শেষ। নতুন লিংক বানিয়ে আবার পাঠাতে হবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDeclined",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Your parent or guardian did not agree. Talk to them first. If they change their mind, make a new link.",
+  "bn": "অভিভাবক রাজি হননি। আগে তাঁদের সঙ্গে কথা বলা দরকার। মত বদলালে নতুন লিংক বানানো যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNotMine",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The person who opened the link said you are not their child. Check who you sent it to, then make a new link.",
+  "bn": "যিনি লিংক খুলেছেন, তিনি জানিয়েছেন খেলোয়াড় তাঁর সন্তান নয়। লিংক কাকে পাঠানো হয়েছে দেখে নতুন লিংক বানান।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcLockedLink",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The year of birth was wrong too many times, so the link closed. Check the date of birth in your profile, then make a new link.",
+  "bn": "জন্মসাল কয়েকবার ভুল দেওয়ায় লিংক বন্ধ হয়ে গেছে। প্রোফাইলের জন্মতারিখ মিলিয়ে নতুন লিংক বানান।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcWithdrawn",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The consent was withdrawn, so you cannot play for now. If your parent or guardian agrees again, make a new link.",
+  "bn": "সম্মতি তুলে নেওয়া হয়েছে, তাই আপাতত খেলা যাবে না। অভিভাবক আবার রাজি হলে নতুন লিংক বানান।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcSigned",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "{name} agreed on {date}. Next: the ID check.",
+  "bn": "{date} তারিখে {name} সম্মতি দিয়েছেন। এরপর আইডি যাচাই।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcSignedChecked",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "{name} agreed on {date}.",
+  "bn": "{date} তারিখে {name} সম্মতি দিয়েছেন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcGo",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Get the consent",
+  "bn": "সম্মতি নিন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mediaParentOnly",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Under 18, a parent or guardian makes this choice on the consent form.",
+  "bn": "বয়স ১৮-র কম হলে এই সিদ্ধান্ত অভিভাবকের, সম্মতির ফর্মে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcPageTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Can {name} play?",
+  "bn": "{name} কি খেলতে পারবে?",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcPageIntro",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "{name} has a player account with Obsidian Cup, a volleyball and futsal tournament organiser in Dhaka. Players under 18 can play only if a parent or guardian agrees.",
+  "bn": "ঢাকার ভলিবল ও ফুটসাল টুর্নামেন্ট Obsidian Cup-এ {name}-এর খেলোয়াড় অ্যাকাউন্ট আছে। বয়স ১৮-র কম হলে মা-বাবা বা অভিভাবক রাজি থাকলেই কেবল খেলা যায়।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcKnowTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Good to know first",
+  "bn": "আগে যা জানা দরকার",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcKnow1",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "We check the player's age with a photo of their ID. The photo is deleted after the check.",
+  "bn": "আইডির ছবি দেখে খেলোয়াড়ের বয়স যাচাই হয়। যাচাইয়ের পর ছবি মুছে ফেলা হয়।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcKnow2",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Sport can cause injuries, sometimes serious ones. Treatment beyond first aid at the venue is paid for by the family.",
+  "bn": "খেলায় চোট লাগতে পারে, কখনো গুরুতরও। ভেন্যুর প্রাথমিক চিকিৎসার বাইরের খরচ পরিবারের।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcKnow3",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Events are photographed and filmed, and the photos can appear online.",
+  "bn": "ইভেন্টে ছবি ও ভিডিও তোলা হয়, আর তা অনলাইনে প্রকাশ হতে পারে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcKnow4",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The consent lasts until the player turns 18. It can be withdrawn at any time by emailing obsidiancup.official@gmail.com.",
+  "bn": "খেলোয়াড়ের বয়স ১৮ হওয়া পর্যন্ত সম্মতি চলবে। obsidiancup.official@gmail.com ঠিকানায় ইমেইল করে যেকোনো সময় তুলে নেওয়া যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcYouTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Your details",
+  "bn": "অভিভাবকের তথ্য",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcName",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Your full name",
+  "bn": "অভিভাবকের পুরো নাম",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNameHint",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This counts as your signature.",
+  "bn": "এটাই স্বাক্ষর হিসেবে ধরা হবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRel",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "You are the player's",
+  "bn": "খেলোয়াড়ের সঙ্গে সম্পর্ক",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRel_mother",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Mother",
+  "bn": "মা",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRel_father",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Father",
+  "bn": "বাবা",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRel_guardian",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Legal guardian",
+  "bn": "আইনগত অভিভাবক",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcPhone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Your phone number",
+  "bn": "অভিভাবকের ফোন নম্বর",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcPhoneHint",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Organisers may call to confirm, and will call if the player is hurt.",
+  "bn": "নিশ্চিত হতে আয়োজকেরা ফোন করতে পারেন। খেলোয়াড় চোট পেলেও এই নম্বরে ফোন যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcYear",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The player's year of birth",
+  "bn": "খেলোয়াড়ের জন্মসাল",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcYearHint",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "For example 2010. It shows us the link reached the right person.",
+  "bn": "যেমন ২০১০। লিংক ঠিক মানুষের কাছে গেছে কি না, এতে বোঝা যায়।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxesTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "What you agree to",
+  "bn": "যেসব বিষয়ে সম্মতি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxesHint",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Tick each box yourself. The last one is optional.",
+  "bn": "প্রতিটা ঘরে আলাদা করে টিক দিতে হবে। শেষেরটা ঐচ্ছিক।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcReadDocs",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Read the full text",
+  "bn": "পুরো লেখা পড়ুন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDocsEnglish",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "",
+  "bn": "পুরো নিয়মগুলো আপাতত ইংরেজিতে। মূল কথাগুলো ওপরে বাংলায় আছে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoc_privacy",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Privacy Notice",
+  "bn": "গোপনীয়তার নোটিশ",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoc_participation",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Event Participation Agreement",
+  "bn": "অংশগ্রহণের চুক্তি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoc_captain_declaration",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Captain Declaration",
+  "bn": "অধিনায়কের ঘোষণা",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoc_payment",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Payment, Refund and Event Change Policy",
+  "bn": "পেমেন্ট, রিফান্ড ও ইভেন্ট বদলের নিয়ম",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoc_media",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Media Consent",
+  "bn": "মিডিয়া সম্মতি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAgree",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I agree, {name} can play",
+  "bn": "রাজি, {name} খেলতে পারবে",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNo",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I do not agree",
+  "bn": "রাজি নই",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNotMyChild",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This is not my child",
+  "bn": "এটা আমার সন্তান নয়",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNoConfirm",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Close this link without agreeing? The player will see that you did not agree.",
+  "bn": "রাজি না হয়ে লিংক বন্ধ করা হবে? খেলোয়াড় দেখতে পাবে যে সম্মতি দেওয়া হয়নি।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcNotMyConfirm",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Close this link? The player will be told it reached the wrong person.",
+  "bn": "লিংক বন্ধ করা হবে? খেলোয়াড়কে জানানো হবে যে লিংক ভুল মানুষের কাছে গেছে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoneTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Thank you, it is saved",
+  "bn": "ধন্যবাদ, সম্মতি সেভ হয়েছে",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoneBody",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "{name} can now send an ID for checking. Organisers may call you before the first event.",
+  "bn": "{name} এখন যাচাইয়ের জন্য আইডি পাঠাতে পারবে। প্রথম ইভেন্টের আগে আয়োজকেরা ফোন করতে পারেন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoneKeep",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Changed your mind? Email obsidiancup.official@gmail.com at any time.",
+  "bn": "মত বদলালে যেকোনো সময় obsidiancup.official@gmail.com ঠিকানায় ইমেইল করা যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcDoneText",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Read what you agreed to",
+  "bn": "যেসব বিষয়ে সম্মতি দেওয়া হলো, পড়ুন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRefusedTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The link is closed",
+  "bn": "লিংক বন্ধ হয়েছে",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRefusedBody",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Nothing was agreed to. The player will see this in their account.",
+  "bn": "কোনো সম্মতি দেওয়া হয়নি। খেলোয়াড় নিজের অ্যাকাউন্টে এটা দেখতে পাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcClosedTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This link no longer works",
+  "bn": "এই লিংক আর কাজ করে না",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcClosedBody",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "It was already used, replaced by a newer one, or is more than 7 days old. Ask the player to send a new link from My account, Profile.",
+  "bn": "লিংকটা আগেই ব্যবহার হয়েছে, নতুন লিংক এসেছে, অথবা ৭ দিন পার হয়ে গেছে। খেলোয়াড়কে ‘আমার অ্যাকাউন্ট’-এর প্রোফাইল থেকে নতুন লিংক পাঠাতে বলুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcFailTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The page could not load",
+  "bn": "পেজ খোলা যায়নি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcFailBody",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Check your internet connection and try again.",
+  "bn": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcRetry",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Try again",
+  "bn": "আবার চেষ্টা করুন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrName",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Write your full name.",
+  "bn": "পুরো নাম লিখুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrRel",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Choose one.",
+  "bn": "একটা বেছে নিন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrPhone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Check the phone number. For example 01711 000000.",
+  "bn": "ফোন নম্বরটা আবার দেখুন। যেমন 01711 000000।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrOwnPhone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This is the player's own number. Write yours.",
+  "bn": "এটা খেলোয়াড়ের নিজের নম্বর। অভিভাবকের নম্বর লিখুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrYear",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This does not match the player's account. Check the year of birth. After 5 tries the link closes.",
+  "bn": "খেলোয়াড়ের অ্যাকাউন্টের সঙ্গে মিলছে না। জন্মসালটা আবার দেখুন। ৫ বার ভুল হলে লিংক বন্ধ হয়ে যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrYearEmpty",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Write the year with 4 digits, for example 2010.",
+  "bn": "৪ সংখ্যায় সাল লিখুন, যেমন ২০১০।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcErrBox",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Tick this box to agree.",
+  "bn": "রাজি থাকলে এখানে টিক দিন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmBy",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "{name} ({rel})",
+  "bn": "{name} ({rel})",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmSigned",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Signed",
+  "bn": "সম্মতির তারিখ",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmPhone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Phone",
+  "bn": "ফোন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmMedia",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Posts about the player alone",
+  "bn": "শুধু খেলোয়াড়কে নিয়ে পোস্ট",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmCall",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Phone call",
+  "bn": "ফোনে নিশ্চিত",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmCalled",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Confirmed on {date}",
+  "bn": "{date} তারিখে নিশ্চিত",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmNotCalled",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Not called yet",
+  "bn": "এখনো ফোন করা হয়নি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmMarkCalled",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I called, they confirmed",
+  "bn": "ফোনে নিশ্চিত হয়েছি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmWithdraw",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Withdraw the consent",
+  "bn": "সম্মতি তুলে নিন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmWithdrawAsk",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Withdraw the parent's consent for {name}? Do this only when the parent asks. The player cannot play until a parent agrees again.",
+  "bn": "{name}-এর অভিভাবকের সম্মতি তুলে নেওয়া হবে? শুধু অভিভাবক চাইলেই এটা করুন। আবার সম্মতি না দেওয়া পর্যন্ত খেলা যাবে না।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcAdmWithdrawn",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Withdrawn on {date}",
+  "bn": "{date} তারিখে তুলে নেওয়া",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_account",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Account and data.",
+  "bn": "অ্যাকাউন্ট ও তথ্য।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_account",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I allow my child to hold an Obsidian Cup account and allow Obsidian Cup to collect and use my child's information, including a photo of their ID, as described in the Privacy Notice, which I have read.",
+  "bn": "আমার সন্তান Obsidian Cup-এ অ্যাকাউন্ট রাখতে পারবে। গোপনীয়তার নোটিশ পড়েছি। সেখানে যেভাবে লেখা আছে, সেভাবে আইডির ছবিসহ সন্তানের তথ্য নেওয়া ও ব্যবহারে আমি রাজি।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_taking_part",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Taking part.",
+  "bn": "খেলায় অংশ নেওয়া।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_taking_part",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I allow my child to take part in Obsidian Cup events. I have read the Event Participation Agreement, including the parts on risks, liability and event changes, and I agree to it on my child's behalf. If my child is a team captain, I also agree to the Captain Declaration and the Payment, Refund and Event Change Policy on their behalf.",
+  "bn": "আমার সন্তান Obsidian Cup-এর ইভেন্টে খেলতে পারবে। অংশগ্রহণের চুক্তি পড়েছি, ঝুঁকি, দায় আর ইভেন্ট বদলের অংশসহ। সন্তানের পক্ষ থেকে তাতে আমি রাজি। সন্তান দলের অধিনায়ক হলে তার পক্ষ থেকে অধিনায়কের ঘোষণা আর পেমেন্ট, রিফান্ড ও ইভেন্ট বদলের নিয়মেও আমি রাজি।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_health",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Health.",
+  "bn": "স্বাস্থ্য।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_health",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "To my knowledge, my child is fit to take part in competitive sport. I will tell Obsidian Cup about any medical condition that could affect their safety.",
+  "bn": "আমার জানামতে সন্তান প্রতিযোগিতামূলক খেলার জন্য সুস্থ। নিরাপত্তায় প্রভাব ফেলতে পারে এমন কোনো শারীরিক সমস্যা থাকলে Obsidian Cup-কে জানাব।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_emergency",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Emergency care.",
+  "bn": "জরুরি চিকিৎসা।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_emergency",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "If my child is injured or unwell and I cannot be reached in time, I allow Obsidian Cup to give first aid, arrange transport to hospital, and allow doctors to give emergency treatment they judge necessary.",
+  "bn": "সন্তান আহত বা অসুস্থ হলে আর সময়মতো আমাকে না পাওয়া গেলে Obsidian Cup প্রাথমিক চিকিৎসা দিতে ও হাসপাতালে নিতে পারবে। চিকিৎসক প্রয়োজন মনে করলে জরুরি চিকিৎসাও দিতে পারবেন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_coverage",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Event photos and video.",
+  "bn": "ইভেন্টের ছবি ও ভিডিও।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_coverage",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I agree to part A of the Media Consent for my child: events are photographed and filmed, and the photos and videos may be published with my child's name, team and results.",
+  "bn": "সন্তানের জন্য মিডিয়া সম্মতির ‘ক’ অংশে (Part A) আমি রাজি: ইভেন্টে ছবি ও ভিডিও তোলা হয়, আর তা সন্তানের নাম, দল ও ফলাফলসহ প্রকাশ হতে পারে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_contact",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Contact.",
+  "bn": "যোগাযোগ।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_contact",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I will be reachable at the phone number above during each event my child plays in.",
+  "bn": "সন্তানের প্রতিটা ইভেন্টের সময় ওপরের ফোন নম্বরে আমাকে পাওয়া যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_authority",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Parent or guardian.",
+  "bn": "মা, বাবা বা অভিভাবক।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_authority",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I confirm I am the parent or legal guardian of this player and have the right to give this consent.",
+  "bn": "আমি এই খেলোয়াড়ের মা, বাবা বা আইনগত অভিভাবক, আর এই সম্মতি দেওয়ার অধিকার আমার আছে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBoxT_media_feature",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Posts about my child alone (optional).",
+  "bn": "শুধু সন্তানকে নিয়ে পোস্ট (ঐচ্ছিক)।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.gcBox_media_feature",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I agree that my child may be featured individually in promotional posts (part B of the Media Consent).",
+  "bn": "প্রচারের পোস্টে আমার সন্তানকে আলাদা করে দেখানো যাবে (মিডিয়া সম্মতির ‘খ’ অংশ, Part B)।",
   "placeholder": false
  }
 ]

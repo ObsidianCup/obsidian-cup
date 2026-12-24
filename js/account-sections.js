@@ -59,7 +59,7 @@
       var h = cl.querySelector('h2'); if (h) { var h3 = el('h3', 'acctx-part-title'); h3.setAttribute('data-t', h.getAttribute('data-t')); h.replaceWith(h3); }
       h = later.querySelector('h2'); if (h) { var h4 = el('h3', 'acctx-part-title'); h4.setAttribute('data-t', h.getAttribute('data-t')); h.replaceWith(h4); }
     })();
-    move('profile', ['#idCard', '#profileForm']);
+    move('profile', ['#guardianCard', '#idCard', '#profileForm']);
 
     panels.team.appendChild(el('div', 'acct-card acctx-team', [
       '<span class="acctx-art acctx-art-set" aria-hidden="true"></span>',

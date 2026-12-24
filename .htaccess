@@ -37,7 +37,7 @@ Header always set Permissions-Policy "accelerometer=(), bluetooth=(), browsing-t
 Header always set Cross-Origin-Opener-Policy "same-origin"
 Header always set X-Permitted-Cross-Domain-Policies "none"
 Header always set Origin-Agent-Cluster "?1"
-<FilesMatch "^(account\.html|admin\.html)$">
+<FilesMatch "^(account\.html|admin\.html|parent\.html)$">
   Header always set Cache-Control "no-store"
   Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 </FilesMatch>

@@ -9,7 +9,7 @@ records keep pointing at the exact text that was agreed to.
 import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCES = {"en": ROOT / "docs/legal/legal-texts-en-v1.md"}
+SOURCES = {"en": ROOT / "docs/legal/legal-texts-en-v1.md", "bn": ROOT / "docs/legal/legal-texts-bn-v1.md"}
 # (key, title line prefix, stop before next line starting with)
 DOCS = [
     ("terms", "**Obsidian Cup Account Terms of Use"),
@@ -21,6 +21,8 @@ DOCS = [
     ("captain_code", "**Captain Code Terms"),
     ("captain_declaration", "**Captain Declaration"),
 ]
+# Documents that exist in Bangla so far (key, title line prefix)
+DOCS_BN = [("guardian", "**Obsidian Cup অভিভাবকের সম্মতি")]
 # Short declarations that are agreed to by a checkbox but have no long text
 DECLARATIONS = {
     # key: (version, title, text). Old versions stay listed so past consent
@@ -61,7 +63,7 @@ for lang, src in SOURCES.items():
     lines = src.read_text(encoding="utf-8").splitlines()
     outdir = ROOT / "legal" / lang
     outdir.mkdir(parents=True, exist_ok=True)
-    for key, prefix in DOCS:
+    for key, prefix in (DOCS if lang == "en" else DOCS_BN):
         title, version, body = extract(lines, prefix)
         path = outdir / f"{key}-{version}.md"
         path.write_text(body, encoding="utf-8")
@@ -75,7 +77,7 @@ for lang, src in SOURCES.items():
                 continue
             ob = old.read_text(encoding="utf-8")
             rows.append((key, v, lang, title, hashlib.sha256(ob.encode("utf-8")).hexdigest(), f"/legal/{lang}/{key}-{v}.md"))
-    for key, versions in DECLARATIONS.items():
+    for key, versions in (DECLARATIONS.items() if lang == "en" else []):
         for version, title, text in versions:
             sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
             rows.append((key, version, lang, title, sha, None))

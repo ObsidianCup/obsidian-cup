@@ -511,7 +511,11 @@ const open = (await db.query(`
   select p.oid::regprocedure::text sig from pg_proc p
    where p.pronamespace = 'public'::regnamespace and p.prokind = 'f'
      and has_function_privilege('anon', p.oid, 'execute')`)).rows.map(r => r.sig);
-ok(open.length === 0, 'visitors who are not logged in can run no database function' + (open.length ? ' — open: ' + open.join(', ') : ''));
+// Only the parent's page (032): each needs the secret from the player's link.
+const parentFns = open.filter(f => /^(public\.)?guardian_(link_info|sign|decline)\(/.test(f));
+ok(parentFns.length === 3, 'visitors can run the three functions of the parent page');
+parentFns.forEach(f => open.splice(open.indexOf(f), 1));
+ok(open.length === 0, 'visitors who are not logged in can run no other database function' + (open.length ? ' — open: ' + open.join(', ') : ''));
 const tablesOpen = (await db.query(`
   select c.relname from pg_class c
    where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and not c.relrowsecurity`)).rows.map(r => r.relname);
@@ -965,5 +969,104 @@ await as('anon');
 await expectError(`select public.admin_photo_queue()`, [], /permission denied/, 'logged out: no photo list');
 await as(null);
 
+{
+console.log('\nParent consent (032)');
+await as(null);
+for (const f of ['031_team_list_shows_real_state.sql', '032_parent_consent.sql']) await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations', f), 'utf8'));   // the tests above re-ran older files
+const day = y => new Date(Date.now() - y * 365.25 * 864e5).toISOString().slice(0, 10);
+const KID32 = await mk('teen32@example.com'), YOUNG32 = await mk('u13-32@example.com'), GROWN32 = await mk('adult32@example.com');
+await db.query(`update public.profiles set legal_name='Md. Sami Rahman', date_of_birth=$2, gender='male', phone='+8801711222333' where id=$1`, [KID32, day(15)]);
+await db.query(`update public.profiles set legal_name='Tuli Akter', date_of_birth=$2, gender='female' where id=$1`, [YOUNG32, day(11)]);
+await db.query(`update public.profiles set legal_name='Grown Up', date_of_birth=$2, gender='female' where id=$1`, [GROWN32, day(25)]);
+const status = async who => { await as(who); return (await db.query(`select public.my_guardian_status() s`)).rows[0].s; };
+const link = async who => { await as(who); return (await db.query(`select public.make_guardian_link() s`)).rows[0].s.token; };
+const info = async tk => (await db.query(`select public.guardian_link_info($1) i`, [tk])).rows[0].i;
+const ALL = ['account', 'taking_part', 'health', 'emergency', 'coverage', 'contact', 'authority'];
+const sign = async (tk, year, o = {}) => (await db.query(`select public.guardian_sign($1,$2,$3,$4,$5,$6,$7,$8,$9,'test phone') r`,
+  [tk, year, o.name ?? 'Rahima Begum', o.rel ?? 'mother', o.phone ?? '+8801999888777', o.boxes ?? ALL, o.media ?? false, o.version ?? '1.1', o.lang ?? 'bn'])).rows[0].r;
+const tYear = +day(15).slice(0, 4), uYear = +day(11).slice(0, 4);
+
+for (const lang of ['en', 'bn']) {
+  const rows = (await db.query(`select sha256, url from public.legal_documents where key='guardian' and version='1.1' and lang=$1`, [lang])).rows;
+  const { createHash } = await import('node:crypto');
+  ok(rows.length === 1 && createHash('sha256').update(fs.readFileSync(path.join(root, rows[0].url))).digest('hex') === rows[0].sha256, `the ${lang} consent text matches its fingerprint`);
+}
+ok((await status(KID32)).state === 'none', 'a new under-18 player has no link yet');
+await expectError(`update public.profiles set guardian_consent_at = now() where id = $1`, [KID32], /permission denied/, 'a player cannot give the consent themselves');
+await expectError(`select * from public.guardian_links`, [], /permission denied/, 'players cannot read the links table');
+ok((await db.query(`select public.may_send_id() m`)).rows[0].m === false, 'without consent an under-18 player cannot send an ID');
+await as(GROWN32);
+await expectError(`select public.make_guardian_link()`, [], /guardian_not_needed/, 'an adult gets no link');
+const t1 = await link(KID32), t2 = await link(KID32);
+ok(/^[0-9a-f]{32}$/.test(t2) && t1 !== t2, 'a new link replaces the old one');
+ok((await status(KID32)).token === t2, 'the player can see the link again');
+ok((await status(GROWN32)).token === undefined, 'nobody else gets the link');
+
+await as('anon');
+await expectError(`select public.make_guardian_link()`, [], /permission denied/, 'logged out: cannot make a link');
+await expectError(`select * from public.guardian_consents`, [], /permission denied/, 'logged out: cannot read consents');
+await expectError(`select public.guardian_first_name('A B')`, [], /permission denied/, 'logged out: helper functions stay closed');
+ok((await info(t1)).state === 'closed' && (await info('x')).state === 'closed' && (await info(null)).state === 'closed', 'an old, wrong or empty link shows nothing');
+const seen = await info(t2);
+ok(seen.name === 'Sami' && Object.keys(seen).sort().join() === 'name,state', 'the parent sees the first name and nothing else');
+ok(await sign(t2, tYear + 1) === 'wrong_year', 'a wrong year of birth is refused');
+ok(await sign(t2, tYear, { boxes: ALL.slice(1) }) === 'boxes_missing', 'every required box is needed');
+ok(await sign(t2, tYear, { phone: '01711-222333' }) === 'own_phone', "the player's own phone number is refused");
+ok(await sign(t2, tYear, { phone: 'abc' }) === 'bad_phone' && await sign(t2, tYear, { name: ' ' }) === 'bad_name' && await sign(t2, tYear, { rel: 'friend' }) === 'bad_relationship', 'phone, name and relationship are checked');
+ok(await sign(t2, tYear, { version: '9.9' }) === 'bad_document', 'an unknown document version is refused');
+ok(await sign(t2, tYear) === 'ok', 'the parent signs');
+ok(await sign(t2, tYear) === 'closed' && (await info(t2)).state === 'closed', 'the link works once');
+
+const st = await status(KID32);
+ok(st.state === 'signed' && st.guardian_name === 'Rahima Begum', 'the player sees that the parent agreed');
+ok((await db.query(`select public.may_send_id() m`)).rows[0].m === true, 'now the player can send an ID');
+ok((await db.query(`select * from public.guardian_consents`)).rows.length === 0, 'a player cannot read the consent records');
+await expectError(`update public.profiles set media_feature = true where id = $1`, [KID32], /media_parent_only/, "under 18: the player cannot switch on what the parent did not allow");
+await expectError(`select public.admin_withdraw_guardian($1)`, [KID32], /not_admin/, 'a player cannot use the organiser functions');
+await expectError(`select public.admin_guardian_called(1)`, [], /not_admin/, 'nor mark a phone call');
+
+const tl = await link(YOUNG32);
+await as('anon');
+for (let i = 0; i < 4; i++) await sign(tl, 1990);
+ok(await sign(tl, 1990) === 'closed' && await sign(tl, uYear) === 'closed', 'after 5 wrong years the link is closed');
+ok((await status(YOUNG32)).state === 'locked', 'and the player is told');
+const td = await link(YOUNG32);
+await as('anon');
+ok((await db.query(`select public.guardian_decline($1, true) r`, [td])).rows[0].r === 'ok', '"this is not my child" closes the link');
+ok(await sign(td, uYear) === 'closed' && (await status(YOUNG32)).state === 'not_mine', 'a refused link cannot be signed, and the player is told');
+const te = await link(YOUNG32);
+await as(null); await db.query(`update public.guardian_links set expires_at = now() - interval '1 minute' where player_id = $1`, [YOUNG32]);
+await as('anon');
+ok(await sign(te, uYear) === 'closed' && (await status(YOUNG32)).state === 'expired', 'after 7 days the link stops');
+const tu = await link(YOUNG32);
+await as('anon');
+ok(await sign(tu, uYear, { media: true, lang: 'en' }) === 'ok', 'under 13: a parent signs, with the optional box');
+await as(YOUNG32);
+await db.query(`update public.profiles set phone = '+8801711444555', school = 'Primary School', height_cm = 140 where id = $1`, [YOUNG32]);
+ok((await db.query(`select media_feature m from public.profiles where id = $1`, [YOUNG32])).rows[0].m === true, 'under 13: details open up, and the media choice is the parent\'s');
+
+await as(ADM2, 'aal2');
+const gc = (await db.query(`select * from public.guardian_consents where player_id = any($1) order by id`, [[KID32, YOUNG32]])).rows;
+ok(gc.length === 2 && gc[0].doc_lang === 'bn' && gc[0].doc_sha256.length === 64 && gc[0].boxes.length === 7 && gc[1].boxes.length === 8, 'organisers see who signed, which boxes and which text');
+await db.query(`select public.admin_guardian_called($1)`, [gc[0].id]);
+ok((await db.query(`select called_at from public.guardian_consents where id = $1`, [gc[0].id])).rows[0].called_at, 'organisers can note the phone call');
+await db.query(`select public.admin_withdraw_guardian($1)`, [KID32]);
+await db.query(`select public.admin_withdraw_guardian($1)`, [YOUNG32]);
+const wd = (await db.query(`select guardian_consent_at g, phone, school, media_feature m from public.profiles where id = any($1) order by date_of_birth`, [[KID32, YOUNG32]])).rows;
+ok(wd.every(x => x.g === null && !x.m) && wd[0].phone && !wd[1].phone && !wd[1].school, 'withdrawn: not cleared any more; under 13 the details go too');
+ok((await status(KID32)).state === 'withdrawn', 'the player is told');
+ok((await db.query(`select public.may_send_id() m`)).rows[0].m === false, 'and cannot send an ID');
+// the team check
+await as(null);
+const EV32 = (await db.query(`insert into public.events (slug, name, sport, starts_on, ends_on, status) values ('consent-test', 'Consent test', 'volleyball', current_date + 30, current_date + 31, 'draft') returning id`)).rows[0].id;
+const CAT32 = (await db.query(`insert into public.event_categories (event_id, name, gender) values ($1, 'U19', 'any') returning id`, [EV32])).rows[0].id;
+const why32 = async p => (await db.query(`select public.final_list_problem($1, $2) w`, [p, CAT32])).rows[0].w;
+ok(await why32(KID32) === 'guardian_required' && await why32(GROWN32) === 'id_not_checked', 'the team list names the missing consent, only for under-18s');
+await db.query(`update public.profiles set verified_at = now(), photo_ok = true where id = $1`, [KID32]);
+ok(await why32(KID32) === 'guardian_required', 'a checked ID does not replace the consent');
+await db.query(`delete from auth.users where id = $1`, [KID32]);
+ok((await db.query(`select player_id, player_name from public.guardian_consents where id = $1`, [gc[0].id])).rows[0].player_id === null, 'the signed record stays when the account is deleted');
+
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -99,7 +99,7 @@
       ]
     },
     {
-      "source": "/pages/(account|admin).html",
+      "source": "/pages/(account|admin|parent).html",
       "headers": [
         {
           "key": "Cache-Control",

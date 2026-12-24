@@ -473,3 +473,32 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 @media (max-width: 560px) { .ev-form .acct-row, .cat-form .acct-row { grid-template-columns: 1fr; flex-direction: column; } }
 .adm-look .acct-pc-now { border-bottom: 0; margin-bottom: 0; }
 .adm-story-text { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 65ch; }
+
+/* Parent or guardian consent (032): the card on My account and the parent's page */
+.gc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; }
+.gc-card .acct-muted { margin-bottom: 1rem; }
+.gc-page { max-width: 720px; }
+.gc-lang { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+.gc-lang button { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(215,233,236,0.25); background: transparent; color: #c9cfd0; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.gc-lang button[aria-pressed="true"] { border-color: #d7e9ec; color: #eeeae3; background: rgba(215,233,236,0.12); }
+.gc-page .acct-title { outline: none; }
+.gc-page .gc-h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.35; color: var(--cream); margin: 2.5rem 0 1rem; }
+.gc-know { list-style: none; margin: 0; padding: 0; }
+.gc-know li { padding: 0.75rem 0; line-height: 1.6; color: #c9cfd0; border-top: 1px solid rgba(215,233,236,0.12); }
+.gc-page .acct-field label { font-size: 0.9375rem; }
+.gc-page .acct-hint { font-size: 0.875rem; color: #a7b0b2; }
+.gc-page .acct-err { font-size: 0.875rem; }
+.gc-year { max-width: 9rem; }
+.gc-box { border-top: 1px solid rgba(215,233,236,0.12); padding: 0.25rem 0; }
+.gc-box .acct-check { border-top: 0; padding: 0.875rem 0; }
+.gc-box .acct-check > span { font-size: 1rem; line-height: 1.6; }
+.gc-box .acct-check > span > span { font-size: inherit; color: #c9cfd0; }
+.gc-box .acct-check strong { font-weight: 500; color: var(--cream); display: block; }
+.gc-box .acct-err { display: block; padding: 0 0 0.75rem calc(22px + 0.85rem); }
+.gc-box .acct-err:empty { display: none; }
+.gc-docs { margin: 1.5rem 0; padding-top: 1.25rem; border-top: 1px solid rgba(215,233,236,0.12); }
+.gc-docs h3 { font-family: var(--font-body); font-weight: 500; font-size: 1rem; margin: 0 0 0.25rem; color: var(--cream); }
+.gc-docs ul { list-style: none; margin: 0; padding: 0; }
+.gc-docs a { display: inline-flex; align-items: center; min-height: 44px; color: #d7e9ec; text-underline-offset: 3px; }
+.gc-no { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; }
+html[lang="bn"] .gc-page .acct-check > span, html[lang="bn"] .gc-know li { line-height: 1.75; }

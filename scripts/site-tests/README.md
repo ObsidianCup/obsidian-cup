@@ -27,3 +27,7 @@ Other tests: `supabase/tests/rls_test.mjs` (database rules),
 page in both languages at 375 and 1280: nothing stays hidden, no sideways
 scroll, calm mode untouched, off under reduced motion, falls back if the
 script is missing. Run it like the others, with the site on localhost:8765.
+
+`parent-checks.js`: parent consent for under-18 players (032), end to end: the player makes the link, the
+parent signs on their own phone, the organiser sees it. The pages talk to the real migrations in an in-memory
+Postgres, so it also needs `@electric-sql/pglite` (`PGLITE=<folder with it installed>`).

@@ -126,6 +126,7 @@
         email_queue: await all('email_queue'),
         player_history: await all('player_history'),
         player_awards: await all('player_awards'),
+        guardian_consents: await all('guardian_consents').catch(() => 'not in the database yet (032)'),
       };
       const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -435,6 +436,7 @@
         <div><dt>${ocEscape(t('colStatus'))}</dt><dd><span class="acct-badge ${p.verified_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.verified_at ? 'cardIdOk' : 'cardIdNo'))}</span></dd></div>
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
+      <div id="admLookParent"></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('lkPast'))}</p><div id="admLookPast"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('lvlAnswers'))}</p>${lookAnswers(p)}</div>
@@ -446,6 +448,7 @@
         <div id="banMsg"></div></div>`;
     $('#admLook').hidden = false;
     $('#admLook').scrollIntoView({ block: 'start', behavior: 'auto' });
+    lookParent(p);
     const unlock = $('#lvlUnlock');
     if (unlock) unlock.addEventListener('click', async () => {
       if (!window.confirm(t('lvlUnlockConfirm'))) return;
@@ -489,6 +492,38 @@
       if (url && img) { img.src = url; img.hidden = false; }
       else if (img) img.closest('.adm-look-photo').insertAdjacentHTML('afterend', `<p class="acct-msg acct-msg-error" role="status">${ocEscape(t('adminPhotoFail'))}</p>`);
     }
+  }
+
+  // The parent's consent (032): who agreed, their phone, and what organisers can do with it.
+  async function lookParent(p) {
+    const { data, error } = await db.from('guardian_consents').select('*').eq('player_id', p.id).order('id', { ascending: false });
+    const c = !error && data && data[0], box = $('#admLookParent');
+    if (!c || !box) return;
+    const row = (k, html) => `<div><dt>${ocEscape(t(k))}</dt><dd>${html}</dd></div>`;
+    box.innerHTML = `<div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('gcTitle'))}</p>
+      <p><strong>${ocEscape(t('gcAdmBy', { name: c.guardian_name, rel: t('gcRel_' + c.relationship) }))}</strong></p>
+      <dl class="adm-answers">${row('gcAdmSigned', ocEscape(fmtDate(c.signed_at)))}
+        ${row('gcAdmPhone', `<a href="tel:${ocEscape(c.phone.replace(/[^+\d]/g, ''))}">${ocEscape(c.phone)}</a>`)}
+        ${row('gcAdmMedia', ocEscape(t(c.media_feature ? 'lvYes' : 'lvNo')))}
+        ${row('gcAdmCall', ocEscape(c.called_at ? t('gcAdmCalled', { date: fmtDate(c.called_at) }) : t('gcAdmNotCalled')))}</dl>
+      ${c.withdrawn_at ? `<p class="acct-msg acct-msg-error">${ocEscape(t('gcAdmWithdrawn', { date: fmtDate(c.withdrawn_at) }))}</p>`
+        : `<div class="adm-qbtns">${c.called_at ? '' : `<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" id="gcCalled">${ocEscape(t('gcAdmMarkCalled'))}</button>`}
+          <button class="acct-link" type="button" id="gcWithdraw">${ocEscape(t('gcAdmWithdraw'))}</button></div>`}
+      <div id="gcAdmMsg"></div></div>`;
+    const fail = e => { $('#gcAdmMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(e))}</p>`; };
+    const called = $('#gcCalled'), off = $('#gcWithdraw');
+    if (called) called.addEventListener('click', async () => {
+      const r = await db.rpc('admin_guardian_called', { p_consent: c.id, p_ok: true });
+      if (r.error) fail(r.error); else lookParent(p);
+    });
+    if (off) off.addEventListener('click', async () => {
+      if (!window.confirm(t('gcAdmWithdrawAsk', { name: p.legal_name || '' }))) return;
+      const r = await db.rpc('admin_withdraw_guardian', { p_player: p.id });
+      if (r.error) { fail(r.error); return; }
+      await db.storage.from('id-docs').remove([p.id + '/id-1.webp', p.id + '/id-2.webp']);          // an ID still waiting goes too
+      if (ocAge(p.date_of_birth) < 13) await db.storage.from('avatars').remove([p.id + '/avatar.webp']);
+      await load(); await loadQueues(); lookUp(p.id);
+    });
   }
 
   function exportCsv() {
