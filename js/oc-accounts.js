@@ -216,7 +216,7 @@ const OC_TEXT = {
     laterAgreement: 'Event agreement and media consent for that event',
     laterAgreementWhy: 'The rules, safety and photo terms for that specific tournament.',
     laterGuardian: 'Parent or guardian consent',
-    laterGuardianWhy: "Needed because you are under 18. We email your parent or guardian a private link; they fill it in themselves. Ask them to check their spam folder too.",
+    laterGuardianWhy: "Needed because you are under 18. Add their name and phone number with your ID; an organiser calls them.",
     laterId: 'A photo of your ID',
     laterIdWhy: 'To confirm your age for the category. It is private and deleted 30 days after the event.',
     laterTeam: 'Join a team',
@@ -296,8 +296,8 @@ const OC_TEXT = {
     language: 'Language for emails',
     mediaFeature: 'Feature me individually in promotional posts, such as player spotlights and posters. You can change this any time.',
     mediaFeatureLink: 'Media Consent',
-    under13: 'You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.',
-    under18: 'You are under 18. Your account works as normal, but a parent or guardian must give consent before you can join a team for a tournament.',
+    under13: "You are under 13. A parent or guardian must agree before you can add more details or play. Ask them to email obsidiancup.official@gmail.com with their phone number.",
+    under18: "You are under 18. When you send your ID, add a parent or guardian's phone number. An organiser calls them before you play.",
     lockedNote: "Your name, date of birth and gender are checked and locked. Email obsidiancup.official@gmail.com to change them.",
     errPhone: 'This does not look like a valid phone number for the chosen country.',
     errInstagram: 'Letters, numbers, dots and underscores only.',
@@ -728,6 +728,23 @@ const OC_TEXT = {
     tmWhyLevelMissing: "Answer the playing-level questions first (Profile).",
     tmWhyProfile: "Finish the profile first (name, date of birth, gender).",
     tmWhyGuardian: "Needs a parent or guardian's consent.",
+    // Parent by phone (032)
+    paIntro: "You are under 18, so an organiser will call a parent or guardian before approving your ID.",
+    paName: "Parent or guardian's name",
+    paPhone: "Their phone number",
+    paErrName: "Write their full name.",
+    paErrPhone: "Check the phone number. For example 01711 000000.",
+    paErrOwn: "This is your own number. Write your parent or guardian's.",
+    paWait: "An organiser will call {name} first.",
+    paUnder13: "Players under 13: ask a parent or guardian to email obsidiancup.official@gmail.com with their phone number. An organiser calls them, and then the rest opens.",
+    paAdmTitle: "Under 18: call a parent first",
+    paAdmAsk: "Ask: can {name} play, have the ID checked, be in event photos, and get first aid or hospital care if hurt?",
+    paAdmYes: "I called, the parent agrees",
+    paAdmDone: "{name} agreed on the phone on {date}.",
+    paAdmOff: "The parent changed their mind",
+    paAdmOffAsk: "Take back the parent's yes? The player cannot play until a parent agrees again.",
+    paCallFirst: "This player is under 18. Call the parent first, then approve.",
+    // end parent
     tmWhyId: "ID not checked yet.",
     tmWhyPhoto: "New photo waiting for approval.",
     // Organiser page: tournaments and payments (026)
@@ -1196,6 +1213,10 @@ function ocErrorMessage(err) {
   if (/brn_17_digits/.test(m)) return t('idErrBrn');
   if (/nid_digits/.test(m)) return t('idErrNid');
   if (/id_not_allowed/.test(m)) return t('idUnder18');
+  if (/parent_call_first/.test(m)) return t('paCallFirst');
+  if (/parent_name_required/.test(m)) return t('paErrName');
+  if (/parent_phone_own/.test(m)) return t('paErrOwn');
+  if (/parent_phone_invalid/.test(m)) return t('paErrPhone');
   if (/photo_locked/.test(m)) return t('errPhotoLocked');
   if (/claim_decided/.test(m)) return t('hiDecided');
   if (/id_already_used/.test(m)) return t('errIdUsed');

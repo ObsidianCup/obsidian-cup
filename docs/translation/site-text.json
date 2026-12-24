@@ -1619,8 +1619,8 @@
  {
   "id": "acct.laterGuardianWhy",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Needed because you are under 18. We email your parent or guardian a private link; they fill it in themselves. Ask them to check their spam folder too.",
-  "bn": "আপনার বয়স ১৮ বছরের কম হওয়ায় এটি প্রয়োজন। আমরা আপনার অভিভাবককে একটি ব্যক্তিগত লিংক পাঠাব; তিনি নিজেই সেটি পূরণ করবেন।",
+  "en": "Needed because you are under 18. Add their name and phone number with your ID; an organiser calls them.",
+  "bn": "বয়স ১৮-র কম হলে এটা লাগে। আইডির সঙ্গে অভিভাবকের নাম ও ফোন নম্বর দিতে হবে, আয়োজক তাঁকে ফোন করবেন।",
   "placeholder": false
  },
  {
@@ -2172,15 +2172,15 @@
  {
   "id": "acct.under13",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.",
-  "bn": "আপনার বয়স ১৩ বছরের কম। আরও তথ্য যোগ করতে বা অংশ নিতে হলে অভিভাবকের সম্মতি প্রয়োজন। অভিভাবকের সম্মতির সুবিধা শিগগিরই এখানে চালু হবে।",
+  "en": "You are under 13. A parent or guardian must agree before you can add more details or play. Ask them to email obsidiancup.official@gmail.com with their phone number.",
+  "bn": "বয়স ১৩-র কম। আরও তথ্য যোগ করা বা খেলার আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে। তাঁদের নিজের ফোন নম্বরসহ obsidiancup.official@gmail.com ঠিকানায় ইমেইল করতে হবে।",
   "placeholder": false
  },
  {
   "id": "acct.under18",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 18. Your account works as normal, but a parent or guardian must give consent before you can join a team for a tournament.",
-  "bn": "আপনার বয়স ১৮ বছরের কম। আপনার অ্যাকাউন্ট স্বাভাবিকভাবেই কাজ করবে, তবে টুর্নামেন্টের জন্য কোনো দলে যোগ দেওয়ার আগে অভিভাবকের সম্মতি প্রয়োজন।",
+  "en": "You are under 18. When you send your ID, add a parent or guardian's phone number. An organiser calls them before you play.",
+  "bn": "বয়স ১৮-র কম। আইডি পাঠানোর সময় মা-বাবা বা অভিভাবকের ফোন নম্বর দিতে হবে। খেলার আগে একজন আয়োজক তাঁকে ফোন করবেন।",
   "placeholder": false
  },
  {
@@ -7802,6 +7802,111 @@
   "section": "Volleyball page, new look (20 Dec 2026)",
   "en": "Show all photos",
   "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paIntro",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "You are under 18, so an organiser will call a parent or guardian before approving your ID.",
+  "bn": "বয়স ১৮-র কম, তাই আইডি অনুমোদনের আগে একজন আয়োজক মা-বাবা বা অভিভাবককে ফোন করবেন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paName",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Parent or guardian's name",
+  "bn": "মা-বাবা বা অভিভাবকের নাম",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paPhone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Their phone number",
+  "bn": "অভিভাবকের ফোন নম্বর",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrName",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Write their full name.",
+  "bn": "পুরো নাম লিখুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrPhone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Check the phone number. For example 01711 000000.",
+  "bn": "ফোন নম্বরটা আবার দেখুন। যেমন 01711 000000।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrOwn",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This is your own number. Write your parent or guardian's.",
+  "bn": "এটা খেলোয়াড়ের নিজের নম্বর। অভিভাবকের নম্বর লিখুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paWait",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "An organiser will call {name} first.",
+  "bn": "আগে {name}-কে ফোন করবেন একজন আয়োজক।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paUnder13",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Players under 13: ask a parent or guardian to email obsidiancup.official@gmail.com with their phone number. An organiser calls them, and then the rest opens.",
+  "bn": "বয়স ১৩-র কম হলে মা-বাবা বা অভিভাবককে নিজের ফোন নম্বরসহ obsidiancup.official@gmail.com ঠিকানায় ইমেইল করতে হবে। আয়োজক ফোন করার পর বাকিটা খুলবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmTitle",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Under 18: call a parent first",
+  "bn": "১৮-র কম: আগে অভিভাবককে ফোন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmAsk",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Ask: can {name} play, have the ID checked, be in event photos, and get first aid or hospital care if hurt?",
+  "bn": "যা জানতে হবে: {name} কি খেলতে পারবে? আইডি যাচাই, ইভেন্টের ছবি, আর চোট পেলে প্রাথমিক চিকিৎসা বা হাসপাতালে নেওয়ায় কি রাজি?",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmYes",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "I called, the parent agrees",
+  "bn": "ফোন করেছি, অভিভাবক রাজি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmDone",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "{name} agreed on the phone on {date}.",
+  "bn": "{date} তারিখে ফোনে রাজি হয়েছেন {name}।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmOff",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent changed their mind",
+  "bn": "অভিভাবক মত বদলেছেন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmOffAsk",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Take back the parent's yes? The player cannot play until a parent agrees again.",
+  "bn": "অভিভাবকের সম্মতি তুলে নেওয়া হবে? আবার রাজি না হওয়া পর্যন্ত খেলা যাবে না।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paCallFirst",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This player is under 18. Call the parent first, then approve.",
+  "bn": "খেলোয়াড়ের বয়স ১৮-র কম। আগে অভিভাবককে ফোন করে তারপর অনুমোদন দিন।",
   "placeholder": false
  }
 ]

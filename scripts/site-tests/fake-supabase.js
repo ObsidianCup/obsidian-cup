@@ -15,7 +15,7 @@
   let cb=()=>{}; let session = scn.session ? {user} : null;
   function builder(table){
     const st={op:'select',payload:null};
-    const run=()=>{ log.push(table+':'+st.op);
+    const run=async()=>{ log.push(table+':'+st.op);
       if (window.__fail && window.__fail.test(table+':'+st.op)) return {data:null,error:{message:'boom'}};
       if(table==='profiles' && scn.admin && st.op==='select') return {data:(scn.players||[]).slice(),error:null};
       if(table==='profiles'){ if(st.op==='update'){ Object.assign(profile, st.payload); } return {data: profile?Object.assign({},profile):null, error:null}; }
@@ -29,10 +29,11 @@
       if(table==='player_history') return {data:hist.filter(mine),error:null};
       if(table==='player_awards') return {data:awards.filter(mine),error:null};
       if(table==='events'||table==='event_categories'){ if(st.op!=='select') (window.__ev=window.__ev||[]).push([table,st.op,st.payload]); return {data:st.op==='select'?(scn.events||[]).slice():null,error:null}; }
+      if(table==='guardian_contacts') return window.__parentRow ? {data:await window.__parentRow(),error:null} : {data:null,error:{message:'no such table'}};
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       if(table==='player_stories'){ if(st.op==='delete') scn.stories=(scn.stories||[]).filter(x=>x.id!==(st.eq||{}).id); return {data:st.op==='select'?(scn.stories||[]).slice():null,error:null}; }
       return {data:[],error:null}; };
-    const p=new Proxy(function(){}, { get(_,k){ if(k==='then') return (res,rej)=>Promise.resolve(run()).then(res,rej);
+    const p=new Proxy(function(){}, { get(_,k){ if(k==='then') return (res,rej)=>run().then(res,rej);
       if(k==='update'||k==='insert'||k==='upsert') return (payload)=>{st.op=k==='upsert'?'update':k;st.payload=payload;return p};
       if(k==='delete') return ()=>{st.op='delete';return p};
       if(k==='eq') return (c,v)=>{(st.eq=st.eq||{})[c]=v;return p};
@@ -51,6 +52,7 @@
       mfa:{ getAuthenticatorAssuranceLevel: async()=>({data:{currentLevel: scn.admin?'aal2':'aal1'}}), listFactors: async()=>({data:{all:[],totp:[]}}) } },
     from: builder,
     rpc: async(n,args)=>{ log.push('rpc:'+n);
+      if(window.__sql && /parent|send_id|check_id|id_queue/.test(n)) return window.__sql(n,args||{});   // parent-checks.js runs the real SQL
       if(n==='request_account_deletion') return window.__delErr?{data:null,error:{message:window.__delErr}}:{data:'2026-11-27T10:00:00Z',error:null};
       if(n==='cancel_account_deletion'){ if(profile) profile.deletion_requested_at=null; return {data:true,error:null}; }
       if(n==='player_code_status') return {data: /999$/.test(args.p_code)?'taken':'ok', error:null};

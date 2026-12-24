@@ -126,6 +126,7 @@
         email_queue: await all('email_queue'),
         player_history: await all('player_history'),
         player_awards: await all('player_awards'),
+        guardian_contacts: await all('guardian_contacts').catch(() => 'not in the database yet (032)'),
       };
       const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -302,6 +303,7 @@
               <option value="male"${x.gender === 'male' ? ' selected' : ''}>${ocEscape(t('genderMale'))}</option></select></div>
           </div>
           <p class="acct-hint">${ocEscape(t('aqAsOnId'))}</p>
+          <div data-parent="${x.player_id}"></div>
           <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
             <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqReject'))}</button></div>
           <div class="adm-qmsg"></div>
@@ -331,7 +333,42 @@
         </div></article>`;
     }).join('') : none;
     fillImgs($('#admQueue'));
+    I.forEach(x => parentBox(document.querySelector(`[data-parent="${x.player_id}"]`), x.player_id));
     render();
+  }
+  // Under 18 (032): the parent's name and phone, and one button after the call. Shown with a
+  // waiting ID and in a player's look-up. Nothing shows for adults or before 032 is run.
+  async function parentBox(box, id) {
+    const p = players.find(x => x.id === id), age = p ? ocAge(p.date_of_birth) : null;
+    if (!box || age === null || age >= 18) return;
+    const { data, error } = await db.from('guardian_contacts').select('*').eq('player_id', id).maybeSingle();
+    if (error) return;
+    const g = data && data.guardian_name ? data : {};
+    const name = (p.display_name || p.legal_name || '').trim();
+    box.className = 'adm-parent';
+    box.innerHTML = p.guardian_consent_at
+      ? `<p class="acct-msg acct-msg-ok">${ocEscape(t('paAdmDone', { name: g.guardian_name || '—', date: fmtDate(p.guardian_consent_at) }))}${g.phone ? ` <a href="tel:${ocEscape(g.phone)}">${ocEscape(g.phone)}</a>` : ''}</p>
+         <button class="acct-link" type="button" data-pa="off">${ocEscape(t('paAdmOff'))}</button><div data-pa-msg></div>`
+      : `<p><strong>${ocEscape(t('paAdmTitle'))}</strong></p>
+         ${g.phone ? `<p>${ocEscape(g.guardian_name)} · <a href="tel:${ocEscape(g.phone)}">${ocEscape(g.phone)}</a></p>` : `<div class="acct-row">
+           <div class="acct-field"><label for="pa-n-${id}">${ocEscape(t('paName'))}</label><input class="acct-input" id="pa-n-${id}" data-pa-name maxlength="120" /></div>
+           <div class="acct-field"><label for="pa-p-${id}">${ocEscape(t('paPhone'))}</label><input class="acct-input" id="pa-p-${id}" data-pa-phone type="tel" maxlength="20" /></div></div>`}
+         <p class="acct-hint">${ocEscape(t('paAdmAsk', { name }))}</p>
+         <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-pa="yes">${ocEscape(t('paAdmYes'))}</button><div data-pa-msg></div>`;
+    box.onclick = async (e) => {
+      const b = e.target.closest('[data-pa]'); if (!b || ocIsBusy(b)) return;
+      const yes = b.dataset.pa === 'yes', val = q => (box.querySelector(q) || {}).value || '';
+      if (!yes && !window.confirm(t('paAdmOffAsk'))) return;
+      ocBusy(b, true);
+      const r = yes ? await db.rpc('admin_parent_agreed', { p_player: id, p_name: g.guardian_name || val('[data-pa-name]'), p_phone: g.phone || val('[data-pa-phone]').trim() })
+        : await db.rpc('admin_parent_withdrew', { p_player: id });
+      ocBusy(b, false);
+      if (r.error) { box.querySelector('[data-pa-msg]').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(r.error))}</p>`; return; }
+      if (yes) { p.guardian_consent_at = new Date().toISOString(); parentBox(box, id); return; }   // typed corrections in the ID form stay
+      await db.storage.from('id-docs').remove([id + '/id-1.webp', id + '/id-2.webp']);
+      if (age < 13) await db.storage.from('avatars').remove([id + '/avatar.webp']);
+      await load(); await loadQueues(); lookUp(id);
+    };
   }
   async function onQueueClick(e) {
     const b = e.target.closest('[data-q]'); if (!b) return;
@@ -435,6 +472,7 @@
         <div><dt>${ocEscape(t('colStatus'))}</dt><dd><span class="acct-badge ${p.verified_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.verified_at ? 'cardIdOk' : 'cardIdNo'))}</span></dd></div>
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
+      <div id="admLookParent"></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('lkPast'))}</p><div id="admLookPast"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('lvlAnswers'))}</p>${lookAnswers(p)}</div>
@@ -446,6 +484,7 @@
         <div id="banMsg"></div></div>`;
     $('#admLook').hidden = false;
     $('#admLook').scrollIntoView({ block: 'start', behavior: 'auto' });
+    parentBox($('#admLookParent'), id);
     const unlock = $('#lvlUnlock');
     if (unlock) unlock.addEventListener('click', async () => {
       if (!window.confirm(t('lvlUnlockConfirm'))) return;

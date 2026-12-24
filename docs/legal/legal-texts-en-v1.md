@@ -241,6 +241,8 @@ We announce changes by email to captains and players, in the website account, an
 
 ## 6. Parent / Guardian Consent (players under 18)
 
+**How it works now (24 Dec 2026):** the player gives a parent or guardian's name and phone number with their ID, an organiser phones them, and the account records that they agreed and when. The form below is the written version, for paper. The online form described next is not used.
+
 The guardian completes this themselves, not the player. The player's profile creates a private one-time link, which the player sends to their guardian by WhatsApp or SMS. The guardian opens it on their own phone, fills in their details, ticks each box and types their full name as a signature. The link expires after 7 days or once used. A paper copy of the same form is kept at check-in for guardians who cannot use the link.
 
 **Obsidian Cup Parent / Guardian Consent — version 1.0**

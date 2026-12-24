@@ -473,3 +473,10 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 @media (max-width: 560px) { .ev-form .acct-row, .cat-form .acct-row { grid-template-columns: 1fr; flex-direction: column; } }
 .adm-look .acct-pc-now { border-bottom: 0; margin-bottom: 0; }
 .adm-story-text { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 65ch; }
+
+/* Under 18: a parent's name and phone in the ID form, and the organiser's call (032) */
+.theme-glass .id-parent-note { margin: 0 0 1rem; }
+.adm-parent { padding: 1rem; border: 1px solid rgba(215,233,236,0.25); border-radius: 10px; display: grid; gap: 0.5rem; justify-items: start; margin: 0.25rem 0 0.5rem; }
+.adm-parent .acct-row { width: 100%; }
+.adm-parent .acct-msg { margin: 0; }
+.adm-parent a { color: #d7e9ec; }

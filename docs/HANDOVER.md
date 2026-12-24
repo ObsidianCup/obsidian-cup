@@ -43,14 +43,15 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 23 Dec practice run:
 
-- Under-18 players can join a team but cannot send an ID (no parent consent step yet), so a team
-  with even one of them is never confirmed. U19 cannot work until the consent step exists. She
-  chose "after payments" on 17 Dec; it must at least be ready before registration opens.
+- Under 18 (032): a first version (parent page, link, 8 boxes) was "too complicated" for her (24 Dec). The
+  simple one is on the branch `parent-consent`, sample shown, waiting for her yes: parent's name and phone in
+  the ID form, organiser calls and presses "I called, the parent agrees", then approves. Under 13: the parent
+  emails, organiser fills it in from the look-up. No written signature. After her yes: merge into `main`, she
+  runs `032_parent_phone.sql`, then Security Advisor.
 - No email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
 - A payment turned down after the 48 hours are over: the place can be released within minutes, with
   no time to correct the transaction ID. Suggest 24 more hours.
-
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
@@ -78,7 +79,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: under-18 call (acct.pa*, under13, under18, laterGuardianWhy), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 

@@ -362,6 +362,22 @@
         <p class="acct-muted" data-t="idIntro"></p>
         <div id="idState"></div>
         <form id="idForm" novalidate hidden>
+          <!-- Under 18: an organiser phones a parent (database 032) -->
+          <div id="idParent" hidden>
+            <p class="acct-muted id-parent-note" data-t="paIntro"></p>
+            <div class="acct-row">
+              <div class="acct-field">
+                <label for="paName" data-t="paName">Parent or guardian's name</label>
+                <input class="acct-input" id="paName" autocomplete="off" maxlength="120" />
+                <span class="acct-err" data-iderr="paName"></span>
+              </div>
+              <div class="acct-field">
+                <label for="paPhone" data-t="paPhone">Their phone number</label>
+                <input class="acct-input" id="paPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" />
+                <span class="acct-err" data-iderr="paPhone"></span>
+              </div>
+            </div>
+          </div>
           <div class="acct-row">
             <div class="acct-field">
               <label for="idType" data-t="idType">Type of ID</label>
