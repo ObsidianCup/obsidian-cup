@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 23 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 24 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -33,7 +33,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 - Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
   players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
-  Page fixes are live. **Migration 031 (team list shows who is really ready) waits for her to run.**
+  Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
+  (her word; it cannot be checked from the cloud session). Security Advisor screenshot asked for
+  24 Dec, covers 030 and 031.
 
 ## Decisions waiting for her (ask one at a time)
 
