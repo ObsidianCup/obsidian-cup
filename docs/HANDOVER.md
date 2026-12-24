@@ -24,7 +24,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   only photos of ID-checked players went there; a photo added at sign-up was only seen inside an
   ID check. Organisers can "Ask for a new photo" (in New photos or in a player's look-up): the
   photo is removed and the player's Profile tab asks for a new one. 030 run 18 Dec; waiting for
-  her to confirm the player shows in New photos, then a Security Advisor screenshot.
+  her to confirm the player shows in New photos.
 - Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
   still go by email. Ask her if she ran it.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = test. Switching to live is pending.
@@ -34,8 +34,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
   players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
   Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
-  (her word; it cannot be checked from the cloud session). Security Advisor screenshot asked for
-  24 Dec, covers 030 and 031.
+  (her word; it cannot be checked from the cloud session). Security Advisor 24 Dec: 0 errors, 79
+  warnings, 7 suggestions. A copy built from the migrations gives the same 7 (tables closed to
+  everyone on purpose) and 76 warnings (functions players may call; each checks who is asking).
+  The other 3 warnings were not visible in the screenshot: look at them next time.
 
 ## Decisions waiting for her (ask one at a time)
 
