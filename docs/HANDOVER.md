@@ -43,13 +43,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 23 Dec practice run:
 
-- Parent consent (032) is built on the branch `parent-consent`, not live: sample shown 24 Dec, waiting for
-  her yes. After it: merge into `main`, she runs `032_parent_consent.sql` (it also registers the consent text
-  1.1, no seed needed), then Security Advisor. Expect 1 more suggestion (`guardian_links`, closed on purpose)
-  and more function warnings; 3 functions are open to logged-out visitors on purpose (the parent's page).
-  How it works: player makes a link in Profile (7 days, once) -> parent signs on `pages/parent.html`
-  (first name only, year of birth as check) -> ID check opens. Organiser look-up: name, phone, "I called",
-  withdraw. Not built: paper form, reminder emails, Bangla of the long documents the parent page links to.
+- Under-18 players can join a team but cannot send an ID (no parent consent step yet), so a team
+  with even one of them is never confirmed. U19 cannot work until the consent step exists. She
+  chose "after payments" on 17 Dec; it must at least be ready before registration opens.
 - No email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
 - A payment turned down after the 48 hours are over: the place can be released within minutes, with
@@ -82,7 +78,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: parent consent (acct.gc*, mediaParentOnly, under13, under18, idUnder18, laterGuardianWhy; `legal-texts-bn-v1.md`, first person "আমি" on purpose: it is a signature), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 

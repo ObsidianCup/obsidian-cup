@@ -20,4 +20,3 @@ paths:
   can sign up alone); the fix waits for the owner's decision, see `docs/HANDOVER.md`.
 - ID numbers are sensitive: keep deleting the number after the ID check.
 - Collect only what a feature needs. Ask her before adding a new kind of personal data.
-- Logged-out visitors may run only the three functions of the parent's page (032). `rls_test.mjs` fails on any other.

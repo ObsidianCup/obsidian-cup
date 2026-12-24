@@ -1,29 +1,26 @@
 // Page script for pages/legal.html (no inline scripts: the site's security policy blocks them).
 // Shows one legal document: legal.html?doc=terms (privacy, media).
 // Only documents that matter for having an account are listed here. Tournament
-// documents (LINKED) open only from the page that asks for them (the parent's page, 032)
-// and stay out of the menu here.
+// documents (participation, payment, guardian, captain_code, captain_declaration)
+// are shown inside team registration when that is built, to the people they apply to.
 (function () {
   const DOCS = ['terms', 'privacy', 'media'];
-  const LINKED = ['guardian', 'participation', 'captain_declaration', 'payment'];
   const VERSIONS = OC_LEGAL;
-  const AVAILABLE = { en: DOCS, bn: ['guardian'] };   // add keys to bn as Bangla versions are published
+  const AVAILABLE = { en: DOCS, bn: [] };   // add keys to bn as Bangla versions are published
   // Short names for the document switcher (the full title comes from the document itself).
   const SHORT = {
     terms: ['Terms of use', 'ব্যবহারের শর্তাবলি'], privacy: ['Privacy', 'গোপনীয়তা'], media: ['Media consent', 'মিডিয়া সম্মতি'],
   };
   // Full titles shown before the document arrives, so the heading does not grow and push the page.
   // The document's own first line still wins (shape below), so keep these in step with legal/en/.
-  const TITLES = { terms: 'Obsidian Cup Account Terms of Use', privacy: 'Obsidian Cup Privacy Notice', media: 'Obsidian Cup Media Consent',
-    guardian: 'Obsidian Cup Parent / Guardian Consent', participation: 'Obsidian Cup Event Participation Agreement',
-    captain_declaration: 'Captain Declaration', payment: 'Obsidian Cup Payment, Refund and Event Change Policy' };
+  const TITLES = { terms: 'Obsidian Cup Account Terms of Use', privacy: 'Obsidian Cup Privacy Notice', media: 'Obsidian Cup Media Consent' };
   const $ = id => document.getElementById(id);
   const slug = (s, i) => 'sec-' + (i + 1) + '-' + s.toLowerCase().replace(/[^a-z0-9ঀ-৿]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
   async function render() {
     ocApplyText();
     const asked = new URLSearchParams(location.search).get('doc');
-    const doc = DOCS.concat(LINKED).includes(asked) ? asked : 'terms';
+    const doc = DOCS.includes(asked) ? asked : 'terms';
     const body = $('legalBody');
     const bn = ocLang() === 'bn';
     $('legalDocs').innerHTML = DOCS.map(d =>

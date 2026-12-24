@@ -13,13 +13,11 @@ insert into public.legal_documents (key, version, lang, title, sha256, url) valu
   ('payment', '1.2', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', '5560ea8ca6dac744fd9cded4a848449769de6a82df70d00566887971832bab77', '/legal/en/payment-1.2.md'),
   ('payment', '1.0', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', '6ebc3b07e976cbd7547e2acf45374bba31cbcc63df3f7b88e3ae953c533de9d0', '/legal/en/payment-1.0.md'),
   ('payment', '1.1', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', 'bdf8c6c04eb4ca1d6970a02153ae6b3382d4b809f37fd38696b5ed83487ca04f', '/legal/en/payment-1.1.md'),
-  ('guardian', '1.1', 'en', 'Obsidian Cup Parent / Guardian Consent', '6945f2c7241555d37b4af249909ae330b8bd49a337aaf2c180bf9469959b9f77', '/legal/en/guardian-1.1.md'),
   ('guardian', '1.0', 'en', 'Obsidian Cup Parent / Guardian Consent', 'a83fb27d1fc7fe2a25c90d78290959247aed353b63c9c1d52c7e4669576d789f', '/legal/en/guardian-1.0.md'),
   ('captain_code', '1.0', 'en', 'Captain Code Terms', '3a8962c120a54da28088d085a228065108b87f93530e172ace3fc4ea3e0da6ab', '/legal/en/captain_code-1.0.md'),
   ('captain_declaration', '1.0', 'en', 'Captain Declaration', '97c9b1af351b8d9344901dc8fbbf402974cedc22f31bb8c20579b8540f5f20a6', '/legal/en/captain_declaration-1.0.md'),
   ('dob_declaration', '1.0', 'en', 'Date of birth declaration', '4b8a14b393f8a25643984717bfc7dddef3177ace4f43e124289363784279734b', null),
   ('dob_declaration', '1.1', 'en', 'Date of birth declaration', '942385203de3406464956b34f0aa8b403355c7a3b9c7b8951eb975f095f8698c', null),
   ('dob_declaration', '1.2', 'en', 'Date of birth declaration', 'd96e264c25b78502150704ff9d6f8dc35cd4bf5013f98e3cce3e3014c8fd326c', null),
-  ('media_feature', '1.0', 'en', 'Individual feature in promotional posts (optional)', 'f534cea4c5bde1ebef420352ad31f07b6404ad060be09ceb8ff5c76f9fabf42f', null),
-  ('guardian', '1.1', 'bn', 'Obsidian Cup অভিভাবকের সম্মতি', '54f0415c5aaea4fadc43c5482aca3749010eeea9840f2c591625348819e2c505', '/legal/bn/guardian-1.1.md')
+  ('media_feature', '1.0', 'en', 'Individual feature in promotional posts (optional)', 'f534cea4c5bde1ebef420352ad31f07b6404ad060be09ceb8ff5c76f9fabf42f', null)
 on conflict (key, version, lang) do update set title = excluded.title, sha256 = excluded.sha256, url = excluded.url;

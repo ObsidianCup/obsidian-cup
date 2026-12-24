@@ -60,7 +60,6 @@
     wireLevelForm();
     wireHistory();
     wireIdCard();
-    wireGuardian();
     wireRequired();
     wireDelete();
     ocStickyFit($('#playerCard'), 96);
@@ -71,7 +70,7 @@
     setInterval(() => { if (!document.hidden && profile && !$('[data-view="app"]').hidden) { liveOn = null; renderLive(); } }, 20000);
     $$('[data-action="signout"]').forEach(b => b.addEventListener('click', async () => { await db.auth.signOut(); }));
     $$('[data-go]').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); show(b.dataset.go); }));
-    document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); renderStory(); renderIdCard(); renderGuardian(); if (!$('[data-view="level"]').hidden && !$('#lvForm').hidden) fillLevelForm(); if (!$('#hiPickWrap').hidden && HIST) renderSeasonPicker(); renderNotSure(); } renderPositions(); setAuthMode(authMode); });
+    document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); renderStory(); renderIdCard(); if (!$('[data-view="level"]').hidden && !$('#lvForm').hidden) fillLevelForm(); if (!$('#hiPickWrap').hidden && HIST) renderSeasonPicker(); renderNotSure(); } renderPositions(); setAuthMode(authMode); });
 
     // A reset-password link: always ask for the new password first, even if
     // the login library's "recovery" signal arrives late or not at all.
@@ -131,12 +130,11 @@
     if (needsRequired()) { fillRequired(); show('required'); return; }
     if (!isYoung(profile.date_of_birth) && !profile.lvl_answered_at) { fillLevelForm(); show('level'); return; }
     if (!isYoung(profile.date_of_birth) && profile.played_before == null && !hiLaterThisVisit) { await openHistory(false); return; }
-    await Promise.all([loadMyLevel(), loadHistoryLists(), loadMyStory(), loadIdSubmission(), loadGuardian()]);
+    await Promise.all([loadMyLevel(), loadHistoryLists(), loadMyStory(), loadIdSubmission()]);
     fillForm();
     renderHome();
     renderStory();
     renderIdCard();
-    renderGuardian();
     show('app');
     msg('appMsg', welcomeBack ? t('deleteCancelled') : '', 'info');
   }
@@ -546,10 +544,7 @@
     dobEl.addEventListener('blur', saveDob);
     dobEl.addEventListener('change', () => { if (document.activeElement !== dobEl) saveDob(); });
     $('#f_media_feature').addEventListener('change', async (e) => {
-      const on = e.target.checked, age = ocAge(profile.date_of_birth);
-      if (on && age !== null && age < 18 && !(guardian && guardian.media)) {   // the parent decides this one (032)
-        e.target.checked = false; showStatus(t('mediaParentOnly'), true); return;
-      }
+      const on = e.target.checked;
       queue('media_feature', on, true);
       await db.from('consent_records').insert({
         doc_key: 'media_feature', doc_version: OC_LEGAL.media_feature, doc_lang: LEGAL_LANG,
@@ -1088,75 +1083,6 @@
     document.dispatchEvent(new CustomEvent('oc:story'));
   }
 
-  // ---------- Parent or guardian consent (database 032) ----------
-  // Under 18: the player makes a private link and sends it; the parent fills in
-  // pages/parent.html. Hidden while the database does not have 032 yet.
-  let guardian = null;
-  async function loadGuardian() {
-    guardian = null;
-    const age = ocAge(profile.date_of_birth);
-    if (age === null || age >= 18) return;
-    const { data, error } = await db.rpc('my_guardian_status');
-    if (!error && data && data.state) guardian = data;
-  }
-  function gcDate(d) {
-    return new Date(d).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-  function renderGuardian() {
-    const card = $('#guardianCard'), box = $('#gcState');
-    if (!card) return;
-    card.hidden = !guardian;
-    if (!guardian) return;
-    const id = $('#idCard'); if (id && id.previousElementSibling !== card) id.before(card);   // right above the ID check
-    const st = guardian.state;
-    if (st === 'signed') {
-      const text = t(profile.verified_at ? 'gcSignedChecked' : 'gcSigned', { name: guardian.guardian_name || t('gcTitle'), date: gcDate(guardian.signed_at) });
-      box.innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(text)}</p>`;
-      return;
-    }
-    if (st === 'waiting') {
-      const link = location.origin + '/pages/parent.html#t=' + guardian.token;
-      box.innerHTML = `<p class="acct-msg acct-msg-info">${ocEscape(t('gcWaiting', { date: gcDate(guardian.expires_at) }))}</p>
-        <div class="acct-field"><label for="gcLink">${ocEscape(t('gcLinkLabel'))}</label>
-          <input class="acct-input" id="gcLink" readonly value="${ocEscape(link)}" /></div>
-        <div class="gc-actions">${navigator.share ? `<button class="acct-btn acct-btn-small" type="button" data-gc="send">${ocEscape(t('gcSend'))}</button>` : ''}
-          <button class="acct-btn acct-btn-small${navigator.share ? ' acct-btn-ghost' : ''}" type="button" data-gc="copy">${ocEscape(t('gcCopy'))}</button>
-          <button class="acct-link" type="button" data-gc="make">${ocEscape(t('gcMakeNew'))}</button></div>`;
-      return;
-    }
-    const why = { declined: 'gcDeclined', not_mine: 'gcNotMine', locked: 'gcLockedLink', expired: 'gcExpired', withdrawn: 'gcWithdrawn' }[st];
-    box.innerHTML = (why ? `<p class="acct-msg acct-msg-error">${ocEscape(t(why))}</p>` : `<p class="acct-muted">${ocEscape(t('gcNone'))}</p>`) +
-      `<div class="gc-actions"><button class="acct-btn acct-btn-small" type="button" data-gc="make">${ocEscape(t(why ? 'gcMakeNew' : 'gcMake'))}</button></div>`;
-  }
-  // The parent may have answered while the player was in another app.
-  async function refreshGuardian() {
-    if (!guardian || guardian.state !== 'waiting') return;
-    const { data, error } = await db.rpc('my_guardian_status');
-    if (error || !data || data.state === 'waiting') return;
-    guardian = data;
-    if (data.state === 'signed') { profile.guardian_consent_at = data.signed_at; profile.media_feature = !!data.media; $('#f_media_feature').checked = !!data.media; }
-    renderHome(); renderGuardian(); renderIdCard();
-  }
-  function wireGuardian() {
-    $('#guardianCard').addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-gc]'); if (!b || ocIsBusy(b)) return;
-      if (b.dataset.gc === 'make') {
-        ocBusy(b, true);
-        const { data, error } = await db.rpc('make_guardian_link');
-        ocBusy(b, false);
-        if (error) { msg('gcMsg', ocErrorMessage(error), 'error'); return; }
-        guardian = data; msg('gcMsg', ''); renderGuardian();
-        const next = $('#guardianCard [data-gc]'); if (next) next.focus();
-        return;
-      }
-      const link = $('#gcLink').value;
-      if (b.dataset.gc === 'send') { navigator.share({ text: t('gcShareText'), url: link }).catch(() => {}); return; }
-      try { await navigator.clipboard.writeText(t('gcShareText') + ' ' + link); b.textContent = t('copied'); setTimeout(() => { b.textContent = t('gcCopy'); }, 1500); }
-      catch (err) { $('#gcLink').focus(); $('#gcLink').select(); }
-    });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && profile) refreshGuardian(); });
-  }
-
   // ---------- ID check (database 019) ----------
   const ID_TYPES = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
   let idSub = null;
@@ -1168,7 +1094,7 @@
   function renderIdCard() {
     const card = $('#idCard'); if (!card) return;
     const pc = document.querySelector('.pp-photo-card');
-    if (pc && card.previousElementSibling !== pc && card.previousElementSibling !== $('#guardianCard')) pc.after(card);
+    if (pc && card.previousElementSibling !== pc) pc.after(card);
     const p = profile, age = ocAge(p.date_of_birth);
     const state = $('#idState'), form = $('#idForm');
     let text = '', kind = 'info', showForm = false;
@@ -1385,8 +1311,7 @@
     $('#extended').hidden = under13;
     $('#ageNote').innerHTML = under13
       ? `<p class="acct-msg acct-msg-info">${ocEscape(t('under13'))}</p>`
-      : (age !== null && age < 18 && !profile.guardian_consent_at ? `<p class="acct-msg acct-msg-info">${ocEscape(t('under18'))}</p>` : '');
-    if (guardian && !profile.guardian_consent_at) $('#ageNote').insertAdjacentHTML('beforeend', `<p><a class="acct-btn acct-btn-small" href="#profile">${ocEscape(t('gcGo'))}</a></p>`);
+      : (age !== null && age < 18 ? `<p class="acct-msg acct-msg-info">${ocEscape(t('under18'))}</p>` : '');
 
     const basics = !!(profile.legal_name && profile.date_of_birth && profile.gender);
     const gaps = [[!profile.legal_name, 'missingName'], [!profile.date_of_birth, 'missingDob'], [!profile.gender, 'missingGender']]
@@ -1414,7 +1339,7 @@
     $('#progressText').textContent = t('progress', { done, total: actionable.length });
     renderCard(age);
     const later = [['laterTeam', 'laterTeamWhy'], ['laterAgreement', 'laterAgreementWhy']];
-    if (age === null || (age < 18 && !profile.guardian_consent_at)) later.push(['laterGuardian', 'laterGuardianWhy']);
+    if (age === null || age < 18) later.push(['laterGuardian', 'laterGuardianWhy']);
     later.push(['laterId', 'laterIdWhy']);
     $('#laterList').innerHTML = later.map(([a, b]) => `<li><strong>${ocEscape(t(a))}</strong><span>${ocEscape(t(b))}</span></li>`).join('');
     $('#checklist').innerHTML = items.map(i => `
