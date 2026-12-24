@@ -36,7 +36,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
   (her word; it cannot be checked from the cloud session). Security Advisor 24 Dec: 0 errors, 79
   warnings, 7 suggestions. A copy built from the migrations gives the same 7 (tables closed to
-  everyone on purpose) and 76 warnings (functions players may call; each checks who is asking).
+  everyone on purpose) and 76 warnings (functions logged-in players may call; every organiser one checks for an organiser).
   The other 3 warnings were not visible in the screenshot: look at them next time.
 
 ## Decisions waiting for her (ask one at a time)
