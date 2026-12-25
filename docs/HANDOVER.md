@@ -23,8 +23,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   ID check. Organisers can "Ask for a new photo" (in New photos or in a player's look-up): the
   photo is removed and the player's Profile tab asks for a new one. 030 run 18 Dec; waiting for
   her to confirm the player shows in New photos.
-- Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
-  still go by email. Ask her if she ran it.
+- Player stories form saves to `player_stories` (migration 028). 028 has been run (its
+  table shows in the 25 Dec Security Advisor list).
 - Under 18 + photo ID only: LIVE 25 Dec (032 and 033 run). Player of 13 to 17 ticks "my parent agrees" and gives
   the parent's email in the ID form; the parent gets one email; times in `parent_notices`; organiser button "The
   parent does not agree". Under 13 stays closed. No ID numbers asked for or stored; old ones erased (0, 0, 0).
