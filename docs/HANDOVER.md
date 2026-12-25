@@ -145,4 +145,4 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   Tests: database 357 pass, team, sign-up and account checks pass. Bangla drafts for her to read:
   tmJoinLogin, tmPlaceLeft, tmRdCaptainPays.
 
-- 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. Open: she will check the set-at-net photo (banner may be from a non-Obsidian event).
+- 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. The set-at-net photo is from Obsidian Cup (owner, 25 Dec 2026), so it stays. Do not ask again.
