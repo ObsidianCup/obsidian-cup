@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');
 const out=[];const ok=(c,name,extra)=>{out.push((c?'ok   ':'FAIL ')+name+(c?'':' '+JSON.stringify(extra||'')))};
-async function open(b,{scn,lang='en',w=375,captcha=false,blockCaptcha=false}){
+async function open(b,{scn,lang='en',w=375,captcha=false,blockCaptcha=false,hash=''}){
  const c=await b.newContext({viewport:{width:w,height:900}});
  await c.addInitScript(([l,s])=>{try{localStorage.setItem('oc_lang',l)}catch(e){};window.__scn=s},[lang,scn]);
  await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
@@ -8,11 +8,27 @@ async function open(b,{scn,lang='en',w=375,captcha=false,blockCaptcha=false}){
  await c.route(/googletagmanager|google-analytics|fonts\.g/,r=>r.abort());
  await c.route(/challenges\.cloudflare/,r=>blockCaptcha?r.abort():r.continue());
  const p=await c.newPage();p.setDefaultTimeout(8000);p.__errs=[];p.on('pageerror',e=>p.__errs.push(e.message));
- await p.goto('http://localhost:8765/pages/account.html');return p;}
+ await p.goto('http://localhost:8765/pages/account.html'+hash);return p;}
 const view=p=>p.evaluate(()=>{const v=[...document.querySelectorAll('[data-view]')].find(e=>!e.hidden);return v&&v.dataset.view});
 const txt=(p,sel)=>p.$eval(sel,e=>e.textContent.trim());
 const over=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
 (async()=>{const b=await chromium.launch();
+// ---------- new password from a reset link, with and without two-step login ----------
+for(const lang of ['en','bn'])for(const twoStep of [false,true])for(const w of [375,1280]){
+ const n=`${lang} ${w} new password${twoStep?' with two-step login':''}`;
+ const p=await open(b,{scn:{twoStep},lang,w,hash:'#type=recovery'});await p.waitForSelector('[data-view="newpass"]:not([hidden])');await p.waitForTimeout(150);
+ ok(await p.isVisible('#newpassCode')===twoStep,`${n}: code box only when needed`);ok(await over(p)===0,`${n}: no sideways scroll`);
+ await p.fill('#newPassword','goodpass12');await p.fill('#newPassword2','goodpass12');
+ const save=()=>p.click('#newpassForm button[type=submit]');const saved=()=>p.evaluate(()=>window.__log.includes('newPassword'));
+ if(twoStep){
+  await save();await p.waitForTimeout(150);ok(!(await saved())&&(await txt(p,'#newpassMsg')).length>5,`${n}: no code, asks for it`);
+  await p.fill('#newpassCode','000000');await save();await p.waitForTimeout(150);ok(!(await saved())&&(await txt(p,'#newpassMsg')).length>5&&await p.inputValue('#newPassword')==='goodpass12',`${n}: wrong code, passwords kept`);
+  if(S)await p.screenshot({path:`${S}/newpass-${lang}-${w}.png`});
+  await p.fill('#newpassCode','123456');
+ }
+ await save();await p.waitForTimeout(300);ok(await saved()&&await view(p)!=='newpass',`${n}: saved and moves on`,await view(p));
+ ok(p.__errs.length===0,`${n}: no script errors`,p.__errs);await p.context().close();
+}
 // ---------- logged out ----------
 for(const lang of ['en','bn']){
  let p=await open(b,{scn:{session:false},lang});await p.waitForSelector('[data-view="auth"]:not([hidden])');

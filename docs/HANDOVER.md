@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 24 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 25 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -31,6 +31,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   Tournament details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
+- Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
 - Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
 

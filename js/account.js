@@ -31,6 +31,24 @@
     $$('[data-view]').forEach(el => { el.hidden = el.dataset.view !== view; });
     $('#main').classList.toggle('acct-wrap-app', view === 'app');   // player card beside the profile on wide screens
     window.scrollTo(0, 0);
+    // Outside the auth callback, so the login library is not blocked.
+    if (view === 'newpass') setTimeout(() => newpassFactor().catch(() => {}), 0);
+  }
+
+  // A reset link counts as the first step only. For an account with two-step login,
+  // Supabase refuses a new password until the app code is checked too. Returns the
+  // authenticator to check, or null when no code is needed, and shows or hides the box.
+  async function newpassFactor() {
+    const { data: lvl, error } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error) throw error;
+    let factor = null;
+    if (lvl.currentLevel !== 'aal2') {
+      const { data: f, error: err } = await db.auth.mfa.listFactors();
+      if (err) throw err;
+      factor = (f.totp || []).find(x => x.status === 'verified') || null;
+    }
+    $('#newpassCodeField').hidden = !factor;
+    return factor;
   }
   const msgTimers = {};
   function msg(boxId, text, kind) {
@@ -389,8 +407,26 @@
       const password = $('#newPassword').value;
       if (password.length < 8) { formMsg('newpassMsg', t('errPassword'), 'error'); return; }
       if (password !== $('#newPassword2').value) { formMsg('newpassMsg', t('errPasswordMatch'), 'error'); return; }
-      const { error } = await db.auth.updateUser({ password });
-      if (error) { formMsg('newpassMsg', ocErrorMessage(error), 'error'); return; }
+      const btn = $('#newpassForm button[type="submit"]');
+      if (ocIsBusy(btn)) return;
+      ocBusy(btn, true);
+      try {
+        const factor = await newpassFactor();
+        if (factor) {
+          const code = $('#newpassCode').value.replace(/\D/g, '');
+          if (code.length !== 6) { formMsg('newpassMsg', t('mfaCheckIntro'), 'error'); $('#newpassCode').focus({ preventScroll: true }); return; }
+          const { error: wrong } = await db.auth.mfa.challengeAndVerify({ factorId: factor.id, code });
+          if (wrong) {
+            formMsg('newpassMsg', /rate|too many/i.test(wrong.message || '') ? t('errRateLimit') : t('mfaWrong'), 'error');
+            $('#newpassCode').value = ''; $('#newpassCode').focus({ preventScroll: true });
+            return;
+          }
+          $('#newpassCodeField').hidden = true;   // checked: a second try with another password needs no new code
+        }
+        const { error } = await db.auth.updateUser({ password });
+        if (error) throw error;
+      } catch (error) { formMsg('newpassMsg', ocErrorMessage(error), 'error'); return; }
+      finally { ocBusy(btn, false); }
       recovering = false;
       const { data } = await db.auth.getSession();
       user = data.session ? data.session.user : null;

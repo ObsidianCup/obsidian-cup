@@ -48,8 +48,9 @@
       signInWithPassword: async({password})=>{ log.push('signIn'); if(password==='wrongpass1') return {data:{},error:{message:'Invalid login credentials'}}; session={user}; setTimeout(()=>cb('SIGNED_IN',session),0); return {data:{session},error:null}; },
       signInWithOAuth: async()=>{ log.push('oauth'); return {error:null}; },
       resetPasswordForEmail: async()=>{ log.push('reset'); return {error:null}; },
-      updateUser: async()=>({error:null}), setSession: async()=>({error:null}),
-      mfa:{ getAuthenticatorAssuranceLevel: async()=>({data:{currentLevel: scn.admin?'aal2':'aal1'}}), listFactors: async()=>({data:{all:[],totp:[]}}) } },
+      updateUser: async()=>{ if(scn.twoStep&&!scn.coded) return {error:{message:'AAL2 session is required to update email or password when MFA is enabled.'}}; log.push('newPassword'); return {error:null}; }, setSession: async()=>({error:null}),
+      mfa:{ getAuthenticatorAssuranceLevel: async()=>({data:{currentLevel: scn.admin||scn.coded?'aal2':'aal1'}}), listFactors: async()=>({data:scn.twoStep?{all:[{id:'f1',status:'verified'}],totp:[{id:'f1',status:'verified'}]}:{all:[],totp:[]}}),
+        challengeAndVerify: async({code})=>{ if(code!=='123456') return {error:{message:'Invalid TOTP code entered'}}; scn.coded=true; return {error:null}; } } },
     from: builder,
     rpc: async(n,args)=>{ log.push('rpc:'+n);
       if(window.__sql && /parent|send_id|check_id|id_queue/.test(n)) return window.__sql(n,args||{});   // parent-checks.js runs the real SQL

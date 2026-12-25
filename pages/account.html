@@ -138,6 +138,12 @@
               <button class="acct-eye" type="button" data-toggle="newPassword2" aria-pressed="false" data-t="show">Show</button>
             </div>
           </div>
+          <!-- Only for accounts with two-step login. Last, because the code changes every 30 seconds. -->
+          <div class="acct-field" id="newpassCodeField" hidden>
+            <label for="newpassCode" data-t="mfaCodeLabel">6-digit code from the app</label>
+            <input class="acct-input" id="newpassCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="newpassCodeHint" />
+            <span class="acct-hint" id="newpassCodeHint" data-t="mfaCheckIntro">Open your authenticator app and type the 6-digit code for Obsidian Cup.</span>
+          </div>
           <div class="acct-formmsg" id="newpassMsg" role="alert"></div>
           <button class="acct-btn" type="submit" data-t="btnSetPassword">Save new password</button>
         </form>
