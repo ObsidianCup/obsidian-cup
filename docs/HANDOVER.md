@@ -17,9 +17,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   official bKash number.
 - Levels: only the main national team and service teams are not allowed (027, run 7 Dec).
 - Under-18 "my parent or guardian agrees" tick on the required-details step (migration 029,
-  17 Dec). 029 run 18 Dec. Full guardian consent
-  (private link to the parent) comes AFTER payments (owner, 17 Dec). Organiser page does not
-  show the tick yet.
+  17 Dec). 029 run 18 Dec. Replaced for ID checks by 032 (below).
 - Every profile photo goes to "Waiting for you → New photos" (migration 030, 18 Dec). Before,
   only photos of ID-checked players went there; a photo added at sign-up was only seen inside an
   ID check. Organisers can "Ask for a new photo" (in New photos or in a player's look-up): the
@@ -27,6 +25,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   her to confirm the player shows in New photos.
 - Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
   still go by email. Ask her if she ran it.
+- Under 18 + photo ID only: LIVE 25 Dec (032 and 033 run). Player of 13 to 17 ticks "my parent agrees" and gives
+  the parent's email in the ID form; the parent gets one email; times in `parent_notices`; organiser button "The
+  parent does not agree". Under 13 stays closed. No ID numbers asked for or stored; old ones erased (0, 0, 0).
+  Tournament details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
@@ -45,12 +47,6 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 23 Dec practice run:
 
-- Under 18 + photo ID only (032): LIVE 25 Dec, she ran 032 and the reload. Player of 13 to 17 ticks "my parent
-  agrees" and gives the parent's email in the ID form; the parent gets one email; times kept in `parent_notices`;
-  organiser button "The parent does not agree". Under 13 stays closed. ID numbers are no longer asked for. Tournament
-  details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`). Turned down before: parent page
-  with a link, phone call. She said yes to erasing the old ID numbers
-  (25 Dec): waiting for her to run `033_erase_old_id_numbers.sql` (its result must show 0, 0, 0).
 - Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
 - A payment turned down after the 48 hours are over: the place can be released within minutes, with

@@ -617,3 +617,6 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   award-winning"): sharp big photos, calmer home top, fewer sections, more space, phone first.
 
 - 18 Dec 2026: owner keeps the `redesign` branch (keep pushing main:redesign).
+
+- 25 Dec 2026: parent consent built three times: a parent page with a one-time link, then a phone call by the
+  organiser (both turned down as too complicated), then the live one: the player's tick plus an email to the parent.
