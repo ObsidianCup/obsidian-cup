@@ -12,7 +12,7 @@ async function ctx(b,scn,w=1280){const c=await b.newContext({viewport:{width:w,h
   const order=await p.evaluate(()=>[...document.querySelectorAll('#authForm .acct-field:not([hidden]) label')].map(l=>l.textContent.trim()));
   say(order[0].startsWith('Full name'),'sign up: name comes first ('+order.join(' | ')+')');
   await p.fill('#authEmail','new@example.com');await p.fill('#authPassword','longpassword');await p.fill('#authPassword2','longpassword');await p.click('#authSubmit');await p.waitForTimeout(300);
-  say(/full name/i.test(await p.textContent('#authMsg')),'sign up without a name is stopped with a clear message');
+  say(/full name/i.test(await p.textContent('#authErr')),'sign up without a name is stopped with a clear message');
   say(await p.evaluate(()=>document.activeElement.id)==='authName','and the name field gets the focus');
   await p.screenshot({path:'/tmp/srv/su-form.png'});await c.close();}
  {const c=await ctx(b,{profile:{player_code:'OC-RA427',legal_name:'Rina Akter',display_name:'Rina',sports:['volleyball'],positions:{volleyball:['setter']}}});const p=await c.newPage();

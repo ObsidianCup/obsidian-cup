@@ -91,6 +91,7 @@
             </div>
           </div>
           <div class="acct-captcha" id="captchaAuth"></div>
+          <div class="acct-formmsg" id="authErr" role="alert"></div>
           <button class="acct-btn" type="submit" id="authSubmit" data-t="btnLogin">Log in</button>
         </form>
         <p style="margin-top:0.75rem;"><button class="acct-link" type="button" id="forgotBtn" data-t="forgot">Forgot your password?</button></p>
@@ -103,13 +104,13 @@
       <h1 class="acct-title" data-t="forgot">Forgot your password?</h1>
       <div class="acct-card">
         <p class="acct-muted" style="margin-bottom:1.25rem;" data-t="resetIntro"></p>
-        <div id="forgotMsg"></div>
         <form id="forgotForm" novalidate>
           <div class="acct-field">
             <label for="forgotEmail" data-t="email">Email</label>
             <input class="acct-input" id="forgotEmail" type="email" autocomplete="email" inputmode="email" required />
           </div>
           <div class="acct-captcha" id="captchaForgot"></div>
+          <div class="acct-formmsg" id="forgotMsg" role="alert"></div>
           <button class="acct-btn" type="submit" data-t="btnSendReset">Send reset link</button>
         </form>
         <p style="margin-top:0.75rem;"><button class="acct-link" type="button" data-go="auth" data-t="backToLogin">Back to log in</button></p>
@@ -121,7 +122,6 @@
       <p class="acct-label" data-t="authLabel">Player account</p>
       <h1 class="acct-title" data-t="setNewTitle">Set a new password</h1>
       <div class="acct-card">
-        <div id="newpassMsg"></div>
         <form id="newpassForm" novalidate>
           <div class="acct-field">
             <label for="newPassword" data-t="newPassword">New password</label>
@@ -138,6 +138,7 @@
               <button class="acct-eye" type="button" data-toggle="newPassword2" aria-pressed="false" data-t="show">Show</button>
             </div>
           </div>
+          <div class="acct-formmsg" id="newpassMsg" role="alert"></div>
           <button class="acct-btn" type="submit" data-t="btnSetPassword">Save new password</button>
         </form>
       </div>
@@ -159,10 +160,10 @@
       <h1 class="acct-title" data-t="consentTitle">Your agreement</h1>
       <p class="acct-intro" data-t="consentIntro"></p>
       <div class="acct-card">
-        <div id="consentMsg"></div>
         <label class="acct-check"><input type="checkbox" id="cTerms" /><span id="cTermsText"></span></label>
         <label class="acct-check"><input type="checkbox" id="cPrivacy" /><span id="cPrivacyText"></span></label>
         <label class="acct-check"><input type="checkbox" id="cDob" /><span data-t="agreeDob"></span></label>
+        <div class="acct-formmsg" id="consentMsg" role="alert"></div>
         <button class="acct-btn" type="button" id="consentBtn" style="margin-top:1rem;" data-t="btnAgree">Agree and continue</button>
       </div>
       <p><button class="acct-link" type="button" data-action="signout" data-t="signOut">Log out</button></p>

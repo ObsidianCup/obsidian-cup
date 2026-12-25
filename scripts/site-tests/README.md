@@ -31,3 +31,5 @@ script is missing. Run it like the others, with the site on localhost:8765.
 `parent-checks.js`: under-18 players (032), end to end: the tick and parent's email in the ID form, what the
 organiser sees, a parent's no, the email text. Runs the real migrations in an in-memory Postgres
 (`PGLITE=<folder with @electric-sql/pglite>`).
+
+`login-error-checks.js`: a wrong password or unfinished sign-up shows its message on screen, right above the button.

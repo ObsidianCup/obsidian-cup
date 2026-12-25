@@ -17,18 +17,18 @@ const over=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.docum
 for(const lang of ['en','bn']){
  let p=await open(b,{scn:{session:false},lang});await p.waitForSelector('[data-view="auth"]:not([hidden])');
  ok(await over(p)===0,`${lang} auth no sideways scroll`);
- await p.click('#authSubmit');ok((await txt(p,'#authMsg')).length>5,`${lang} empty log in shows a message`);
- await p.fill('#authEmail','rina@example.com');await p.fill('#authPassword','short');await p.click('#authSubmit');ok((await txt(p,'#authMsg')).length>5,`${lang} short password message`);
- await p.fill('#authPassword','wrongpass1');await p.click('#authSubmit');await p.waitForTimeout(200);ok(await view(p)==='auth'&&(await txt(p,'#authMsg')).length>5,`${lang} wrong password stays with message`);
+ await p.click('#authSubmit');ok((await txt(p,'#authErr')).length>5,`${lang} empty log in shows a message`);
+ await p.fill('#authEmail','rina@example.com');await p.fill('#authPassword','short');await p.click('#authSubmit');ok((await txt(p,'#authErr')).length>5,`${lang} short password message`);
+ await p.fill('#authPassword','wrongpass1');await p.click('#authSubmit');await p.waitForTimeout(200);ok(await view(p)==='auth'&&(await txt(p,'#authErr')).length>5,`${lang} wrong password stays with message`);
  ok(!(await p.$eval('#authSubmit',e=>e.disabled||e.dataset.busy)),`${lang} button usable again after an error`);
  await p.fill('#authPassword','goodpass12');await p.click('#authSubmit');await p.waitForSelector('[data-view="app"]:not([hidden]),[data-view="sports"]:not([hidden]),[data-view="consent"]:not([hidden])');ok(true,`${lang} log in goes forward`);
  ok(p.__errs.length===0,`${lang} auth no script errors`,p.__errs);await p.context().close();
  // sign up
  p=await open(b,{scn:{session:false},lang});await p.waitForSelector('[data-view="auth"]:not([hidden])');
  await p.click('[data-tab="signup"]');
- await p.fill('#authName','Test Player');await p.fill('#authEmail','taken@example.com');await p.fill('#authPassword','goodpass12');await p.fill('#authPassword2','goodpass13');await p.click('#authSubmit');ok((await txt(p,'#authMsg')).length>5,`${lang} password mismatch message`);
+ await p.fill('#authName','Test Player');await p.fill('#authEmail','taken@example.com');await p.fill('#authPassword','goodpass12');await p.fill('#authPassword2','goodpass13');await p.click('#authSubmit');ok((await txt(p,'#authErr')).length>5,`${lang} password mismatch message`);
  await p.fill('#authPassword2','goodpass12');await p.click('#authSubmit');await p.waitForTimeout(200);
- ok(await view(p)==='auth'&&await p.$eval('[data-tab="login"]',e=>e.getAttribute('aria-selected')==='true')&&(await txt(p,'#authMsg')).length>10,`${lang} used email switches to log in with a message`);
+ ok(await view(p)==='auth'&&await p.$eval('[data-tab="login"]',e=>e.getAttribute('aria-selected')==='true')&&(await txt(p,'#authErr')).length>10,`${lang} used email switches to log in with a message`);
  await p.click('[data-tab="signup"]');await p.fill('#authName','Test Player');await p.fill('#authEmail','new@example.com');await p.fill('#authPassword','goodpass12');await p.fill('#authPassword2','goodpass12');await p.click('#authSubmit');await p.waitForSelector('[data-view="checkemail"]:not([hidden])');
  const ce=await txt(p,'#checkEmailBody');ok(ce.includes('new@example.com'),`${lang} check-email screen names the address`);
  if(lang==='en')ok(/spam/i.test(ce),'en check-email mentions spam folder',ce);
@@ -41,7 +41,7 @@ for(const lang of ['en','bn']){
 }
 // security check blocked
 {const p=await open(b,{scn:{session:false},captcha:true,blockCaptcha:true});await p.waitForSelector('[data-view="auth"]:not([hidden])');await p.fill('#authEmail','rina@example.com');await p.fill('#authPassword','goodpass12');await p.click('#authSubmit');await p.waitForTimeout(600);
- const m=await txt(p,'#authMsg');ok(/security check did not load/i.test(m),'blocked security check gives a clear message',m);ok(!(await p.$eval('#authSubmit',e=>e.dataset.busy)),'button not stuck after blocked check');await p.context().close();}
+ const m=await txt(p,'#authErr');ok(/security check did not load/i.test(m),'blocked security check gives a clear message',m);ok(!(await p.$eval('#authSubmit',e=>e.dataset.busy)),'button not stuck after blocked check');await p.context().close();}
 // ---------- consent, sports ----------
 for(const lang of ['en','bn']){
  let p=await open(b,{scn:{consents:[['terms','1.1'],['privacy','1.3'],['dob_declaration','1.2']].map(([k,v])=>({doc_key:k,doc_version:v,choice:'accepted'}))},lang});

@@ -59,6 +59,8 @@
 
 /* Messages */
 .acct-msg { border-radius: 4px; padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.2rem; }
+/* A form's message, right above its button: keep clear of the menu bar and leave the button in view */
+.acct-formmsg { scroll-margin: 96px 0 88px; }
 .acct-msg-info { background: rgba(215,233,236,0.08); border: 1px solid rgba(215,233,236,0.3); color: var(--cream); }
 .acct-msg-error { background: rgba(192,96,96,0.1); border: 1px solid rgba(192,96,96,0.4); color: #f0c4c4; }
 .acct-msg-ok { background: rgba(110,170,120,0.1); border: 1px solid rgba(110,170,120,0.4); color: #cfe8d3; }

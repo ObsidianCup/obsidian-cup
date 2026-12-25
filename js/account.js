@@ -42,6 +42,24 @@
     if (text && kind === 'ok') msgTimers[boxId] = setTimeout(() => { box.innerHTML = ''; }, 3500);
   }
 
+  // A form's answer sits right above the button that was pressed, and is brought into view:
+  // at the top of the card it was off the screen on a phone (owner, 25 Dec 2026).
+  // `fields` are the inputs to outline in red until the player types again.
+  function formMsg(boxId, text, kind, fields) {
+    msg(boxId, text, kind);
+    (fields || []).forEach(id => {
+      const input = document.getElementById(id);
+      input.setAttribute('aria-invalid', 'true');
+      input.addEventListener('input', () => input.removeAttribute('aria-invalid'), { once: true });
+    });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(boxId).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  function clearAuthErr() {
+    msg('authErr', '');
+    $$('#authForm [aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
+  }
+
   // ---------- Start ----------
   document.addEventListener('DOMContentLoaded', async () => {
     ocApplyText();
@@ -69,7 +87,7 @@
     // within about 20 seconds, without a reload (owner, 30 Nov 2026).
     setInterval(() => { if (!document.hidden && profile && !$('[data-view="app"]').hidden) { liveOn = null; renderLive(); } }, 20000);
     $$('[data-action="signout"]').forEach(b => b.addEventListener('click', async () => { await db.auth.signOut(); }));
-    $$('[data-go]').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); show(b.dataset.go); }));
+    $$('[data-go]').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); clearAuthErr(); show(b.dataset.go); }));
     document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); renderStory(); renderIdCard(); if (!$('[data-view="level"]').hidden && !$('#lvForm').hidden) fillLevelForm(); if (!$('#hiPickWrap').hidden && HIST) renderSeasonPicker(); renderNotSure(); } renderPositions(); setAuthMode(authMode); });
 
     // A reset-password link: always ask for the new password first, even if
@@ -302,23 +320,24 @@
 
   function wireAuth() {
     wirePasswordToggles();
-    $$('.acct-tab').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); setAuthMode(b.dataset.tab); }));
+    $$('.acct-tab').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); clearAuthErr(); setAuthMode(b.dataset.tab); }));
     $('#forgotBtn').addEventListener('click', () => { $('#forgotEmail').value = $('#authEmail').value; msg('forgotMsg', ''); show('forgot'); });
 
     $('#authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (ocIsBusy($('#authSubmit'))) return;
+      clearAuthErr();
       const raw = $('#authEmail').value.trim();
       const email = raw.toLowerCase();
       const password = $('#authPassword').value;
       const byCode = authMode === 'login' && !raw.includes('@');
       const fullName = $('#authName').value.trim().replace(/\s+/g, ' ');
-      if (authMode === 'signup' && (fullName.length < 2 || !/\p{L}/u.test(fullName))) { msg('authMsg', t('errName'), 'error'); $('#authName').focus(); return; }
-      if (byCode && !/^(OC)?-?[A-Z]{1,3}[0-9]{3,6}$/i.test(raw.replace(/\s/g, ''))) { msg('authMsg', t('errEmailOrCode'), 'error'); return; }
-      if (!byCode && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg('authMsg', t(authMode === 'login' ? 'errEmailOrCode' : 'errEmail'), 'error'); return; }
-      if (password.length < 8) { msg('authMsg', t('errPassword'), 'error'); return; }
-      if (authMode === 'signup' && password !== $('#authPassword2').value) { msg('authMsg', t('errPasswordMatch'), 'error'); return; }
+      if (authMode === 'signup' && (fullName.length < 2 || !/\p{L}/u.test(fullName))) { $('#authName').focus({ preventScroll: true }); formMsg('authErr', t('errName'), 'error', ['authName']); return; }
+      if (byCode && !/^(OC)?-?[A-Z]{1,3}[0-9]{3,6}$/i.test(raw.replace(/\s/g, ''))) { formMsg('authErr', t('errEmailOrCode'), 'error', ['authEmail']); return; }
+      if (!byCode && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formMsg('authErr', t(authMode === 'login' ? 'errEmailOrCode' : 'errEmail'), 'error', ['authEmail']); return; }
+      if (password.length < 8) { formMsg('authErr', t(authMode === 'signup' ? 'errPassword' : byCode ? 'errLoginCode' : 'errLogin'), 'error', ['authPassword']); return; }
+      if (authMode === 'signup' && password !== $('#authPassword2').value) { formMsg('authErr', t('errPasswordMatch'), 'error', ['authPassword2']); return; }
       const btn = $('#authSubmit');
-      if (ocIsBusy(btn)) return;
       ocBusy(btn, true);
       try {
         const captchaTok = await captchaToken('captchaAuth');
@@ -327,7 +346,7 @@
           if (error) throw error;
           // Supabase hides whether an email is taken: an existing account comes back with no identities.
           if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-            setAuthMode('login'); msg('authMsg', t('errExists'), 'error'); return;
+            setAuthMode('login'); formMsg('authErr', t('errExists'), 'error'); return;
           }
           if (data.session) return;              // email confirmation switched off: already logged in
           $('#checkEmailBody').textContent = t('checkEmailBody', { email });
@@ -340,20 +359,20 @@
         }
       } catch (err) {
         const m = (err && err.message) || '';
-        msg('authMsg', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : /email_domain_not_allowed|database error saving new user/i.test(m) ? t('errEmailNotAllowed') : /already registered|exists/i.test(m) ? t('errExists')
+        formMsg('authErr', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : /email_domain_not_allowed|database error saving new user/i.test(m) ? t('errEmailNotAllowed') : /already registered|exists/i.test(m) ? t('errExists')
           : byCode ? t('errLoginCode') : authMode === 'login' ? t('errLogin') : t('genericError'), 'error');
       } finally { ocBusy(btn, false); captchaReset('captchaAuth'); }
     });
 
     $('#googleBtn').addEventListener('click', async () => {
       const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: PAGE } });
-      if (error) msg('authMsg', t('genericError'), 'error');
+      if (error) formMsg('authErr', t('genericError'), 'error');
     });
 
     $('#forgotForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = $('#forgotEmail').value.trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg('forgotMsg', t('errEmail'), 'error'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formMsg('forgotMsg', t('errEmail'), 'error'); return; }
       let error;
       try {
         ({ error } = await db.auth.resetPasswordForEmail(email, { redirectTo: PAGE, captchaToken: await captchaToken('captchaForgot') }));
@@ -361,17 +380,17 @@
       captchaReset('captchaForgot');
       // Same message either way, so nobody can test which emails have accounts.
       const m = (error && error.message) || '';
-      msg('forgotMsg', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : t('resetSent'),
+      formMsg('forgotMsg', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : t('resetSent'),
         /captcha|rate|too many/i.test(m) ? 'error' : 'ok');
     });
 
     $('#newpassForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const password = $('#newPassword').value;
-      if (password.length < 8) { msg('newpassMsg', t('errPassword'), 'error'); return; }
-      if (password !== $('#newPassword2').value) { msg('newpassMsg', t('errPasswordMatch'), 'error'); return; }
+      if (password.length < 8) { formMsg('newpassMsg', t('errPassword'), 'error'); return; }
+      if (password !== $('#newPassword2').value) { formMsg('newpassMsg', t('errPasswordMatch'), 'error'); return; }
       const { error } = await db.auth.updateUser({ password });
-      if (error) { msg('newpassMsg', ocErrorMessage(error), 'error'); return; }
+      if (error) { formMsg('newpassMsg', ocErrorMessage(error), 'error'); return; }
       recovering = false;
       const { data } = await db.auth.getSession();
       user = data.session ? data.session.user : null;
@@ -390,7 +409,7 @@
   }
   function wireConsent() {
     $('#consentBtn').addEventListener('click', async () => {
-      if (!($('#cTerms').checked && $('#cPrivacy').checked && $('#cDob').checked)) { msg('consentMsg', t('consentNeedAll'), 'error'); return; }
+      if (!($('#cTerms').checked && $('#cPrivacy').checked && $('#cDob').checked)) { formMsg('consentMsg', t('consentNeedAll'), 'error'); return; }
       const btn = $('#consentBtn');
       if (ocIsBusy(btn)) return;
       ocBusy(btn, true);
@@ -400,7 +419,7 @@
       }));
       const { error } = await db.from('consent_records').insert(rows);
       ocBusy(btn, false);
-      if (error) { msg('consentMsg', t('genericError'), 'error'); return; }
+      if (error) { formMsg('consentMsg', t('genericError'), 'error'); return; }
       msg('consentMsg', '');
       await route();
     });

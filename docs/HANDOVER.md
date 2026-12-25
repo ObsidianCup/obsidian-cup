@@ -96,6 +96,9 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
+  `js/account.js`; #authMsg at the top is only for notices). Test: `login-error-checks.js`.
+
 - 20 Dec: all site photos gently sharpened into `assets/photos/s/` (full, s/sm, s/xs; new paths so
   caches refresh); srcsets now offer the full size too. Old `photos/*.webp`, `sm/`, `xs/` kept for
   the share-image script; can be removed later. No AI upscaling (would invent detail on players).
