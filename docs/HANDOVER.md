@@ -35,10 +35,11 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
   players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
   Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
-  (her word; it cannot be checked from the cloud session). Security Advisor 24 Dec: 0 errors, 79
-  warnings, 7 suggestions. A copy built from the migrations gives the same 7 (tables closed to
-  everyone on purpose) and 76 warnings (functions logged-in players may call; every organiser one checks for an organiser).
-  The other 3 warnings were not visible in the screenshot: look at them next time.
+  (her word; it cannot be checked from the cloud session). Security Advisor 25 Dec, after 032: 81
+  warnings, full list compared by name with the migrations, nothing open. 78 are functions logged-in players may
+  call (organiser ones check for an organiser) or trigger functions nobody can call directly; the other 3:
+  `rls_auto_enable` (not in our migrations, Supabase's own), the story form (open on purpose, 40 an hour) and
+  leaked password protection (off). More than 81, or a new name, means look again.
 
 ## Decisions waiting for her (ask one at a time)
 
@@ -48,7 +49,7 @@ From the 23 Dec practice run:
   agrees" and gives the parent's email in the ID form; the parent gets one email; times kept in `parent_notices`;
   organiser button "The parent does not agree". Under 13 stays closed. ID numbers are no longer asked for. Tournament
   details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`). Turned down before: parent page
-  with a link, phone call. Still to do with her, one at a time: Security Advisor screenshot; ask about erasing old ID
+  with a link, phone call. Still to do with her, one at a time: ask about erasing old ID
   numbers (waiting IDs: full number; checked players: last 4 digits and a fingerprint).
 - Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
