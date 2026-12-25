@@ -1619,8 +1619,8 @@
  {
   "id": "acct.laterGuardianWhy",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Needed because you are under 18. We email your parent or guardian a private link; they fill it in themselves. Ask them to check their spam folder too.",
-  "bn": "আপনার বয়স ১৮ বছরের কম হওয়ায় এটি প্রয়োজন। আমরা আপনার অভিভাবককে একটি ব্যক্তিগত লিংক পাঠাব; তিনি নিজেই সেটি পূরণ করবেন।",
+  "en": "Needed because you are under 18. When you send your ID, tick that they agree and add their email. We let them know.",
+  "bn": "বয়স ১৮-র কম হলে এটা লাগে। আইডি পাঠানোর সময় অভিভাবক রাজি আছেন বলে টিক আর অভিভাবকের ইমেইল দিতে হবে। খেলার কথা ইমেইলে জানানো হবে।",
   "placeholder": false
  },
  {
@@ -2179,8 +2179,8 @@
  {
   "id": "acct.under18",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 18. Your account works as normal, but a parent or guardian must give consent before you can join a team for a tournament.",
-  "bn": "আপনার বয়স ১৮ বছরের কম। আপনার অ্যাকাউন্ট স্বাভাবিকভাবেই কাজ করবে, তবে টুর্নামেন্টের জন্য কোনো দলে যোগ দেওয়ার আগে অভিভাবকের সম্মতি প্রয়োজন।",
+  "en": "You are under 18, so your parent or guardian must agree before you play. You add their email when you send your ID.",
+  "bn": "বয়স ১৮-র কম, তাই খেলার আগে অভিভাবকের সম্মতি লাগবে। আইডি পাঠানোর সময় অভিভাবকের ইমেইল দিতে হবে।",
   "placeholder": false
  },
  {
@@ -2739,8 +2739,8 @@
  {
   "id": "acct.checkGuardianOk",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Under 18: parent or guardian has consented",
-  "bn": "",
+  "en": "Under 18: the player says a parent or guardian agrees",
+  "bn": "১৮ বছরের কম: অভিভাবক রাজি আছেন বলে জানিয়েছে খেলোয়াড়",
   "placeholder": false
  },
  {
@@ -4804,7 +4804,7 @@
  {
   "id": "rules3-12",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also gives its 17-digit birth registration number, which we check on the government's birth registration website, and a school or college ID card with a photo. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We keep only the type of ID, its last 4 digits, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
+  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also adds a photo of a school or college ID card. We may check the certificate on the government's birth registration website. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We do not ask for or keep the ID number, only the type of ID, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
   "bn": "",
   "placeholder": false
  },
@@ -5460,27 +5460,6 @@
   "placeholder": false
  },
  {
-  "id": "acct.idNumber",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "ID number",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idBrn",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Birth registration number",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idBrnHint",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "17 digits. We check it on the government's birth registration website.",
-  "bn": "",
-  "placeholder": false
- },
- {
   "id": "acct.idPhoto",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
   "en": "Photo of the ID",
@@ -5497,8 +5476,8 @@
  {
   "id": "acct.idPhotoHint",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "A clear photo where the date of birth can be read. Only organisers see it.",
-  "bn": "",
+  "en": "Any valid ID that shows the date of birth clearly. Only organisers see the photo, and it is deleted after the check.",
+  "bn": "যেকোনো বৈধ আইডি, যেখানে জন্মতারিখ স্পষ্ট পড়া যায়। ছবিটা শুধু আয়োজকেরা দেখবেন, যাচাইয়ের পর মুছে ফেলা হবে।",
   "placeholder": false
  },
  {
@@ -5518,8 +5497,8 @@
  {
   "id": "acct.idDone",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Checked: {type} ending in {last4}.",
-  "bn": "",
+  "en": "Checked: {type}.",
+  "bn": "যাচাই হয়েছে: {type}।",
   "placeholder": false
  },
  {
@@ -5546,35 +5525,14 @@
  {
   "id": "acct.idUnder18",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Players under 18 need a parent or guardian's consent before sending an ID. This comes with team registration.",
-  "bn": "",
+  "en": "Players under 18 need a parent or guardian's consent before sending an ID.",
+  "bn": "১৮ বছরের কম বয়সীদের আইডি পাঠানোর আগে মা-বাবা বা অভিভাবকের সম্মতি লাগবে।",
   "placeholder": false
  },
  {
   "id": "acct.idErrType",
   "section": "Player account: levels, played before, ID check (30 Nov 2026)",
   "en": "Choose the type of ID.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idErrNumber",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "Add the ID number.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idErrBrn",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "A birth registration number has 17 digits.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.idErrNid",
-  "section": "Player account: levels, played before, ID check (30 Nov 2026)",
-  "en": "A national ID number has 10, 13 or 17 digits.",
   "bn": "",
   "placeholder": false
  },
@@ -5735,22 +5693,22 @@
  {
   "id": "acct.aqEverify",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Check this birth registration number on the government website",
-  "bn": "",
+  "en": "Not sure it is real? Check it on the government website",
+  "bn": "আসল কি না সন্দেহ হলে সরকারের ওয়েবসাইটে যাচাই করুন",
   "placeholder": false
  },
  {
   "id": "acct.aqEverifyHint",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Type the 17 digits and the date of birth there. The name it shows must match the ID.",
-  "bn": "",
+  "en": "Type the 17 digits from the photo and the date of birth there. The name it shows must match the ID.",
+  "bn": "ছবিতে থাকা ১৭ সংখ্যা আর জন্মতারিখ সেখানে দিন। দেখানো নাম আইডির সঙ্গে মিলতে হবে।",
   "placeholder": false
  },
  {
   "id": "acct.aqAsOnId",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Fill these in exactly as on the ID. They lock for the player, and the ID number is deleted after approval.",
-  "bn": "",
+  "en": "Fill these in exactly as on the ID. They lock for the player, and the ID photo is deleted after approval.",
+  "bn": "আইডিতে যেমন আছে ঠিক তেমন লিখুন। খেলোয়াড়ের জন্য এগুলো লক হবে, আর অনুমোদনের পর আইডির ছবি মুছে যাবে।",
   "placeholder": false
  },
  {
@@ -5946,13 +5904,6 @@
   "id": "acct.idUndoConfirm",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
   "en": "Undo this ID check? The player has to send the ID again.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.errIdUsed",
-  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "This ID is already checked on another account.",
   "bn": "",
   "placeholder": false
  },
@@ -7802,6 +7753,125 @@
   "section": "Volleyball page, new look (20 Dec 2026)",
   "en": "Show all photos",
   "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paTick",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "My parent or guardian agrees that I can send my ID and play in Obsidian Cup.",
+  "bn": "আইডি পাঠানো আর Obsidian Cup-এ খেলায় অভিভাবক রাজি আছেন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paEmail",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Parent or guardian's email",
+  "bn": "অভিভাবকের ইমেইল",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paEmailHint",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "We send them one short email saying you are taking part.",
+  "bn": "খেলার কথা জানিয়ে অভিভাবকের কাছে ছোট একটা ইমেইল যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrTick",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Ask your parent or guardian first, then tick this box.",
+  "bn": "আগে অভিভাবককে জানাতে হবে, তারপর টিক।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrEmail",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Check this email address. For example name@gmail.com.",
+  "bn": "ইমেইলটা আবার দেখুন। যেমন name@gmail.com।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrOwn",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This is your own email. Write your parent or guardian's.",
+  "bn": "এটা অ্যাকাউন্টের নিজের ইমেইল। অভিভাবকের ইমেইল লিখুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paErrLimit",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent's email was changed too many times. Write to obsidiancup.official@gmail.com.",
+  "bn": "অভিভাবকের ইমেইল অনেকবার বদলানো হয়েছে। obsidiancup.official@gmail.com ঠিকানায় লিখুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paRefused",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Your parent or guardian told us they do not agree, so you cannot play for now. Questions: obsidiancup.official@gmail.com.",
+  "bn": "অভিভাবক রাজি নন বলে জানিয়েছেন, তাই আপাতত খেলা যাবে না। প্রশ্ন থাকলে লিখুন obsidiancup.official@gmail.com ঠিকানায়।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmTicked",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Player ticked: {date}",
+  "bn": "খেলোয়াড় টিক দিয়েছে: {date}",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmSent",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Email sent: {date}",
+  "bn": "ইমেইল গেছে: {date}",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmNotSent",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Email not sent yet",
+  "bn": "ইমেইল এখনো যায়নি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmNo",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent does not agree",
+  "bn": "অভিভাবক রাজি নন",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmNoAsk",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Take this player off? They cannot play until you change it back. An ID waiting for a check is deleted.",
+  "bn": "খেলোয়াড়কে বাদ দেওয়া হবে? আবার না বদলানো পর্যন্ত খেলা যাবে না। যাচাইয়ের অপেক্ষায় থাকা আইডি মুছে যাবে।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmRefused",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent said no: {date}",
+  "bn": "অভিভাবক না করেছেন: {date}",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paAdmYes",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "The parent agrees now",
+  "bn": "অভিভাবক এখন রাজি",
+  "placeholder": false
+ },
+ {
+  "id": "acct.paFirst",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "This ID shows an age under 18, but there is no parent's yes. Reject it and ask the player to correct their date of birth and send it again.",
+  "bn": "আইডিতে বয়স ১৮-র কম, কিন্তু অভিভাবকের সম্মতি নেই। আইডিটা বাতিল করে জন্মতারিখ ঠিক করে আবার পাঠাতে বলুন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqSame",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Another account has the same name and date of birth: {codes}. Check it is not the same person.",
+  "bn": "একই নাম ও জন্মতারিখের আরেকটা অ্যাকাউন্ট আছে: {codes}। একই মানুষ কি না দেখে নিন।",
   "placeholder": false
  }
 ]

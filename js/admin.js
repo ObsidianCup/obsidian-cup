@@ -126,6 +126,7 @@
         email_queue: await all('email_queue'),
         player_history: await all('player_history'),
         player_awards: await all('player_awards'),
+        parent_notices: await all('parent_notices').catch(() => 'not in the database yet (032)'),
       };
       const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -201,7 +202,7 @@
         <td>${new Date(p.created_at).toLocaleDateString()}</td>
         <td>${lvl(p)}</td>
         <td>${p.verified_at
-          ? `${ocEscape(t('idChecked', { type: t(ID_KEYS[p.id_type] || 'idChecked'), last4: p.id_last4 || '' }))} <button class="acct-link" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
+          ? `${ocEscape(t('idChecked', { type: t(ID_KEYS[p.id_type] || 'idChecked') }))} <button class="acct-link" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
           : ocEscape(t(queuedIds.has(p.id) ? 'idSentWait' : 'idNotChecked'))}</td>
         <td><button class="acct-btn acct-btn-ghost acct-btn-small" data-look="${p.id}">${ocEscape(t('adminLookup'))}</button></td>
       </tr>`).join('');
@@ -245,6 +246,7 @@
 
   // ---------- Waiting for you: ID checks, new photos, played before (019) ----------
   let queuedIds = new Set(), seasonsByKey = {};
+  const fmtTime = d => new Date(d).toLocaleString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
   const fmtDate = d => new Date(d).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   function wireQueues() {
     document.querySelectorAll('[data-qtab]').forEach(b => b.addEventListener('click', () => {
@@ -291,7 +293,7 @@
         </div>
         <div class="adm-qbody">
           <p><code>${ocEscape(x.player_code || '—')}</code> · ${ocEscape(t('aqSentOn', { date: fmtDate(x.submitted_at) }))}</p>
-          <p>${ocEscape(t(ID_KEYS[x.id_type]))}: <code class="adm-idnum">${ocEscape(x.id_number)}</code></p>
+          ${sameAs(x)}
           ${x.id_type === 'birth_certificate' ? `<p><a href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener">${ocEscape(t('aqEverify'))}</a><br><span class="acct-hint">${ocEscape(t('aqEverifyHint'))}</span></p>` : ''}
           <div class="acct-row">
             <div class="acct-field"><label>${ocEscape(t('legalName'))}</label><input class="acct-input" data-f="name" value="${ocEscape(x.legal_name || '')}" maxlength="120" /></div>
@@ -302,6 +304,7 @@
               <option value="male"${x.gender === 'male' ? ' selected' : ''}>${ocEscape(t('genderMale'))}</option></select></div>
           </div>
           <p class="acct-hint">${ocEscape(t('aqAsOnId'))}</p>
+          <div data-parent="${x.player_id}"></div>
           <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
             <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqReject'))}</button></div>
           <div class="adm-qmsg"></div>
@@ -331,7 +334,37 @@
         </div></article>`;
     }).join('') : none;
     fillImgs($('#admQueue'));
+    I.forEach(x => parentBox(document.querySelector(`[data-parent="${x.player_id}"]`), x.player_id));
     render();
+  }
+  // One person, two accounts: another account with the same name and date of birth.
+  function sameAs(x) {
+    const key = p => (p.legal_name || '').toLowerCase().replace(/\s+/g, ' ').trim() + '|' + p.date_of_birth;
+    const twins = players.filter(p => p.id !== x.player_id && p.date_of_birth && key(p) === key(x)).map(p => p.player_code);
+    return twins.length ? `<p class="acct-msg acct-msg-error">${ocEscape(t('aqSame', { codes: twins.join(', ') }))}</p>` : '';
+  }
+  // Under 18 (032): the parent's email, when the player ticked and when our email went out, and one
+  // button if the parent writes back. Nothing shows for adults or before 032 is run.
+  async function parentBox(box, id) {
+    if (!box) return;
+    const { data, error } = await db.from('parent_notices').select('*').eq('player_id', id).order('id', { ascending: false }).limit(1).maybeSingle();
+    if (error || !data || !data.parent_email) return;
+    const no = data.refused_at;
+    box.className = 'adm-parent';
+    box.innerHTML = `<p><strong>${ocEscape(t('paEmail'))}</strong><br><a href="mailto:${ocEscape(data.parent_email)}">${ocEscape(data.parent_email)}</a></p>
+      <p class="acct-hint">${ocEscape(t('paAdmTicked', { date: fmtTime(data.ticked_at) }))}<br>${ocEscape(data.emailed_at ? t('paAdmSent', { date: fmtTime(data.emailed_at) }) : t('paAdmNotSent'))}</p>
+      ${no ? `<p class="acct-msg acct-msg-error">${ocEscape(t('paAdmRefused', { date: fmtTime(no) }))}</p>` : ''}
+      <button class="acct-link" type="button" data-pa>${ocEscape(t(no ? 'paAdmYes' : 'paAdmNo'))}</button><div data-pa-msg></div>`;
+    box.querySelector('[data-pa]').addEventListener('click', async (e) => {
+      const b = e.currentTarget; if (ocIsBusy(b)) return;
+      if (!no && !window.confirm(t('paAdmNoAsk'))) return;
+      ocBusy(b, true);
+      const r = await db.rpc('admin_parent_answer', { p_player: id, p_agrees: !!no });
+      ocBusy(b, false);
+      if (r.error) { box.querySelector('[data-pa-msg]').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(r.error))}</p>`; return; }
+      if (!no) await db.storage.from('id-docs').remove([id + '/id-1.webp', id + '/id-2.webp']);
+      await load(); await loadQueues(); lookUp(id);
+    });
   }
   async function onQueueClick(e) {
     const b = e.target.closest('[data-q]'); if (!b) return;
@@ -435,6 +468,7 @@
         <div><dt>${ocEscape(t('colStatus'))}</dt><dd><span class="acct-badge ${p.verified_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.verified_at ? 'cardIdOk' : 'cardIdNo'))}</span></dd></div>
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
+      <div id="admLookParent"></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('lkPast'))}</p><div id="admLookPast"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('lvlAnswers'))}</p>${lookAnswers(p)}</div>
@@ -446,6 +480,7 @@
         <div id="banMsg"></div></div>`;
     $('#admLook').hidden = false;
     $('#admLook').scrollIntoView({ block: 'start', behavior: 'auto' });
+    parentBox($('#admLookParent'), id);
     const unlock = $('#lvlUnlock');
     if (unlock) unlock.addEventListener('click', async () => {
       if (!window.confirm(t('lvlUnlockConfirm'))) return;

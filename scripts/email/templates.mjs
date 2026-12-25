@@ -35,6 +35,73 @@ const BN_MONTHS = { January: 'জানুয়ারি', February: 'ফেব
 const bnDate = (s) => String(s ?? '').replace(/[A-Z][a-z]+/g, (m) => BN_MONTHS[m] || m).replace(/[0-9]/g, (d) => BN_DIGITS[d]);
 const firstName = (d) => String(d.name || '').split(/\s+/)[0] || '';
 
+// ---------- Tournament details ----------
+// Filled in from the Tournaments tab of the organiser page when the email goes out (database 032,
+// email_tournaments). Nothing here changes from season to season. A detail that is not set yet is
+// left out, and with no open tournament the whole block is left out.
+const MAIL = 'obsidiancup.official@gmail.com';
+const WORDS = {
+  en: { one: 'The tournament', many: 'Coming up', sport: 'Sport', dates: 'Dates', date: 'Date', venue: 'Venue', contact: 'Contact', volleyball: 'Volleyball', football: 'Futsal', to: 'to' },
+  bn: { one: 'টুর্নামেন্টের তথ্য', many: 'সামনের টুর্নামেন্ট', sport: 'খেলা', dates: 'তারিখ', date: 'তারিখ', venue: 'ভেন্যু', contact: 'যোগাযোগ', volleyball: 'ভলিবল', football: 'ফুটসাল', to: 'থেকে' },
+};
+const INSTAGRAM = { volleyball: 'obsidian.volleyball', football: 'obsidian.futsal' };
+const MONTHS = Object.keys(BN_MONTHS);
+
+export function dateRange(from, to, lang) {
+  const read = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s ?? '')); return m && MONTHS[m[2] - 1] ? { y: m[1], m: MONTHS[m[2] - 1], d: String(Number(m[3])) } : null; };
+  const a = read(from), b = read(to);
+  if (!a) return '';
+  const full = (x) => `${x.d} ${x.m} ${x.y}`;
+  let s = full(a);
+  if (b && full(b) !== full(a)) {
+    const start = a.y !== b.y ? full(a) : a.m !== b.m ? `${a.d} ${a.m}` : a.d;
+    s = `${start} ${WORDS[lang].to} ${full(b)}`;
+  }
+  return lang === 'bn' ? bnDate(s) : s;
+}
+
+// The email's own tournament (data.event) when it is still on; otherwise what is coming up, three at most.
+function tournamentsFor(d) {
+  const all = Array.isArray(d.tournaments) ? d.tournaments : [];
+  const own = all.filter((e) => d.event && e.id === d.event);
+  return own.length ? { own: true, list: own } : { own: false, list: all.slice(0, 3) };
+}
+function tournamentRows(e, lang) {
+  const w = WORDS[lang], when = dateRange(e.starts_on, e.ends_on, lang);
+  return [
+    [w.sport, w[e.sport]],
+    [e.ends_on && e.ends_on !== e.starts_on ? w.dates : w.date, when],
+    [w.venue, String(e.venue || '').trim()],
+    [w.contact, INSTAGRAM[e.sport] ? `Instagram @${INSTAGRAM[e.sport]}` : ''],
+  ].filter((r) => r[1]);
+}
+const heading = (t, lang) => (t.own || t.list.length === 1 ? WORDS[lang].one : WORDS[lang].many);
+function tournamentHtml(t, lang) {
+  if (!t.list.length) return '';
+  return `<div style="margin:0 0 20px;padding:18px 20px;background:#eef5f6;border-left:4px solid #0b1012;border-radius:6px;">
+<p style="margin:0 0 4px;font-size:13px;color:#4a5a5e;">${esc(heading(t, lang))}</p>
+${t.list.map((e, i) => `<p style="margin:${i ? '18px' : '0'} 0 8px;font-size:18px;line-height:1.4;font-weight:bold;color:#0b1012;">${esc(e.name)}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${tournamentRows(e, lang).map(([k, v]) =>
+    `<tr><td style="padding:3px 16px 3px 0;font-size:14px;line-height:1.5;color:#4a5a5e;vertical-align:top;white-space:nowrap;">${esc(k)}</td><td style="padding:3px 0;font-size:14px;line-height:1.5;color:#1a1a1a;vertical-align:top;">${esc(v)}</td></tr>`).join('')}</table>`).join('\n')}
+</div>`;
+}
+const tournamentText = (t, lang) => (t.list.length
+  ? [heading(t, lang), ...t.list.map((e) => [e.name, ...tournamentRows(e, lang).map(([k, v]) => `${k}: ${v}`)].join('\n'))].join('\n') : '');
+
+// ---------- One layout for new emails ----------
+// body: the paragraphs per language; '[tournament]' marks where the details go. langs: one language, or
+// two to put both in the same email. The HTML and the plain-text version are made from the same words.
+function letter({ langs, subject, title, body, tournaments = { list: [] }, link }) {
+  const line = '<hr style="border:0;border-top:1px solid #e4e0d8;margin:8px 0 24px;" />';
+  const html = langs.map((l) => body[l].map((x) => (x === '[tournament]' ? tournamentHtml(tournaments, l) : p(esc(x)))).join('')).join(line);
+  const text = langs.map((l) => body[l].map((x) => (x === '[tournament]' ? tournamentText(tournaments, l) : x)).filter(Boolean).join('\n\n')).join('\n\n---\n\n');
+  return {
+    subject,
+    html: frame(title, html + (link ? button(link[0], link[1]) : ''), langs[0]),
+    text: text + (link ? `\n\n${link[1]}: ${link[0]}` : '') + '\n',
+  };
+}
+
 export const TEMPLATES = {
   welcome: {
     en: (d) => {
@@ -45,6 +112,7 @@ export const TEMPLATES = {
           p('Your Obsidian Cup player account is ready. This is your player code. It stays with you for every season, on team lists, at check-in and on certificates.')
           + code(d.player_code)
           + p('You can log in with this code or your email. Next, finish your profile so you are ready when registration opens.')
+          + tournamentHtml(tournamentsFor(d), 'en')
           + button(`${SITE}/pages/account.html`, 'Open my account')),
         text: `Welcome, ${name}.\n\nYour Obsidian Cup player code is ${d.player_code}. It stays with you for every season.\nYou can log in with this code or your email: ${SITE}/pages/account.html\n`,
       };
@@ -57,6 +125,7 @@ export const TEMPLATES = {
           p('Obsidian Cup প্লেয়ার অ্যাকাউন্ট তৈরি হয়ে গেছে। নিচের কোডটাই প্লেয়ার কোড। প্রতিটা আসরে এটা একই থাকবে: টিম লিস্টে, চেক-ইনে, সার্টিফিকেটে।')
           + code(d.player_code)
           + p('লগ ইন করা যাবে এই কোড বা ইমেইল দিয়ে। এখনই প্রোফাইলটা শেষ করে রাখলে রেজিস্ট্রেশন খুললেই সব তৈরি থাকবে।')
+          + tournamentHtml(tournamentsFor(d), 'bn')
           + button(`${SITE}/pages/account.html`, 'অ্যাকাউন্ট খুলুন'), 'bn'),
         text: `স্বাগতম${name ? ', ' + name : ''}।\n\nObsidian Cup প্লেয়ার কোড: ${d.player_code}। প্রতিটা আসরে এটা একই থাকবে।\nলগ ইন করা যাবে এই কোড বা ইমেইল দিয়ে: ${SITE}/pages/account.html\n`,
       };
@@ -149,7 +218,33 @@ export const TEMPLATES = {
       };
     },
   },
+  // To the parent of a player under 18 (032): both languages in one email, the player's language first.
+  parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
 };
+
+function parentNotice(d, bnFirst) {
+  const name = String(d.name || '').trim();
+  const body = {
+    en: [
+      `${name || 'Your child'} is taking part in Obsidian Cup and told us that you, their parent or guardian, agree.`,
+      '[tournament]',
+      'Obsidian Cup organises volleyball and futsal tournaments in Dhaka. Taking part means they can send a photo of their ID, so we can check their age, and play in our tournaments. We take photos and videos at our events.',
+      `If you agree, there is nothing to do. If you do not agree, or this is not your child, reply to this email or write to ${MAIL} and we will take them off.`,
+    ],
+    bn: [
+      `Obsidian Cup-এ অংশ নিচ্ছে ${name || 'পরিবারের একজন খেলোয়াড়'}। অভিভাবক এতে রাজি আছেন বলে জানিয়েছে।`,
+      '[tournament]',
+      'ঢাকায় ভলিবল ও ফুটসাল টুর্নামেন্ট আয়োজন করে Obsidian Cup। অংশ নেওয়া মানে, বয়স যাচাইয়ের জন্য আইডির ছবি পাঠানো যাবে আর টুর্নামেন্টে খেলা যাবে। ইভেন্টে ছবি ও ভিডিও তোলা হয়।',
+      `রাজি থাকলে কিছুই করতে হবে না। রাজি না থাকলে, বা খেলোয়াড় অচেনা হলে, এই ইমেইলের রিপ্লাই দিন অথবা ${MAIL} ঠিকানায় লিখুন। তাহলে নাম বাদ দেওয়া হবে।`,
+    ],
+  };
+  return letter({
+    langs: bnFirst ? ['bn', 'en'] : ['en', 'bn'], body, tournaments: tournamentsFor(d),
+    subject: bnFirst ? `Obsidian Cup-এ খেলছে ${name || 'পরিবারের একজন'}` : `${name || 'Your child'} is taking part in Obsidian Cup`,
+    title: bnFirst ? 'অভিভাবকের জন্য' : 'For a parent or guardian',
+    link: [`${SITE}/pages/legal.html?doc=privacy`, bnFirst ? 'প্রাইভেসি নোটিশ দেখুন' : 'Read our Privacy Notice'],
+  });
+}
 
 export function render(template, lang, data) {
   const t = TEMPLATES[template];

@@ -362,24 +362,27 @@
         <p class="acct-muted" data-t="idIntro"></p>
         <div id="idState"></div>
         <form id="idForm" novalidate hidden>
-          <div class="acct-row">
+          <!-- Under 18: the parent agrees, and gets an email about it (database 032) -->
+          <div id="idParent" hidden>
+            <label class="acct-check"><input type="checkbox" id="paTick" /> <span data-t="paTick">My parent or guardian agrees that I can send my ID and play in Obsidian Cup.</span></label>
+            <span class="acct-err" data-iderr="paTick"></span>
             <div class="acct-field">
-              <label for="idType" data-t="idType">Type of ID</label>
-              <select class="acct-select" id="idType">
-                <option value="" data-t="choose">Choose…</option>
-                <option value="nid" data-t="idNid">National ID card</option>
-                <option value="passport" data-t="idPassport">Passport</option>
-                <option value="student_id" data-t="idStudent">Student ID card</option>
-                <option value="birth_certificate" data-t="idBirth">Birth certificate</option>
-              </select>
-              <span class="acct-err" data-iderr="type"></span>
+              <label for="paEmail" data-t="paEmail">Parent or guardian's email</label>
+              <input class="acct-input" id="paEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" maxlength="254" aria-describedby="paEmailHint" />
+              <span class="acct-hint" id="paEmailHint" data-t="paEmailHint"></span>
+              <span class="acct-err" data-iderr="paEmail"></span>
             </div>
-            <div class="acct-field">
-              <label for="idNumber" id="idNumberLabel" data-t="idNumber">ID number</label>
-              <input class="acct-input" id="idNumber" inputmode="text" autocomplete="off" maxlength="30" />
-              <span class="acct-hint" id="idNumberHint"></span>
-              <span class="acct-err" data-iderr="number"></span>
-            </div>
+          </div>
+          <div class="acct-field">
+            <label for="idType" data-t="idType">Type of ID</label>
+            <select class="acct-select" id="idType">
+              <option value="" data-t="choose">Choose…</option>
+              <option value="nid" data-t="idNid">National ID card</option>
+              <option value="passport" data-t="idPassport">Passport</option>
+              <option value="student_id" data-t="idStudent">Student ID card</option>
+              <option value="birth_certificate" data-t="idBirth">Birth certificate</option>
+            </select>
+            <span class="acct-err" data-iderr="type"></span>
           </div>
           <div class="acct-field">
             <label for="idFile1" data-t="idPhoto">Photo of the ID</label>

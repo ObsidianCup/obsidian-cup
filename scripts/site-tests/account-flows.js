@@ -121,10 +121,9 @@ for(const lang of ['en','bn']){
  await p.waitForSelector('[data-view="app"]:not([hidden])');await p.goto('http://localhost:8765/pages/account.html#profile');await p.waitForSelector('#idForm:not([hidden])');
  ok(true,`${lang} an adult with a photo sees the ID form`);
  await p.click('#idSend');await p.waitForTimeout(100);
- ok(await p.evaluate(()=>['type','number','file1'].every(k=>document.querySelector('[data-iderr="'+k+'"]').textContent.trim())),`${lang} the ID form says what is missing`);
+ ok(await p.evaluate(()=>['type','file1'].every(k=>document.querySelector('[data-iderr="'+k+'"]').textContent.trim())),`${lang} the ID form says what is missing`);
  await p.selectOption('#idType','birth_certificate');ok(await p.isVisible('#idFile2'),`${lang} a birth certificate also asks for a school ID photo`);
- await p.fill('#idNumber','12345');await p.click('#idSend');await p.waitForTimeout(100);
- ok((await txt(p,'[data-iderr="number"]')).length>5,`${lang} a short birth registration number is refused`);
+ ok(await p.locator('#idNumber').count()===0,`${lang} no ID number is asked for (032)`);
  if(lang==='en')await p.screenshot({path:`${S}/shots2/flow-id-en.png`,fullPage:true});
  ok(p.__errs.length===0,`${lang} ID form no script errors`,p.__errs);await p.context().close();
  // organisers asked for a new photo (030)
@@ -137,9 +136,9 @@ for(const lang of ['en','bn']){
  p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1,date_of_birth:'2011-02-02'})},lang});
  await p.waitForSelector('[data-view="app"]:not([hidden])');
  ok(await p.$eval('#idForm',e=>e.hidden)&&(await txt(p,'#idState')).length>10,`${lang} under-18s are told they need consent first`);await p.context().close();
- p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1,verified_at:'2026-11-30T10:00:00Z',photo_ok:true,id_type:'nid',id_last4:'6789'})},lang});
+ p=await open(b,{scn:{profile:Object.assign({},FULL,{avatar_version:1,verified_at:'2026-11-30T10:00:00Z',photo_ok:true,id_type:'nid'})},lang});
  await p.waitForSelector('[data-view="app"]:not([hidden])');
- ok(/6789|৬৭৮৯/.test(await txt(p,'#idState'))&&await p.$eval('#photoRemove',e=>e.hidden)&&await p.$eval('#f_gender',e=>e.disabled),`${lang} after the check: ID shown, photo cannot be removed, gender locked`);await p.context().close();
+ ok(/National ID card|জাতীয় পরিচয়পত্র/.test(await txt(p,'#idState'))&&await p.$eval('#photoRemove',e=>e.hidden)&&await p.$eval('#f_gender',e=>e.disabled),`${lang} after the check: ID shown, photo cannot be removed, gender locked`);await p.context().close();
 }
 // broken profile load
 {const p=await open(b,{scn:{profile:null}});await p.waitForSelector('[data-view="auth"]:not([hidden])',{timeout:8000});ok((await txt(p,'#authMsg')).length>5,'missing profile falls back to log in with a message');await p.context().close();}

@@ -5,8 +5,8 @@ const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process
 const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
 const scn={admin:true,profile:{},players:[
  {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1},
- {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',id_last4:'6789',old_level:'club'}],
- idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',id_number:'20041234567890123',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
+ {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',old_level:'club'}],
+ idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
  photoQueue:[{player_id:'p3',player_code:'OC-NEW01',legal_name:'Nila Rahman',avatar_version:1}],history:[{id:'h1',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',status:'approved'}],awards:[{id:'a1',season_key:'vb-s3',category:'Girls, open age',award:'setter',status:'waiting'}],
  claimQueue:[{kind:'season',id:'c1',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:true,award:null,winner_name:null,created_at:'2026-11-30'},
   {kind:'award',id:'c2',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:null,award:'setter',winner_name:'Antara Labiba Sultana Zahin',created_at:'2026-11-30'}]};
@@ -18,6 +18,7 @@ for(const w of [1280,375]){
  p.on('dialog',d=>d.accept());
  await p.goto('http://localhost:8765/pages/admin.html');await p.waitForSelector('#admApp:not([hidden])');await p.waitForTimeout(800);
  ok((await p.textContent('#aqIdsN'))==='1'&&(await p.textContent('#aqClaimsN'))==='2'&&(await p.textContent('#aqPhotosN'))==='1',w+' queue counts');
+ ok(!/idnum/.test(await p.innerHTML('[data-qpanel="ids"]')),w+' no ID number shown');
  ok(/everify/.test(await p.innerHTML('[data-qpanel="ids"]')),w+' birth certificate links to the government check');
  ok((await p.$$('[data-qpanel="ids"] .adm-qimg')).length===3,w+' profile photo, ID and school ID shown');
  const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,w+' no sideways scroll',ov);

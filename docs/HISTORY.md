@@ -615,3 +615,5 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
 - 18 Dec: hero photo sharpened (small fix, live). She sent 10 new volleyball photos (all ~1280px);
   not on the site yet. Whole-site polish plan given to her (thread "Make the website look
   award-winning"): sharp big photos, calmer home top, fewer sections, more space, phone first.
+
+- 18 Dec 2026: owner keeps the `redesign` branch (keep pushing main:redesign).

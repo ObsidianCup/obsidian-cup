@@ -216,7 +216,7 @@ const OC_TEXT = {
     laterAgreement: 'Event agreement and media consent for that event',
     laterAgreementWhy: 'The rules, safety and photo terms for that specific tournament.',
     laterGuardian: 'Parent or guardian consent',
-    laterGuardianWhy: "Needed because you are under 18. We email your parent or guardian a private link; they fill it in themselves. Ask them to check their spam folder too.",
+    laterGuardianWhy: "Needed because you are under 18. When you send your ID, tick that they agree and add their email. We let them know.",
     laterId: 'A photo of your ID',
     laterIdWhy: 'To confirm your age for the category. It is private and deleted 30 days after the event.',
     laterTeam: 'Join a team',
@@ -297,7 +297,7 @@ const OC_TEXT = {
     mediaFeature: 'Feature me individually in promotional posts, such as player spotlights and posters. You can change this any time.',
     mediaFeatureLink: 'Media Consent',
     under13: 'You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.',
-    under18: 'You are under 18. Your account works as normal, but a parent or guardian must give consent before you can join a team for a tournament.',
+    under18: "You are under 18, so your parent or guardian must agree before you play. You add their email when you send your ID.",
     lockedNote: "Your name, date of birth and gender are checked and locked. Email obsidiancup.official@gmail.com to change them.",
     errPhone: 'This does not look like a valid phone number for the chosen country.',
     errInstagram: 'Letters, numbers, dots and underscores only.',
@@ -382,7 +382,7 @@ const OC_TEXT = {
     checkAge: "Age {n}",
     checkIdOk: "ID checked and verified",
     checkIdNo: "ID not verified yet: check their ID now",
-    checkGuardianOk: "Under 18: parent or guardian has consented",
+    checkGuardianOk: "Under 18: the player says a parent or guardian agrees",
     checkGuardianNo: "Under 18: no parent or guardian consent yet",
     checkTeams: "Teams in upcoming events",
     checkNoTeam: "Not in a team for an upcoming event.",
@@ -542,23 +542,17 @@ const OC_TEXT = {
     idPassport: "Passport",
     idStudent: "Student ID card",
     idBirth: "Birth certificate",
-    idNumber: "ID number",
-    idBrn: "Birth registration number",
-    idBrnHint: "17 digits. We check it on the government's birth registration website.",
     idPhoto: "Photo of the ID",
     idPhoto2: "Photo of a school or college ID card",
-    idPhotoHint: "A clear photo where the date of birth can be read. Only organisers see it.",
+    idPhotoHint: "Any valid ID that shows the date of birth clearly. Only organisers see the photo, and it is deleted after the check.",
     idSend: "Send for checking",
     idWaiting: "Sent on {date}. Waiting for an organiser to check it.",
-    idDone: "Checked: {type} ending in {last4}.",
+    idDone: "Checked: {type}.",
     idChecked: "ID",
     idNeedPhoto: "Add a profile photo first: organisers compare it with the ID.",
     idNeedDob: "Add the date of birth first.",
-    idUnder18: "Players under 18 need a parent or guardian's consent before sending an ID. This comes with team registration.",
+    idUnder18: "Players under 18 need a parent or guardian's consent before sending an ID.",
     idErrType: "Choose the type of ID.",
-    idErrNumber: "Add the ID number.",
-    idErrBrn: "A birth registration number has 17 digits.",
-    idErrNid: "A national ID number has 10, 13 or 17 digits.",
     idErrFile: "Add a photo.",
     idSent: "Sent. The result shows here.",
     idResend: "Send again",
@@ -582,9 +576,10 @@ const OC_TEXT = {
     aqAskNewConfirm: "Remove this photo and ask the player for a new one? Their account will tell them.",
     aqAskedNew: "Photo removed. The player's account now asks for a new one.",
     aqSentOn: "sent {date}",
-    aqEverify: "Check this birth registration number on the government website",
-    aqEverifyHint: "Type the 17 digits and the date of birth there. The name it shows must match the ID.",
-    aqAsOnId: "Fill these in exactly as on the ID. They lock for the player, and the ID number is deleted after approval.",
+    aqEverify: "Not sure it is real? Check it on the government website",
+    aqEverifyHint: "Type the 17 digits from the photo and the date of birth there. The name it shows must match the ID.",
+    aqSame: "Another account has the same name and date of birth: {codes}. Check it is not the same person.",
+    aqAsOnId: "Fill these in exactly as on the ID. They lock for the player, and the ID photo is deleted after approval.",
     aqApprove: "Approve",
     aqReject: "Turn down",
     aqRejectConfirm: "Turn this down? The player can send it again.",
@@ -613,7 +608,6 @@ const OC_TEXT = {
     idSentWait: "ID sent, waiting",
     idUndo: "Undo check",
     idUndoConfirm: "Undo this ID check? The player has to send the ID again.",
-    errIdUsed: "This ID is already checked on another account.",
     errAwardTaken: "Another player already has this award. Turn theirs down first if it was wrong.",
     errPhotoRequired: "The player needs a profile photo first, so the face can be compared on match day.",
     errDetailsRequired: "Fill in the name, date of birth and gender exactly as on the ID.",
@@ -728,6 +722,24 @@ const OC_TEXT = {
     tmWhyLevelMissing: "Answer the playing-level questions first (Profile).",
     tmWhyProfile: "Finish the profile first (name, date of birth, gender).",
     tmWhyGuardian: "Needs a parent or guardian's consent.",
+    // Parent tick and email (032)
+    paTick: "My parent or guardian agrees that I can send my ID and play in Obsidian Cup.",
+    paEmail: "Parent or guardian's email",
+    paEmailHint: "We send them one short email saying you are taking part.",
+    paErrTick: "Ask your parent or guardian first, then tick this box.",
+    paErrEmail: "Check this email address. For example name@gmail.com.",
+    paErrOwn: "This is your own email. Write your parent or guardian's.",
+    paErrLimit: "The parent's email was changed too many times. Write to obsidiancup.official@gmail.com.",
+    paRefused: "Your parent or guardian told us they do not agree, so you cannot play for now. Questions: obsidiancup.official@gmail.com.",
+    paAdmTicked: "Player ticked: {date}",
+    paAdmSent: "Email sent: {date}",
+    paAdmNotSent: "Email not sent yet",
+    paAdmNo: "The parent does not agree",
+    paAdmNoAsk: "Take this player off? They cannot play until you change it back. An ID waiting for a check is deleted.",
+    paAdmRefused: "The parent said no: {date}",
+    paFirst: "This ID shows an age under 18, but there is no parent's yes. Reject it and ask the player to correct their date of birth and send it again.",
+    paAdmYes: "The parent agrees now",
+    // end parent
     tmWhyId: "ID not checked yet.",
     tmWhyPhoto: "New photo waiting for approval.",
     // Organiser page: tournaments and payments (026)
@@ -1193,12 +1205,14 @@ function ocErrorMessage(err) {
   if (/sports_required/.test(m)) return t('errSportsRequired');
   if (/level_locked/.test(m)) return t('lvLocked');
   if (/promise_required/.test(m)) return t('lvNeedPromise');
-  if (/brn_17_digits/.test(m)) return t('idErrBrn');
-  if (/nid_digits/.test(m)) return t('idErrNid');
   if (/id_not_allowed/.test(m)) return t('idUnder18');
+  if (/parent_email_invalid/.test(m)) return t('paErrEmail');
+  if (/parent_email_own/.test(m)) return t('paErrOwn');
+  if (/parent_email_limit/.test(m)) return t('paErrLimit');
+  if (/parent_refused/.test(m)) return t('paRefused');
+  if (/parent_first/.test(m)) return t('paFirst');
   if (/photo_locked/.test(m)) return t('errPhotoLocked');
   if (/claim_decided/.test(m)) return t('hiDecided');
-  if (/id_already_used/.test(m)) return t('errIdUsed');
   if (/award_taken/.test(m)) return t('errAwardTaken');
   if (/photo_required/.test(m)) return t('errPhotoRequired');
   if (/details_required/.test(m)) return t('errDetailsRequired');

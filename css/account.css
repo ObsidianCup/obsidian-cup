@@ -473,3 +473,9 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 @media (max-width: 560px) { .ev-form .acct-row, .cat-form .acct-row { grid-template-columns: 1fr; flex-direction: column; } }
 .adm-look .acct-pc-now { border-bottom: 0; margin-bottom: 0; }
 .adm-story-text { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 65ch; }
+
+/* Under 18: the parent's tick and email in the ID form, and what the organiser sees (032) */
+#idParent .acct-check { border-top: 0; padding: 0 0 0.85rem; }
+.adm-parent { padding: 1rem; border: 1px solid rgba(215,233,236,0.25); border-radius: 10px; margin: 0.25rem 0 0.75rem; }
+.adm-parent p { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+.adm-parent a { color: #d7e9ec; }

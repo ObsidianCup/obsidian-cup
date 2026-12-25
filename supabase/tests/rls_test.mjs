@@ -717,15 +717,13 @@ await as(ADM2, 'aal2'); await db.query(`select public.admin_ban($1, null, null)`
 // ID check
 await as(LV);
 await expectError(`insert into public.id_submissions (player_id, id_type, id_number) values ($1, 'nid', '1234567890')`, [LV], /permission denied/, 'no direct ID inserts');
-await expectError(`select public.send_id_for_check('birth_certificate', '12345', 1)`, [], /brn_17_digits/, 'a birth registration number must have 17 digits');
-await expectError(`select public.send_id_for_check('nid', '12345678', 1)`, [], /nid_digits/, 'a national ID number must have 10, 13 or 17 digits');
 await db.query(`select public.send_id_for_check('nid', '1990 1234 567 89', 1)`);
-ok((await db.query(`select id_number from public.id_submissions`)).rows[0].id_number === '1990123456789', 'a player sends their ID number (spaces removed)');
+ok((await db.query(`select id_number from public.id_submissions`)).rows[0].id_number === null, 'an ID number is never stored, even if an old page sends one (032)');
 await db.query(`insert into storage.objects (bucket_id, name) values ('id-docs', $1)`, [LV + '/id-1.webp']);
 ok(true, 'a player uploads their own ID photo');
 await expectError(`insert into storage.objects (bucket_id, name) values ('id-docs', $1)`, [B + '/id-1.webp'], /row-level security/, 'a player cannot put an ID photo in someone else\'s folder');
 await as(P1);
-ok((await db.query(`select * from public.id_submissions`)).rows.length === 0, 'players cannot see other players\' ID numbers');
+ok((await db.query(`select * from public.id_submissions`)).rows.length === 0, 'players cannot see other players\' waiting IDs');
 ok((await db.query(`select * from storage.objects where bucket_id = 'id-docs'`)).rows.length === 0, 'players cannot see other players\' ID photos');
 await as(KID19);
 await expectError(`select public.send_id_for_check('passport', 'A1234567', 1)`, [], /id_not_allowed/, 'under-18s send an ID only after guardian consent');
@@ -736,16 +734,15 @@ await as(null); await db.query(`update public.profiles set avatar_version = 1 wh
 await as(ADM2, 'aal2');
 await db.query(`select public.admin_check_id($1, 'Lina Vee', '2004-04-04', 'female')`, [LV]);
 const lvp = (await db.query(`select verified_at, id_type, id_last4, id_hash, photo_ok from public.profiles where id = $1`, [LV])).rows[0];
-ok(lvp.verified_at && lvp.id_type === 'nid' && lvp.id_last4 === '6789' && lvp.id_hash && lvp.photo_ok, 'ID check keeps only the type, last 4 digits and a fingerprint');
-ok((await db.query(`select * from public.id_submissions where player_id = $1`, [LV])).rows.length === 0, 'the ID number is deleted after the check');
-ok(!/1990/.test(lvp.id_hash), 'the fingerprint does not contain the number');
-// same ID on a second account
+ok(lvp.verified_at && lvp.id_type === 'nid' && lvp.id_last4 === null && lvp.id_hash === null && lvp.photo_ok, 'the ID check keeps only the type of ID, nothing of the number');
+ok((await db.query(`select * from public.id_submissions where player_id = $1`, [LV])).rows.length === 0, 'the waiting ID is gone after the check');
+// an ID that is turned down
 await as(null); const DUP = await mk('dup@example.com');
 await db.query(`update public.profiles set legal_name='Lina Two', date_of_birth='2004-04-04', gender='female', avatar_version=1 where id=$1`, [DUP]);
-await as(DUP); await db.query(`select public.send_id_for_check('nid', '1990-1234-56789', 1)`);
+await as(DUP); await db.query(`select public.send_id_for_check('nid', '', 1)`);
 await as(ADM2, 'aal2');
-await expectError(`select public.admin_check_id($1, 'Lina Two', '2004-04-04', 'female')`, [DUP], /id_already_used/, 'the same ID cannot be checked on a second account');
 await db.query(`select public.admin_reject_id($1)`, [DUP]);
+ok((await db.query(`select * from public.id_submissions where player_id = $1`, [DUP])).rows.length === 0, 'an ID can be turned down');
 // locks after the check
 await as(LV);
 await expectError(`update public.profiles set gender = 'male' where id = $1`, [LV], /locked_after_verification/, 'gender locks after the ID check');
@@ -964,6 +961,75 @@ ok(!(await db.query(`select * from public.admin_photo_queue()`)).rows.some(r => 
 await as('anon');
 await expectError(`select public.admin_photo_queue()`, [], /permission denied/, 'logged out: no photo list');
 await as(null);
+
+console.log('\nUnder 18: a tick and an email to the parent (032)');
+{
+await as(null);
+for (const f of ['031_team_list_shows_real_state.sql', '032_under18_and_photo_id.sql']) await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations', f), 'utf8'));   // the tests above re-ran older files
+const born = y => new Date(Date.now() - y * 365.25 * 864e5).toISOString().slice(0, 10);
+const T = await mk('teen32@example.com'), Y = await mk('young32@example.com'), G = await mk('grown32@example.com');
+await db.query(`update public.profiles set legal_name='Sami Rahman http://x.co/9', date_of_birth=$2, gender='male', avatar_version=1 where id=$1`, [T, born(15)]);
+await db.query(`update public.profiles set legal_name='Tuli Akter', date_of_birth=$2, gender='female' where id=$1`, [Y, born(11)]);
+await db.query(`update public.profiles set legal_name='Grown Up', date_of_birth=$2, gender='female' where id=$1`, [G, born(25)]);
+const maySend = async () => (await db.query(`select public.may_send_id() m`)).rows[0].m;
+const setP = `select public.parent_agrees($1)`;
+await as(T);
+ok(await maySend() === false, 'under 18 without the tick: no ID can be sent');
+for (const x of ['abc', 'a@b.com, c@d.com', 'a@b.com\nx@y.com', '']) await expectError(setP, [x], /parent_email_invalid/, `refused as the parent's email: ${JSON.stringify(x)}`);
+await expectError(setP, ['Teen32@example.com'], /parent_email_own/, 'and not the player\'s own');
+await db.query(setP, ['Parent@Example.com']); await db.query(setP, ['parent@example.com ']);
+ok(await maySend() === true, 'with the tick and email, the ID can be sent');
+await db.query(`select public.send_id_for_check('passport', 'T7654321', 1)`);
+await expectError(`update public.parent_notices set emailed_at = now()`, [], /permission denied/, 'a player cannot change the record');
+await expectError(`insert into public.parent_notices (player_name, parent_email) values ('x', 'x@example.com')`, [], /permission denied/, 'nor add one directly');
+await expectError(`update public.profiles set guardian_consent_at = now() where id = $1`, [T], /permission denied/, 'nor set the yes on the profile');
+await expectError(`select public.admin_parent_answer($1, true)`, [T], /not_admin/, 'nor answer for the parent');
+await as(G);
+ok((await db.query(`select * from public.parent_notices`)).rows.length === 0, 'other players cannot see the parent');
+await expectError(setP, ['p@example.com'], /parent_not_needed/, 'an adult needs no parent');
+await as(Y);
+await expectError(setP, ['p@example.com'], /parent_not_needed/, 'under 13 stays closed');
+await as('anon');
+await expectError(`select * from public.parent_notices`, [], /permission denied/, 'logged out: nothing to see');
+await expectError(setP, ['p@example.com'], /permission denied/, 'and no email can be sent');
+await as(null);
+const mails = (await db.query(`select * from public.email_queue where template='parent_notice'`)).rows;
+ok(mails.length === 1 && mails[0].to_email === 'parent@example.com', 'one email, even when the same address is sent twice');
+ok(!/[0-9:/]/.test(mails[0].data.name) && /^Sami Rahman/.test(mails[0].data.name), 'a link in the name does not reach the parent');
+await db.query(`insert into public.email_queue (to_email, template, data) values ('stranger@example.com', 'parent_notice', '{"notice": 999999}')`);
+const claimed = (await db.query(`select * from public.email_claim(500, 100000)`)).rows.filter(r => r.template === 'parent_notice');
+ok(claimed.length === 1 && claimed[0].to_email === 'parent@example.com', 'the email job sends only to a parent a player really named');
+await db.query(`select public.email_done($1, true)`, [claimed[0].id]);
+const rec = (await db.query(`select * from public.parent_notices where player_id=$1`, [T])).rows[0];
+ok(rec.ticked_at && rec.emailed_at, 'the times of the tick and of the email are kept');
+await as(T);
+await db.query(setP, ['two@example.com']); await db.query(setP, ['three@example.com']);
+await expectError(setP, ['four@example.com'], /parent_email_limit/, 'three addresses at most');
+await as(ADM2, 'aal2');
+await db.query(`select public.admin_check_id($1, 'Sami Rahman', $2, 'male')`, [T, born(15)]);
+ok((await db.query(`select verified_at v from public.profiles where id=$1`, [T])).rows[0].v, 'the organiser can approve the ID straight away');
+await as(null);
+await expectError(`update public.profiles set verified_at = now(), date_of_birth = $2 where id = $1`, [G, born(16)], /parent_first/, 'an ID that shows under 18 is not approved without the parent step');
+const E32 = (await db.query(`insert into public.events (slug, name, sport, starts_on, ends_on, status) values ('parent-test', 'Parent test', 'volleyball', current_date + 30, current_date + 31, 'draft') returning id`)).rows[0].id;
+const C32 = (await db.query(`insert into public.event_categories (event_id, name, gender) values ($1, 'U19', 'any') returning id`, [E32])).rows[0].id;
+const why = async p => (await db.query(`select public.final_list_problem($1, $2) w`, [p, C32])).rows[0].w;
+ok(!['guardian_required', 'id_not_checked'].includes(await why(T)), 'the team no longer waits for the under-18 player');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_parent_answer($1, false)`, [T]);
+await as(null); ok(await why(T) === 'guardian_required', 'a parent\'s no takes the player off the ready list');
+await as(T); await expectError(setP, ['parent@example.com'], /parent_refused/, 'and the player cannot tick again');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_parent_answer($1, true)`, [T]);
+await as(null); ok(await why(T) !== 'guardian_required', 'until an organiser changes it back');
+await db.query(`update public.profiles set date_of_birth = $2 where id = $1`, [T, born(12)]);
+ok((await db.query(`select guardian_consent_at c from public.profiles where id=$1`, [T])).rows[0].c === null, 'a date of birth changed to under 13 loses the yes');
+// tournament details for the emails
+await db.query(`update public.events set status='open', venue='  ' where id=$1`, [E32]);
+await db.query(`insert into public.events (slug, name, sport, starts_on, ends_on, status) values ('mail-draft', 'Mail draft', 'volleyball', current_date + 9, null, 'draft'), ('mail-old', 'Mail old', 'volleyball', current_date - 9, current_date - 8, 'closed')`);
+const et = (await db.query(`select * from public.email_tournaments()`)).rows;
+ok(et.some(e => e.id === E32 && e.venue === null) && !et.some(e => /^Mail/.test(e.name)), 'emails get open tournaments only, an empty venue counts as not set');
+await as(T); await expectError(`select * from public.email_tournaments()`, [], /permission denied/, 'only the email job reads them'); await as(null);
+await db.query(`delete from auth.users where id = $1`, [T]);
+ok((await db.query(`select player_name n from public.parent_notices where id = $1`, [rec.id])).rows[0].n.startsWith('Sami Rahman'), 'the record stays when the account is deleted');
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

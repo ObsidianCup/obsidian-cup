@@ -57,7 +57,7 @@ ok(r.failed === 1 && w.done.some(d => d.p_id === 3 && d.p_ok === false), 'an unk
 ok(!w.logs.join(' ').includes('@'), 'logs contain no email addresses');
 
 console.log('Templates');
-for (const name of ['welcome', 'code_changed', 'deletion_requested', 'deletion_cancelled', 'account_deleted']) {
+for (const name of ['welcome', 'code_changed', 'deletion_requested', 'deletion_cancelled', 'account_deleted', 'parent_notice']) {
   for (const lang of ['en', 'bn']) {
     const m = render(name, lang, { name: 'Rina <b>Akter</b>', player_code: 'OC-RA427', old_code: 'OC-RA111', delete_on: '27 November 2026' });
     ok(m.subject && m.html.includes('<') && m.text.length > 20 && !/undefined|\[object/.test(m.html + m.text) && !m.html.includes('<b>Akter'), `${name} (${lang}) renders safely`);
@@ -65,6 +65,21 @@ for (const name of ['welcome', 'code_changed', 'deletion_requested', 'deletion_c
   }
 }
 ok(render('deletion_requested', 'bn', { delete_on: '27 November 2026' }).text.includes('২৭ নভেম্বর ২০২৬'), 'Bangla emails write the date in Bangla');
+
+console.log('Tournament details');
+{
+  const cup = { id: 'e1', name: 'Test Cup', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Test Gym <b>' };
+  const bare = { id: 'e2', name: 'Bare Cup', sport: 'football', starts_on: null, ends_on: null, venue: null };
+  let m = render('parent_notice', 'en', { name: 'Rina Akter', event: 'e1', tournaments: [bare, cup] });
+  ok(/12 to 14 February 2027/.test(m.text) && /১২ থেকে ১৪ ফেব্রুয়ারি ২০২৭/.test(m.text) && /Venue: Test Gym/.test(m.text), 'dates and venue fill in, in both languages');
+  ok(!m.text.includes('Bare Cup') && /The tournament/.test(m.text), "a player in a team: only that team's tournament");
+  ok(!m.html.includes('Test Gym <b>'), 'typed text cannot add HTML');
+  m = render('parent_notice', 'en', { name: 'Rina', tournaments: [bare] });
+  ok(/Bare Cup\nSport: Futsal\nContact: Instagram @obsidian\.futsal/.test(m.text) && !/Dates?:|Venue:|null|undefined/.test(m.text + m.html), 'details that are not set are left out');
+  m = render('parent_notice', 'bn', { name: 'Rina' });
+  ok(!/The tournament|Coming up|টুর্নামেন্টের তথ্য|\[tournament\]|undefined/.test(m.text + m.html), 'no open tournament: no block at all');
+  ok(/Test Cup/.test(render('welcome', 'en', { name: 'X', player_code: 'OC-1', tournaments: [cup] }).html), 'the welcome email shows what is coming up');
+}
 
 console.log('Addresses');
 {

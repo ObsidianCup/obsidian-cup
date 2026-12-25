@@ -43,14 +43,17 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 From the 23 Dec practice run:
 
-- Under-18 players can join a team but cannot send an ID (no parent consent step yet), so a team
-  with even one of them is never confirmed. U19 cannot work until the consent step exists. She
-  chose "after payments" on 17 Dec; it must at least be ready before registration opens.
-- No email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
+- Under 18 + photo ID only (032): LIVE 25 Dec, she ran 032 and the reload. Player of 13 to 17 ticks "my parent
+  agrees" and gives the parent's email in the ID form; the parent gets one email; times kept in `parent_notices`;
+  organiser button "The parent does not agree". Under 13 stays closed. ID numbers are no longer asked for. Tournament
+  details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`). Turned down before: parent page
+  with a link, phone call. Still to do with her, one at a time: `EMAIL_MODE` = live in GitHub (until then no parent
+  email goes out, and waiting ones expire after 7 days); Security Advisor screenshot; ask about erasing old ID
+  numbers (waiting IDs: full number; checked players: last 4 digits and a fingerprint).
+- Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
 - A payment turned down after the 48 hours are over: the place can be released within minutes, with
   no time to correct the transaction ID. Suggest 24 more hours.
-
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
@@ -78,7 +81,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 
@@ -133,7 +136,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   outdated lines fixed in `.ux-profile.md`, legal texts and README.
 - 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
   run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
-- 18 Dec: owner keeps the `redesign` branch (keep pushing main:redesign).
 - 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
   public pages (owner); no school or contact details next to them.
 
