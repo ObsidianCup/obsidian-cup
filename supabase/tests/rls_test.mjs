@@ -1031,5 +1031,21 @@ await db.query(`delete from auth.users where id = $1`, [T]);
 ok((await db.query(`select player_name n from public.parent_notices where id = $1`, [rec.id])).rows[0].n.startsWith('Sami Rahman'), 'the record stays when the account is deleted');
 }
 
+console.log('\nOld ID numbers erased (033)');
+{
+await as(null);
+const O = await mk('old33@example.com'), W = await mk('wait33@example.com');
+for (const [p, n] of [[O, 'Old Checked'], [W, 'Old Waiting']]) await db.query(`update public.profiles set legal_name=$2, date_of_birth='2001-01-01', gender='female', avatar_version=1 where id=$1`, [p, n]);
+await db.query(`update public.profiles set verified_at=now(), photo_ok=true, id_type='nid', id_last4='6789', id_hash='abc33' where id=$1`, [O]);
+await db.query(`insert into public.id_submissions (player_id, id_type, id_number) values ($1, 'nid', '1990123456789')`, [W]);
+const others = async () => JSON.stringify((await db.query(`select to_jsonb(p) - 'id_last4' - 'id_hash' - 'updated_at' j from public.profiles p order by id`)).rows);
+const before = await others();
+const res = await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/033_erase_old_id_numbers.sql'), 'utf8'));
+ok(Object.values(res.at(-1).rows[0]).every(n => Number(n) === 0), 'no number, last digits or fingerprint is left');
+ok(await others() === before, 'nothing else on any profile changed: checked players stay checked');
+const w = (await db.query(`select id_type, id_number from public.id_submissions where player_id=$1`, [W])).rows[0];
+ok(w && w.id_type === 'nid' && w.id_number === null, 'a waiting ID stays in the list, without its number');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

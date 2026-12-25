@@ -49,8 +49,8 @@ From the 23 Dec practice run:
   agrees" and gives the parent's email in the ID form; the parent gets one email; times kept in `parent_notices`;
   organiser button "The parent does not agree". Under 13 stays closed. ID numbers are no longer asked for. Tournament
   details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`). Turned down before: parent page
-  with a link, phone call. Still to do with her, one at a time: ask about erasing old ID
-  numbers (waiting IDs: full number; checked players: last 4 digits and a fingerprint).
+  with a link, phone call. She said yes to erasing the old ID numbers
+  (25 Dec): waiting for her to run `033_erase_old_id_numbers.sql` (its result must show 0, 0, 0).
 - Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
 - A payment turned down after the 48 hours are over: the place can be released within minutes, with
