@@ -27,7 +27,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   her to confirm the player shows in New photos.
 - Player stories form saves to `player_stories` (migration 028). Until she runs 028, stories
   still go by email. Ask her if she ran it.
-- Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = test. Switching to live is pending.
+- Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
+  the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
 - Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
 
@@ -47,8 +48,7 @@ From the 23 Dec practice run:
   agrees" and gives the parent's email in the ID form; the parent gets one email; times kept in `parent_notices`;
   organiser button "The parent does not agree". Under 13 stays closed. ID numbers are no longer asked for. Tournament
   details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`). Turned down before: parent page
-  with a link, phone call. Still to do with her, one at a time: `EMAIL_MODE` = live in GitHub (until then no parent
-  email goes out, and waiting ones expire after 7 days); Security Advisor screenshot; ask about erasing old ID
+  with a link, phone call. Still to do with her, one at a time: Security Advisor screenshot; ask about erasing old ID
   numbers (waiting IDs: full number; checked players: last 4 digits and a fingerprint).
 - Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
   down, or a place was released. A released team just disappears from the Team tab.
@@ -68,7 +68,6 @@ Older open questions:
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?
 - Rules page: slot order and forfeit timing disagree; no futsal rules yet.
-- Switch emails to live.
 
 ## Next work, in order
 
@@ -95,7 +94,7 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
   sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`). The .webp copies (share images only) are unsharpened.
-- Two old Dependabot PRs (#1, #2): merge after emails are live, then check the email job runs.
+- Two old Dependabot PRs (#1, #2): merge, then check the email job runs.
 - `css/motion.css` still has the unused `.m-ball` style (the ball was removed 15 Dec).
 
 ## Log
