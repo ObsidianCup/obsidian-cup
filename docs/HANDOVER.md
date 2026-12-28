@@ -96,6 +96,9 @@ From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
    Depends on fee × number of teams paying on one day.
 2. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
 
+Safety, in this order (28 Dec): backup file and recovery codes; second organiser; named adult for child safety; first aid person and
+hospital for match day; should a parent answer yes before the ID check (today the player says it, the parent can say no)?
+
 Older open questions:
 
 - Official bKash number. Season 5 dates, venue, payment deadline.
