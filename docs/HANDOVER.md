@@ -118,6 +118,9 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
   one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
+  Huddle: Nur's enhanced version is `huddle-2.webp`, but the tool had rewritten the lettering on two shirts and the banner
+  behind the net, so those three spots are the original photo's own pixels. Check every enhanced photo for changed
+  names and numbers before using it.
 - 28 Dec: proofread every page in both languages. Register switch (above); 29 account lines that showed English in Bangla;
   ID wording matches what happens; late payment question; Founding player badge works; lighter photos on Futsal and
   Player stories; six unused files gone (main, hero, gallery, brand .js, home, style .css); phone tilt sensors allowed
