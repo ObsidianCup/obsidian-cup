@@ -42,6 +42,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   at the price of the day it was sent (once per team); a confirmed team can change players until 5 days before; invoice
   email when a payment is received. A tournament opens only with fee, deadline, bKash number and a category. 035 adds
   `withdraw_team`: 86 warnings. Injury swaps in the last 5 days: no button, organisers have no page for it yet.
+- Stress test (28 Dec, private copy; `crowd.js`, `phone.js` in the Library, `practice-run/`): 60 teams and 660 players at
+  once, races at the deadline, phone mistakes. Database fixes are in 036, page and email-job fixes are live.
+- Opening day emails: Gmail allows about 500 a day, sign-up emails included (100 an hour in Supabase). 036 counts them and
+  lets welcome emails wait. More than about 400 sign-ups in one day needs a bigger sender (her choice, not asked yet).
 - **Migration 036 waits for her to run it** (28 Dec): each category can have its own fee; a team can name a coach (only
   a name, optional, not in the squad count; erased when the tournament is Finished). 36 adds `captain_set_coach`: 87
   warnings. The Season 5 fees are known but not announced: keep the amounts out of the repo and public pages. At most
@@ -131,19 +135,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   blocker's shirt and the faces at the right edge are redrawn (Nur told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
   behind the net, so those three spots are the original photo's own pixels. Check every enhanced photo for changed
   names and numbers before using it.
-- 28 Dec: proofread every page in both languages. Register switch (above); 29 account lines that showed English in Bangla;
-  ID wording matches what happens; late payment question; Founding player badge works; lighter photos on Futsal and
-  Player stories; six unused files gone (main, hero, gallery, brand .js, home, style .css); phone tilt sensors allowed
-  for the card. Her asks: "Next up" fades into the page, whole huddle on About (`.br-pos-huddle`), also in the film.
-  Tests: all site tests, axe 0 issues, database 429, emails 83.
-- 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
-  confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
-  up in Bangla sets emails to Bangla. Tests: database 463, emails 93, site checks pass. Bangla drafts for
-  her: acct.tmReleased, tmRdSoon and the captain emails (`teamLetter` in `templates.mjs`),
-  tmPayBy*, tmLate, tmVice*, tmErrPayOver, evPayBy to evErrCaptain, reg3-15, rules-17.
-- 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
-  `js/account.js`; #authMsg at the top is only for notices). Test: `login-error-checks.js`.
-
 - 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
   header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.
 

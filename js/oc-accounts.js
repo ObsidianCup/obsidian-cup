@@ -735,6 +735,8 @@ const OC_TEXT = {
     tmCoachSave: "Save coach",
     tmCoachSaved: "Coach saved.",
     tmErrCoach: "Write the coach's full name, or leave it empty.",
+    errOffline: "No connection. Check the internet and try again.",
+    tmErrNoRequest: "This player is no longer asking to join. The list is up to date now.",
     tmWhyGender: "This category is for girls only.",
     tmWhyTooOld: "Too old for this category.",
     tmWhyTooYoung: "Too young for this category.",
@@ -1247,6 +1249,7 @@ function ocErrorMessage(err) {
   if (/phone/.test(m) && /check/.test(m)) return t('errPhone');
   if (/instagram/.test(m) && /check/.test(m)) return t('errInstagram');
   if (/date_of_birth/.test(m) && /check/.test(m)) return t('errDob');
+  if (/failed to fetch|load failed|networkerror|network request failed/i.test(m)) return t('errOffline');   // Chrome, Safari, Firefox
   if (/rate limit|too many/i.test(m)) return t('errRateLimit');
   if (/sports_required/.test(m)) return t('errSportsRequired');
   if (/level_locked/.test(m)) return t('lvLocked');

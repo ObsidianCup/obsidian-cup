@@ -35,7 +35,7 @@
     var w = m.match(/not_eligible_([a-z_]+)/); if (w && WHY[w[1]]) return T(WHY[w[1]]);
     var map = { registration_closed: 'tmErrClosed', already_in_team: 'tmErrAlready', team_name_taken: 'tmErrNameTaken', team_name_required: 'tmErrName',
                 txid_invalid: 'tmErrTxid', txid_used: 'tmErrTxidUsed', pay_time_over: 'tmErrPayOver', no_price: 'tmErrNoPrice', withdraw_paid: 'tmErrWithdrawPaid', team_locked: 'tmErrLocked',
-                player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', coach_name: 'tmErrCoach', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
+                player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', coach_name: 'tmErrCoach', no_request: 'tmErrNoRequest', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
                 join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
     for (var k in map) if (m.indexOf(k) >= 0) return T(map[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : T('genericError');
@@ -70,6 +70,10 @@
     if (join) {
       var info = await db.rpc('team_by_code', { p_join_code: join });
       var tm = info.data && info.data[0];
+      // already in this team, or already asked: the team card below says so
+      if (tm && mine.some(function (m) { return m.status !== 'withdrawn' && m.team_name === tm.team_name && m.event_name === tm.event_name && m.category === tm.category; })) { joinForget(); join = ''; }
+    }
+    if (join) {
       html += '<section class="acct-card tm-join"><h2>' + esc(T('tmJoinTitle')) + '</h2>' +
         (tm ? '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p>' +
               '<div class="tm-actions"><button class="acct-btn" type="button" data-tm="join" data-code="' + esc(join) + '">' + esc(T('tmJoinBtn')) + '</button>' +
@@ -163,7 +167,11 @@
   async function act(fn, args, msgSel, okText, done) {
     if (busy) return; busy = true;
     var r = await db.rpc(fn, args); busy = false;
-    if (r.error) { say(msgSel, errText(r.error)); return false; }
+    if (r.error) {
+      // the page was old (another tab, a lost answer, the place released): show how things stand now, with the message
+      if (/payment_waiting|already_paid|no_request|team_not_payable|pay_time_over|team_locked|already_in_team|squad_full|not_in_team/.test(r.error.message || '')) await render();
+      say($(msgSel, box) ? msgSel : '.tm-msg', errText(r.error)); return false;
+    }
     if (done) done();
     await render();
     if (okText) { var first = $('.tm-team-msg', box) || $('#tmStartMsg', box); if (first) first.innerHTML = '<p class="acct-msg acct-msg-ok">' + esc(okText) + '</p>'; }

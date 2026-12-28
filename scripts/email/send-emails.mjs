@@ -19,6 +19,11 @@ const TEST_TO = (process.env.EMAIL_TEST_TO || '').toLowerCase().split(',').map(s
 export const plainAddress = (a) => typeof a === 'string' && a.length <= 254
   && /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(a);
 
+// The daily limit (5.4.5), "slow down" answers, a wrong app password, or no connection.
+export const gmailSaysWait = (e) => /5\.4\.5|sending limit|quota/i.test(String(e && (e.response || e.message)))
+  || [421, 450, 451, 454, 535].includes(e && e.responseCode)
+  || ['EAUTH', 'ECONNECTION', 'ETIMEDOUT', 'ESOCKET', 'EDNS', 'ECONNRESET'].includes(e && e.code);
+
 export async function run({ fetchImpl = fetch, transport, log = console.log } = {}) {
   if (!URL_ || !KEY || !GMAIL_USER || !GMAIL_PASS) {
     log('Email sender is not set up yet (missing secrets). Nothing sent.');
@@ -55,7 +60,13 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
   if (MODE === 'off') { log('Email sending is switched off (EMAIL_MODE=off).'); return { sent: 0, failed: 0, skipped: true }; }
 
   if (MODE !== 'live' && !TEST_TO.length) { log('Test mode with no test addresses: nothing sent.'); return { sent: 0, failed: 0, skipped: true }; }
+  // Until nothing is waiting, for at most 8 minutes (the job stops at 10): a second batch
+  // used to wait for the next start, up to 3 hours later.
+  const total = { sent: 0, failed: 0 }, stop = Date.now() + 8 * 60e3;
+  let tournaments, mailer = transport;
+  for (;;) {
   let rows = await rpc('email_claim', { p_limit: BATCH });
+  const claimed = rows.length;
   if (MODE !== 'live') {
     // Test mode: put back anything not addressed to a test address, untouched.
     const keep = rows.filter(r => TEST_TO.includes(String(r.to_email).toLowerCase()));
@@ -63,15 +74,16 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
     if (rows.length !== keep.length) log(`Test mode: ${rows.length - keep.length} email(s) left waiting for live mode.`);
     rows = keep;
   }
-  if (!rows.length) { log('No emails waiting.'); return { sent: 0, failed: 0 }; }
+  if (!rows.length) { if (!total.sent && !total.failed) log('No emails waiting.'); return total; }
 
-  const mailer = transport || nodemailer.createTransport({
+  mailer ||= nodemailer.createTransport({
     host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: GMAIL_USER, pass: GMAIL_PASS },
   });
   // Tournament details for the emails that show them; without them the emails still go out.
-  const tournaments = await rpc('email_tournaments', {}).catch(() => []) || [];
-  let sent = 0, failed = 0;
+  tournaments ||= await rpc('email_tournaments', {}).catch(() => []) || [];
+  let sent = 0, failed = 0, stopped = false;
   for (const row of rows) {
+    if (stopped) { await rpc('email_release', { p_id: row.id }).catch(() => {}); continue; }
     try {
       // One plain address and nothing else: no lists, names, comments, quotes
       // or line breaks that a mail server could read as a second recipient.
@@ -86,12 +98,21 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
       sent++;
     } catch (e) {
       failed++;
+      if (gmailSaysWait(e)) {   // not this email's fault: put it and the rest back, so no try is used up
+        stopped = true;
+        await rpc('email_release', { p_id: row.id }).catch(() => {});
+        log(`Gmail is not taking emails now (${(e && (e.responseCode || e.code)) || 'error'}). The rest waits for the next run.`);
+        continue;
+      }
       await rpc('email_done', { p_id: row.id, p_ok: false, p_error: String(e && e.message || e) }).catch(() => {});
       log(`Email ${row.id} (${row.template}) failed: ${(e && e.code) || 'error'}`);
     }
   }
   log(`Sent ${sent}, failed ${failed}.`);
-  return { sent, failed };
+  total.sent += sent; total.failed += failed;
+  // a short batch was the last one; when a whole batch fails (Gmail says no), do not keep knocking
+  if (claimed < BATCH || MODE !== 'live' || !sent || stopped || Date.now() > stop) return total;
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

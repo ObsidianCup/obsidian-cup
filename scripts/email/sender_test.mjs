@@ -56,6 +56,23 @@ ok(w.released.length === 1 && w.released[0] === 2, 'other emails are put back un
 ok(r.failed === 1 && w.done.some(d => d.p_id === 3 && d.p_ok === false), 'an unknown template is marked failed, the run continues');
 ok(!w.logs.join(' ').includes('@'), 'logs contain no email addresses');
 
+console.log('Opening day');
+{
+  process.env.EMAIL_MODE = 'live';
+  const { run: live, gmailSaysWait } = await import('./send-emails.mjs?live');
+  const many = (n, from = 0) => Array.from({ length: n }, (_, i) => ({ id: from + i + 1, to_email: `p${from + i}@example.com`, template: 'welcome', lang: 'en', data: { name: 'P', player_code: 'OC-1' } }));
+  const batches = [many(50), many(50, 50), many(20, 100)];
+  let w = world({}), n = 0;
+  const f = w.fetchImpl; const feed = async (u, o) => /email_claim/.test(u) ? { ok: true, status: 200, json: async () => batches[n++] || [] } : f(u, o);
+  let r = await live({ ...w, fetchImpl: feed });
+  ok(r.sent === 120 && n === 3, '120 waiting emails go out in one run, not 50');
+  w = world({ queue: many(50) }); let k = 0;
+  r = await live({ ...w, transport: { sendMail: async () => { if (++k > 10) throw Object.assign(new Error('x'), { responseCode: 550, response: '550 5.4.5 Daily user sending limit exceeded' }); } } });
+  ok(r.sent === 10 && k === 11 && w.released.length === 40 && w.done.every(d => d.p_ok), 'at the Gmail daily limit the rest is put back and no try is used up');
+  ok(!gmailSaysWait({ code: 'EENVELOPE', responseCode: 550, response: '550 5.1.1 no such user' }), 'a wrong address is still a normal failure');
+  process.env.EMAIL_MODE = 'test';
+}
+
 console.log('Templates');
 for (const name of ['welcome', 'code_changed', 'deletion_requested', 'deletion_cancelled', 'account_deleted', 'parent_notice']) {
   for (const lang of ['en', 'bn']) {

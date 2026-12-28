@@ -7091,6 +7091,20 @@
   "placeholder": false
  },
  {
+  "id": "acct.errOffline",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "No connection. Check the internet and try again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrNoRequest",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "This player is no longer asking to join. The list is up to date now.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmWhyGender",
   "section": "Team tab (30 Nov 2026)",
   "en": "This category is for girls only.",

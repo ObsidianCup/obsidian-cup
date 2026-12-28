@@ -1019,6 +1019,8 @@
  "acct.tmCoachSave": "কোচ সেভ করুন",
  "acct.tmCoachSaved": "কোচের নাম সেভ হয়েছে।",
  "acct.tmErrCoach": "কোচের পুরো নাম লিখুন, নয়তো খালি রাখুন।",
+ "acct.errOffline": "ইন্টারনেট সংযোগ নেই। সংযোগ দেখে আবার চেষ্টা করুন।",
+ "acct.tmErrNoRequest": "খেলোয়াড়টির অনুরোধ আর নেই। তালিকা এখন হালনাগাদ।",
  "acct.evPayNumber": "অফিশিয়াল bKash নম্বর",
  "acct.evPayNumberHint": "অধিনায়কদের দলের পেজে দেখানো হবে। শুধু Obsidian Cup-এর জন্য একটিমাত্র নম্বর ব্যবহার করুন।",
  "acct.evSave": "সংরক্ষণ",

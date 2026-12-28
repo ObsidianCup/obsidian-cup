@@ -671,3 +671,17 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   tmJoinLogin, tmPlaceLeft, tmRdCaptainPays.
 
 - 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. The set-at-net photo is from Obsidian Cup (owner, 25 Dec 2026), so it stays. Do not ask again.
+
+- 28 Dec: proofread every page in both languages. Register switch (above); 29 account lines that showed English in Bangla;
+  ID wording matches what happens; late payment question; Founding player badge works; lighter photos on Futsal and
+  Player stories; six unused files gone (main, hero, gallery, brand .js, home, style .css); phone tilt sensors allowed
+  for the card. Her asks: "Next up" fades into the page, whole huddle on About (`.br-pos-huddle`), also in the film.
+  Tests: all site tests, axe 0 issues, database 429, emails 83.
+- 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
+  confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
+  up in Bangla sets emails to Bangla. Tests: database 463, emails 93, site checks pass. Bangla drafts for
+  her: acct.tmReleased, tmRdSoon and the captain emails (`teamLetter` in `templates.mjs`),
+  tmPayBy*, tmLate, tmVice*, tmErrPayOver, evPayBy to evErrCaptain, reg3-15, rules-17.
+- 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
+  `js/account.js`; #authMsg at the top is only for notices). Test: `login-error-checks.js`.
+
