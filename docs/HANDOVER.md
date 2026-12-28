@@ -87,9 +87,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   players and team name after a release. A tournament cannot be opened without a deadline.
 - Rules in the menu (`rulesVisible: true`). Rules PDF (28 Dec): `/assets/rules/obsidian-cup-rules.pdf` and `-bn.pdf`,
   built from the Rules page by `scripts/build_rules_pdf.py`; `rules-pdf.yml` builds them again when the rules change.
-- GOOGLE ANALYTICS (29 Dec, Nur asked for it): built, still OFF. To switch on, in this order: her yes to the cookie question; `2026-12-29-places.sql` done; she runs
-  `supabase/run-once/2026-12-29-privacy.sql`; `site-check.yml` log no longer lists privacy 1.6; then in one commit `privacy: '1.6'` in `js/oc-accounts.js` and `BN` in
-  `js/page-legal.js`, 1.6 in `fake-supabase.js`, `analyticsEnabled: true`. After it: check her Realtime report (the real Google was never reachable from the cloud session). Test: `cookie-checks.js`.
+- GOOGLE ANALYTICS: ON since 29 Dec (Nur's yes), only after a visitor presses Allow; never logged in, never on account or legal pages. Test: `cookie-checks.js`.
+  Still to check: her Realtime report shows a visit (the real Google cannot be reached from the cloud session).
 - **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
   `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
@@ -146,7 +145,7 @@ The Terms, media, payment and guardian texts still have no Bangla. Registration-
 ## Known small issues
 - Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
   sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`).
-- Privacy Notice 1.5 is live (28 Dec), Bangla copy in `legal/bn/`: players agree again at log in. Before raising a version, run
+- Privacy Notice 1.6 is live (29 Dec), Bangla copy in `legal/bn/`: players agree again at log in. Before raising a version, run
   `site-check.yml` and read its log: it lists texts the database does not know yet.
 - `pages/fixtures.html` with `tournamentActive: true` shows only a heading from `js/config.js` (still Season 4,
   English only), no match list. Needs the Season 5 dates first.

@@ -34,16 +34,10 @@ Written 13 Nov 2026 after a full security pass. Plain words on purpose.
 
 ## Cookies and visitor privacy (13 Nov, late)
 
-- The public site sets **no cookies** and contacts **no other company** when
-  a page opens. Checked in a test browser: zero cookies, zero outside requests.
-- Google Analytics is switched off (`analyticsEnabled: false` in
-  `js/config.js`). It had been running with cookies and without telling
-  visitors, and the Privacy notice did not mention it. With it off there is
-  nothing to ask permission for, so no cookie banner is needed.
-- Since 29 Dec 2026 the cookie choice is built (`js/analytics.js`): nothing from Google until the visitor
-  presses Allow, never for logged-in players, never on account, organiser or legal pages. Google's addresses are in the
-  general security policy again; the account and organiser pages have their own policy without them.
-  It is switched on only together with Privacy Notice 1.6 (steps in `docs/HANDOVER.md`).
+- The public site sets **no cookies** and contacts **no other company** until a visitor presses Allow
+  in the cookie question (Google Analytics, `js/analytics.js`, on since 29 Dec 2026, Privacy Notice 1.6).
+  Never for logged-in players, never on account, organiser or legal pages. Google's addresses are in the
+  general security policy; the account and organiser pages have their own policy without them.
 - Fonts are served from the site itself (`assets/fonts`), no longer from
   Google. Google is gone from the security policy for styles and fonts.
 - What the browser remembers on the visitor's own device, never sent anywhere:

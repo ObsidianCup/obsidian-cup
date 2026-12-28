@@ -88,9 +88,10 @@ Add nothing that works on only one host. A Cloudflare Worker copy is updated on 
 
 ## Privacy
 
-- Public pages set no cookies and contact no other company. Google Analytics stays off
-  (`analyticsEnabled: false`) unless the Privacy notice gets a new version and visitors get a
-  cookie choice first.
+- Public pages set no cookies and contact no other company until a visitor presses Allow in the
+  cookie question (`js/analytics.js`, on since 29 Dec 2026). Never load Google Analytics for logged-in
+  players or on account, organiser or legal pages, and never send it anything from an account.
+  Privacy Notice 1.6 describes this: a change needs a new version of the notice first.
 - No new outside service, script or package without asking her first.
 
 ## Before saying a change is done

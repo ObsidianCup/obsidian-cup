@@ -15,7 +15,7 @@ Volleyball and futsal tournaments in Dhaka, Bangladesh. Player accounts, team re
 | Accounts, teams, payments | Supabase (database with Row Level Security, Edge Function `login-with-code`) |
 | Emails | GitHub Action `send-emails.yml` (Gmail SMTP) |
 | Hosting | Vercel (live); a Cloudflare Worker copy is ready (`wrangler.jsonc`) |
-| Analytics | Off. The public site sets no cookies and contacts no other company |
+| Analytics | Google Analytics, only after the visitor presses Allow; never for logged-in players or on account pages |
 
 Design rules: `.ux-profile.md`. Rules for Claude: `CLAUDE.md` and `.claude/rules/`.
 Where things stand: `docs/HANDOVER.md`.

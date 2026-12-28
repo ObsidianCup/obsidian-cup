@@ -58,7 +58,7 @@ const SITE_CONFIG = {
   // false = the site sets no cookies and sends nothing to Google.
   // true = visitors are asked first (js/analytics.js). Turn it on only together
   // with Privacy Notice 1.6; the steps are in docs/HANDOVER.md.
-  analyticsEnabled: false,
+  analyticsEnabled: true,
   analyticsId: "G-C1KZSFD68V",
 
   // ---- PLAYER ACCOUNTS ----
