@@ -6,6 +6,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 ## State today
 
+- VERCEL LIMIT: free plan, 100 deployments in 24 h. Reached 28 Dec 22:30 UTC (133 with previews), so 7e2ec45 and later wait. `redesign` no longer
+  builds (vercel.json `git`). Collect changes and push rarely; the next push after the limit lifts puts everything live.
 - Live: https://obsidiancup.vercel.app (Vercel, every push to `main`). Cloudflare Worker copy
   at obsidian-cup.obsidiancup-official.workers.dev is up to date with `main`. The red "Workers Builds" check is a
   second build of each commit (it seems to be the `redesign` preview); the main one succeeds.

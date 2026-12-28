@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "redesign": false } },
   "redirects": [
     {
       "source": "/about.html",
