@@ -7,13 +7,13 @@ import nodemailer from 'nodemailer';
 const PAGES = [['/', 'Obsidian Cup'], ['/pages/account.html', 'authForm'], ['/pages/register.html', 'Obsidian Cup'],
   ['/pages/legal.html', 'legalBody'], ['/js/config.js', 'SITE_CONFIG']];
 
-export async function check({ fetchImpl = fetch, site, dbUrl, key, now = Date.now(), wait = 20000, pause = 15000 }) {
+export async function check({ fetchImpl = fetch, site, dbUrl, key, repo, token, log = console.log, now = Date.now(), wait = 20000, pause = 15000 }) {
   const wrong = [];
-  const get = async (url, headers) => {
+  const get = async (url, headers, method = 'GET') => {
     let last;
     for (let i = 0; i < 3; i++) {   // three tries: a hiccup is not an alarm
       try {
-        const r = await fetchImpl(url, { headers, signal: AbortSignal.timeout(wait) });
+        const r = await fetchImpl(url, { method, headers, body: method === 'POST' ? '{}' : undefined, signal: AbortSignal.timeout(wait) });
         if (r.ok) return r;
         last = `answered ${r.status}`;
       } catch { last = 'no answer'; }
@@ -29,20 +29,24 @@ export async function check({ fetchImpl = fetch, site, dbUrl, key, now = Date.no
   if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
   try { await get(`${dbUrl}/auth/v1/health`, headers); }
   catch (e) { wrong.push(`Logging in does not work: Supabase ${e.message}. Open supabase.com and see if the project is paused.`); }
-  try {
-    const before = new Date(now - 6 * 36e5).toISOString();
-    const r = await get(`${dbUrl}/rest/v1/email_queue?select=id&sent_at=is.null&attempts=lt.5&created_at=lt.${before}&limit=1000`, headers);
-    const n = (await r.json()).length;
-    if (n) wrong.push(`${n} email(s) to players have waited more than 6 hours.`);
-  } catch (e) { wrong.push(`The database does not answer (${e.message}).`); }
+  // A read-only question the email job may ask: the tables themselves are closed to its key.
+  try { await get(`${dbUrl}/rest/v1/rpc/email_tournaments`, { ...headers, 'Content-Type': 'application/json' }, 'POST'); }
+  catch (e) { wrong.push(`The database does not answer (${e.message}).`); }
+  if (repo) {
+    try {
+      const r = await get(`https://api.github.com/repos/${repo}/actions/workflows/send-emails.yml/runs?status=success&per_page=1`, { Authorization: `Bearer ${token}` });
+      const last = ((await r.json()).workflow_runs || [])[0];
+      if (!last || now - Date.parse(last.created_at) > 36 * 36e5) wrong.push('The email job has not run properly for more than 36 hours, so players may be waiting for emails.');
+    } catch (e) { log(`Could not look up the email job (${e.message}).`); }   // GitHub's own hiccup: not an alarm
+  }
   return wrong;
 }
 
 export async function run({ transport, log = console.log, ...opts } = {}) {
-  const { SUPABASE_URL: dbUrl, SUPABASE_SECRET_KEY: key, GMAIL_USER: user, GMAIL_APP_PASSWORD: pass } = process.env;
+  const { SUPABASE_URL: dbUrl, SUPABASE_SECRET_KEY: key, GMAIL_USER: user, GMAIL_APP_PASSWORD: pass, GITHUB_REPOSITORY: repo, GH_TOKEN: token } = process.env;
   if (!dbUrl || !key || !user || !pass) throw new Error('missing secrets');
   const site = JSON.parse(readFileSync(new URL('../../site.json', import.meta.url), 'utf8')).url;
-  const wrong = await check({ site, dbUrl, key, ...opts });
+  const wrong = await check({ site, dbUrl, key, repo, token, log, ...opts });
   if (!wrong.length) { log('All good.'); return wrong; }
   wrong.forEach(w => log(w));
   const mailer = transport || nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });

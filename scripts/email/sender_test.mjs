@@ -122,16 +122,18 @@ console.log('Daily site check');
     const bad = Object.keys(o).find(k => url.includes(k));
     if (bad && o[bad] === 'throw') throw new Error('down');
     return { ok: !(bad && o[bad] >= 400), status: bad && o[bad] >= 400 ? o[bad] : 200,
-      text: async () => (bad === '/pages/register.html' ? '' : 'Obsidian Cup authForm legalBody SITE_CONFIG'), json: async () => (Array.isArray(o[bad]) ? o[bad] : []) };
+      text: async () => (bad === '/pages/register.html' ? '' : 'Obsidian Cup authForm legalBody SITE_CONFIG'), json: async () => ({ workflow_runs: [{ created_at: o.lastRun || new Date().toISOString() }] }) };
   };
-  const base = { pause: 0, log: () => {} }, mails = [], transport = { sendMail: async m => { mails.push(m); } };
+  const base = { repo: 'a/b', token: 'x', pause: 0, log: () => {} }, mails = [], transport = { sendMail: async m => { mails.push(m); } };
   ok(!(await site.run({ ...base, transport, fetchImpl: web() })).length && !mails.length, 'all well: no email');
   let w = await site.run({ ...base, transport, fetchImpl: web({ '/auth/v1/health': 540, '/rest/v1/': 'throw' }) });
   ok(w.length === 2 && mails.length === 1 && mails[0].to === 'sender@example.com' && /paused/.test(mails[0].text), 'database paused: one email, to the organisers only');
   w = await site.run({ ...base, transport, fetchImpl: web({ '/pages/register.html': 200 }) });
   ok(w.length === 1 && /register/.test(w[0]), 'an empty page is noticed');
-  w = await site.run({ ...base, transport, fetchImpl: web({ email_queue: [{ id: 1 }, { id: 2 }] }) });
-  ok(/^2 email/.test(w[0]), 'emails waiting too long are noticed');
+  w = await site.run({ ...base, transport, fetchImpl: web({ lastRun: '2026-01-01T00:00:00Z' }) });
+  ok(w.length === 1 && /email job/.test(w[0]), 'an email job that stopped is noticed');
+  w = await site.run({ ...base, transport, fetchImpl: web({ 'api.github.com': 503 }) });
+  ok(!w.length, 'GitHub itself not answering is no alarm');
 }
 
 console.log('Addresses');
