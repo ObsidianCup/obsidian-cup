@@ -64,7 +64,11 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   Prize money at least for boys; sponsors wanted. Venue: Shaheed Noor Hossain National Volleyball Stadium, Purana Paltan, Dhaka-1000
   (https://maps.app.goo.gl/5cMZ5oJNz7iorQJm8). Still open: dates, booking, fees.
 - LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
-  `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043, Payment Policy 1.5, not run yet).
+  `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043).
+- READY FIRST (044, Nur 29 Dec): pay only when min. players are in and all are ready (ID, photo, consent, level); first to finish and pay gets
+  the place. IDs sent before the deadline but checked later: no late charge, 24 h after the last check. ID asked again and missing at the lock:
+  player off, others play; too few left: place lost, half back; fake ID: disqualified, no refund. File to run: `2026-12-29-ready-first.sql`
+  (043 + 044 + texts); after her "done" and a clean site-check, set `OC_LEGAL.payment` to 1.5. Must-read pages: sample sent, waiting for her yes.
 - Payment rules (owner, 28 Dec): pay to get a place, a limit per category (042), one deadline, another deadline for a team
   that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034
   on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions
