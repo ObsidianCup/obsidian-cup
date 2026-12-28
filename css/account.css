@@ -508,3 +508,37 @@ body.acctx.acctx .acct-input[aria-invalid="true"], body.acctx.acctx .acct-select
 h1[tabindex="-1"]:focus, .acctx-panel:focus { outline: none; }
 @media (max-width: 1023px) { html:has(body.acctx) { scroll-padding-bottom: 112px; } }
 body.theme-glass:not(.acctx) :is(.acct-input, .acct-select):not(:focus):not([aria-invalid="true"]) { border-color: #6d7a7e; }
+
+/* ---------- organiser: who is in a team, and the match-day list (29 Dec 2026) ---------- */
+.adm-table .ev-squad td { white-space: normal; background: #0d1315; }
+.ev-squad ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.ev-squad li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ev-squad a, .adm-lookblock a { color: #d7e9ec; }
+html.has-sheet { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: 1000; overflow: auto; padding: 24px; background: #fff; color: #111; font-size: 0.875rem; line-height: 1.4; }
+.sheet h2, .sheet h3, .sheet p, .sheet th, .sheet td, .sheet strong, .sheet em, .sheet small { color: #111; }
+.sheet h2 { margin: 0 0 4px; font-size: 1.375rem; }
+.sheet h3 { margin: 24px 0 8px; font-size: 1.125rem; }
+.sheet h3 small { font-size: 0.875rem; font-weight: 400; }
+.sheet p { margin: 0 0 4px; }
+.sheet-bar { display: flex; gap: 12px; margin-bottom: 16px; }
+.sheet .acct-btn { background: #0b1012; color: #fff; border-color: #0b1012; }
+.sheet .acct-btn-ghost { background: #fff; color: #0b1012; }
+.sheet table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.sheet-team { overflow-x: auto; }
+.sheet th, .sheet td { padding: 6px 8px; border: 1px solid #999; text-align: left; vertical-align: middle; }
+.sheet-tick { display: block; width: 18px; height: 18px; border: 1.5px solid #111; }
+.sheet-photo { display: block; width: 52px; height: 52px; background: #eee; }
+.sheet-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media print {
+  html.has-sheet { overflow: visible; }
+  html.has-sheet body { background: #fff !important; }
+  html.has-sheet body > :not(.sheet) { display: none !important; }
+  .sheet { position: static; overflow: visible; padding: 0; }
+  .sheet-bar { display: none; }
+  .sheet-team { overflow: visible; }
+  .sheet tr { break-inside: avoid; }
+  .sheet h3 { break-after: avoid; }
+}
+/* the table scrolls sideways on a phone: the players stay in view under it */
+.ev-squad ul { position: sticky; left: 0.8rem; width: min(560px, calc(100vw - 9.75rem)); }

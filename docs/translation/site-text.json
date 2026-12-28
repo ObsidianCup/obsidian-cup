@@ -6540,7 +6540,7 @@
  {
   "id": "reg3-17",
   "section": "Register page (30 Nov 2026)",
-  "en": "Team lists go public 5 days before the tournament. Complaints about age or level close 48 hours before it starts.",
+  "en": "From 5 days before the tournament, logged-in players can see the team lists. Complaints about age or level close 48 hours before it starts.",
   "bn": "",
   "placeholder": false
  },
@@ -8612,7 +8612,7 @@
  {
   "id": "par-7",
   "section": "Questions page: for parents (28 Dec 2026)",
-  "en": "Only organisers see the date of birth, the phone number, the profile photo and the photo of the ID. The ID photo is deleted after the check. A team captain sees whether a player is ready to play, not their date of birth. Team lists with players' names are published before a tournament.",
+  "en": "Only organisers see the date of birth, the phone number, the profile photo and the photo of the ID. The ID photo is deleted after the check. A team captain sees whether a player is ready to play, not their date of birth. From 5 days before a tournament, logged-in players can see the team lists, with names only.",
   "bn": "",
   "placeholder": false
  },
@@ -9699,7 +9699,7 @@
  {
   "id": "acct.thS2how",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "Each player adds a photo and sends their ID from their own account. A captain cannot do it for them, but can remind them.",
+  "en": "Each player adds a photo and sends their ID from their own account. A captain cannot do it for them, but can remind them. One player who is not ready holds up the whole team: if someone cannot finish in time, take them out under Players.",
   "bn": "",
   "placeholder": false
  },
@@ -9791,6 +9791,90 @@
   "id": "acct.stepThen",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "After these steps your account opens, with your profile and your team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqNewerPhoto",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "The player has sent a newer photo since you opened this page. Nothing was decided. Look at the new one below.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.lkNoEmergency",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "No emergency contact added.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evShowSquad",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Show players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evHideSquad",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Hide players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSheet",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Match-day list",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSheetHint",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Match-day list: every confirmed team with photos, ages, phone numbers and emergency contacts. Print it or save it as a PDF the night before, in case the venue has no internet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSheetWait",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Making the list…",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSheetNone",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "No confirmed teams yet. The list is made from confirmed teams.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSheetPrint",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Print or save as PDF",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evSheetPrivate",
+  "section": "Organiser: match day (29 Dec 2026)",
+  "en": "Private: for organisers and first aid only. Destroy it after the tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "faq-payrules",
+  "section": "Payment rules link (29 Dec 2026)",
+  "en": "Read the full payment and refund rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPayRules",
+  "section": "Payment rules link (29 Dec 2026)",
+  "en": "Read the full payment and refund rules",
   "bn": "",
   "placeholder": false
  }

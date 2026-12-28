@@ -3,11 +3,12 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process.argv[2]||'.';
 const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
-const scn={admin:true,profile:{},players:[],
+const scn={admin:true,profile:{},players:[{id:'pl1',legal_name:'Rina Akter',player_code:'OC-RIN77',date_of_birth:'2004-05-01',phone:'+8801711000000',emergency_name:'Selina Akter',emergency_relationship:'Mother',emergency_phone:'+8801722000000'}],
+ memberRows:[{team_id:'t1',player_id:'pl1'}],roster:[{player_id:'pl1',name:'Rina',player_code:'OC-RIN77',status:'approved',problem:'id_not_checked'}],
  events:[{id:'e1',name:'Obsidian Volleyball Cup Season 5',sport:'volleyball',status:'open',starts_on:'2027-02-12',venue:'National Volleyball Stadium',fee_bdt:null,price_early:3500,payment_number:'01700000000',pay_by:null,late_fee_per_day:0,
   event_categories:[{id:'c1',name:'Girls, open age',gender:'female',max_age:null,min_players:6,max_players:12,team_slots:8},{id:'c2',name:'U19 boys',gender:'male',max_age:19,min_players:6,max_players:12,team_slots:6}]}],
  evTeams:[{team_id:'t1',team_name:'Night Owls',category:'Girls, open age',status:'forming',players:7,paid_at:null,slot_held_until:'2027-01-10T10:00:00Z',ready_problem:'not_paid'},{team_id:'t2',team_name:'Old Hawks',category:'U19 boys',status:'withdrawn',players:0,paid_at:null,slot_held_until:'2026-12-01T10:00:00Z',ready_problem:'not_paid'}],
- teamRows:[{id:'t1',coach_name:'Coach Kamal'}],
+ teamRows:[{id:'t1',name:'Night Owls',captain_id:'pl1',category_id:'c1',status:'confirmed',coach_name:'Coach Kamal'}],
  evTerms:[{team_id:'t1',own_deadline:true,pay_until:'2027-01-15T10:00:00Z',late_charge:200},{team_id:'t2',own_deadline:false,pay_until:'2026-12-06T10:00:00Z',late_charge:0}],
  payQueue:[{payment_id:'pay1',team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',txid:'9AB3KD82LQ',amount:3500,from_last4:'1234',submitted_at:'2026-11-30T10:00:00Z'}]};
 (async()=>{const b=await chromium.launch();
@@ -47,6 +48,10 @@ for(const w of [1280,375]){
  await p.click('#evNew');await p.waitForTimeout(150);await p.fill('#evNewForm [name=name]','Futsal Cup Season 2');await p.fill('#evNewForm [name=payment_number]','123');
  await p.click('#evNewForm button[type=submit]');await p.waitForTimeout(200);
  ok(/01XXXXXXXXX/.test(await p.textContent('#evMsg')),w+' a wrong bKash number is refused',await p.textContent('#evMsg'));
+ await p.click('[data-squad="t1"]');await p.waitForSelector('.ev-squad');ok(/Rina Akter[\s\S]*ID not checked yet[\s\S]*\+8801711000000/.test(await p.textContent('.ev-squad')),w+' an organiser sees who is in a team, what is missing and the phone number');
+ await p.locator('.ev-squad').scrollIntoViewIfNeeded();await p.screenshot({path:`${O}/adm-squad-${w}.png`});
+ await p.click('[data-ev-sheet]');await p.waitForSelector('#evSheetBox');ok(/Night Owls[\s\S]*Rina Akter[\s\S]*Captain[\s\S]*Selina Akter, Mother/.test(await p.textContent('#evSheetBox')),w+' match-day list has the team, the captain and the emergency contact');
+ await p.screenshot({path:`${O}/adm-sheet-${w}.png`});await p.keyboard.press('Escape');ok(!(await p.$('#evSheetBox')),w+' Escape closes the list');
  const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,w+' no sideways scroll',ov);
  await (await p.$('#admEvents')).screenshot({path:`${O}/adm-events-${w}.png`});
  ok(errs.length===0,w+' no script errors',errs);await c.close();}

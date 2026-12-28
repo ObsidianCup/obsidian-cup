@@ -17,6 +17,7 @@
     const st={op:'select',payload:null};
     const run=async()=>{ log.push(table+':'+st.op);
       if (window.__fail && window.__fail.test(table+':'+st.op)) return {data:null,error:{message:'boom'}};
+      if(table==='profiles' && scn.admin && st.op==='select' && st.eq && st.eq.id) return {data:(scn.players||[]).concat(scn.photoQueue&&scn.photoQueue.map(x=>Object.assign({id:x.player_id},x))||[]).find(x=>x.id===st.eq.id)||null,error:null};
       if(table==='profiles' && scn.admin && st.op==='select') return {data:(scn.players||[]).slice(),error:null};
       if(table==='profiles'){ if(st.op==='update'){ Object.assign(profile, st.payload); } return {data: profile?Object.assign({},profile):null, error:null}; }
       if(table==='my_consents') return {data:consents.slice(),error:null};
@@ -32,6 +33,8 @@
       if(table==='teams') return {data:scn.teamRows||[],error:null};
       if(table==='team_payments') return {data:scn.payRows||[],error:null};
       if(table==='parent_notices') return window.__parentRow ? {data:await window.__parentRow(),error:null} : {data:null,error:{message:'no such table'}};
+      if(table==='id_submissions' && scn.admin && st.eq && st.eq.player_id){ const q=(scn.idQueue||[]).find(x=>x.player_id===st.eq.player_id); return {data:q?{submitted_at:window.__resent||q.submitted_at}:null,error:null}; }
+      if(table==='team_members') return {data:scn.memberRows||[],error:null};
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       if(table==='player_stories'){ if(st.op==='delete') scn.stories=(scn.stories||[]).filter(x=>x.id!==(st.eq||{}).id); return {data:st.op==='select'?(scn.stories||[]).slice():null,error:null}; }
       return {data:[],error:null}; };

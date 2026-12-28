@@ -85,7 +85,7 @@
               '</span> <button class="acct-link" type="button" data-cat-edit="' + c.id + '">' + esc(T('evEditCat')) + '</button> <button class="acct-link" type="button" data-cat-del="' + c.id + '">' + esc(T('evRemove')) + '</button></li>';
           }).join('') || '<li class="acct-muted">' + esc(T('evNoCats')) + '</li>') + '</ul>' + catForm(e.id) +
           '<h4>' + esc(T('evTeams')) + '</h4><div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-ev-confirm>' + esc(T('evConfirmReady')) + '</button>' +
-          '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-release>' + esc(T('evRelease')) + '</button></div><div class="ev-teams" data-ev-teams="' + e.id + '"><p class="acct-muted">' + esc(T('loading')) + '</p></div></div>' : '') +
+          '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-release>' + esc(T('evRelease')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-sheet>' + esc(T('evSheet')) + '</button></div><p class="acct-hint">' + esc(T('evSheetHint')) + '</p><div class="ev-teams" data-ev-teams="' + e.id + '"><p class="acct-muted">' + esc(T('loading')) + '</p></div></div>' : '') +
         '</article>';
     }).join('');
     if (openEv) loadTeams(openEv);
@@ -123,10 +123,67 @@
     box.innerHTML = rows.length ? '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>' + esc(T('evTeam')) + '</th><th>' + esc(T('evCat')) + '</th><th>' + esc(T('evStatus')) +
       '</th><th>' + esc(T('evDeadline')) + '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
         return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + (coach[x.team_id] ? '<br>' + esc(T('tmCoach') + ': ' + coach[x.team_id]) : '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(x.status === 'withdrawn' && terms[x.team_id] && !terms[x.team_id].pay_until ? 'evWithdrawn' : TEAMST[x.status] || x.status)) +
-          '</td><td>' + deadlineCell(x, terms[x.team_id]) + '</td><td>' + x.players + '</td><td>' +
+          '</td><td>' + deadlineCell(x, terms[x.team_id]) + '</td><td>' + x.players + (x.players && x.status !== 'withdrawn' ? '<br><button class="acct-link" type="button" data-squad="' + x.team_id + '" aria-expanded="false">' + esc(T('evShowSquad')) + '</button>' : '') + '</td><td>' +
           esc(x.paid_at ? dt(x.paid_at) : '—') + (x.paid_at && x.status !== 'withdrawn' ? '<br><button class="acct-link" type="button" data-unpay="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evUnpay')) + '</button>' : '') + '</td><td>' + esc(/confirmed|withdrawn/.test(x.status) ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) +
           (x.status !== 'withdrawn' && terms[x.team_id] ? (x.status === 'confirmed' ? '' : '<br>') + '<button class="acct-link" type="button" data-withdraw="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evWithdraw')) + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="acct-muted">' + esc(T('evNoTeams')) + '</p>';
+  }
+
+  // ---------- who is in a team, and the list to take to the venue ----------
+  function tel(n) { return n ? '<a href="tel:' + esc(String(n).replace(/[^+\d]/g, '')) + '">' + esc(n) + '</a>' : '—'; }
+  function person(id) { return (window.ocAdmin && ocAdmin.player(id)) || {}; }
+  function emergency(p, plain) { var who = [p.emergency_name, p.emergency_relationship].filter(Boolean).join(', '); return who || p.emergency_phone ? esc(who) + (who ? '<br>' : '') + (plain ? esc(p.emergency_phone || '—') : tel(p.emergency_phone)) : ''; }
+  var WHY = { id_not_checked: 'tmWhyId', photo_not_approved: 'tmWhyPhoto', guardian_required: 'tmWhyGuardian', gender: 'tmWhyGender', too_old: 'tmWhyTooOld', too_young: 'tmWhyTooYoung', level: 'tmWhyLevel',
+    level_not_allowed: 'tmWhyNotAllowed', bksp: 'tmWhyBksp', banned: 'tmWhyBanned', level_missing: 'tmWhyLevelMissing', profile_incomplete: 'tmWhyProfile' };
+  async function squad(b) {
+    var row = b.closest('tr'), next = row.nextElementSibling;
+    if (next && next.classList.contains('ev-squad')) { next.remove(); b.setAttribute('aria-expanded', 'false'); b.textContent = T('evShowSquad'); return; }
+    if (b.dataset.busy) return; b.dataset.busy = '1';
+    var r = await db.rpc('team_roster', { p_team: b.dataset.squad }); delete b.dataset.busy;
+    if (r.error) { msg(err(r.error)); return; }
+    b.setAttribute('aria-expanded', 'true'); b.textContent = T('evHideSquad');
+    row.insertAdjacentHTML('afterend', '<tr class="ev-squad"><td colspan="7"><ul>' + (r.data || []).map(function (x) {
+      var p = person(x.player_id);
+      return '<li><div><button class="acct-link" type="button" data-squad-look="' + esc(x.player_id) + '">' + esc(p.legal_name || x.name) + '</button> <span class="acct-hint">' + esc(x.player_code || '') + (x.status === 'requested' ? ' · ' + esc(T('tmRequested')) : '') + '</span><br><span class="acct-hint">' + esc(x.problem ? T(WHY[x.problem] || 'tmWhyProfile') : T('tmPlayerOk')) + '</span></div><div>' + tel(p.phone) + '</div></li>';
+    }).join('') + '</ul></td></tr>');
+  }
+  async function pages(make) {   // the database hands out 1,000 rows at a time
+    for (var all = [], from = 0; ; from += 1000) { var r = await make().range(from, from + 999); if (r.error) throw r.error; all = all.concat(r.data || []); if ((r.data || []).length < 1000) return all; }
+  }
+  async function sheet(id, b) {
+    if (b.dataset.busy) return; b.dataset.busy = '1';
+    var ev = events.find(function (x) { return x.id === id; }) || {};
+    msg(T('evSheetWait'), 'info');
+    try {
+      var teams = await pages(function () { return db.from('teams').select('id, name, captain_id, coach_name, category_id, status').eq('event_id', id).eq('status', 'confirmed').order('name').order('id'); });
+      if (!teams.length) { msg(T('evSheetNone'), 'info'); return; }
+      var mem = await pages(function () { return db.from('team_members').select('team_id, player_id').eq('event_id', id).eq('status', 'approved').order('team_id').order('player_id'); });
+      var cats = {}; (ev.event_categories || []).forEach(function (c) { cats[c.id] = c.name; });
+      teams.sort(function (a, c) { return String(cats[a.category_id]).localeCompare(String(cats[c.category_id])) || a.name.localeCompare(c.name); });
+      var old = document.getElementById('evSheetBox'); if (old) old.remove();
+      var html = teams.map(function (tm) {
+        var list = mem.filter(function (m) { return m.team_id === tm.id; }).map(function (m) { return person(m.player_id); }).filter(function (p) { return p.id; })
+          .sort(function (a, c) { return (c.id === tm.captain_id) - (a.id === tm.captain_id) || String(a.legal_name).localeCompare(String(c.legal_name)); });
+        return '<section class="sheet-team"><h3>' + esc(tm.name) + ' <small>' + esc(cats[tm.category_id] || '') + (tm.coach_name ? ' · ' + esc(T('tmCoach') + ': ' + tm.coach_name) : '') + '</small></h3><table><thead><tr><th></th><th>' + esc(T('aqProfilePhoto')) + '</th><th>' + esc(T('colName')) + '</th><th>' + esc(T('colAge')) + '</th><th>' + esc(T('colPhone')) + '</th><th>' + esc(T('secEmergency')) + '</th></tr></thead><tbody>' +
+          list.map(function (p) {
+            return '<tr><td><span class="sheet-tick"></span></td><td><span class="sheet-photo"' + (p.avatar_version ? ' data-sheet-photo="' + p.id + '" data-v="' + Number(p.avatar_version) + '"' : '') + '></span></td><td><strong>' + esc(p.legal_name || '—') + '</strong><br>' + esc(p.player_code || '') + (p.id === tm.captain_id ? ' · ' + esc(T('thCaptain')) : '') +
+              '</td><td>' + esc(ocAge(p.date_of_birth) == null ? '—' : ocAge(p.date_of_birth)) + '</td><td>' + esc(p.phone || '—') + '</td><td>' + (emergency(p, true) || '<em>' + esc(T('lkNoEmergency')) + '</em>') + '</td></tr>';
+          }).join('') + '</tbody></table></section>';
+      }).join('');
+      document.body.insertAdjacentHTML('beforeend', '<div id="evSheetBox" class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(T('evSheet')) + '" tabindex="-1"><div class="sheet-bar"><button class="acct-btn acct-btn-small" type="button" data-sheet-print>' + esc(T('evSheetPrint')) + '</button> <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-sheet-close>' + esc(T('adminClose')) + '</button></div><h2>' + esc(ev.name || '') + '</h2><p>' + esc([ev.starts_on, ev.venue].filter(Boolean).join(' · ')) + '</p><p>' + esc(T('evSheetPrivate')) + '</p>' + html + '</div>');
+      var box = document.getElementById('evSheetBox'); document.documentElement.classList.add('has-sheet'); box.focus();
+      box.addEventListener('click', function (e) { if (e.target.closest('[data-sheet-print]')) window.print(); if (e.target.closest('[data-sheet-close]')) shut(); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') shut();
+        if (e.key === 'Tab') { var f = box.querySelectorAll('button'), first = f[0], last = f[f.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+      });
+      function shut() { box.remove(); document.documentElement.classList.remove('has-sheet'); b.focus(); }
+      var todo = Array.prototype.slice.call(box.querySelectorAll('[data-sheet-photo]'));   // a few at a time
+      await Promise.all([1, 2, 3, 4, 5, 6].map(async function () {
+        for (var el; (el = todo.shift());) { var u = await ocAdmin.photo(el.dataset.sheetPhoto, el.dataset.v); if (u) { var i = document.createElement('img'); i.alt = ''; i.src = u; el.appendChild(i); } }
+      }));
+      msg('');
+    } catch (e) { msg(err(e)); } finally { delete b.dataset.busy; }
   }
 
   async function payments() {
@@ -180,6 +237,9 @@
       }
       var wd = e.target.closest('[data-withdraw]');
       if (wd && window.confirm(T('evWithdrawConfirm', { team: wd.dataset.name }))) { var w = await db.rpc('withdraw_team', { p_team: wd.dataset.withdraw }); if (w.error) msg(err(w.error)); else { msg(T('evSaved'), 'ok'); loadTeams(id); } }
+      var sq = e.target.closest('[data-squad]'); if (sq) squad(sq);
+      var sl = e.target.closest('[data-squad-look]'); if (sl && window.ocAdmin) ocAdmin.look(sl.dataset.squadLook);
+      var sh = e.target.closest('[data-ev-sheet]'); if (sh) sheet(id, sh);
       var due = e.target.closest('[data-due]'); if (due) deadlineForm(due);
       if (e.target.closest('[data-due-cancel]')) e.target.closest('form').remove();
       if (e.target.closest('[data-due-general]')) saveDeadline(e.target.closest('form'), null);

@@ -571,3 +571,6 @@ html.m-on .hd .g-hero-full::after { animation: none; }
   .br.hd .g-hero-full::before { background: linear-gradient(to top, #0a0e10 0%, rgba(10, 14, 16, 0.82) 30%, rgba(10, 14, 16, 0.5) 60%, rgba(10, 14, 16, 0.35) 100%); }
   .br .br-pagehead::before { background: linear-gradient(to top, var(--glass) 0%, rgba(11, 16, 18, 0.78) 35%, rgba(11, 16, 18, 0.4) 70%, rgba(11, 16, 18, 0.5) 100%); }
 }
+
+/* a link on a line of its own in an answer: easy to tap */
+.g-faq details p > a:only-child[data-key] { display: inline-flex; align-items: center; min-height: 44px; }

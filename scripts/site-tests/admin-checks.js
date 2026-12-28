@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process.argv[2];
 const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
 const scn={admin:true,profile:{},players:[
- {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1},
+ {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1,emergency_name:'Selina Akter',emergency_relationship:'Mother',emergency_phone:'+8801722000000'},
  {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',old_level:'club'},
  {id:'p4',player_code:'OC-TAS44',legal_name:'Tasnim Noor',email:'t@example.com',date_of_birth:'2003-02-02',gender:'female',created_at:'2026-11-22T10:00:00Z'}],
  idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
@@ -29,6 +29,12 @@ for(const w of [1280,375]){
  const cl=await p.$('[data-qpanel="claims"]');await cl.screenshot({path:`${O}/adm-claims-${w}.png`});
  await p.click('[data-qpanel="claims"] [data-q="approve"]');await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='admin_decide_claim'&&x[1].p_approve===true),w+' approve calls the database');
+ // the player sent another photo while the page was open: nothing is decided on the old one
+ await p.click('[data-qtab="ids"]');await p.evaluate(()=>{window.__resent='2026-12-01T09:00:00Z'});
+ await p.fill('[data-qpanel="ids"] [data-f="name"]','Rina Akter Mim');await p.click('[data-qpanel="ids"] [data-q="approve"]');await p.waitForTimeout(300);
+ ok(/newer photo/.test(await p.textContent('#aqMsg'))&&!(await p.evaluate(()=>window.__admin)).some(x=>x[0]==='admin_check_id'),w+' a photo that changed in the meantime is not decided on');
+ ok(await p.inputValue('[data-qpanel="ids"] [data-f="name"]')==='Rina Akter Mim',w+' what was typed stays when the list is drawn again');
+ await p.fill('[data-qpanel="ids"] [data-f="name"]','Rina Akter');await p.evaluate(()=>{window.__resent=null});
  await p.evaluate(()=>{window.__removeFails=true});
  await p.click('[data-qtab="ids"]');await p.click('[data-qpanel="ids"] [data-q="approve"]');await p.waitForTimeout(300);
  const ck=(await p.evaluate(()=>window.__admin)).find(x=>x[0]==='admin_check_id');ok(ck&&ck[1].p_dob==='2004-05-01'&&ck[1].p_gender==='female',w+' ID approval sends name, DOB and gender');
@@ -42,6 +48,7 @@ for(const w of [1280,375]){
  ok((await p.evaluate(()=>window.__admin)).some(x=>x[0]==='admin_ask_new_photo'&&x[1].p_player==='p3'),w+' asking for a new photo calls the database');
  ok(/photo removed/i.test(await p.textContent('#aqMsg')),w+' and says so');
  await p.click('[data-look="p1"]');await p.waitForTimeout(300);
+ ok(/Selina Akter, Mother/.test(await p.textContent('#admLook'))&&!!(await p.$('#admLook a[href="tel:+8801722000000"]')),w+' look-up shows the emergency contact');
  ok(!!(await p.$('#lookAskPhoto')),w+' look-up can ask any player with a photo for a new one');
  await p.click('[data-look="p2"]');await p.waitForTimeout(300);
  ok(!(await p.$('#lookAskPhoto')),w+' no button for a player without a photo');

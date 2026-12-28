@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 28 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 29 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -44,6 +44,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   (`bkashWay` in `js/config.js`); the number itself goes only in Tournaments, never in the repo.
 - First-timers (29 Dec): every step says what to do and what happens next; keep it that way. The tabs Home, Profile, Team, Trophy room show only
   inside My account after the 5 sign-up steps; logged-in people also find them in the menu on every page (`.g-menu-acc`).
+- Critical review (29 Dec), organiser side: a photo sent again showed as the OLD one until a reload, only the newest 1,000 accounts were listed,
+  typed corrections were lost after each approval (all fixed). New: "Show players", "Match-day list" to print, emergency contact in the look-up,
+  payment policy at `legal.html?doc=payment`. Open: nobody agrees to the participation agreement, captain declaration or payment policy anywhere
+  (sample on branch `agree-sample`, waits for a yes); a turned-down ID gives the player no reason.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to
@@ -137,7 +141,6 @@ The Terms, media, payment and guardian texts still have no Bangla. Registration-
   `site-check.yml` and read its log: it lists texts the database does not know yet.
 - `pages/fixtures.html` with `tournamentActive: true` shows only a heading from `js/config.js` (still Season 4,
   English only), no match list. Needs the Season 5 dates first.
-- Team, category and payment problems found while reading the code on 28 Dec are with the registration thread.
 
 ## Log
 

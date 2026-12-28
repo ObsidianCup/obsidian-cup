@@ -202,7 +202,7 @@
       else {
         h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + (m.slot_held_until ? '<p class="tm-deadline">' + esc(payBy(m)) + '</p>' : '') +
           (m.payment_status === 'rejected' ? '<p class="acct-msg acct-msg-error">' + esc(T('tmPayRejected')) + '</p>' : '') +
-          (m.payment_number ? '<p class="acct-muted th-payhow">' + esc(T('thPayHow')) + '</p>' + ocBkash.guide(m, copyBtn) : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
+          (m.payment_number ? '<p class="acct-muted th-payhow">' + esc(T('thPayHow')) + ' <a href="/pages/legal.html?doc=payment" target="_blank" rel="noopener">' + esc(T('thPayRules')) + '</a></p>' + ocBkash.guide(m, copyBtn) : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
           (!m.payment_number ? '</div>' : '<form class="tm-payform" data-team="' + m.team_id + '" novalidate><div class="acct-field"><label for="txid-' + m.team_id + '">' + esc(T('tmTxid')) + '</label><input class="acct-input" id="txid-' + m.team_id + '" name="txid" aria-describedby="payHint-' + m.team_id + ' payMsg-' + m.team_id + '" autocomplete="off" autocapitalize="characters" spellcheck="false" /><p class="acct-hint" id="payHint-' + m.team_id + '">' + esc(T('bkIdHint')) + '</p></div>' +
           '<div class="acct-field"><label for="last4-' + m.team_id + '">' + esc(T('tmLast4')) + '</label><input class="acct-input" id="last4-' + m.team_id + '" name="last4" aria-describedby="payMsg-' + m.team_id + '" maxlength="4" inputmode="numeric" /></div>' +
           '<div class="tm-msg" id="payMsg-' + m.team_id + '" role="alert"></div><button class="acct-btn acct-btn-small" type="submit">' + esc(T('tmPaySend')) + '</button></form></div>');

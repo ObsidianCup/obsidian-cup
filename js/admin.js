@@ -176,10 +176,22 @@
   }
 
   async function load() {
-    const { data, error } = await db.from('profiles').select('*').order('created_at', { ascending: false });
-    if (error) { $('#admMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('genericError'))}</p>`; return; }
-    players = data || [];
+    const all = [];   // the database hands out 1,000 rows at a time
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from('profiles').select('*').order('created_at', { ascending: false }).order('id').range(from, from + 999);
+      if (error) { $('#admMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('genericError'))}</p>`; return; }
+      all.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    players = all;
     render();
+  }
+  // after one decision: only that player again, not the whole list
+  async function loadOne(id) {
+    const { data, error } = await db.from('profiles').select('*').eq('id', id).maybeSingle();
+    const i = players.findIndex(x => x.id === id);
+    if (error || !data || i < 0) { await load(); return; }
+    players[i] = data;
   }
 
   function filtered() {
@@ -269,18 +281,25 @@
     $('#admQueue').addEventListener('click', onStoryRemove);
   }
   const docCache = new Map();
-  const docOf = (bucket, path) => {
-    const key = bucket + '/' + path;
+  // v changes when the player sends another photo under the same name: without it the old photo would stay on screen
+  const docOf = (bucket, path, v) => {
+    const key = bucket + '/' + path + '#' + v;
     if (!docCache.has(key)) docCache.set(key, db.storage.from(bucket).download(path).then(({ data }) => data ? URL.createObjectURL(data) : null).catch(() => null));
     return docCache.get(key);
   };
-  async function fillImgs(root) {
-    for (const el of root.querySelectorAll('[data-img]')) {
-      const [bucket, path] = el.dataset.img.split('|');
-      const url = await docOf(bucket, path);
-      if (!el.isConnected) continue;
+  let imgWatch = null;
+  function fillImgs(root) {   // each photo is fetched when it comes near the screen
+    if (imgWatch) imgWatch.disconnect();
+    const fill = async el => {
+      const [bucket, path, v] = el.dataset.img.split('|');
+      const url = await docOf(bucket, path, v);
+      if (!el.isConnected) return;
       el.innerHTML = url ? `<a href="${url}" target="_blank" rel="noopener"><img alt="" src="${url}" /></a>` : `<span class="acct-hint">${ocEscape(t('aqPhotoNoLoad'))}</span>`;
-    }
+    };
+    const els = root.querySelectorAll('[data-img]');
+    if (!window.IntersectionObserver) { els.forEach(fill); return; }
+    imgWatch = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { imgWatch.unobserve(e.target); fill(e.target); } }), { rootMargin: '800px' });
+    els.forEach(el => imgWatch.observe(el));
   }
   async function loadQueues() {
     const [ids, photos, claims, seasons] = await Promise.all([
@@ -295,13 +314,19 @@
     $('#aqCount').textContent = n ? t('aqWaitingN', { n }) : t('aqNone');
     $('#aqCount').className = 'acct-badge ' + (n ? 'is-wait' : 'is-ok');
     const none = `<p class="acct-muted">${ocEscape(t('aqNone'))}</p>`;
+    // corrections typed in other cards survive when the list is drawn again (same photo only)
+    const typed = {};
+    document.querySelectorAll('.adm-qitem[data-kind="id"]').forEach(el => el.querySelectorAll('[data-f]').forEach(i => {
+      const was = i.tagName === 'SELECT' ? ([...i.options].find(o => o.defaultSelected) || i.options[0]).value : i.defaultValue;
+      if (i.value !== was) typed[el.dataset.qid + '|' + el.dataset.v + '|' + i.dataset.f] = i.value;
+    }));
     const panel = k => document.querySelector(`[data-qpanel="${k}"]`);
     panel('ids').innerHTML = I.length ? I.map(x => `
-      <article class="adm-qitem" data-qid="${x.player_id}" data-kind="id" data-photos="${x.photo_count}">
+      <article class="adm-qitem" data-qid="${x.player_id}" data-kind="id" data-photos="${x.photo_count}" data-v="${ocEscape(x.submitted_at || '')}">
         <div class="adm-qphotos">
-          <figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp"></div><figcaption>${ocEscape(t('aqProfilePhoto'))}</figcaption></figure>
-          <figure><div class="adm-qimg" data-img="id-docs|${x.player_id}/id-1.webp"></div><figcaption>${ocEscape(t(ID_KEYS[x.id_type]))}</figcaption></figure>
-          ${x.photo_count > 1 ? `<figure><div class="adm-qimg" data-img="id-docs|${x.player_id}/id-2.webp"></div><figcaption>${ocEscape(t('aqSchoolId'))}</figcaption></figure>` : ''}
+          <figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp|${Number(x.avatar_version) || 0}"></div><figcaption>${ocEscape(t('aqProfilePhoto'))}</figcaption></figure>
+          <figure><div class="adm-qimg" data-img="id-docs|${x.player_id}/id-1.webp|${ocEscape(x.submitted_at || '')}"></div><figcaption>${ocEscape(t(ID_KEYS[x.id_type]))}</figcaption></figure>
+          ${x.photo_count > 1 ? `<figure><div class="adm-qimg" data-img="id-docs|${x.player_id}/id-2.webp|${ocEscape(x.submitted_at || '')}"></div><figcaption>${ocEscape(t('aqSchoolId'))}</figcaption></figure>` : ''}
         </div>
         <div class="adm-qbody">
           <p><code>${ocEscape(x.player_code || '—')}</code> · ${ocEscape(t('aqSentOn', { date: fmtDate(x.submitted_at) }))}</p>
@@ -323,8 +348,8 @@
         </div>
       </article>`).join('') : none;
     panel('photos').innerHTML = P.length ? P.map(x => `
-      <article class="adm-qitem" data-qid="${x.player_id}" data-kind="photo">
-        <div class="adm-qphotos"><figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp"></div><figcaption>${ocEscape(t('aqNewPhoto'))}</figcaption></figure></div>
+      <article class="adm-qitem" data-qid="${x.player_id}" data-kind="photo" data-v="${Number(x.avatar_version) || 0}">
+        <div class="adm-qphotos"><figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp|${Number(x.avatar_version) || 0}"></div><figcaption>${ocEscape(t('aqNewPhoto'))}</figcaption></figure></div>
         <div class="adm-qbody"><p><strong>${ocEscape(x.legal_name || '—')}</strong> · <code>${ocEscape(x.player_code || '')}</code></p>
           <p class="acct-hint">${ocEscape(t('aqPhotoHint'))}</p>
           <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
@@ -346,7 +371,10 @@
         </div></article>`;
     }).join('') : none;
     fillImgs($('#admQueue'));
-    I.forEach(x => parentBox(document.querySelector(`[data-parent="${x.player_id}"]`), x.player_id));
+    document.querySelectorAll('.adm-qitem[data-kind="id"]').forEach(el => el.querySelectorAll('[data-f]').forEach(i => {
+      const v = typed[el.dataset.qid + '|' + el.dataset.v + '|' + i.dataset.f]; if (v != null) i.value = v;
+    }));
+    I.filter(x => !(ocAge(x.date_of_birth) >= 18)).forEach(x => parentBox(document.querySelector(`[data-parent="${x.player_id}"]`), x.player_id));
     render();
   }
   // One person, two accounts: another account with the same name and date of birth.
@@ -379,12 +407,26 @@
       if (kept) idPhotoLeft([id + '/id-1.webp', id + '/id-2.webp']);
     });
   }
+  // The page can be open for hours: has the player sent another photo since this one was drawn?
+  async function sameAsShown(item, kind, id) {
+    const r = kind === 'id' ? await db.from('id_submissions').select('submitted_at').eq('player_id', id).maybeSingle()
+      : await db.from('profiles').select('avatar_version').eq('id', id).maybeSingle();
+    if (r.error) return true;   // the database still checks the decision itself
+    const now = r.data ? (kind === 'id' ? r.data.submitted_at : r.data.avatar_version) : '';
+    return kind === 'id' ? Date.parse(now) === Date.parse(item.dataset.v) : String(Number(now) || 0) === item.dataset.v;
+  }
   async function onQueueClick(e) {
     const b = e.target.closest('[data-q]'); if (!b) return;
     const item = b.closest('.adm-qitem'), kind = item.dataset.kind, id = item.dataset.qid, ok = b.dataset.q === 'approve';
     const say = (text, k) => { item.querySelector('.adm-qmsg').innerHTML = `<p class="acct-msg acct-msg-${k || 'error'}">${ocEscape(text)}</p>`; };
     if (!ok && !window.confirm(t(kind === 'photo' ? 'aqAskNewConfirm' : 'aqRejectConfirm'))) return;
     b.disabled = true;
+    if ((kind === 'id' || kind === 'photo') && !(await sameAsShown(item, kind, id))) {
+      await loadOne(id); await loadQueues();
+      $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-info" role="status">${ocEscape(t('aqNewerPhoto'))}</p>`;
+      $('#aqMsg').scrollIntoView({ block: 'nearest' });
+      return;
+    }
     let res, left = null;
     if (kind === 'id') {
       const files = [id + '/id-1.webp'].concat(item.dataset.photos === '2' ? [id + '/id-2.webp'] : []);
@@ -402,7 +444,7 @@
     if (res.error) { say(ocErrorMessage(res.error)); return; }
     // the last player of a paid team may just have become ready: confirm now, not at the hourly check
     if (ok && (kind === 'id' || kind === 'photo')) await db.rpc('confirm_ready_teams');
-    await load();
+    if (kind === 'id' || kind === 'photo') await loadOne(id);
     await loadQueues();
     $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t(ok ? 'aqApproved' : kind === 'photo' ? 'aqAskedNew' : 'aqRejected'))}</p>`;
     if (left) idPhotoLeft(left);
@@ -511,6 +553,9 @@
     $('#admLookBody').insertAdjacentHTML('afterbegin', `<p class="acct-msg acct-msg-ok" role="status">${ocEscape(t(r.data === 'parent' ? 'idSeenParentOk' : 'idSeenOk'))}</p>`);
   }
 
+  const tel = n => n ? `<a href="tel:${ocEscape(String(n).replace(/[^+\d]/g, ''))}">${ocEscape(n)}</a>` : '';
+  // for the team lists in js/admin-events.js
+  window.ocAdmin = { player: id => players.find(x => x.id === id), photo: (id, v) => photoOf(id, v), look: id => lookUp(id) };
   async function lookUp(id) {
     const p = players.find(x => x.id === id);
     if (!p) return;
@@ -532,6 +577,9 @@
         <div><dt>${ocEscape(t('colStatus'))}</dt><dd><span class="acct-badge ${p.verified_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.verified_at ? 'cardIdOk' : 'cardIdNo'))}</span></dd></div>
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
+      <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('secEmergency'))}</p>
+        <p>${p.emergency_phone || p.emergency_name ? `${ocEscape([p.emergency_name, p.emergency_relationship].filter(Boolean).join(', '))} ${tel(p.emergency_phone)}` : ocEscape(t('lkNoEmergency'))}</p>
+        <p class="acct-hint">${ocEscape(t('colPhone'))}: ${p.phone ? tel(p.phone) : '—'}</p></div>
       <div id="admLookParent"></div>
       ${p.verified_at || p.id_seen_at || queuedIds.has(p.id) ? '' : seenForm(p)}
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
