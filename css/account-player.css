@@ -285,6 +285,7 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 .tm-linkrow { display: flex; gap: 8px; }
 .tm-linkrow .acct-input { flex: 1; min-width: 0; }
 .tm-pay { margin-top: 8px; padding-top: 4px; border-top: 1px solid #2a3337; }
+.tm-steps .tm-copy { display: flex; align-items: center; margin: 6px 0 4px; min-height: 44px; }
 .tm-steps { margin: 0 0 16px; padding-left: 1.25rem; color: #c9cfd0; display: grid; gap: 6px; line-height: 1.5; }
 .tm-paid { margin: 16px 0 0; color: #a8e0bc; font-weight: 500; }
 .tm-join-name { margin: 0 0 16px; color: #eeeae3; }

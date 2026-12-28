@@ -6790,6 +6790,27 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmCopy",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Copy",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCopyNumber",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Copy the bKash number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCopyCode",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Copy the reference",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmTxid",
   "section": "Team tab (30 Nov 2026)",
   "en": "bKash transaction ID",

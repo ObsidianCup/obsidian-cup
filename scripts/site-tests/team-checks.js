@@ -32,6 +32,10 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
   ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='captain_set_vice'&&x[1].p_player),n+': the captain chooses a vice captain');
   await p.fill('.tm-coach [name=coach]','Coach Kamal');await p.click('.tm-coach [type=submit]');await p.waitForTimeout(300);
   ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='captain_set_coach'&&x[1].p_name==='Coach Kamal'),n+': the captain names a coach');
+  await p.context().grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});await p.click('[data-copy="01700000000"]');await p.waitForTimeout(150);
+  ok(await p.evaluate(()=>navigator.clipboard.readText())==='01700000000'&&(await p.textContent('[data-copied]')).length>2&&(await p.locator('[data-copy="T-ABC234"]').boundingBox()).height>=44,n+': the bKash number is copied, and screen readers hear it');
+  ok(await p.evaluate(()=>[...document.querySelectorAll('#teamApp input,#teamApp select')].every(i=>i.labels.length)),n+': every box in the Team tab has its label');
+  await p.locator('.tm-pay').screenshot({path:`${process.argv[2]}/pay-${n.replace(/\W+/g,'-')}.png`});
   await p.click('.tm-payform button[type=submit]');await p.waitForTimeout(100);
   ok((await p.textContent('.tm-payform .tm-msg')).length>5,n+': a missing transaction ID is refused');
   await p.fill('.tm-payform [name=txid]','9ab3kd82lq');await p.click('.tm-payform button[type=submit]');await p.waitForTimeout(300);

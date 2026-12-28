@@ -62,7 +62,8 @@
     if (!myId) { var ses = await db.auth.getSession(); myId = ses && ses.data && ses.data.session && ses.data.session.user ? ses.data.session.user.id : null; }
     var join = joinFromAddress() || joinRead();
     var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name')]);
-    if (res[0].error || res[1].error) { box.innerHTML = '<p class="acct-msg acct-msg-info">' + esc(T('tmNotReady')) + '</p>'; return; }
+    if (res[0].error || res[1].error) { var bad = res[0].error || res[1].error, down = typeof ocIsDown === 'function' && ocIsDown(bad);
+      box.innerHTML = '<p class="acct-msg acct-msg-' + (down ? 'error' : 'info') + '">' + esc(down ? ocErrorMessage(bad) : T('tmNotReady')) + '</p>'; return; }
     var mine = res[0].data || [], open = res[1].data || [];
     // vice captain and late charge (034); without them the rest still works
     (res[2].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.terms = x; }); });
@@ -104,6 +105,21 @@
     box.innerHTML = html;
   }
 
+  // the bKash number and the team code are typed into another app: copy them instead
+  function copyBtn(text, label) {
+    return text ? ' <button class="acct-btn acct-btn-ghost acct-btn-small tm-copy" type="button" data-tm="copy" data-copy="' + esc(text) + '" aria-label="' + esc(T(label)) + '">' + esc(T('tmCopy')) + '</button>' : '';
+  }
+  async function copy(b) {
+    var ok = true;
+    try { await navigator.clipboard.writeText(b.dataset.copy); }
+    catch (e) {   // some browsers inside other apps do not allow it
+      var i = document.createElement('textarea'); i.value = b.dataset.copy; i.style.position = 'fixed'; i.style.opacity = '0';
+      document.body.appendChild(i); i.select(); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } i.remove(); b.focus();
+    }
+    if (!ok) return;
+    var live = $('[data-copied]', b.closest('.tm-pay')); if (live) live.textContent = T('copied');
+    b.textContent = T('copied'); setTimeout(function () { b.textContent = T('tmCopy'); if (live) live.textContent = ''; }, 2000);
+  }
   function payBy(m) {
     var x = m.terms || {}, v = { when: date(m.slot_held_until, true), last: date(x.pay_until, true), fee: money(x.late_fee_per_day), charge: money(x.late_charge) };
     if (x.late_charge) return T('tmLate', v);
@@ -143,7 +159,7 @@
     else if (m.coach && m.my_status === 'approved') h += '<p class="acct-muted">' + esc(T('tmCoach')) + ': ' + esc(m.coach) + '</p>';
     if (m.is_captain && open && m.status === 'confirmed') h += '<p class="acct-hint">' + esc(T('tmSwapHint')) + '</p>';
     if (m.is_captain && link && open) {
-      h += '<div class="tm-link"><label>' + esc(T('tmLinkLabel')) + '</label><div class="tm-linkrow"><input class="acct-input" readonly value="' + esc(link) + '" />' +
+      h += '<div class="tm-link"><label for="link-' + m.team_id + '">' + esc(T('tmLinkLabel')) + '</label><div class="tm-linkrow"><input class="acct-input" id="link-' + m.team_id + '" readonly value="' + esc(link) + '" />' +
         '<button class="acct-btn acct-btn-small" type="button" data-tm="share" data-link="' + esc(link) + '" data-name="' + esc(m.team_name) + '">' + esc(T('tmShare')) + '</button></div></div>';
     }
     // payment
@@ -152,11 +168,11 @@
       else {
         h += '<div class="tm-pay"><h3 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h3>' +
           (m.payment_status === 'rejected' ? '<p class="acct-msg acct-msg-error">' + esc(T('tmPayRejected')) + '</p>' : '') +
-          (m.payment_number ? '<ol class="tm-steps"><li>' + esc(T('tmPay1', { amount: money(m.price), number: m.payment_number })) + '</li><li>' + esc(T('tmPay2', { code: m.join_code || '' })) + '</li><li>' + esc(T('tmPay3')) + '</li></ol>'
+          (m.payment_number ? '<ol class="tm-steps"><li>' + esc(T('tmPay1', { amount: money(m.price), number: m.payment_number })) + copyBtn(m.payment_number, 'tmCopyNumber') + '</li><li>' + esc(T('tmPay2', { code: m.join_code || '' })) + copyBtn(m.join_code, 'tmCopyCode') + '</li><li>' + esc(T('tmPay3')) + '</li></ol><p class="acct-visually-hidden" role="status" data-copied></p>'
                             : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
-          (!m.payment_number ? '</div>' : '<form class="tm-payform" data-team="' + m.team_id + '" novalidate><div class="acct-row"><div class="acct-field"><label>' + esc(T('tmTxid')) + '</label><input class="acct-input" name="txid" maxlength="14" autocomplete="off" autocapitalize="characters" /></div>' +
-          '<div class="acct-field"><label>' + esc(T('tmLast4')) + '</label><input class="acct-input" name="last4" maxlength="4" inputmode="numeric" /></div></div>' +
-          '<div class="tm-msg"></div><button class="acct-btn acct-btn-small" type="submit">' + esc(T('tmPaySend')) + '</button></form></div>');
+          (!m.payment_number ? '</div>' : '<form class="tm-payform" data-team="' + m.team_id + '" novalidate><div class="acct-row"><div class="acct-field"><label for="txid-' + m.team_id + '">' + esc(T('tmTxid')) + '</label><input class="acct-input" id="txid-' + m.team_id + '" name="txid" aria-describedby="payMsg-' + m.team_id + '" maxlength="14" autocomplete="off" autocapitalize="characters" /></div>' +
+          '<div class="acct-field"><label for="last4-' + m.team_id + '">' + esc(T('tmLast4')) + '</label><input class="acct-input" id="last4-' + m.team_id + '" name="last4" aria-describedby="payMsg-' + m.team_id + '" maxlength="4" inputmode="numeric" /></div></div>' +
+          '<div class="tm-msg" id="payMsg-' + m.team_id + '" role="alert"></div><button class="acct-btn acct-btn-small" type="submit">' + esc(T('tmPaySend')) + '</button></form></div>');
       }
     } else if (m.paid_at) h += '<p class="tm-paid">' + esc(T('tmPaid', { when: date(m.paid_at) })) + '</p>';
     if (!m.is_captain && m.status !== 'confirmed') h += '<button class="acct-link" type="button" data-tm="leave" data-team="' + m.team_id + '">' + esc(T('tmLeave')) + '</button>';
@@ -210,6 +226,7 @@
       if (k === 'remove' && window.confirm(T('tmRemoveConfirm'))) act('captain_remove', { p_team: id, p_player: b.dataset.p }, '[data-team="' + id + '"] .tm-team-msg');
       if (k === 'withdraw' && window.confirm(T('tmWithdrawConfirm'))) act('withdraw_team', { p_team: id }, '[data-team="' + id + '"] .tm-team-msg');
       if (k === 'leave' && window.confirm(T('tmLeaveConfirm'))) act('leave_team', { p_team: b.dataset.team }, '[data-team="' + b.dataset.team + '"] .tm-team-msg');
+      if (k === 'copy') copy(b);
       if (k === 'share') {
         var text = T('tmShareText', { team: b.dataset.name });
         if (navigator.share) navigator.share({ title: 'Obsidian Cup', text: text, url: b.dataset.link }).catch(function () {});
@@ -227,8 +244,9 @@
       if (e.target.classList.contains('tm-coach')) act('captain_set_coach', { p_team: e.target.dataset.team, p_name: e.target.coach.value }, '[data-team="' + e.target.dataset.team + '"] .tm-team-msg', T('tmCoachSaved'));
       if (e.target.classList.contains('tm-payform')) {
         var f = e.target, tx = f.txid.value.replace(/\s/g, '').toUpperCase(), l4 = f.last4.value.trim();
-        if (!/^[A-Z0-9]{8,12}$/.test(tx)) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('tmErrTxid')) + '</p>'; return; }
-        if (l4 && !/^\d{4}$/.test(l4)) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('tmErrLast4')) + '</p>'; return; }
+        var wrong = !/^[A-Z0-9]{8,12}$/.test(tx) ? 'txid' : l4 && !/^\d{4}$/.test(l4) ? 'last4' : '';
+        f.txid.setAttribute('aria-invalid', String(wrong === 'txid')); f.last4.setAttribute('aria-invalid', String(wrong === 'last4'));
+        if (wrong) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T(wrong === 'txid' ? 'tmErrTxid' : 'tmErrLast4')) + '</p>'; f[wrong].focus(); return; }
         act('submit_payment', { p_team: f.dataset.team, p_txid: tx, p_from_last4: l4 || null }, '[data-team="' + f.dataset.team + '"] .tm-team-msg', T('tmPaySent'));
       }
     });
