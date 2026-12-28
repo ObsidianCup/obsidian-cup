@@ -8678,5 +8678,425 @@
   "en": "Add it in Profile",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.thDaysTo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "days to go",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDayTo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "day to go",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thToday",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The tournament is here",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thNow",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "What to do now",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thJump",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Parts of the team page",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSquad",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Squad",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSquadN",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} players, at least {min}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thReady",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Checks",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thReadyN",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} of {all} ready",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thYou",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Your checks",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thNotReady",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Something is missing",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thFee",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Entry fee",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thFeePaid",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Received",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thFeeWait",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Being checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thFeeNot",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Not paid yet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPlace",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Place",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPlaceNot",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Not confirmed yet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thGoPay",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Go to payment",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thGoSquad",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "See the squad",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thGoProfile",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open my profile",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thYouNeed",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Before the first match: {what}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAsked1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "1 player asked to join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAsked",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} players asked to join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLeft1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "1 player in the squad is not ready yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLeft",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} players in the squad are not ready yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRemind",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Send a reminder",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRemindText",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{team}: some of us are not ready for Obsidian Cup yet. Log in, open Profile and finish what is missing:",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thOver",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "This tournament is over. Thank you for playing.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thOverBtn",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Share a player story",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thCaptain",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Captain",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPayment",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Payment",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thCup",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Tournament",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRules",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDates",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Dates",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDate",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Date",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thVenue",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Venue",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thCategory",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thUpTo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "up to age {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSize",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Players in a team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSizeN",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{min} to {max}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLibero",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Liberos",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thKeeper",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Goalkeepers",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thUpToN",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "up to {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLock",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Team lists lock on",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesLead",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Tap a heading to read it here.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesVolley",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Volleyball rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesFutsal",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Futsal rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesPlay",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Who can play",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesSeason",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Season rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPdf",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Download the rules (PDF)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAllRules",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open the full rules page",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesFail",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The rules did not load. Open the full rules page instead.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLists",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "All teams and players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thListsNone",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "No team is confirmed yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvoice",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Invoice",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvNo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Invoice number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvAmount",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Amount, paid with bKash",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvSent",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Payment sent on",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvPrint",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Print or save",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvMail",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The same invoice went by email to the captain and the vice captain.",
+  "bn": "",
+  "placeholder": false
  }
 ]
