@@ -16,7 +16,10 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  let p=await open(b,{});ok(/not open yet/i.test(await p.textContent('#teamApp')),'no open tournament: registration not open yet');
  ok(!(await p.$('.acctx-soon')),'the Team tab no longer says Soon');await p.context().close();
  // start a team
- p=await open(b,{openCats:OPEN});await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(150);
+ p=await open(b,{openCats:OPEN});ok(!(await p.$('#tmStartForm'))&&await p.locator('.mr li').count()===6&&/Starting a team does not hold a place/.test(await p.textContent('.mr')),'a captain first gets the must-read page');
+ await p.screenshot({path:`${O}/mr-cap.png`,fullPage:true});await p.click('[data-tm=read]');await p.waitForTimeout(600);ok(!(await p.$('.mr'))&&await p.evaluate(()=>document.activeElement.id)==='tmCat','then the form, ready to fill in');
+ await p.reload();await p.waitForTimeout(1800);ok(!(await p.$('.mr'))&&!!(await p.$('#tmStartForm')),'the must-read page comes once');
+ await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(150);
  ok((await p.textContent('#tmStartMsg')).length>5,'starting without a category says so');
  await p.selectOption('#tmCat','c1');await p.fill('#tmName','Night Owls');await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(300);
  ok(/Tick/.test(await p.textContent('#tmStartMsg'))&&!(await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='start_team'),'a captain cannot start a team without agreeing');
@@ -65,6 +68,7 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  // join with a link
  p=await open(b,{joinTeam:{team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',status:'forming'}},null,'?join=T-ABC234');
  ok(/Night Owls/.test(await p.textContent('.tm-join')),'the team link shows which team');
+ ok(!(await p.$('[data-tm="join"]'))&&/Send your ID today/.test(await p.textContent('.mr'))&&/Night Owls/.test(await p.textContent('.tm-join')),'a player first gets their own must-read page');await p.click('[data-tm=read]');await p.waitForTimeout(600);
  await p.click('[data-tm="join"]');await p.waitForTimeout(300);
  ok(/Tick/.test(await p.textContent('#tmJoinMsg'))&&!(await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='request_join'),'a player cannot ask to join without agreeing');
  await p.check('.tm-join [data-agree]');await p.click('[data-tm="join"]');await p.waitForTimeout(400);

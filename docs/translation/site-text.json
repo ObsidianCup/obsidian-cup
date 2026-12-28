@@ -9725,6 +9725,230 @@
   "placeholder": false
  },
  {
+  "id": "acct.mrCapFor",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "For captains",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapTitle",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Read this before you start a team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapLead",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "One minute now saves the team its place later.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapBtn",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "I have read this, start my team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapH1",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Starting a team does not hold a place",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapP1",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "The first teams that finish everything and pay get the places. The others wait.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapH2",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Every player does their own part",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapP2",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Each player makes an account, adds a photo and sends an ID. You cannot do it for them. Under 18? A parent says yes first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapH3",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "You can pay only when everybody is checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapP3",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "One player who is late holds up the whole team. The Team tab shows who is missing what. If someone cannot finish in time, take them out.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapH4",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Pay on time",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapP4",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "After the deadline, every day adds 100 taka. The last day to pay is 5 days before the tournament. Pay only to the bKash number in the Team tab.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapH5",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Accept only people you know",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapP5",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "A player with a fake ID is disqualified, and nothing is refunded.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapH6",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "If the team pulls out",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrCapP6",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Half of the fee comes back until 5 days before the tournament. After that, nothing.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyFor",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "For players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyTitle",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Read this before you join",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyLead",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Your team can pay only when you are done.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyBtn",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "I have read this, ask to join",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyH1",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Send your ID today",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyP1",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Add a clear photo of yourself, then send your ID. Until yours is checked, the whole team waits and can lose its place.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyH2",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Use your real name and date of birth",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyP2",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "They must match the ID. After the check they are locked.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyH3",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "No fake IDs",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyP3",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "A player with a fake ID is disqualified, and cannot play the next season.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyH4",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Under 18? Ask a parent now",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyP4",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "A parent or guardian has to say yes before your ID can be checked.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyH5",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Do not send money to anybody",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyP5",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "The captain pays one fee for the whole team, on this website. We never ask for money in a message.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyH6",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "On match day",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.mrPlyP6",
+  "section": "Must-read before a team (29 Dec 2026)",
+  "en": "Come 30 minutes before your match. We compare your face with your photo.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.thStartOwn",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "Or start your own team",

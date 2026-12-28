@@ -71,6 +71,15 @@
       (need.indexOf('participation') >= 0 ? box(1, esc(T('agPlay')).replace('{doc}', docLink('participation', 'agPlayDoc')) + ' ' + esc(T('agUnder18'))) : '') +
       (need.indexOf('payment') >= 0 || need.indexOf('captain_declaration') >= 0 ? box(2, esc(T('agPay')).replace('{doc1}', docLink('captain_declaration', 'agCapDoc')).replace('{doc2}', docLink('payment', 'agPayDoc'))) : '') + '</div>';
   }
+  // the must-read page (owner, 29 Dec 2026): once for each tournament, before a captain starts a team or a player joins one
+  var readNow = {};
+  function readKey(who, what) { return 'oc_read:' + who + ':' + myId + ':' + what; }
+  function wasRead(key) { try { return !!readNow[key] || localStorage.getItem(key) === '1'; } catch (e) { return !!readNow[key]; } }
+  function mustRead(who, key, more) {
+    var li = ''; for (var i = 1; i <= 6; i++) li += '<li><b aria-hidden="true">' + num(i) + '</b><div><h3>' + esc(T(who + 'H' + i)) + '</h3><p>' + esc(T(who + 'P' + i)) + '</p></div></li>';
+    return '<div class="mr"><p class="mr-for">' + esc(T(who + 'For')) + '</p><h2 tabindex="-1">' + esc(T(who + 'Title')) + '</h2>' + (more || '') + '<p class="mr-lead">' + esc(T(who + 'Lead')) + '</p><ol>' + li + '</ol>' +
+      '<button class="acct-btn" type="button" data-tm="read" data-read="' + esc(key) + '" data-who="' + who + '">' + esc(T(who + 'Btn')) + '</button></div>';
+  }
   async function agree(root, where) {   // true when everything needed is ticked and saved
     var a = $('.tm-agree', root); if (!a) return true;
     var open = $('[data-agree]:not(:checked)', a); if (open) { say(where, T('agNeed')); open.focus(); return false; }
@@ -116,7 +125,10 @@
       if (tm && mine.some(function (m) { return m.status !== 'withdrawn' && m.team_name === tm.team_name && m.event_name === tm.event_name && m.category === tm.category; })) { joinForget(); join = ''; }
     }
     if (join) {
-      html += '<section class="acct-card tm-join"><h2>' + esc(T('tmJoinTitle')) + '</h2>' +
+      var key = tm && readKey('mrPly', tm.event_name);
+      if (tm && !wasRead(key)) html += '<section class="acct-card tm-join">' + mustRead('mrPly', key, '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p>') +
+        '<button class="acct-link mr-no" type="button" data-tm="join-cancel">' + esc(T('cancel')) + '</button></section>';
+      else html += '<section class="acct-card tm-join"><h2>' + esc(T('tmJoinTitle')) + '</h2>' +
         (tm ? '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p><p class="acct-muted">' + esc(T('tmJoinHow')) + '</p>' + ticks(PLAY, 'agJoin') +
               '<div class="tm-actions"><button class="acct-btn" type="button" data-tm="join" data-code="' + esc(join) + '">' + esc(T('tmJoinBtn')) + '</button>' +
               '<button class="acct-btn acct-btn-ghost" type="button" data-tm="join-cancel">' + esc(T('cancel')) + '</button></div>'
@@ -137,7 +149,9 @@
         }).join('') + '</select></div>' +
         '<div class="acct-field"><label for="tmName">' + esc(T('tmTeamName')) + '</label><input class="acct-input" id="tmName" maxlength="40" autocomplete="off" /></div>' + ticks(CAPTAIN, 'agStart') +
         '<div class="tm-msg" id="tmStartMsg"></div><button class="acct-btn" type="submit">' + esc(T('tmStartBtn')) + '</button></form>';
-      html += '<section class="acct-card tm-start">' + (aside ? H.fold('start', T(join ? 'thStartOwn' : 'thStartMore'), start) : '<h2>' + esc(T('tmStartTitle')) + '</h2>' + start) + '</section>';
+      var ck = readKey('mrCap', open.map(function (c) { return c.event_name; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort().join('|'));
+      var unread = !wasRead(ck); if (unread) start = mustRead('mrCap', ck, '<p class="tm-start-not">' + esc(T('tmStartNot')) + '</p>');
+      html += '<section class="acct-card tm-start">' + (aside ? H.fold('start', T(join ? 'thStartOwn' : 'thStartMore'), start) : (unread ? '' : '<h2>' + esc(T('tmStartTitle')) + '</h2>') + start) + '</section>';
     }
     if (!mine.length && !open.length) {
       html += '<section class="acct-card acctx-team"><span class="acctx-art acctx-art-set" aria-hidden="true"></span><p class="acctx-badge">' + esc(T('teamBadge')) +
@@ -305,6 +319,14 @@
       var b = e.target.closest('[data-tm]'); if (!b) return;
       var team = b.closest('[data-team]'), id = team && team.dataset.team, k = b.dataset.tm;
       if (k === 'join' && await agree(b.closest('.tm-join'), '#tmJoinMsg')) act('request_join', { p_join_code: b.dataset.code }, '#tmJoinMsg', T('tmJoined'), joinForget);
+      if (k === 'read') {
+        readNow[b.dataset.read] = true; try { localStorage.setItem(b.dataset.read, '1'); } catch (x) { /* private window: remembered until the page closes */ }
+        var ply = b.dataset.who === 'mrPly'; await render();
+        var next = $(ply ? '.tm-join' : '.tm-start', box); if (!next) return;
+        if (ply && !$('.tm-agree', next)) { var j = $('[data-tm=join]', next); if (j) { j.click(); return; } }   // nothing left to tick: ask to join right away
+        var f = $(ply ? '[data-agree], [data-tm=join]' : '#tmCat', next); if (f) f.focus({ preventScroll: true });
+        next.scrollIntoView({ block: 'start' });
+      }
       if (k === 'join-cancel') { joinForget(); render(); }
       if (k === 'accept') act('captain_decide', { p_team: id, p_player: b.dataset.p, p_approve: true }, '[data-team="' + id + '"] .tm-team-msg');
       if (k === 'decline') act('captain_decide', { p_team: id, p_player: b.dataset.p, p_approve: false }, '[data-team="' + id + '"] .tm-team-msg');
