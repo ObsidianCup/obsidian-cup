@@ -34,7 +34,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   verifies a known player without an ID photo (`admin_id_seen`; who and when in `id_seen_by`, `id_seen_at`). Email `id_seen`.
   Under 18: verified when the parent step is done. The photo is still approved on its own. "Verified" is the result;
   "ID photo checked" and "ID already seen" are the two ways to get there. Adds one Advisor warning.
-- Automatic reminders (28 Dec): migration 039, NOT RUN YET (one file for her; adds no Advisor warning for players). Hourly 9 to 21 Dhaka
+- Automatic reminders (28 Dec): migration 039, she ran it 28 Dec (her word; Advisor screenshot asked). Hourly 9 to 21 Dhaka
   (`team_reminders`), each once (`auto_notices`): captain and vice: join requests waiting a day, paid but not complete (12 and 7 days before),
   new dates or venue (after an hour), match day (1 to 2 days before, needs a venue), thank you. Organisers: how much waits (morning; evening
   if a payment waits). At once: player whose ID or photo is turned down. A person still accepts players and marks payments.
