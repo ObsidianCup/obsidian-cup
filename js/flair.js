@@ -19,7 +19,52 @@
       copy.querySelectorAll('a, button').forEach(function (a) { a.tabIndex = -1; });
       track.appendChild(copy);
       track.style.setProperty('--fl-dur', Math.max(24, ul.children.length * 6) + 's');
+      swipe(box, track);
     });
+  }
+
+  // On phones a finger can push the logo strip either way; it glides on a little and then carries on
+  // by itself (owner, 28 Dec 2026). It moves the running animation back or forward in time, so there
+  // is no jump. Up and down swipes still scroll the page.
+  function swipe(box, track) {
+    if (!track.getAnimations) return;
+    var a = null, id = null, x = 0, y = 0, axis = '', vel = 0, t = 0, glide = 0;
+    function push(px) {
+      var dur = a.effect.getComputedTiming().duration, half = track.scrollWidth / 2;
+      var next = (a.currentTime || 0) - px * dur / half;
+      a.currentTime = next < 0 ? next + dur * Math.ceil(-next / dur) : next;
+    }
+    function find(e) { for (var i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === id) return e.changedTouches[i]; return null; }
+    box.addEventListener('touchstart', function (e) {
+      if (id !== null || e.touches.length > 1) return;
+      a = track.getAnimations()[0]; if (!a) return;
+      var p = e.changedTouches[0];
+      glide++; id = p.identifier; x = p.clientX; y = p.clientY; axis = ''; vel = 0; t = performance.now();
+      a.pause();
+    }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      var p = id === null ? null : find(e); if (!p) return;
+      var dx = p.clientX - x, dy = p.clientY - y;
+      if (!axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (axis !== 'x') return;
+      if (e.cancelable) e.preventDefault();      // sideways: the page stays still
+      var now = performance.now();
+      push(dx); vel = dx / Math.max(1, now - t) * 16; x = p.clientX; t = now;
+    }, { passive: false });
+    function end(e) {
+      if (id === null || !find(e)) return;
+      id = null;
+      if (axis !== 'x' || performance.now() - t > 80) { a.play(); return; }
+      var mine = ++glide;
+      requestAnimationFrame(function f() {
+        if (mine !== glide) return;
+        vel *= 0.94;
+        if (Math.abs(vel) < 0.5) { a.play(); return; }
+        push(vel); requestAnimationFrame(f);
+      });
+    }
+    box.addEventListener('touchend', end);
+    box.addEventListener('touchcancel', end);
   }
 
   // Word ribbon: two tapes crossing, sliding as the page scrolls.

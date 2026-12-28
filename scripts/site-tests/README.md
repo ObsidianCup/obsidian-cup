@@ -37,3 +37,5 @@ organiser sees, a parent's no, the email text. Runs the real migrations in an in
 `quality-checks.js`: accessibility (axe-core, `AXE=/path/to/axe.min.js`), jumping
 layout and page weight on every page, and the registration switch
 (`registrationOpen` in `js/config.js`) off and on.
+
+`swipe-checks.js`: on a phone the partner logos move by themselves, follow a finger and carry on.
