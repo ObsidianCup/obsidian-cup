@@ -221,7 +221,7 @@ export const TEMPLATES = {
   // To the parent of a player under 18 (032): both languages in one email, the player's language first.
   parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
   // To the captain and the vice captain (034).
-  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed']
+  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice']
     .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
 };
 
@@ -290,15 +290,25 @@ function teamLetter(kind, d, lang) {
         'এখনো খেলার ইচ্ছা থাকলে এই ইমেইলের রিপ্লাইয়ে পেমেন্টের নতুন সময় চাওয়া যাবে।',
         'পেমেন্ট আগেই করা থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন।']],
     },
+    team_invoice: {
+      en: [`Invoice: entry fee received for ${team}`, [
+        `We received the entry fee for ${team} (${cat}). Keep this email as the invoice.`,
+        `Invoice number: OC-${d.invoice}. Amount: ${Number(d.amount || 0).toLocaleString('en-IN')} taka, paid with bKash. Transaction ID: ${d.txid}. Sent on ${deadline(d.paid_on, 'en')} (Bangladesh time).`,
+        'Next, the team is confirmed as soon as every player is ready. That comes in a separate email.']],
+      bn: [`ইনভয়েস: ${team}-এর এন্ট্রি ফি পাওয়া গেছে`, [
+        `${team} (${cat}) দলের এন্ট্রি ফি পাওয়া গেছে। ইনভয়েস হিসেবে ইমেইলটা রেখে দিন।`,
+        `ইনভয়েস নম্বর: OC-${d.invoice}। টাকার পরিমাণ: ${Number(d.amount || 0).toLocaleString('bn-BD')} টাকা, bKash-এ। ট্রানজেকশন আইডি: ${d.txid}। পাঠানোর সময়: ${deadline(d.paid_on, 'bn')}।`,
+        'এরপর সব খেলোয়াড় তৈরি হলেই দল নিশ্চিত হবে। সেটা জানিয়ে আলাদা ইমেইল যাবে।']],
+    },
     team_confirmed: {
       en: [`${team} is confirmed`, [
         `The payment is in and every player is ready: ${team} is confirmed for ${cat}.`,
         '[tournament]',
-        'The squad is now locked. If a player has to change, reply to this email.']],
+        'Players can still change in the Team tab until 5 days before the tournament. A new player needs a checked ID and photo first.']],
       bn: [`${team}: দল নিশ্চিত`, [
         `পেমেন্ট পাওয়া গেছে, সব খেলোয়াড়ও তৈরি। ${cat} বিভাগে ${team} এখন নিশ্চিত।`,
         '[tournament]',
-        'স্কোয়াডে এখন আর বদল করা যাবে না। কোনো খেলোয়াড় বদলাতে হলে এই ইমেইলের রিপ্লাই দিন।']],
+        'টুর্নামেন্টের ৫ দিন আগে পর্যন্ত "দল" ট্যাবে খেলোয়াড় বদলানো যাবে। নতুন খেলোয়াড়ের আইডি আর ছবি আগে যাচাই হওয়া চাই।']],
     },
   };
   const [title, body] = words[kind][lang];

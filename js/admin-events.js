@@ -17,7 +17,7 @@
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
   function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; }
   function err(e) {
-    var m = String(e && e.message), own = { deadline_past: 'evErrPast', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady' };
+    var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady' };
     for (var k in own) if (m.indexOf(k) >= 0) return T(own[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : m;
   }
@@ -46,18 +46,21 @@
       '<p class="acct-hint">' + esc(T('evPayNumberHint')) + '</p>' +
       '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evSave')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-cancel>' + esc(T('cancel')) + '</button></div></form>';
   }
-  function catForm(evId) {
-    return '<form class="cat-form" data-ev="' + evId + '" novalidate><h4>' + esc(T('evAddCat')) + '</h4>' +
-      '<div class="acct-row"><div class="acct-field"><label>' + esc(T('evCatName')) + '</label><input class="acct-input" name="name" maxlength="60" placeholder="U19 boys" /></div>' +
-      '<div class="acct-field"><label>' + esc(T('evCatWho')) + '</label><select class="acct-select" name="gender"><option value="male">' + esc(T('evGBoys')) + '</option><option value="female">' + esc(T('evGGirls')) + '</option><option value="any">' + esc(T('evGAny')) + '</option></select></div></div>' +
-      '<div class="acct-row"><div class="acct-field"><label>' + esc(T('evMaxAge')) + '</label><input class="acct-input" name="max_age" type="number" min="5" max="99" /></div>' +
-      '<div class="acct-field"><label>' + esc(T('evSlots')) + '</label><input class="acct-input" name="team_slots" type="number" min="1" max="200" /></div></div>' +
-      '<div class="acct-row"><div class="acct-field"><label>' + esc(T('evMinPlayers')) + '</label><input class="acct-input" name="min_players" type="number" min="1" max="40" value="6" /></div>' +
-      '<div class="acct-field"><label>' + esc(T('evMaxPlayers')) + '</label><input class="acct-input" name="max_players" type="number" min="1" max="40" value="12" /></div></div>' +
-      '<div class="acct-row"><div class="acct-field"><label>' + esc(T('evSpecial')) + '</label><select class="acct-select" name="special_role"><option value="libero">Libero</option><option value="goalkeeper">Goalkeeper</option><option value="">' + esc(T('evNone')) + '</option></select></div>' +
-      '<div class="acct-field"><label>' + esc(T('evMaxSpecial')) + '</label><input class="acct-input" name="max_special" type="number" min="0" max="5" value="2" /></div></div>' +
-      '<div class="acct-field"><label>' + esc(T('evLevels')) + '</label><select class="acct-select" name="levels"><option value="">' + esc(T('evLevelsDefault')) + '</option><option value="amateur">' + esc(T('evLevelsAmateur')) + '</option><option value="amateur,district">' + esc(T('evLevelsBoth')) + '</option></select></div>' +
-      '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evAddCatBtn')) + '</button></div></form>';
+  function catForm(evId, c) {
+    var edit = !!c; c = c || { gender: 'male', min_players: 6, max_players: 12, special_role: 'libero', max_special: 2 };
+    var f = function (name, label, type, extra) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><input class="acct-input" name="' + name + '" type="' + type + '" value="' + esc(c[name] == null ? '' : c[name]) + '"' + extra + ' /></div>'; };
+    var sel = function (name, label, val, opts) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><select class="acct-select" name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>'; };
+    var lv = (c.allowed_levels || []).join(','), levels = [['', T('evLevelsDefault')], ['amateur', T('evLevelsAmateur')], ['amateur,district', T('evLevelsBoth')]];
+    if (!levels.some(function (o) { return o[0] === lv; })) levels.push([lv, lv]);
+    return '<form class="cat-form" data-ev="' + evId + '" data-cat="' + (edit ? c.id : '') + '" novalidate><h4>' + esc(T(edit ? 'evEditCatTitle' : 'evAddCat')) + '</h4>' +
+      '<div class="acct-row">' + f('name', 'evCatName', 'text', ' maxlength="60" placeholder="U19 boys"') +
+      sel('gender', 'evCatWho', c.gender, [['male', T('evGBoys')], ['female', T('evGGirls')], ['any', T('evGAny')]]) + '</div>' +
+      '<div class="acct-row">' + f('max_age', 'evMaxAge', 'number', ' min="5" max="99"') + f('team_slots', 'evSlots', 'number', ' min="1" max="200"') + '</div>' +
+      '<div class="acct-row">' + f('min_players', 'evMinPlayers', 'number', ' min="1" max="40"') + f('max_players', 'evMaxPlayers', 'number', ' min="1" max="40"') + '</div>' +
+      '<div class="acct-row">' + sel('special_role', 'evSpecial', c.special_role || '', [['libero', 'Libero'], ['goalkeeper', 'Goalkeeper'], ['', T('evNone')]]) + f('max_special', 'evMaxSpecial', 'number', ' min="0" max="5"') + '</div>' +
+      sel('levels', 'evLevels', lv, levels) +
+      '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T(edit ? 'evSave' : 'evAddCatBtn')) + '</button>' +
+      (edit ? '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-cancel>' + esc(T('cancel')) + '</button>' : '') + '</div></form>';
   }
   function render() {
     var list = $('#evList');
@@ -73,7 +76,7 @@
           '<h4>' + esc(T('evCats')) + '</h4><ul class="ev-cats">' + (cats.map(function (c) {
             return '<li><strong>' + esc(c.name) + '</strong> <span class="acct-hint">' + esc([c.gender === 'female' ? T('evGGirls') : c.gender === 'male' ? T('evGBoys') : T('evGAny'),
               c.max_age ? T('evUpTo', { n: c.max_age }) : '', (c.min_players || 6) + '–' + (c.max_players || 12) + ' ' + T('evPlayers'), c.team_slots ? T('evSlotsN', { n: c.team_slots }) : ''].filter(Boolean).join(' · ')) +
-              '</span> <button class="acct-link" type="button" data-cat-del="' + c.id + '">' + esc(T('evRemove')) + '</button></li>';
+              '</span> <button class="acct-link" type="button" data-cat-edit="' + c.id + '">' + esc(T('evEditCat')) + '</button> <button class="acct-link" type="button" data-cat-del="' + c.id + '">' + esc(T('evRemove')) + '</button></li>';
           }).join('') || '<li class="acct-muted">' + esc(T('evNoCats')) + '</li>') + '</ul>' + catForm(e.id) +
           '<h4>' + esc(T('evTeams')) + '</h4><div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-ev-confirm>' + esc(T('evConfirmReady')) + '</button>' +
           '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-release>' + esc(T('evRelease')) + '</button></div><div class="ev-teams" data-ev-teams="' + e.id + '"><p class="acct-muted">' + esc(T('loading')) + '</p></div></div>' : '') +
@@ -85,6 +88,7 @@
   function deadlineCell(x, t) {
     if (x.paid_at || !t || !/^(forming|submitted|withdrawn)$/.test(x.status)) return x.paid_at || !x.slot_held_until ? '—' : esc(dt(x.slot_held_until));
     var gone = x.status === 'withdrawn';
+    if (gone && !t.pay_until) return '—';   // withdrawn, not released: nothing to give more time for
     return (gone ? '' : esc(dt(x.slot_held_until)) + (t.own_deadline ? ' <span class="acct-hint">' + esc(T('evOwnDeadline')) + '</span>' : '') +
       (t.late_charge ? '<br><span class="acct-hint">' + esc(T('evLateNow', { amount: money(t.late_charge) })) + '</span>' : '') + '<br>') +
       '<button class="acct-link" type="button" data-due="' + x.team_id + '" data-name="' + esc(x.team_name) + '" data-own="' + (t.own_deadline && !gone ? 1 : '') + '" data-at="' + esc(gone ? '' : x.slot_held_until || '') + '">' + esc(T(gone ? 'evMoreTime' : 'evChangeDeadline')) + '</button>';
@@ -111,9 +115,10 @@
     (both[1].data || []).forEach(function (x) { terms[x.team_id] = x; });
     box.innerHTML = rows.length ? '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>' + esc(T('evTeam')) + '</th><th>' + esc(T('evCat')) + '</th><th>' + esc(T('evStatus')) +
       '</th><th>' + esc(T('evDeadline')) + '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
-        return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(TEAMST[x.status] || x.status)) +
+        return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(x.status === 'withdrawn' && terms[x.team_id] && !terms[x.team_id].pay_until ? 'evWithdrawn' : TEAMST[x.status] || x.status)) +
           '</td><td>' + deadlineCell(x, terms[x.team_id]) + '</td><td>' + x.players + '</td><td>' +
-          esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(x.status === 'confirmed' ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) + '</td></tr>';
+          esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(/confirmed|withdrawn/.test(x.status) ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) +
+          (x.status !== 'withdrawn' && terms[x.team_id] ? (x.status === 'confirmed' ? '' : '<br>') + '<button class="acct-link" type="button" data-withdraw="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evWithdraw')) + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="acct-muted">' + esc(T('evNoTeams')) + '</p>';
   }
 
@@ -151,6 +156,13 @@
       if (e.target.closest('[data-ev-cancel]')) { if (item.id === 'evNewForm') item.remove(); else render(); }
       var del = e.target.closest('[data-cat-del]');
       if (del && window.confirm(T('evRemoveConfirm'))) { var r = await db.from('event_categories').delete().eq('id', del.dataset.catDel); if (r.error) msg(err(r.error)); else load(); }
+      var ce = e.target.closest('[data-cat-edit]');
+      if (ce) {
+        var evt = events.find(function (x) { return x.id === id; }), cat = evt && evt.event_categories.find(function (x) { return x.id === ce.dataset.catEdit; }), cf = $('.cat-form', item);
+        if (cat && cf) { cf.outerHTML = catForm(id, cat); $('.cat-form [name=name]', item).focus(); }
+      }
+      var wd = e.target.closest('[data-withdraw]');
+      if (wd && window.confirm(T('evWithdrawConfirm', { team: wd.dataset.name }))) { var w = await db.rpc('withdraw_team', { p_team: wd.dataset.withdraw }); if (w.error) msg(err(w.error)); else { msg(T('evSaved'), 'ok'); loadTeams(id); } }
       var due = e.target.closest('[data-due]'); if (due) deadlineForm(due);
       if (e.target.closest('[data-due-cancel]')) e.target.closest('form').remove();
       if (e.target.closest('[data-due-general]')) saveDeadline(e.target.closest('form'), null);
@@ -161,7 +173,14 @@
       if (!e.target.classList.contains('ev-status')) return;
       var id = e.target.closest('.ev-item').dataset.id;
       var cur = events.find(function (x) { return x.id === id; });
-      if (e.target.value === 'open' && cur && 'pay_by' in cur && !cur.pay_by) { e.target.value = cur.status; msg(T('evNeedPayBy')); return; }
+      var need = [];
+      if (e.target.value === 'open' && cur) {
+        if (cur.fee_bdt == null) need.push(T('evPriceRegular'));
+        if ('pay_by' in cur && !cur.pay_by) need.push(T('evPayBy'));
+        if (!cur.payment_number) need.push(T('evPayNumber'));
+        if (!(cur.event_categories || []).length) need.push(T('evNeedCat'));
+      }
+      if (need.length) { e.target.value = cur.status; msg(T('evNeedMore', { list: need.join(', ') })); return; }
       var r = await db.from('events').update({ status: e.target.value }).eq('id', id);
       if (r.error) { msg(err(r.error)); load(); } else { if (cur) cur.status = e.target.value; msg(T('evSaved'), 'ok'); }
     });
@@ -193,7 +212,7 @@
         var cr = { event_id: f.dataset.ev, name: g('name'), gender: g('gender'), max_age: num(g('max_age')), team_slots: num(g('team_slots')),
           min_players: num(g('min_players')) || 6, max_players: num(g('max_players')) || 12, special_role: g('special_role') || null,
           max_special: g('special_role') ? num(g('max_special')) : null, allowed_levels: g('levels') ? g('levels').split(',') : null };
-        var r2 = await db.from('event_categories').insert(cr);
+        var r2 = f.dataset.cat ? await db.from('event_categories').update(cr).eq('id', f.dataset.cat) : await db.from('event_categories').insert(cr);
         if (r2.error) { msg(err(r2.error)); return; }
         msg(T('evSaved'), 'ok'); load();
       }

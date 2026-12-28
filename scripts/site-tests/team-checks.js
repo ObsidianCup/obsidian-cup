@@ -37,6 +37,11 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,n+': no sideways scroll',ov);
   await p.screenshot({path:`${O}/team-captain-${n}.png`,fullPage:true});
   ok(p.__e.length===0,n+': no script errors',p.__e);await p.context().close();}
+ // confirmed: players can still change until 5 days before; unpaid: the captain can withdraw (035)
+ for(const [days,yes] of [[20,true],[4,false]]){p=await open(b,{teams:[{...TEAM,status:'confirmed',paid_at:new Date().toISOString(),starts_on:new Date(Date.now()+days*864e5).toISOString().slice(0,10)}],roster:ROSTER,openCats:[],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}]});
+  ok((await p.locator('[data-tm=remove]').count()>0)===yes&&await p.locator('[data-tm=withdraw]').count()===0,'confirmed, '+days+' days before: players '+(yes?'can':'cannot')+' change');await p.context().close();}
+ p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:[],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}]});p.on('dialog',d=>d.accept());await p.click('[data-tm=withdraw]');await p.waitForTimeout(300);
+ ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='withdraw_team'),'an unpaid team can be withdrawn by its captain');await p.context().close();
  // join with a link
  p=await open(b,{joinTeam:{team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',status:'forming'}},null,'?join=T-ABC234');
  ok(/Night Owls/.test(await p.textContent('.tm-join')),'the team link shows which team');

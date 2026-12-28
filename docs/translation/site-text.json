@@ -3712,7 +3712,7 @@
  {
   "id": "acct.deleteErrCaptain",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are the captain of a team in an event that has not finished. Hand the captaincy to another player or withdraw the team first.",
+  "en": "You are the captain of a team. Withdraw the team first in the Team tab. If it has paid already, email us.",
   "bn": "",
   "placeholder": false
  },
@@ -6993,6 +6993,62 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmWithdraw",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Withdraw this team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWithdrawConfirm",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Withdraw this team? The players are freed and the team link stops working.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrWithdrawPaid",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The team has paid. Email us to withdraw it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrLocked",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Team lists are locked now. For an injury, email us.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrNotReady",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The team is confirmed, so a new player needs a checked ID and photo first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrMinimum",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The team would have too few players. Accept the new player first, then remove this one.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrNoPrice",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The entry fee is not set yet. Please email us.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmSwapHint",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Players can change until 5 days before the tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmWhyGender",
   "section": "Team tab (30 Nov 2026)",
   "en": "This category is for girls only.",
@@ -7252,13 +7308,6 @@
   "placeholder": false
  },
  {
-  "id": "acct.evNeedPayBy",
-  "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Set the payment deadline first: Edit details and prices.",
-  "bn": "",
-  "placeholder": false
- },
- {
   "id": "acct.evOwnDeadline",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
   "en": "own deadline",
@@ -7332,6 +7381,69 @@
   "id": "acct.evErrCaptain",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
   "en": "This captain is already in another team in this category.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNeedMore",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Before it can open, the tournament still needs: {list}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNeedCat",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "at least one category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evEditCat",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Edit",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evEditCatTitle",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Edit category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evCatHasTeams",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "This category has teams or payments, so it cannot be removed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evWithdraw",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Withdraw",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evWithdrawConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Withdraw {team}? Its players are freed. No email is sent, and any refund is paid by hand.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evWithdrawn",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Withdrawn",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evErrWaiting",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "A payment of this team is still waiting. Decide on it first.",
   "bn": "",
   "placeholder": false
  },
@@ -7597,7 +7709,7 @@
  {
   "id": "acct.evRemoveConfirm",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Remove this category? Its teams are removed too.",
+  "en": "Remove this category?",
   "bn": "",
   "placeholder": false
  },

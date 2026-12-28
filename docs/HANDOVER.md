@@ -36,7 +36,12 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034
   on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions
   logged-in players may call (`my_team_terms`, `admin_team_terms`, `admin_set_team_deadline`, `captain_set_vice`),
-  so expect 85 warnings, not 81. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
+  so expect 85 warnings, not 81.
+- Last gaps in registration (28 Dec): **migration 035 waits for her to run it**. A category with teams cannot be removed
+  (and can be edited); a captain can withdraw an unpaid team, organisers any team; the first "not found" gives 24 hours
+  at the price of the day it was sent (once per team); a confirmed team can change players until 5 days before; invoice
+  email when a payment is received. A tournament opens only with fee, deadline, bKash number and a category. 035 adds
+  `withdraw_team`: 86 warnings. Injury swaps in the last 5 days: no button, organisers have no page for it yet. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
 - Late reset email (28 Dec): the email itself took 1 second. The page refused a press made before Cloudflare's check was ready, so nothing was sent. It now waits up to 10 seconds (log in, sign up and reset).
@@ -104,7 +109,7 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
   confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
-  up in Bangla sets emails to Bangla. Tests: database 429, emails 83, site checks pass. Bangla drafts for
+  up in Bangla sets emails to Bangla. Tests: database 453, emails 93, site checks pass. Bangla drafts for
   her: acct.tmReleased, tmRdSoon and the captain emails (`teamLetter` in `templates.mjs`),
   tmPayBy*, tmLate, tmVice*, tmErrPayOver, evPayBy to evErrCaptain, reg3-15, rules-17.
 - 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
