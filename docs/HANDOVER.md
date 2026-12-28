@@ -116,6 +116,7 @@ Older open questions:
 All of the site's Bangla was rewritten on 28 Dec so it no longer reads like a translation (her request): about 900 lines
 on the pages, the account, errors, emails and the Bangla privacy page. She has not read it all yet; ask her to look at the Rules page,
 the level questions and the parent email first. How it is written now: `docs/translation/BANGLA-VOICE.md`, rules 5 to 9.
+Photo descriptions, button names for screen readers and browser tab titles are in Bangla too (attr-* in site-text.json, `ocPutNames` in `js/lang.js`).
 The Terms, media, payment and guardian texts still have no Bangla. Registration-day posts are in `docs/REGISTRATION-DAY-PLAN.md`.
 
 ## Things that expire

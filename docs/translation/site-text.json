@@ -8678,5 +8678,350 @@
   "en": "Add it in Profile",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "attr-01",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A futsal team with their medals and the trophy on the indoor pitch"
+ },
+ {
+  "id": "attr-02",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A match at the indoor stadium in the late afternoon, with sunlight coming in under the roof"
+ },
+ {
+  "id": "attr-03",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player gives two thumbs up on court"
+ },
+ {
+  "id": "attr-04",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player holds the trophy and her awards on the pitch"
+ },
+ {
+  "id": "attr-05",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player holds up her player of the match award"
+ },
+ {
+  "id": "attr-06",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player in a number 7 shirt sits on the pitch next to the trophy"
+ },
+ {
+  "id": "attr-07",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player jumps for the ball at the net while a teammate watches from behind"
+ },
+ {
+  "id": "attr-08",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player leaps to spike the ball over two blockers at the net"
+ },
+ {
+  "id": "attr-09",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player sets the ball above the net during a match"
+ },
+ {
+  "id": "attr-10",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player sets the ball at the net while teammates watch"
+ },
+ {
+  "id": "attr-11",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player smiles with her player of the match award"
+ },
+ {
+  "id": "attr-12",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player smiling with the champions trophy behind a Season 4 champions board"
+ },
+ {
+  "id": "attr-13",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player stands with hands on hips, ready for the next point"
+ },
+ {
+  "id": "attr-14",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player tosses the ball up for a serve"
+ },
+ {
+  "id": "attr-15",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A player walks onto the court holding the ball"
+ },
+ {
+  "id": "attr-16",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A runners-up trophy, a medal, a best setter award and a pair of volleyball shoes on the court"
+ },
+ {
+  "id": "attr-17",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A setter reaches up for the ball beside the net"
+ },
+ {
+  "id": "attr-18",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team and their coach holding a trophy on court"
+ },
+ {
+  "id": "attr-19",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team celebrating on the court floor with a trophy"
+ },
+ {
+  "id": "attr-20",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team huddles on the court before a match"
+ },
+ {
+  "id": "attr-21",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team huddles to talk tactics between points"
+ },
+ {
+  "id": "attr-22",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team sits together courtside between matches"
+ },
+ {
+  "id": "attr-23",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team sitting on the court with their medals and trophies"
+ },
+ {
+  "id": "attr-24",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team with gold medals behind the Season 4 champions board"
+ },
+ {
+  "id": "attr-25",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A team with medals behind the Season 4 runners-up board"
+ },
+ {
+  "id": "attr-26",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "A volleyball resting on the wooden court"
+ },
+ {
+  "id": "attr-27",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Obsidian Cup logo"
+ },
+ {
+  "id": "attr-28",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Players in position at the net during a match at an indoor court"
+ },
+ {
+  "id": "attr-29",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Players shake hands under the net after a match"
+ },
+ {
+  "id": "attr-30",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Players watch a match from beside the court"
+ },
+ {
+  "id": "attr-31",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Seven players sit on the pitch with their medals, the trophy and individual awards"
+ },
+ {
+  "id": "attr-32",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Seven players standing in a line with a trophy and individual awards"
+ },
+ {
+  "id": "attr-33",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "The ball hangs above the net as a player waits to receive it"
+ },
+ {
+  "id": "attr-34",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Trophies and medals laid out on a table before the prize giving"
+ },
+ {
+  "id": "attr-35",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Two players face each other across the net"
+ },
+ {
+  "id": "attr-36",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Two players meet at the net, one blocking a spike"
+ },
+ {
+  "id": "attr-37",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Two players sit back to back with their two player of the match awards"
+ },
+ {
+  "id": "attr-38",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Country code"
+ },
+ {
+  "id": "attr-39",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Documents"
+ },
+ {
+  "id": "attr-40",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Footer"
+ },
+ {
+  "id": "attr-41",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Language"
+ },
+ {
+  "id": "attr-42",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Main"
+ },
+ {
+  "id": "attr-43",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Jump to a season"
+ },
+ {
+  "id": "attr-44",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Next photo"
+ },
+ {
+  "id": "attr-45",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Previous photo"
+ },
+ {
+  "id": "attr-46",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Obsidian Cup home"
+ },
+ {
+  "id": "attr-47",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Obsidian Cup on Facebook"
+ },
+ {
+  "id": "attr-48",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Obsidian Cup so far"
+ },
+ {
+  "id": "attr-49",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Photos from Obsidian Cup tournaments"
+ },
+ {
+  "id": "attr-50",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Season 5 so far"
+ },
+ {
+  "id": "attr-51",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Sections"
+ },
+ {
+  "id": "attr-52",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Sports"
+ },
+ {
+  "id": "attr-53",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Seasons"
+ },
+ {
+  "id": "attr-54",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Volleyball so far"
+ },
+ {
+  "id": "attr-55",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "My account"
+ },
+ {
+  "id": "attr-56",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "About | Obsidian Cup"
+ },
+ {
+  "id": "attr-57",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Fixtures | Obsidian Cup"
+ },
+ {
+  "id": "attr-58",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Futsal | Obsidian Cup"
+ },
+ {
+  "id": "attr-59",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Obsidian Cup | Page Not Found"
+ },
+ {
+  "id": "attr-60",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Obsidian Cup | Volleyball and futsal tournaments in Bangladesh"
+ },
+ {
+  "id": "attr-61",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Organiser | Obsidian Cup"
+ },
+ {
+  "id": "attr-62",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Past seasons | Obsidian Cup"
+ },
+ {
+  "id": "attr-63",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Player account | Obsidian Cup"
+ },
+ {
+  "id": "attr-64",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Player stories | Obsidian Cup"
+ },
+ {
+  "id": "attr-65",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Questions | Obsidian Cup"
+ },
+ {
+  "id": "attr-66",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Register | Obsidian Cup"
+ },
+ {
+  "id": "attr-67",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Rules | Obsidian Cup"
+ },
+ {
+  "id": "attr-68",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Terms and policies | Obsidian Cup"
+ },
+ {
+  "id": "attr-69",
+  "section": "Photo descriptions, screen-reader names, tab titles",
+  "en": "Volleyball | Obsidian Cup"
  }
 ]

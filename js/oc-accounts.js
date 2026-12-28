@@ -1213,7 +1213,9 @@ function ocLang() {
 function t(key, vars) {
   const lang = ocLang();
   let s = (OC_TEXT[lang] && OC_TEXT[lang][key]) || OC_TEXT.en[key] || key;
-  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  // Plain numbers (not codes or phone numbers, which are text) show in Bangla digits.
+  const show = v => lang === 'bn' && typeof v === 'number' ? String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : v;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(show(vars[k]));
   return s;
 }
 

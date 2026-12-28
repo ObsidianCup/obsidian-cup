@@ -39,7 +39,7 @@ the organiser page shows the time it was saved.
 - EN: "Registration is taking a short break: the website is having trouble. Nothing is lost and
   no places are given out until it is back. We'll post here the moment it works again."
 - BN: "রেজিস্ট্রেশন কিছুক্ষণের জন্য বন্ধ: ওয়েবসাইটে সমস্যা চলছে। কোনো তথ্য হারাবে না, আর সাইট
-  ঠিক না হওয়া পর্যন্ত কোনো স্লট দেওয়া হবে না। ঠিক হলেই এখানে জানানো হবে।"
+  ঠিক না হওয়া পর্যন্ত কোনো দলকে জায়গা দেওয়া হবে না। ঠিক হলেই এখানে জানানো হবে।"
 
 **New opening time**
 
