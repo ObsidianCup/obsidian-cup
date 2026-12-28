@@ -47,6 +47,10 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov===0,n+': no sideways scroll',ov);
   await p.screenshot({path:`${O}/team-captain-${n}.png`,fullPage:true});
   ok(p.__e.length===0,n+': no script errors',p.__e);await p.context().close();}
+ // a category with a limit (042): places left, a place held after the waitlist, and the waitlist itself
+ for(const [n,row,left,st,re] of [['places left',{},2,'forming',/2 of 6 places left/],['held place',{place_held_until:new Date(Date.now()+20*3600e3).toISOString()},0,'forming',/A place is held for this team until/],['waitlist',{},0,'waitlist',/do not send any money now/]]){
+  p=await open(b,{teams:[{...TEAM,status:st}],roster:ROSTER,openCats:[{...OPEN[0],team_slots:6,places_left:left}],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}],teamRows:[{id:'t1',category_id:'c1',coach_name:null,...row}]});
+  const t=await p.textContent('#teamApp');ok(re.test(t)&&(st==='waitlist')===!(await p.$('.tm-payform'))&&p.__e.length===0,'limit: '+n,t.slice(0,300));await p.context().close();}
  // confirmed: players can still change until 5 days before; unpaid: the captain can withdraw (035)
  for(const [days,yes] of [[20,true],[4,false]]){p=await open(b,{teams:[{...TEAM,status:'confirmed',paid_at:new Date().toISOString(),starts_on:new Date(Date.now()+days*864e5).toISOString().slice(0,10)}],roster:ROSTER,openCats:[],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}]});
   ok((await p.locator('[data-tm=remove]').count()>0)===yes&&await p.locator('[data-tm=withdraw]').count()===0,'confirmed, '+days+' days before: players '+(yes?'can':'cannot')+' change');await p.context().close();}

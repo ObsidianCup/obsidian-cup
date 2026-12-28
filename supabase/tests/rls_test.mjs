@@ -864,13 +864,8 @@ const T26 = (await db.query(`select public.start_team($1, 'Storm') t`, [CPAY])).
 const mt = (await db.query(`select * from public.my_teams()`)).rows[0];
 ok(mt.team_name === 'Storm' && mt.is_captain && /^T-/.test(mt.join_code) && mt.status === 'forming' && mt.price === 3500, 'any player starts a team; the captain sees the join link and the price');
 await expectError(`select public.start_team($1, 'Storm Two')`, [CPAY], /already_in_team/, 'one team per category');
-// second team when the one place is taken goes on the waitlist
 await as(null);
 const W26 = await mkp('wait26@example.com', 'Wasi Wait', '2002-02-02', 'male');
-await as(W26);
-const TW = (await db.query(`select public.start_team($1, 'Late Owls') t`, [CPAY])).rows[0].t;
-ok((await db.query(`select status from public.my_teams()`)).rows[0].status === 'waitlist', 'when the category is full a new team goes on the waitlist');
-await expectError(`select public.submit_payment($1, 'ABC12345XY')`, [TW], /team_not_payable/, 'a waitlist team cannot pay before it is offered a place');
 // payment
 await as(W26);
 await expectError(`select public.submit_payment($1, 'ABC12345XY')`, [T26], /not_captain/, 'only the captain enters the payment');
@@ -880,23 +875,29 @@ const PAY1 = (await db.query(`select public.submit_payment($1, ' 9ab3kd82lq ', '
 const pr = (await db.query(`select txid, amount, status from public.team_payments where id = $1`, [PAY1])).rows[0];
 ok(pr.txid === '9AB3KD82LQ' && pr.amount === 3500 && pr.status === 'waiting', 'the payment waits with the right amount and a tidy transaction ID');
 await expectError(`select public.submit_payment($1, 'ZZZ12345XY')`, [T26], /payment_waiting/, 'one payment at a time');
+// a second team, when the only place is taken, goes on the waitlist (042: taken = payment sent)
+await as(W26);
+const TW = (await db.query(`select public.start_team($1, 'Late Owls') t`, [CPAY])).rows[0].t;
+ok((await db.query(`select status from public.my_teams()`)).rows[0].status === 'waitlist', 'when the category is full a new team goes on the waitlist');
+await expectError(`select public.submit_payment($1, 'ABC12345XY')`, [TW], /team_not_payable/, 'a waitlist team cannot pay before it is offered a place');
 await as(P1);
 ok((await db.query(`select * from public.team_payments`)).rows.length === 0, 'other players cannot see a team\'s payment');
 await as(ADM2, 'aal2');
 ok((await db.query(`select * from public.admin_payment_queue()`)).rows.some(r => r.payment_id === PAY1), 'organisers see the waiting payment');
 ok((await db.query(`select public.admin_decide_payment($1, true) s`, [PAY1])).rows[0].s === 'confirmed', 'payment received and every player ready: the team is confirmed');
 // the same transaction ID cannot be used again
-await as(null); await db.query(`update public.teams set status = 'forming', slot_held_until = now() + interval '1 day' where id = $1`, [TW]);
+await as(null); await db.query(`update public.teams set status = 'forming', slot_held_until = now() + interval '1 day', place_held_until = now() + interval '1 day' where id = $1`, [TW]);
 await as(W26);
 await expectError(`select public.submit_payment($1, '9AB3KD82LQ')`, [TW], /txid_used/, 'a transaction ID can only be used once');
 // unpaid slot released, waitlist moves up
 await as(null);
 const W2 = await mkp('wait27@example.com', 'Nabil Next', '2001-01-01', 'male');
 await db.query(`update public.event_categories set team_slots = 2 where id = $1`, [CPAY]);
+await db.query(`update public.teams set place_held_until = now() + interval '1 day' where id = $1`, [TW]);   // offered from the waitlist
 await as(W2); const TN = (await db.query(`select public.start_team($1, 'Next Up') t`, [CPAY])).rows[0].t;
 ok((await db.query(`select status from public.teams where id = $1`, [TN])).rows[0].status === 'waitlist', 'with 2 places taken the next team waits');
 await as(null);
-await db.query(`update public.teams set slot_held_until = now() - interval '1 minute' where id = $1`, [TW]);
+await db.query(`update public.teams set slot_held_until = now() - interval '1 minute', place_held_until = null where id = $1`, [TW]);
 ok((await db.query(`select public.release_unpaid_teams() n`)).rows[0].n === 1, 'an unpaid team loses its place when its time runs out');
 const after = (await db.query(`select id, status, slot_held_until from public.teams where id in ($1, $2)`, [TW, TN])).rows;
 ok(after.find(r => r.id === TW).status === 'withdrawn' && after.find(r => r.id === TN).status === 'forming' && after.find(r => r.id === TN).slot_held_until, 'the oldest waitlist team is offered the place, with 24 hours to pay');
@@ -1418,6 +1419,49 @@ for (const who of [C, 'anon']) { await as(who); await expectError(`select * from
 await as(null);
 const open = await one(`select bool_or(has_function_privilege(r, p.oid, 'execute')) y from pg_proc p, unnest(array['anon', 'authenticated']) r where p.pronamespace = 'public'::regnamespace and p.proname in ('notice_once', 'queue_team_note', 'team_reminders', 'event_details', 'events_details_changed')`);
 ok(!open.y, 'the inside functions are closed to everybody');
+}
+
+console.log('\nPlaces go to the teams that pay (042)');
+{
+await as(null);
+const m42 = fs.readFileSync(path.join(root, 'supabase/migrations/042_places_go_to_teams_that_pay.sql'), 'utf8');
+await db.exec(m42); await db.exec(m42);   // older files were run again above
+const one = async (q, a) => (await db.query(q, a)).rows[0];
+const ev = (await one(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, pay_by, late_fee_per_day, payment_number) values ('six42', 'Six Cup', 'volleyball', current_date + 30, 'open', 3000, now() + interval '15 days', 100, '01700000000') returning id`)).id;
+const cat = (await one(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys', 'male', 1, 12, 2) returning id`, [ev])).id;
+const cap = [], team = [];
+for (const n of [0, 1, 2, 3, 4]) { cap[n] = await mkp(`six${n}@example.com`, `Captain Six ${'ABCDE'[n]}`, '2003-03-03', 'male'); await db.query(`update public.profiles set avatar_version = 1, photo_ok = true, verified_at = now() where id = $1`, [cap[n]]); }
+const start = async n => { await as(cap[n]); team[n] = (await one(`select public.start_team($1, $2) t`, [cat, `Six ${n}`])).t; await as(null); };
+const pay = async n => { await as(cap[n]); try { return (await one(`select public.submit_payment($1, $2) p`, [team[n], `SIX4200${n}${Math.floor(Math.random() * 900 + 100)}`])).p; } finally { await as(null); } };
+const st = async n => (await one(`select status s from public.teams where id = $1`, [team[n]])).s;
+const left = async () => { await as(cap[0]); const r = (await db.query(`select * from public.open_categories()`)).rows.find(r => r.category_id === cat).places_left; await as(null); return r; };
+const mails = async (t, n) => (await one(`select count(*)::int c from public.email_queue where template = $1 and to_email = $2`, [t, `six${n}@example.com`])).c;
+const timer = async () => { await as(null); await db.query(`select public.release_unpaid_teams()`); };
+for (const n of [0, 1, 2, 3]) await start(n);
+ok((await Promise.all([0, 1, 2, 3].map(st))).every(s => s === 'forming') && await left() === 2, 'four teams register for two places: nobody holds one yet');
+const p3 = await pay(3); ok(await left() === 1 && await st(0) === 'forming', 'the first payment takes a place, whoever registered first');
+const p2 = await pay(2);
+ok(await left() === 0 && await st(0) === 'waitlist' && await st(1) === 'waitlist' && await mails('team_waitlisted', 0) === 1, 'the last place goes: teams that have not paid wait, and are told');
+await as(cap[0]); await expectError(`select public.submit_payment($1, 'SIX4299999')`, [team[0]], /team_not_payable/, 'a waiting team cannot send a payment'); await as(null);
+await start(4); ok(await st(4) === 'waitlist', 'a new team joins the waitlist');
+await timer(); ok(await st(0) === 'waitlist' && await st(4) === 'waitlist', 'the timer changes nothing while all places are taken');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_decide_payment($1, true)`, [p3]); await db.query(`select public.admin_decide_payment($1, false)`, [p2]); await as(null);
+await timer(); ok(await st(2) === 'forming' && await st(0) === 'waitlist' && await left() === 0, 'a payment that is not found keeps its place for 24 hours');
+await db.query(`update public.teams set recheck_until = now() - interval '1 minute' where id = $1`, [team[2]]); await timer();
+const off = await one(`select status, place_held_until, slot_held_until from public.teams where id = $1`, [team[0]]);
+ok(off.status === 'forming' && off.place_held_until > new Date(Date.now() + 23 * 36e5) && await st(2) === 'waitlist' && await st(1) === 'waitlist', 'then the oldest waiting team is offered the place for 24 hours');
+const em = await one(`select data from public.email_queue where template = 'team_place_offered' and to_email = 'six0@example.com'`);
+ok(Math.abs(new Date(em.data.until) - off.place_held_until) < 1000, 'the offer email says until when the place is held', em);
+await db.query(`update public.teams set place_held_until = now() - interval '1 minute' where id = $1`, [team[0]]); await timer();
+ok(await st(0) === 'waitlist' && await st(1) === 'forming' && await left() === 0, 'an offer that ran out goes to the next team, not to the same one again');
+await pay(1); ok(await st(1) === 'submitted' && await left() === 0, 'the offered team pays and has the place');
+await db.query(`update public.event_categories set team_slots = null where id = $1`, [cat]); await timer();
+ok(await st(0) === 'forming' && await st(4) === 'forming', 'without a limit everybody can pay');
+// a race: the category fills between opening the page and sending the payment
+await db.query(`update public.teams set place_held_until = null, waitlisted_at = null where id = any($1)`, [[team[0], team[4]]]); await db.query(`update public.event_categories set team_slots = 2 where id = $1`, [cat]);
+await as(cap[4]); await expectError(`select public.submit_payment($1, 'SIX4288888')`, [team[4]], /category_full/, 'the page was old and the last place is gone: the payment is not taken');
+for (const who of [cap[0], 'anon']) { await as(who); await expectError(`select public.settle_places($1)`, [cat], /permission denied/, 'players and visitors cannot move the queue'); }
+await as(null); ok((await db.query(`select template from public.email_claim(500, 100000)`)).rows.some(r => r.template === 'team_waitlisted'), 'the email job sends the waitlist letter');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

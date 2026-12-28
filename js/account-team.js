@@ -38,7 +38,7 @@
     var map = { registration_closed: 'tmErrClosed', already_in_team: 'tmErrAlready', team_name_taken: 'tmErrNameTaken', team_name_required: 'tmErrName',
                 txid_invalid: 'tmErrTxid', txid_used: 'tmErrTxidUsed', pay_time_over: 'tmErrPayOver', no_price: 'tmErrNoPrice', withdraw_paid: 'tmErrWithdrawPaid', team_locked: 'tmErrLocked',
                 player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', coach_name: 'tmErrCoach', no_request: 'tmErrNoRequest', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
-                join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
+                join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', category_full: 'tmErrFull', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
     for (var k in map) if (m.indexOf(k) >= 0) return T(map[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : T('genericError');
   }
@@ -91,7 +91,7 @@
     var join = joinFromAddress() || joinRead();
     var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name, event_id, events(sport, starts_on, ends_on, venue, status), event_categories(gender, max_age, special_role, max_special)'),
       db.from('team_payments').select('id, team_id, txid, amount, submitted_at').eq('status', 'received'),
-      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle(), db.from('my_consents').select('*')]);
+      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle(), db.from('my_consents').select('*'), db.from('teams').select('id, category_id, place_held_until')]);
     if (mineTurn !== turn) return;
     if (res[0].error || res[1].error) { var bad = res[0].error || res[1].error, down = typeof ocIsDown === 'function' && ocIsDown(bad);
       box.innerHTML = '<p class="acct-msg acct-msg-' + (down ? 'error' : 'info') + '">' + esc(down ? ocErrorMessage(bad) : T('tmNotReady')) + '</p>'; return; }
@@ -99,6 +99,9 @@
     // vice captain and late charge (034); without them the rest still works
     (res[2].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.terms = x; }); });
     (res[3].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) { m.coach = x.coach_name || ''; m.info = x; } }); });   // 036
+    (res[8].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id !== x.id) return;   // 042: a category with a limit
+      m.held = x.place_held_until && new Date(x.place_held_until) > new Date() ? x.place_held_until : null;
+      m.places = (res[1].data || []).filter(function (c) { return c.category_id === x.category_id && c.team_slots; })[0]; }); });
     (res[4].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.invoice = x; }); });
     me = res[5].data && !Array.isArray(res[5].data) ? res[5].data : null;   // the player's own photo and ID, to say what is left to do
     (res[7].data || []).forEach(function (c) { if (c.choice === 'accepted') agreed[c.doc_key] = c.doc_version; });
@@ -224,7 +227,8 @@
     else if (m.is_captain && !m.paid_at && (m.status === 'forming' || m.status === 'submitted')) {
       if (m.payment_status === 'waiting') h += '<p class="acct-msg acct-msg-info">' + esc(T('tmPayWaiting')) + '</p>';
       else {
-        h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + (m.slot_held_until ? '<p class="tm-deadline">' + esc(payBy(m)) + '</p>' : '') +
+        h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + (m.held ? '<p class="tm-deadline">' + esc(T('tmPlaceHeld', { when: date(m.held, true) })) + '</p>' : (m.slot_held_until ? '<p class="tm-deadline">' + esc(payBy(m)) + '</p>' : '') +
+            (m.places ? '<p class="tm-deadline">' + esc(T('tmPlacesPay', { n: num(m.places.places_left), all: num(m.places.team_slots) })) + '</p>' : '')) +
           (m.payment_status === 'rejected' ? '<p class="acct-msg acct-msg-error">' + esc(T('tmPayRejected')) + '</p>' : '') +
           (m.payment_number ? '<p class="acct-muted th-payhow">' + esc(T('thPayHow')) + ' <a href="/pages/legal.html?doc=payment" target="_blank" rel="noopener">' + esc(T('thPayRules')) + '</a></p>' + ocBkash.guide(m, copyBtn) : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
           (!m.payment_number ? '</div>' : '<form class="tm-payform" data-team="' + m.team_id + '" novalidate><div class="acct-field"><label for="txid-' + m.team_id + '">' + esc(T('tmTxid')) + '</label><input class="acct-input" id="txid-' + m.team_id + '" name="txid" aria-describedby="payHint-' + m.team_id + ' payMsg-' + m.team_id + '" autocomplete="off" autocapitalize="characters" spellcheck="false" /><p class="acct-hint" id="payHint-' + m.team_id + '">' + esc(T('bkIdHint')) + '</p></div>' +
@@ -252,7 +256,7 @@
     var r = await db.rpc(fn, args); busy = false;
     if (r.error) {
       // the page was old (another tab, a lost answer, the place released): show how things stand now, with the message
-      if (/payment_waiting|already_paid|no_request|team_not_payable|pay_time_over|team_locked|already_in_team|squad_full|not_in_team/.test(r.error.message || '')) await render();
+      if (/payment_waiting|category_full|already_paid|no_request|team_not_payable|pay_time_over|team_locked|already_in_team|squad_full|not_in_team/.test(r.error.message || '')) await render();
       say($(msgSel, box) ? msgSel : '.tm-msg', errText(r.error)); return false;
     }
     if (done) done();

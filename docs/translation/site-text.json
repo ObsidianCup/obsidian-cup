@@ -3166,7 +3166,7 @@
  {
   "id": "rules-17",
   "section": "Rules page",
-  "en": "A team's place is confirmed only after we receive its bKash payment and check it. There is no limit on teams, but registering early without paying does not hold a place. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. The last day to pay is 3 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
+  "en": "A team's place is confirmed only after we receive its bKash payment and check it. Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold a place. When a category is full, other teams go on a waitlist, and the next one has 24 hours to pay if a place opens. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. The last day to pay is 3 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
   "bn": "",
   "placeholder": false
  },
@@ -6526,7 +6526,7 @@
  {
   "id": "reg3-15",
   "section": "Register page (30 Nov 2026)",
-  "en": "There is no limit on teams: every team that pays gets a place. Registering early without paying does not hold one. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 3 days before the tournament.",
+  "en": "Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold one. When a category is full, new teams go on a waitlist. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 3 days before the tournament.",
   "bn": "",
   "placeholder": false
  },
@@ -6771,7 +6771,28 @@
  {
   "id": "acct.tmWaitlistNote",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The category is full. If a place frees up, the team gets 24 hours to pay.",
+  "en": "The category is full, so do not send any money now. If a place opens, the captain gets an email and has 24 hours to pay.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPlacesPay",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "{n} of {all} places left in this category. They go to the teams that pay first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmPlaceHeld",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "A place is held for this team until {when}. Pay by then, or it goes to the next team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrFull",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The last place has just gone to another team, so this payment was not saved. Have you already sent the money? Email us the bKash message, and all of it is sent back.",
   "bn": "",
   "placeholder": false
  },

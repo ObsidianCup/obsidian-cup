@@ -59,7 +59,12 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   free Supabase has no backups, 500 MB database, 1 GB files. Breach and lost-phone steps:
   `docs/IF-SOMETHING-GOES-WRONG.md`.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
-- Payment rules (owner, 28 Dec): pay to get a place, no limit on teams, one deadline, another deadline for a team
+- SEASON 5 PLAN (Nur, 29 Dec; NOT announced, never on the site): boys, girls, U19; at most 6 teams each (18). Every match best of 3 (25, 25, 15).
+  2 groups of 3, semi-finals, final: 27 matches. Days 1 and 2 on 2 courts (12 + 12), day 3 only the 3 finals on 1 court. 7:30 am to daylight.
+  Prize money at least for boys; sponsors wanted. Still open: dates, fees, last day to pay, refund cut-off.
+- LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
+  WAITS: Nur runs `supabase/run-once/2026-12-29-places.sql`, THEN raise `payment` to 1.4 in `js/oc-accounts.js` and check with `site-check.yml`.
+- Payment rules (owner, 28 Dec): pay to get a place, a limit per category (042), one deadline, another deadline for a team
   that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034
   on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions
   logged-in players may call (`my_team_terms`, `admin_team_terms`, `admin_set_team_deadline`, `captain_set_vice`),

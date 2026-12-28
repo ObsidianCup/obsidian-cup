@@ -227,7 +227,7 @@ export const TEMPLATES = {
   photo_again: { en: (d) => sendAgain('photo', d, 'en'), bn: (d) => sendAgain('photo', d, 'bn') },
   organiser_waiting: { en: organiserWaiting },
   // To the captain and the vice captain (034, 039).
-  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice',
+  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_waitlisted', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice',
     'team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks']
     .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
 };
@@ -275,6 +275,18 @@ function teamLetter(kind, d, lang) {
         `সুখবর: ${cat} বিভাগে একটা জায়গা খালি হয়েছে, আর অপেক্ষমাণ তালিকায় এবার ${team}-এর পালা।`,
         until ? `খেলতে চাইলে ${until}-এর মধ্যে এন্ট্রি ফি দিতে হবে। না হলে সুযোগ পাবে পরের দল।` : 'খেলতে চাইলে ২৪ ঘণ্টার মধ্যে এন্ট্রি ফি দিতে হবে। না হলে সুযোগ পাবে পরের দল।',
         'টাকার পরিমাণ আর bKash নম্বর আছে অ্যাকাউন্টের "দল" ট্যাবে। টাকা পাঠান শুধু ওই নম্বরেই।']],
+    },
+    team_waitlisted: {
+      en: [`${team} is on the waitlist`, [
+        `All places in ${cat} are taken now. Places go to the teams that pay first, and there is no payment from ${team} yet.`,
+        'Do not send any money now. The team, its players and its name stay as they are.',
+        'If a place opens, we will email the captain, and the team then has 24 hours to pay.',
+        'Already sent the money? Reply to this email with a screenshot of the bKash message, and all of it is sent back.']],
+      bn: [`${team} এখন অপেক্ষমাণ তালিকায়`, [
+        `${cat} বিভাগের সব জায়গা পূর্ণ। আগে পেমেন্ট করলে আগে জায়গা মেলে, আর ${team}-এর পেমেন্ট এখনো আসেনি।`,
+        'এখন টাকা পাঠাবেন না। দল, খেলোয়াড় আর দলের নাম আগের মতোই থাকছে।',
+        'জায়গা খালি হলে অধিনায়কের কাছে ইমেইল যাবে। তারপর পেমেন্টের জন্য থাকবে ২৪ ঘণ্টা।',
+        'টাকা আগেই পাঠানো হয়ে থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন। পুরো টাকা ফেরত দেওয়া হবে।']],
     },
     team_payment_not_found: {
       en: [`We could not find the payment for ${team}`, [

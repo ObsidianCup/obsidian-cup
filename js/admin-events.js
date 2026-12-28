@@ -53,7 +53,7 @@
       '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evSave')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-cancel>' + esc(T('cancel')) + '</button></div></form>';
   }
   function catForm(evId, c) {
-    var edit = !!c; c = c || { gender: 'male', min_players: 6, max_players: 12, special_role: 'libero', max_special: 2 };
+    var edit = !!c; c = c || { gender: 'male', min_players: 6, max_players: 12, special_role: 'libero', max_special: 2, team_slots: 6 };
     var f = function (name, label, type, extra) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><input class="acct-input" name="' + name + '" type="' + type + '" value="' + esc(c[name] == null ? '' : c[name]) + '"' + extra + ' /></div>'; };
     var sel = function (name, label, val, opts) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><select class="acct-select" name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>'; };
     var lv = (c.allowed_levels || []).join(','), levels = [['', T('evLevelsDefault')], ['amateur', T('evLevelsAmateur')], ['amateur,district', T('evLevelsBoth')]];

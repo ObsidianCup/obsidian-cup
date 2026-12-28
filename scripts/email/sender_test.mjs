@@ -88,7 +88,7 @@ console.log('Emails to captains (034)');
   const { deadline } = await import('./templates.mjs');
   ok(deadline('2026-12-30T08:15:00Z', 'en') === '30 December 2026, 2:15 PM' && deadline('2026-12-30T08:15:00Z', 'bn') === '৩০ ডিসেম্বর ২০২৬, দুপুর ২:১৫', 'the deadline is in Bangladesh time');
   ok(/12:05 AM/.test(deadline('2026-12-29T18:05:00Z', 'en')) && deadline(null, 'en') === '', 'midnight and a missing time are fine');
-  for (const k of ['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice']) for (const lang of ['en', 'bn']) for (const until of ['2026-12-30T08:15:00Z', null]) {
+  for (const k of ['team_pay_reminder', 'team_place_offered', 'team_waitlisted', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice']) for (const lang of ['en', 'bn']) for (const until of ['2026-12-30T08:15:00Z', null]) {
     const m = render(k, lang, { team: 'Night <b>Owls</b>', category: 'U19 boys', event_name: 'Test Cup', event: 'e1', until, last: until && '2027-01-04T08:15:00Z', late_fee: 100, late_days: 5, invoice: 'AB12CD34', amount: 3500, txid: '9AB3KD82LQ', paid_on: '2026-12-29T08:15:00Z' });
     if (k === 'team_invoice') ok(/OC-AB12CD34/.test(m.text) && /9AB3KD82LQ/.test(m.text) && /3,500|৩,৫০০/.test(m.text), `the invoice (${lang}) has the number, the amount and the transaction ID`);
     ok(m.subject.includes('Test Cup') && !m.html.includes('<b>Owls') && m.text.includes('#team') && !/undefined|null|NaN|\[tournament\]/.test(m.html + m.text), `${k} (${lang}${until ? '' : ', no deadline'}) renders safely`);

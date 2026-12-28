@@ -218,12 +218,12 @@ This agreement is governed by the laws of Bangladesh, and disputes will be handl
 
 The captain agrees to this when registering a team; it is also linked from every event page.
 
-**Obsidian Cup Payment, Refund and Event Change Policy — version 1.3**
+**Obsidian Cup Payment, Refund and Event Change Policy — version 1.4**
 
 **Paying**
 
 1. The fee is per team and can differ by category. The fee, the payment deadline and the bKash number are shown to the captain in the Team tab of the website.
-2. There is no limit on teams. Registering early without paying does not hold a place. A place is confirmed only when Obsidian Cup has received and verified the payment and every player in the team is ready.
+2. A category can have a limited number of places. The Team tab shows how many are left. Registering early without paying does not hold a place: a place is taken when the captain sends the transaction ID of the payment in the Team tab. It is confirmed only when Obsidian Cup has received and verified the payment and every player in the team is ready. When all places are taken, teams that have not paid go on a waitlist and must not send money. If a place opens, the next team on the waitlist has 24 hours to pay. If a team sends money after the last place has gone, it gets a full refund.
 3. Every tournament has one payment deadline. Obsidian Cup may give a team a different deadline if the captain asks.
 4. A team that has not paid by its deadline can still pay later. Each day that has started after the deadline adds a late charge of 100 taka. The last day to pay is 3 days before the tournament starts, whatever the team's deadline is. After that day no payments are accepted and the place is released.
 5. The captain enters the bKash transaction ID in the Team tab. The payment can come from any bKash number, for example a parent's, as long as the transaction ID is valid. Each transaction ID can be used for one team only.
