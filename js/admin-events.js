@@ -17,7 +17,7 @@
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
   function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; }
   function err(e) {
-    var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady' };
+    var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady', fee_bdt: 'evNotReady' };
     for (var k in own) if (m.indexOf(k) >= 0) return T(own[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : m;
   }
@@ -58,7 +58,7 @@
       '<div class="acct-row">' + f('max_age', 'evMaxAge', 'number', ' min="5" max="99"') + f('team_slots', 'evSlots', 'number', ' min="1" max="200"') + '</div>' +
       '<div class="acct-row">' + f('min_players', 'evMinPlayers', 'number', ' min="1" max="40"') + f('max_players', 'evMaxPlayers', 'number', ' min="1" max="40"') + '</div>' +
       '<div class="acct-row">' + sel('special_role', 'evSpecial', c.special_role || '', [['libero', 'Libero'], ['goalkeeper', 'Goalkeeper'], ['', T('evNone')]]) + f('max_special', 'evMaxSpecial', 'number', ' min="0" max="5"') + '</div>' +
-      sel('levels', 'evLevels', lv, levels) +
+      '<div class="acct-row">' + f('fee_bdt', 'evCatFee', 'number', ' min="1"') + sel('levels', 'evLevels', lv, levels) + '</div>' +
       '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T(edit ? 'evSave' : 'evAddCatBtn')) + '</button>' +
       (edit ? '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-cancel>' + esc(T('cancel')) + '</button>' : '') + '</div></form>';
   }
@@ -69,13 +69,13 @@
       var cats = (e.event_categories || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
       var open = openEv === e.id;
       return '<article class="ev-item" data-id="' + e.id + '"><div class="ev-head"><div><strong>' + esc(e.name) + '</strong><br><span class="acct-hint">' +
-        esc((e.starts_on || '—') + ' · ' + (e.venue || '') + ' · ' + T('evPriceNow') + ' ' + money(e.fee_bdt)) + '</span></div>' +
+        esc((e.starts_on || '—') + ' · ' + (e.venue || '') + (e.fee_bdt == null ? '' : ' · ' + T('evPriceNow') + ' ' + money(e.fee_bdt))) + '</span></div>' +
         '<div class="adm-qbtns"><select class="acct-select ev-status" aria-label="' + esc(T('evStatus')) + '">' + STATUS.map(function (s) { return '<option value="' + s + '"' + (e.status === s ? ' selected' : '') + '>' + esc(T('evSt_' + s)) + '</option>'; }).join('') + '</select>' +
         '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-open>' + esc(T(open ? 'adminClose' : 'evManage')) + '</button></div></div>' +
         (open ? '<div class="ev-body"><details><summary>' + esc(T('evEdit')) + '</summary>' + eventForm(e) + '</details>' +
           '<h4>' + esc(T('evCats')) + '</h4><ul class="ev-cats">' + (cats.map(function (c) {
             return '<li><strong>' + esc(c.name) + '</strong> <span class="acct-hint">' + esc([c.gender === 'female' ? T('evGGirls') : c.gender === 'male' ? T('evGBoys') : T('evGAny'),
-              c.max_age ? T('evUpTo', { n: c.max_age }) : '', (c.min_players || 6) + '–' + (c.max_players || 12) + ' ' + T('evPlayers'), c.team_slots ? T('evSlotsN', { n: c.team_slots }) : ''].filter(Boolean).join(' · ')) +
+              c.max_age ? T('evUpTo', { n: c.max_age }) : '', (c.min_players || 6) + '–' + (c.max_players || 12) + ' ' + T('evPlayers'), c.team_slots ? T('evSlotsN', { n: c.team_slots }) : '', c.fee_bdt ? money(c.fee_bdt) : ''].filter(Boolean).join(' · ')) +
               '</span> <button class="acct-link" type="button" data-cat-edit="' + c.id + '">' + esc(T('evEditCat')) + '</button> <button class="acct-link" type="button" data-cat-del="' + c.id + '">' + esc(T('evRemove')) + '</button></li>';
           }).join('') || '<li class="acct-muted">' + esc(T('evNoCats')) + '</li>') + '</ul>' + catForm(e.id) +
           '<h4>' + esc(T('evTeams')) + '</h4><div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-ev-confirm>' + esc(T('evConfirmReady')) + '</button>' +
@@ -109,13 +109,14 @@
   }
   async function loadTeams(id) {
     var box = document.querySelector('[data-ev-teams="' + id + '"]'); if (!box) return;
-    var both = await Promise.all([db.rpc('admin_event_teams', { p_event: id }), db.rpc('admin_team_terms', { p_event: id })]), r = both[0];
+    var both = await Promise.all([db.rpc('admin_event_teams', { p_event: id }), db.rpc('admin_team_terms', { p_event: id }), db.from('teams').select('id, coach_name').eq('event_id', id)]), r = both[0];
     if (r.error) { box.innerHTML = '<p class="acct-msg acct-msg-error">' + esc(err(r.error)) + '</p>'; return; }
     var rows = r.data || [], terms = {};
     (both[1].data || []).forEach(function (x) { terms[x.team_id] = x; });
+    var coach = {}; (both[2].data || []).forEach(function (x) { coach[x.id] = x.coach_name; });
     box.innerHTML = rows.length ? '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>' + esc(T('evTeam')) + '</th><th>' + esc(T('evCat')) + '</th><th>' + esc(T('evStatus')) +
       '</th><th>' + esc(T('evDeadline')) + '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
-        return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(x.status === 'withdrawn' && terms[x.team_id] && !terms[x.team_id].pay_until ? 'evWithdrawn' : TEAMST[x.status] || x.status)) +
+        return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + (coach[x.team_id] ? '<br>' + esc(T('tmCoach') + ': ' + coach[x.team_id]) : '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(x.status === 'withdrawn' && terms[x.team_id] && !terms[x.team_id].pay_until ? 'evWithdrawn' : TEAMST[x.status] || x.status)) +
           '</td><td>' + deadlineCell(x, terms[x.team_id]) + '</td><td>' + x.players + '</td><td>' +
           esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(/confirmed|withdrawn/.test(x.status) ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) +
           (x.status !== 'withdrawn' && terms[x.team_id] ? (x.status === 'confirmed' ? '' : '<br>') + '<button class="acct-link" type="button" data-withdraw="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evWithdraw')) + '</button>' : '') + '</td></tr>';
@@ -175,7 +176,7 @@
       var cur = events.find(function (x) { return x.id === id; });
       var need = [];
       if (e.target.value === 'open' && cur) {
-        if (cur.fee_bdt == null) need.push(T('evPriceRegular'));
+        if (cur.fee_bdt == null && (cur.event_categories || []).some(function (c) { return !c.fee_bdt; })) need.push(T('evFeeNeed'));   // each category's own fee, or one for all (036)
         if ('pay_by' in cur && !cur.pay_by) need.push(T('evPayBy'));
         if (!cur.payment_number) need.push(T('evPayNumber'));
         if (!(cur.event_categories || []).length) need.push(T('evNeedCat'));
@@ -212,6 +213,7 @@
         var cr = { event_id: f.dataset.ev, name: g('name'), gender: g('gender'), max_age: num(g('max_age')), team_slots: num(g('team_slots')),
           min_players: num(g('min_players')) || 6, max_players: num(g('max_players')) || 12, special_role: g('special_role') || null,
           max_special: g('special_role') ? num(g('max_special')) : null, allowed_levels: g('levels') ? g('levels').split(',') : null };
+        if (g('fee_bdt') || f.dataset.cat) cr.fee_bdt = num(g('fee_bdt'));
         var r2 = f.dataset.cat ? await db.from('event_categories').update(cr).eq('id', f.dataset.cat) : await db.from('event_categories').insert(cr);
         if (r2.error) { msg(err(r2.error)); return; }
         msg(T('evSaved'), 'ok'); load();

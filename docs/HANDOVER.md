@@ -41,7 +41,11 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   (and can be edited); a captain can withdraw an unpaid team, organisers any team; the first "not found" gives 24 hours
   at the price of the day it was sent (once per team); a confirmed team can change players until 5 days before; invoice
   email when a payment is received. A tournament opens only with fee, deadline, bKash number and a category. 035 adds
-  `withdraw_team`: 86 warnings. Injury swaps in the last 5 days: no button, organisers have no page for it yet. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
+  `withdraw_team`: 86 warnings. Injury swaps in the last 5 days: no button, organisers have no page for it yet.
+- **Migration 036 waits for her to run it** (28 Dec): each category can have its own fee; a team can name a coach (only
+  a name, optional, not in the squad count; erased when the tournament is Finished). 36 adds `captain_set_coach`: 87
+  warnings. The Season 5 fees are known but not announced: keep the amounts out of the repo and public pages. At most
+  12 players with the captain (already the default and in the Rules). Form values: project Library, `season-5/`. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
 - Late reset email (28 Dec): the email itself took 1 second. The page refused a press made before Cloudflare's check was ready, so nothing was sent. It now waits up to 10 seconds (log in, sign up and reset).
@@ -75,7 +79,7 @@ From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
 Older open questions:
 
-- Official bKash number. Season 5 dates, venue, fee, payment deadline.
+- Official bKash number. Season 5 dates, venue, payment deadline.
 - Season 4 team lists (U19 boys 5 teams, girls open age 6 teams).
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?
@@ -134,7 +138,7 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   Tests: all site tests, axe 0 issues, database 429, emails 83.
 - 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
   confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
-  up in Bangla sets emails to Bangla. Tests: database 453, emails 93, site checks pass. Bangla drafts for
+  up in Bangla sets emails to Bangla. Tests: database 463, emails 93, site checks pass. Bangla drafts for
   her: acct.tmReleased, tmRdSoon and the captain emails (`teamLetter` in `templates.mjs`),
   tmPayBy*, tmLate, tmVice*, tmErrPayOver, evPayBy to evErrCaptain, reg3-15, rules-17.
 - 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in

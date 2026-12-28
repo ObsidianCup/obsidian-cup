@@ -1216,5 +1216,34 @@ await as(ADM2, 'aal2'); await expectError(`delete from public.event_categories w
 await as(null);
 }
 
+console.log('\nA fee for each category, and a coach (036)');
+{
+await as(null);
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/036_category_fees_and_coach.sql'), 'utf8'));   // older files were run again above
+const ev = (await db.query(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, payment_number, pay_by, late_fee_per_day, late_days) values ('fee36', 'Fee Cup', 'volleyball', current_date + 30, 'open', 2000, '01700000000', now() - interval '1 hour', 100, 3) returning id`)).rows[0].id;
+const [own, gen] = (await db.query(`insert into public.event_categories (event_id, name, gender, min_players, max_players, fee_bdt) values ($1, 'Own', 'male', 1, 2, 1500), ($1, 'General', 'male', 1, 2, null) returning id`, [ev])).rows.map(r => r.id);
+const [A, B, C] = [await mkp('a37@example.com', 'Anik', '2003-03-03', 'male'), await mkp('b37@example.com', 'Badhon', '2003-03-03', 'male'), await mkp('c37@example.com', 'Chisty', '2003-03-03', 'male')];
+await as(A); const oc = (await db.query(`select category_id, price from public.open_categories()`)).rows;
+ok(oc.find(r => r.category_id === own).price === 1600 && oc.find(r => r.category_id === gen).price === 2100, 'a category shows its own fee, or the tournament fee, with the late charge', oc);
+const T = (await db.query(`select public.start_team($1, 'Fee Own') t`, [own])).rows[0].t, G = (await db.query(`select public.start_team($1, 'Fee General') t`, [gen])).rows[0].t;
+const mine = (await db.query(`select team_id, price, join_code from public.my_teams()`)).rows;
+ok(mine.find(r => r.team_id === T).price === 1600 && mine.find(r => r.team_id === G).price === 2100, 'the Team tab shows the same');
+const p = (await db.query(`select public.submit_payment($1, 'FEE3600001') p`, [T])).rows[0].p;
+ok((await db.query(`select amount from public.team_payments where id = $1`, [p])).rows[0].amount === 1600, 'and the payment is recorded with it');
+const code = mine.find(r => r.team_id === T).join_code;
+for (const w of [B, C]) { await as(w); await db.query(`select public.request_join($1)`, [code]); }
+await as(A); await db.query(`select public.captain_decide($1, $2, true)`, [T, B]);
+await expectError(`select public.captain_decide($1, $2, true)`, [T, C], /squad_full/, 'the captain counts in the squad limit');
+await db.query(`select public.captain_set_coach($1, '  Coach   Kamal ')`, [T]);
+const coach = async (who, id) => { await as(who); return (await db.query(`select coach_name c from public.teams where id = $1`, [id])).rows[0]?.c; };
+ok(await coach(B, T) === 'Coach Kamal' && !await coach(P1, T), 'a full team can still name a coach; the team sees the name, other players do not');
+await as(A); ok((await db.query(`select players from public.my_teams() where team_id = $1`, [T])).rows[0].players === 2, 'the coach is not counted as a player');
+await as(B); await expectError(`select public.captain_set_coach($1, 'Me')`, [T], /not_captain/, 'only the captain names the coach');
+await as(A); await expectError(`select public.captain_set_coach($1, 'x')`, [T], /coach_name/, 'one letter is not a name');
+await db.query(`select public.captain_set_coach($1, 'Someone')`, [G]); await db.query(`select public.captain_set_coach($1, '')`, [G]); ok(await coach(A, G) === null, 'an empty name removes the coach');
+await as(null); await db.query(`update public.events set status = 'done' where id = $1`, [ev]); ok(await coach(A, T) === null, 'coach names are erased when the tournament is finished');
+await as(null);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

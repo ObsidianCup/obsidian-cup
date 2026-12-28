@@ -35,7 +35,7 @@
     var w = m.match(/not_eligible_([a-z_]+)/); if (w && WHY[w[1]]) return T(WHY[w[1]]);
     var map = { registration_closed: 'tmErrClosed', already_in_team: 'tmErrAlready', team_name_taken: 'tmErrNameTaken', team_name_required: 'tmErrName',
                 txid_invalid: 'tmErrTxid', txid_used: 'tmErrTxidUsed', pay_time_over: 'tmErrPayOver', no_price: 'tmErrNoPrice', withdraw_paid: 'tmErrWithdrawPaid', team_locked: 'tmErrLocked',
-                player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
+                player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', coach_name: 'tmErrCoach', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
                 join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
     for (var k in map) if (m.indexOf(k) >= 0) return T(map[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : T('genericError');
@@ -60,11 +60,12 @@
     if (!box || !db) return;
     if (!myId) { var ses = await db.auth.getSession(); myId = ses && ses.data && ses.data.session && ses.data.session.user ? ses.data.session.user.id : null; }
     var join = joinFromAddress() || joinRead();
-    var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms')]);
+    var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name')]);
     if (res[0].error || res[1].error) { box.innerHTML = '<p class="acct-msg acct-msg-info">' + esc(T('tmNotReady')) + '</p>'; return; }
     var mine = res[0].data || [], open = res[1].data || [];
     // vice captain and late charge (034); without them the rest still works
     (res[2].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.terms = x; }); });
+    (res[3].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) m.coach = x.coach_name || ''; }); });   // 036
     var html = '';
     if (join) {
       var info = await db.rpc('team_by_code', { p_join_code: join });
@@ -131,6 +132,10 @@
       return '<li><div><strong>' + esc(r.name) + '</strong> <span class="tm-code">' + esc(r.player_code || '') + '</span>' + (r.status === 'requested' ? ' <span class="tm-st tm-st-forming">' + esc(T('tmRequested')) + '</span>' : '') + (r.player_id === vice ? ' <span class="tm-st">' + esc(T('tmVice')) + '</span>' : '') + '<br>' + prob + '</div><div class="tm-btns">' + btns + '</div></li>';
     }).join('') + '</ul>';
     if (m.is_captain && m.terms && !roster.some(function (r) { return r.player_id === vice; }) && m.players > 1) h += '<p class="acct-hint">' + esc(T('tmViceHint')) + '</p>';
+    // the coach: only a name, not a player
+    if (m.is_captain && open && m.coach != null) h += '<form class="tm-coach" data-team="' + m.team_id + '" novalidate><label for="coach-' + m.team_id + '">' + esc(T('tmCoachLabel')) + '</label><div class="tm-linkrow"><input class="acct-input" id="coach-' + m.team_id + '" name="coach" maxlength="60" autocomplete="off" value="' + esc(m.coach) + '" />' +
+      '<button class="acct-btn acct-btn-ghost acct-btn-small" type="submit">' + esc(T('tmCoachSave')) + '</button></div><p class="acct-hint">' + esc(T('tmCoachHint')) + '</p></form>';
+    else if (m.coach && m.my_status === 'approved') h += '<p class="acct-muted">' + esc(T('tmCoach')) + ': ' + esc(m.coach) + '</p>';
     if (m.is_captain && open && m.status === 'confirmed') h += '<p class="acct-hint">' + esc(T('tmSwapHint')) + '</p>';
     if (m.is_captain && link && open) {
       h += '<div class="tm-link"><label>' + esc(T('tmLinkLabel')) + '</label><div class="tm-linkrow"><input class="acct-input" readonly value="' + esc(link) + '" />' +
@@ -210,6 +215,7 @@
         if (name.length < 2) { say('#tmStartMsg', T('tmErrName')); return; }
         act('start_team', { p_category: cat, p_team_name: name }, '#tmStartMsg', T('tmStarted'));
       }
+      if (e.target.classList.contains('tm-coach')) act('captain_set_coach', { p_team: e.target.dataset.team, p_name: e.target.coach.value }, '[data-team="' + e.target.dataset.team + '"] .tm-team-msg', T('tmCoachSaved'));
       if (e.target.classList.contains('tm-payform')) {
         var f = e.target, tx = f.txid.value.replace(/\s/g, '').toUpperCase(), l4 = f.last4.value.trim();
         if (!/^[A-Z0-9]{8,12}$/.test(tx)) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('tmErrTxid')) + '</p>'; return; }

@@ -7049,6 +7049,48 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmCoach",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Coach",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCoachLabel",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Coach's name (optional)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCoachHint",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The coach does not play and does not count in the squad. Ask before adding the name. Only the team and the organisers see it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCoachSave",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Save coach",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmCoachSaved",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Coach saved.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrCoach",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Write the coach's full name, or leave it empty.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmWhyGender",
   "section": "Team tab (30 Nov 2026)",
   "en": "This category is for girls only.",
@@ -7444,6 +7486,20 @@
   "id": "acct.evErrWaiting",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
   "en": "A payment of this team is still waiting. Decide on it first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evCatFee",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Fee for this category (BDT; empty = the tournament's fee)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evFeeNeed",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "a fee for every category",
   "bn": "",
   "placeholder": false
  },

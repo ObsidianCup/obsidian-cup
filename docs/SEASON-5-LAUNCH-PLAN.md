@@ -331,6 +331,7 @@ Print and put at every entrance (A4 or bigger):
 
 ## Team fees (owner, 19 Nov 2026)
 
+(Old plan. Since 28 Dec 2026 each category has its own fee, set in the Tournaments tab.)
 Per team, by when the team pays: **early bird 3,500 BDT**, **regular 3,800 BDT**, **late 4,000 BDT**.
 Deadlines for each price: not set yet (they go on the event page). Payment can come from any
 bKash number (for example a parent's); only a valid transaction ID is needed. Written into the

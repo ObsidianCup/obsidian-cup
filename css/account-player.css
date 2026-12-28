@@ -280,8 +280,8 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 .tm-prob { font-size: 0.875rem; color: #f2b3a5; }
 .tm-ok { font-size: 0.875rem; color: #a8e0bc; }
 .tm-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; align-items: center; flex: 0 1 auto; }
-.tm-link { margin: 20px 0 16px; }
-.tm-link label { display: block; margin-bottom: 8px; font-size: 0.875rem; color: #c9cfd0; }
+.tm-link, .tm-coach { margin: 20px 0 16px; }
+.tm-link label, .tm-coach label { display: block; margin-bottom: 8px; font-size: 0.875rem; color: #c9cfd0; }
 .tm-linkrow { display: flex; gap: 8px; }
 .tm-linkrow .acct-input { flex: 1; min-width: 0; font-size: 0.875rem; }
 .tm-pay { margin-top: 8px; padding-top: 4px; border-top: 1px solid #2a3337; }
