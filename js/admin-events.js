@@ -136,13 +136,23 @@
     var n = $('#aqPaymentsN'); if (n) n.textContent = rows.length;
     var tot = ['#aqIdsN', '#aqPhotosN', '#aqClaimsN', '#aqPaymentsN', '#aqStoriesN'].reduce(function (a, q) { var el = $(q); return a + (el ? Number(el.textContent) || 0 : 0); }, 0);
     var badge = $('#aqCount'); if (badge) { badge.textContent = tot ? T('aqWaitingN', { n: tot }) : T('aqNone'); badge.className = 'acct-badge ' + (tot ? 'is-wait' : 'is-ok'); }
-    panel.innerHTML = rows.length ? rows.map(function (p) {
-      return '<article class="adm-qitem" data-pay="' + p.payment_id + '" data-ask="' + esc(T('evPayOkConfirm', { team: p.team_name, amount: money(p.amount), txid: p.txid })) + '"><div class="adm-qbody"><p><strong>' + esc(p.team_name) + '</strong> · ' + esc(p.event_name) + ' · ' + esc(p.category) + '</p>' +
+    panel.innerHTML = rows.length ? '<div class="acct-field"><label for="payMatch">' + esc(T('bkMatchLabel')) + '</label><textarea class="acct-input" id="payMatch" rows="3" autocomplete="off" spellcheck="false" aria-describedby="payMatchHint">' + esc(pasted) + '</textarea><p class="acct-hint" id="payMatchHint">' + esc(T('bkMatchHint')) + '</p></div>' + rows.map(function (p) {
+      return '<article class="adm-qitem" data-pay="' + p.payment_id + '" data-txid="' + esc(p.txid) + '" data-amount="' + p.amount + '" data-ask="' + esc(T('evPayOkConfirm', { team: p.team_name, amount: money(p.amount), txid: p.txid })) + '"><div class="adm-qbody"><p><strong>' + esc(p.team_name) + '</strong> · ' + esc(p.event_name) + ' · ' + esc(p.category) + '</p>' +
         '<p>' + esc(T('evTxid')) + ': <code class="adm-idnum">' + esc(p.txid) + '</code> · ' + esc(money(p.amount)) + (p.from_last4 ? ' · ' + esc(T('evFrom', { d: p.from_last4 })) : '') + '</p>' +
-        '<p class="acct-hint">' + esc(T('evPayHint')) + ' · ' + esc(dt(p.submitted_at)) + '</p>' +
+        '<div class="adm-match" role="status"></div><p class="acct-hint">' + esc(T('evPayHint')) + ' · ' + esc(dt(p.submitted_at)) + '</p>' +
         '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-pay-ok>' + esc(T('evPayOk')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-pay-no>' + esc(T('evPayNo')) + '</button></div><div class="adm-qmsg"></div></div></article>';
     }).join('') : '<p class="acct-muted">' + esc(T('aqNone')) + '</p>';
+    match();
   }
+  // text copied from the bKash app: says for each payment if it is there. A person still decides.
+  var pasted = '';
+  function match() {
+    document.querySelectorAll('[data-qpanel="payments"] [data-txid]').forEach(function (a) {
+      var r = pasted.trim() ? ocBkash.find(pasted, a.dataset.txid, a.dataset.amount) : '', v = { amount: money(a.dataset.amount) };
+      a.querySelector('.adm-match').innerHTML = !r ? '' : '<p class="acct-msg acct-msg-' + (r === 'ok' ? 'ok' : r === 'amount' ? 'error' : 'info') + '">' + esc(T(r === 'ok' ? 'bkMatchOk' : r === 'amount' ? 'bkMatchAmount' : 'bkMatchNone', v)) + '</p>';
+    });
+  }
+  document.addEventListener('input', function (e) { if (e.target.id === 'payMatch') { pasted = e.target.value; match(); } });
 
   document.addEventListener('DOMContentLoaded', function () {
     if (!$('#admEvents') || typeof ocClient !== 'function') return;

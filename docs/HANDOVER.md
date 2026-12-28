@@ -36,6 +36,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   (`team_reminders`), each once (`auto_notices`): captain and vice: join requests waiting a day, paid but not complete (12 and 7 days before),
   new dates or venue (after an hour), match day (1 to 2 days before, needs a venue), thank you. Organisers: how much waits (morning; evening
   if a payment waits). At once: player whose ID or photo is turned down. A person still accepts players and marks payments.
+- Team dashboard (branch `team-dashboard-3`, waits for her yes; second sample 28 Dec, she found the first confusing): four steps with one
+  filled button, the rest in rows that open, picture guide for bKash (`js/bkash.js`). A pasted bKash message leaves only the transaction ID;
+  the organiser page compares payments with text from the bKash app. Her bKash number is a personal account (28 Dec), so Send Money
+  (`bkashWay` in `js/config.js`); the number itself goes only in Tournaments, never in the repo.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to
@@ -96,7 +100,7 @@ hospital for match day; should a parent answer yes before the ID check (today th
 
 Older open questions:
 
-- Official bKash number. Season 5 dates, venue, payment deadline.
+- Season 5 dates, venue, payment deadline.
 - Season 4 team lists (U19 boys 5 teams, girls open age 6 teams).
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?

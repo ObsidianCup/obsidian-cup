@@ -19,6 +19,8 @@ for(const w of [1280,375]){
  ok((await p.textContent('#aqPaymentsN'))==='1'&&/1/.test(await p.textContent('#aqCount')),w+' payments count, also in the waiting total');
  await p.click('[data-qtab="payments"]');await p.waitForTimeout(200);
  ok(/9AB3KD82LQ/.test(await p.textContent('[data-qpanel="payments"]')),w+' payment shows the transaction ID');
+ {const am=await p.getAttribute('[data-txid]','data-amount'),see=async x=>{await p.fill('#payMatch',x);return p.textContent('.adm-match');};
+  ok(/Found, with/.test(await see('Received Tk '+Number(am).toLocaleString('en-IN')+'.00 TrxID 9AB3KD82LQ'))&&/is not next to it/.test(await see('Received Tk 5.00 TrxID 9AB3KD82LQ'))&&/Not in the text/.test(await see('TrxID ZZZZZZZZZZ')),w+' payments pasted from bKash are matched');await p.fill('#payMatch','');}
  await p.screenshot({path:`${O}/adm-pay-${w}.png`});
  await p.click('[data-pay-ok]');await p.waitForTimeout(300);ok(/bKash app/.test(asked.join())&&/৳/.test(asked.join()),w+' Received asks first, with team, amount and transaction ID',asked);
  ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='admin_decide_payment'&&x[1].p_payment==='pay1'&&x[1].p_received===true),w+' Received calls the database');

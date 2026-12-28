@@ -24,6 +24,7 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  // captain view: link, squad, payment
  for(const [n,o] of [['laptop',null],['phone',{...devices['iPhone 13']}]]){
   p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:OPEN,terms:[{team_id:'t1',vice_id:null,pay_until:new Date(Date.now()+160*3600e3).toISOString(),late_fee_per_day:100,late_charge:0}],teamRows:[{id:'t1',coach_name:null}]},o);
+  await p.evaluate(()=>document.querySelectorAll('.th details').forEach(d=>{d.open=true;}));   // rows of the dashboard
   const txt=await p.textContent('#teamApp');
   ok(/T-ABC234/.test(await p.inputValue('.tm-link input'))&&/01700000000/.test(txt)&&/3,500|3500/.test(txt),n+': captain sees the team link, the bKash number and the fee');
   ok(/ID not checked/.test(txt),n+': a player who is not ready says why');

@@ -8678,5 +8678,621 @@
   "en": "Add it in Profile",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.thFee",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Entry fee",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSteps",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "How to get your place",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Fill the squad",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS1n",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} players in, at least {min} needed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS2",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Get IDs and photos checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS2n",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} of {all} players are ready.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS2me",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Finish your profile",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS3",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Pay the entry fee",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS3by",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Pay by {when}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS3cap",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The captain pays by {when}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS4",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Place confirmed",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS4auto",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "This happens by itself after the first 3 steps.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDone",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Done",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thGoPay",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Pay now",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAnswer",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Accept or decline",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkSendTile",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Send Money",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkPaymentTile",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Payment",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkSend1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open the bKash app and tap Send Money.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkPayment1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open the bKash app and tap Payment. Do not use Send Money.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkNumber",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "bKash number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkAmount",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Amount",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkRef",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Reference",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkCopyAmount",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Copy the amount",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bk2",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Enter the number {number}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bk3",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Enter {amount}, and {code} as the reference.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bk4",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Check everything, enter the PIN, then tap and hold.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bk5",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Copy the message from bKash. The transaction ID (TrxID) is in it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkPin",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The bKash PIN goes only in the bKash app. Obsidian Cup never asks for it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkFee",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "If bKash takes a charge, it comes on top. The full amount has to arrive.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkHow",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "How to pay",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkStep",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Step {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkPaste",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Paste the bKash message, or type the transaction ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkPasteHint",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Only the transaction ID is kept, not the message.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkFound",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Transaction ID found: {id}. Now press Send for checking.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkTooLittle",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "This message says {amount}, but the entry fee is {price}. Check that it is the right payment.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkWrongNumber",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "This message says the money went to {to}, not to {number}. Check that it is the right payment.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkMatchLabel",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Check them all at once",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkMatchHint",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open the bKash app or the bKash statement, copy the payments and paste them here. Do not use SMS: it can be faked. Nothing you paste is saved.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkMatchOk",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Found, with {amount} next to it. Check the date, then press the button.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkMatchAmount",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Found, but {amount} is not next to it. Look at this one in the bKash app.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkMatchNone",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Not in the text you pasted.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMore",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Your team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSquad",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thOf",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} of {max}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPaid",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Paid",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thNotPaid",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Not paid yet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thChange",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Change",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDaysTo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "days to go",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDayTo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "day to go",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thToday",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The tournament is here",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thFeeWait",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Being checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thGoProfile",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open my profile",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAsked1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "1 player asked to join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAsked",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{n} players asked to join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRemind",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Send a reminder",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRemindText",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{team}: some of us are not ready for Obsidian Cup yet. Log in, open Profile and finish what is missing:",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thOver",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "This tournament is over. Thank you for playing.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thOverBtn",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Share a player story",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thCaptain",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Captain",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPayment",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Payment",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thCup",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Tournament",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRules",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDates",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Dates",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thDate",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Date",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thVenue",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Venue",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thCategory",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thUpTo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "up to age {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSize",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Players in a team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thSizeN",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{min} to {max}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLibero",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Liberos",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thKeeper",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Goalkeepers",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thUpToN",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "up to {n}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLock",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Team lists lock on",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesVolley",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Volleyball rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesFutsal",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Futsal rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesPlay",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Who can play",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesSeason",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Season rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPdf",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Download the rules (PDF)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAllRules",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Open the full rules page",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thRulesFail",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The rules did not load. Open the full rules page instead.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thLists",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "All teams and players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thListsNone",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "No team is confirmed yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvoice",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Invoice",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvNo",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Invoice number",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvAmount",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Amount, paid with bKash",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvSent",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Payment sent on",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvPrint",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Print or save",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thInvMail",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The same invoice went by email to the captain and the vice captain.",
+  "bn": "",
+  "placeholder": false
  }
 ]
