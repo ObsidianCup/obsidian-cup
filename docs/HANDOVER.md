@@ -69,7 +69,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
 
 - Late payments (owner, 28 Dec): after the deadline a team can pay any day, 100 taka per day, until the end of the day
-  3 days before the first day; then no payment. **Migration 037: waiting for her to run it.** It also registers Payment Policy
+  3 days before the first day; then no payment. Migration 037: she ran it 28 Dec (her word). It also registers Payment Policy
   1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes, closes 5 trigger functions and lets organisers take back a payment marked as received by mistake (`admin_undo_payment`), and deletes
   copies of emails after 6 months (nightly, `oc-delete-old-emails`). After it the Advisor shows
   about 78 warnings instead of 87. `late_days` is no longer used; late charge 0 = no late payments; the form takes whole
