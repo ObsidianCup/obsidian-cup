@@ -283,7 +283,7 @@ body.pp::after { mix-blend-mode: normal; opacity: 0.025; }
 .tm-link, .tm-coach { margin: 20px 0 16px; }
 .tm-link label, .tm-coach label { display: block; margin-bottom: 8px; font-size: 0.875rem; color: #c9cfd0; }
 .tm-linkrow { display: flex; gap: 8px; }
-.tm-linkrow .acct-input { flex: 1; min-width: 0; font-size: 0.875rem; }
+.tm-linkrow .acct-input { flex: 1; min-width: 0; }
 .tm-pay { margin-top: 8px; padding-top: 4px; border-top: 1px solid #2a3337; }
 .tm-steps { margin: 0 0 16px; padding-left: 1.25rem; color: #c9cfd0; display: grid; gap: 6px; line-height: 1.5; }
 .tm-paid { margin: 16px 0 0; color: #a8e0bc; font-weight: 500; }
@@ -328,8 +328,10 @@ body.pp #playerCard { border-radius: 28px !important; }
   body.pp .acct-card, body.pp .pp-block { padding: 24px !important; border-radius: 20px !important; }
   /* the tab bar floats a little above the edge, with round corners */
   .acctx .acctx-tabs.acctx-bar { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 4px !important; border-radius: 22px;
-    border: 1px solid rgba(215, 233, 236, 0.1); background: #0e1416 !important; isolation: isolate; }
-  .acctx .acctx-tabs.acctx-bar a { border-radius: 18px; min-height: 56px; }
+    border: 1px solid rgba(215, 233, 236, 0.1); background: #0e1416 !important; isolation: isolate;
+    -webkit-mask-image: none; mask-image: none; }   /* all five tabs fit, so no fade at the edge (it dimmed Settings) */
+  .acctx .acctx-tabs.acctx-bar a { border-radius: 18px; min-height: 56px; padding-inline: 0; letter-spacing: -0.01em; }
+  .acctx .acctx-tabs.acctx-bar a > span { max-width: 100%; white-space: normal; }   /* larger phone text: two lines, never into the next tab */
   .acctx .acctx-tabs.acctx-bar a[aria-current="page"] { background: rgba(215, 233, 236, 0.1); }
   .acctx .acctx-tabs.acctx-bar a[aria-current="page"]::after { display: none; }
   body.acctx:has([data-view="app"]:not([hidden])) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }

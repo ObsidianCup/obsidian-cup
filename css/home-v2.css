@@ -44,7 +44,7 @@
 .v2 .v2-fame-art { aspect-ratio: 1407 / 2040; max-height: 640px; justify-self: center; width: 100%; background: var(--amber);
   -webkit-mask: url("../assets/lineart/jump.svg") center / contain no-repeat; mask: url("../assets/lineart/jump.svg") center / contain no-repeat; }
 .v2 .v2-fame-list { list-style: none; margin: 0 0 var(--s8); padding: 0; counter-reset: f; }
-.v2 .v2-fame-list li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid rgba(255, 255, 255, 0.14); counter-increment: f; }
+.v2 .v2-fame-list li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--s5, 20px); padding: var(--s6) 0; border-top: 1px solid rgba(255, 255, 255, 0.14); counter-increment: f; }
 .v2 .v2-fame-list li::before { content: counter(f, decimal-leading-zero); grid-row: 1 / span 3; font: 600 0.875rem/2 var(--font-display); color: var(--amber); }
 .v2 .v2-fame-list .v2-cat { font-size: 0.9375rem; color: var(--soft); }
 .v2 .v2-fame-list b { font: 600 clamp(1.75rem, 3.2vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: #eef1f0; margin: 4px 0 6px; }

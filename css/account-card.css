@@ -297,3 +297,10 @@ html[lang="bn"] .idc-facts dt { letter-spacing: 0; text-transform: none; font-si
 
 /* Phones: the shine keeps its colours still (no colour turn every frame), much lighter to draw */
 @media (pointer: coarse) { .holo-shine, .idc-card::after { filter: none; } }
+
+/* phones: the three facts share one row, and move to two when the words do not fit (larger phone text) */
+@media (max-width: 480px) {
+  .pp #playerCard .acct-pc-facts { display: flex !important; flex-wrap: wrap; justify-content: center; row-gap: 12px !important; overflow-x: clip; }
+  .pp #playerCard .acct-pc-facts > div { flex: 1 1 auto; padding: 0 3px; }
+}
+@media (max-width: 480px) { .pp .pp-flip-state { font-size: 0.65rem; } }   /* the word stays on the badge with larger phone text */

@@ -25,6 +25,13 @@ Uriana, founder and head organiser. Not a developer.
 - 2FA is already on everywhere. Never ask about it.
 - Never suggest a lawyer. Point out legal risks plainly yourself instead.
 
+## Phone users come first (owner, 28 Dec 2026)
+
+Most players open the site from an Instagram link on a small Android phone (about 360px wide, in
+Instagram's own browser). Design and test every change there first, then on laptops:
+320px and 360px wide, larger phone text, English and Bangla, logged out and logged in.
+`node scripts/site-tests/phone-checks.js <folder>` checks all of it and must end with 0 findings.
+
 ## Design changes (owner, 17 Dec 2026)
 
 - Small fixes and polish (spacing, contrast, a cut-off word, a bug): put live without a sample.

@@ -220,8 +220,10 @@ body.theme-glass:not(:has(> .g-header)) { padding-top: 73px; }
 .g-footer nav a { text-decoration: none; color: var(--soft); }
 @media (pointer: coarse), (max-width: 700px) {   /* phones: each footer link is a 44px tap target */
   .g-footer nav ul { row-gap: 0; }
-  .g-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .g-footer nav { max-width: 100%; }
+  .g-footer nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 }
+@media (max-width: 480px) { .g-footer nav { width: 100%; } .g-footer nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); } }
 .g-footer nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
 .g-footer-bottom { margin-top: var(--s12); display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; font-size: 0.875rem; color: var(--mist); }
 
@@ -528,8 +530,21 @@ html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwar
   .g-login-long { display: none; }
   .g-login-short { display: inline; }
 }
-@media (max-width: 380px) { .g-brand span { font-size: 1rem; } }
-@media (max-width: 350px) { .g-brand span { font-size: 0.875rem; } .g-brand { gap: 8px; } .g-header-inner, .g-tools { gap: 8px; } }
+/* Phones (28 Dec 2026): the name never runs under the Log in button. The buttons keep their
+   size; when a phone is narrow, or its text is set larger, the name goes onto two lines. */
+@media (max-width: 480px) {
+  .g-header-inner { gap: var(--s3); }
+  .g-tools { flex: none; gap: var(--s2); }
+  .g-brand { min-width: 0; }
+  .g-brand img { flex: none; }
+  .g-brand span { white-space: normal; line-height: 1.1; }
+}
+@media (max-width: 380px) {
+  .g-header-inner, .g-brand { gap: var(--s2); }
+  .g-brand img { width: 36px; height: 26px; }
+  .g-brand span { font-size: 0.9375rem; }
+}
+@media (max-width: 350px) { .g-brand span { font-size: 0.875rem; } }
 .g-menu:focus { outline: none; }
 
 /* Menu links sit in the middle of the bar, whatever is on the right

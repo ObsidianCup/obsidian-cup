@@ -232,3 +232,6 @@ html.m-on .br .br-pagehead h1, html.m-on .br.hd .g-hero-full h1 { translate: 0 c
   transform: scaleX(0); transform-origin: left center; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
 .br .g-header .g-nav a:hover::after, .br .g-header .g-nav a:focus-visible::after, .br .g-header .g-nav a[aria-current="page"]::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .br .g-header .g-nav a::after { transition: none; } }
+
+/* phones: the contact links are tall enough for a thumb */
+@media (pointer: coarse), (max-width: 600px) { .br ul.g-contact a { padding-top: 12px; padding-bottom: 12px; } .br ul.g-contact a::after { top: 12px; } }

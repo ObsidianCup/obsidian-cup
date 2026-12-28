@@ -11,6 +11,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   every push (old problem, look at it before moving hosts).
 - Look: dark "Obsidian Glass", soft corners everywhere (tokens `--r-s/--r-m/--r-l` in
   `css/glass.css`), bold public pages (`css/brand.css`), showy motion on public pages.
+- Phone users come first (28 Dec, see `CLAUDE.md`): checked at 320 to 412px with larger phone text; run `phone-checks.js`.
 - Player accounts are public (since 16 Nov). My account tabs: Home, Profile, Team, Trophy room,
   Settings. Organiser page `/pages/admin.html` (two-step login).
 - Teams and bKash transaction IDs are built (migration 026, 1 Dec). Payments wait for the

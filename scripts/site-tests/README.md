@@ -39,3 +39,8 @@ layout and page weight on every page, and the registration switch
 (`registrationOpen` in `js/config.js`) off and on.
 
 `swipe-checks.js`: on a phone the partner logos move by themselves, follow a finger and carry on.
+
+`phone-checks.js <folder>`: phone users come first. Every page and account step at 320, 360 and 412px, with
+larger phone text, English and Bangla: script errors, sideways scroll, words cut off or outside their card,
+buttons too small for a thumb, form boxes that make an iPhone zoom in, the name under the Log in button.
+Second argument: only the steps whose name matches, e.g. `'team|my-'`. Must end with 0 findings.
