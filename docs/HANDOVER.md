@@ -28,7 +28,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   the parent's email in the ID form; the parent gets one email; times in `parent_notices`; organiser button "The
   parent does not agree". Under 13 stays closed. No ID numbers asked for or stored; old ones erased (0, 0, 0).
   Tournament details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`).
-- ID already seen (owner, 28 Dec; **migration 038: waiting for her to run it**): in the player list, "Mark ID as already seen"
+- ID already seen (owner, 28 Dec; migration 038: she ran it 28 Dec, her word): in the player list, "Mark ID as already seen"
   verifies a known player without an ID photo (`admin_id_seen`; who and when in `id_seen_by`, `id_seen_at`). Email `id_seen`.
   Under 18: verified when the parent step is done. The photo is still approved on its own. "Verified" is the result;
   "ID photo checked" and "ID already seen" are the two ways to get there. Adds one Advisor warning.
