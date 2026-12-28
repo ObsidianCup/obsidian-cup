@@ -79,8 +79,8 @@ Written 13 Nov 2026 after a full security pass. Plain words on purpose.
    site changes passwords through the forgot-password link); magic links are
    not used by the site. Forgot-password works live. The owner chose to keep
    "Allow new users to sign up" on before launch.
-9. ~~Attack Protection~~ Confirmed on (Turnstile), 14 Nov. Rate limits left
-   at the defaults.
+9. ~~Attack Protection~~ Confirmed on (Turnstile), 14 Nov. Rate limits
+   raised 28 Dec for shared phone addresses (values in `docs/HANDOVER.md`).
 
 The list is finished.
 

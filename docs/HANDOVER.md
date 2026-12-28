@@ -37,8 +37,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to
   the organisers' own Gmail. It also keeps GitHub from switching the email job off after 60 quiet days.
 - Limits to know (checked 28 Dec): Gmail 500 emails a day, shared by the queue (stops at 300) and confirm/reset emails;
-  Supabase sign-ups 30 per 5 minutes per internet address (phone companies share one address among many people: raise
-  before registration opens); free Supabase has no backups, 500 MB database, 1 GB files. Breach and lost-phone steps:
+  Supabase rate limits per internet address per 5 minutes, raised 28 Dec (her word): sign-ups and recovery 150, password
+  sign-ins 150, confirm links 100. Emails stay at 100 an hour, so at most 100 email sign-ups an hour;
+  free Supabase has no backups, 500 MB database, 1 GB files. Breach and lost-phone steps:
   `docs/IF-SOMETHING-GOES-WRONG.md`.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
 - Payment rules (owner, 28 Dec): pay to get a place, no limit on teams, one deadline, another deadline for a team
