@@ -14,10 +14,10 @@
   var dt = function (d) { return d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : '—'; };
   var local = function (d) { if (!d) return ''; var x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
   var iso = function (v) { return v ? new Date(v).toISOString() : null; };
-  // payment deadlines are whole days in Dhaka, until 23:59:59; the last day to pay is 3 days before the first day (037)
+  // payment deadlines are whole days in Dhaka, until 23:59:59; the last day to pay is 5 days before the first day (043)
   var day = function (d) { return d ? new Date(new Date(d).getTime() + 6 * 36e5).toISOString().slice(0, 10) : ''; };
   var endOf = function (v) { return v ? new Date(v + 'T23:59:59+06:00').toISOString() : null; };
-  var lastPayDay = function (starts) { return new Date(new Date(starts + 'T00:00:00Z').getTime() - 3 * 864e5).toISOString().slice(0, 10); };
+  var lastPayDay = function (starts) { return new Date(new Date(starts + 'T00:00:00Z').getTime() - 5 * 864e5).toISOString().slice(0, 10); };
   var showDay = function (v) { return new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
   function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; if (text) $('#evMsg').scrollIntoView({ block: 'nearest' }); }   // the form is long: bring the answer on screen

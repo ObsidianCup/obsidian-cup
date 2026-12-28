@@ -1460,6 +1460,11 @@ ok(await st(0) === 'forming' && await st(4) === 'forming', 'without a limit ever
 // a race: the category fills between opening the page and sending the payment
 await db.query(`update public.teams set place_held_until = null, waitlisted_at = null where id = any($1)`, [[team[0], team[4]]]); await db.query(`update public.event_categories set team_slots = 2 where id = $1`, [cat]);
 await as(cap[4]); await expectError(`select public.submit_payment($1, 'SIX4288888')`, [team[4]], /category_full/, 'the page was old and the last place is gone: the payment is not taken');
+// 043: the last day to pay is 5 days before the start
+const m43 = fs.readFileSync(path.join(root, 'supabase/migrations/043_last_day_to_pay_5_days_before.sql'), 'utf8');
+await as(null); await db.query(`update public.events set starts_on = current_date + 30, pay_by = now() + interval '26 days 12 hours' where id = $1`, [ev]);
+await db.exec(m43); await db.exec(m43);
+ok((await one(`select public.event_last_pay('2027-02-20') = '2027-02-15 23:59:59+06' y`)).y && (await one(`select pay_by = public.event_last_pay(starts_on) y from public.events where id = $1`, [ev])).y, 'payments close at the end of the day 5 days before, and a later deadline moves back to it');
 for (const who of [cap[0], 'anon']) { await as(who); await expectError(`select public.settle_places($1)`, [cat], /permission denied/, 'players and visitors cannot move the queue'); }
 await as(null); ok((await db.query(`select template from public.email_claim(500, 100000)`)).rows.some(r => r.template === 'team_waitlisted'), 'the email job sends the waitlist letter');
 }

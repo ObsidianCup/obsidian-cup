@@ -61,9 +61,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
 - SEASON 5 PLAN (Nur, 29 Dec; NOT announced, never on the site): boys, girls, U19; at most 6 teams each (18). Every match best of 3 (25, 25, 15).
   2 groups of 3, semi-finals, final: 27 matches. Days 1 and 2 on 2 courts (12 + 12), day 3 only the 3 finals on 1 court. 7:30 am to daylight.
-  Prize money at least for boys; sponsors wanted. Still open: dates, fees, last day to pay, refund cut-off.
+  Prize money at least for boys; sponsors wanted. Venue: Shaheed Noor Hossain National Volleyball Stadium, Purana Paltan, Dhaka-1000
+  (https://maps.app.goo.gl/5cMZ5oJNz7iorQJm8). Still open: dates, booking, fees.
 - LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
-  WAITS: Nur runs `supabase/run-once/2026-12-29-places.sql`, THEN raise `payment` to 1.4 in `js/oc-accounts.js` and check with `site-check.yml`.
+  `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043, Payment Policy 1.5, not run yet).
 - Payment rules (owner, 28 Dec): pay to get a place, a limit per category (042), one deadline, another deadline for a team
   that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034
   on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions
@@ -94,7 +95,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
 
 - Late payments (owner, 28 Dec): after the deadline a team can pay any day, 100 taka per day, until the end of the day
-  3 days before the first day; then no payment. Migration 037: she ran it 28 Dec (her word). It also registers Payment Policy
+  5 days before the first day (043; was 3 in 037); then no payment. Migration 037: she ran it 28 Dec (her word). It also registers Payment Policy
   1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes, closes 5 trigger functions and lets organisers take back a payment marked as received by mistake (`admin_undo_payment`), and deletes
   copies of emails after 6 months (nightly, `oc-delete-old-emails`). After it the Advisor shows
   about 78 warnings instead of 87. `late_days` is no longer used; late charge 0 = no late payments; the form takes whole

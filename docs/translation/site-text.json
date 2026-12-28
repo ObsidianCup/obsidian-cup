@@ -842,7 +842,7 @@
  {
   "id": "faq-17",
   "section": "Questions page",
-  "en": "If your team cannot participate, send a written cancellation via email at least 24 hours before the event and we will issue a 50% refund. No refund is issued after this window.",
+  "en": "If your team cannot participate, the captain can cancel by email until 5 days before the tournament starts, and half of the fee is refunded. After that day there is no refund, because the lists are locked and the schedule is made.",
   "bn": "ইভেন্টের কমপক্ষে ২৪ ঘণ্টা আগে ইমেইলে লিখিত বাতিলের অনুরোধ পাঠালে ৫০% রিফান্ড দেওয়া হবে। এরপরে কোনো রিফান্ড নেই।",
   "placeholder": false
  },
@@ -3166,7 +3166,7 @@
  {
   "id": "rules-17",
   "section": "Rules page",
-  "en": "A team's place is confirmed only after we receive its bKash payment and check it. Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold a place. When a category is full, other teams go on a waitlist, and the next one has 24 hours to pay if a place opens. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. The last day to pay is 3 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
+  "en": "A team's place is confirmed only after we receive its bKash payment and check it. Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold a place. When a category is full, other teams go on a waitlist, and the next one has 24 hours to pay if a place opens. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. The last day to pay is 5 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
   "bn": "",
   "placeholder": false
  },
@@ -6526,7 +6526,7 @@
  {
   "id": "reg3-15",
   "section": "Register page (30 Nov 2026)",
-  "en": "Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold one. When a category is full, new teams go on a waitlist. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 3 days before the tournament.",
+  "en": "Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold one. When a category is full, new teams go on a waitlist. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 5 days before the tournament.",
   "bn": "",
   "placeholder": false
  },
@@ -7520,14 +7520,14 @@
  {
   "id": "acct.evPayByHint",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "The deadline runs until the end of that day. One day before, captains and vice captains who have not paid get a reminder. After it, teams can still pay with the late charge, up to and including the day that is 3 days before the first day. Then unpaid places are released. You can give one team another deadline in the team list.",
+  "en": "The deadline runs until the end of that day. One day before, captains and vice captains who have not paid get a reminder. After it, teams can still pay with the late charge, up to and including the day that is 5 days before the first day. Then unpaid places are released. You can give one team another deadline in the team list.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.evErrLastDay",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Payments close 3 days before the first day. Choose a deadline on or before {last}.",
+  "en": "Payments close 5 days before the first day. Choose a deadline on or before {last}.",
   "bn": "",
   "placeholder": false
  },
@@ -8430,7 +8430,7 @@
  {
   "id": "faq-31",
   "section": "Questions page",
-  "en": "The payment deadline is shown on the team's page. After it, every day of delay adds 100 taka. The last day to pay is 3 days before the tournament starts. After that day no payments are accepted, and the team's place is released.",
+  "en": "The payment deadline is shown on the team's page. After it, every day of delay adds 100 taka. The last day to pay is 5 days before the tournament starts. After that day no payments are accepted, and the team's place is released.",
   "bn": "",
   "placeholder": false
  },
@@ -9979,7 +9979,7 @@
  {
   "id": "acct.agPay",
   "section": "Agreements in the Team tab (29 Dec 2026)",
-  "en": "As captain, I have read and agree to the {doc1} and the {doc2}. If the team withdraws, half the fee comes back, and only until 24 hours before the event.",
+  "en": "As captain, I have read and agree to the {doc1} and the {doc2}. If the team withdraws, half the fee comes back, and only until 5 days before the tournament.",
   "bn": "",
   "placeholder": false
  },
