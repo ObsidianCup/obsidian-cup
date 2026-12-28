@@ -66,6 +66,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   2 groups of 3, semi-finals, final: 27 matches. Days 1 and 2 on 2 courts (12 + 12), day 3 only the 3 finals on 1 court. 7:30 am to daylight.
   Prize money at least for boys; sponsors wanted. Venue: Shaheed Noor Hossain National Volleyball Stadium, Purana Paltan, Dhaka-1000
   (https://maps.app.goo.gl/5cMZ5oJNz7iorQJm8). Still open: dates, booking, fees.
+- SPONSORS (29 Dec): partner pitch (slides and PDF), brand list and ready messages are done, in the project Library (`sponsors/`) and
+  Claude Docs, not in this public repo. Nobody has been contacted; she sends them herself. The pitch says 48 team entries, 20 of them
+  girls' teams, and leaves out "575+ players" (close to 48 x 12, people may be counted twice).
 - LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
   `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043).
 - READY FIRST (044, Nur 29 Dec): pay only when min. players are in and all are ready (ID, photo, consent, level); first to finish and pay gets
