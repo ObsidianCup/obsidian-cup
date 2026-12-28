@@ -38,16 +38,15 @@
   function steps(m, roster, me, x) {
     if (over(m)) return line(T('thOver'), '<a class="acct-btn acct-btn-ghost acct-btn-small" href="/pages/experiences.html">' + esc(T('thOverBtn')) + '</a>');
     if (m.my_status === 'requested') return line(T('tmWaitingCaptain'));
-    var self = roster.find(function (r) { return r.player_id === me; }) || {}, asked = roster.filter(function (r) { return r.status === 'requested'; }).length;
+    var self = roster.find(function (r) { return r.player_id === me; }) || {};
     var name = ' data-name="' + esc(m.team_name) + '"', main = '', all = m.players, ok = ready(roster), full = all >= m.min_players;
     function btn(text, attrs, tag) { var first = !main; main = 'x'; return '<' + (tag || 'button type="button"') + ' class="acct-btn acct-btn-small' + (first ? '' : ' acct-btn-ghost') + '" ' + attrs + '>' + esc(T(text)) + '</' + (tag || 'button') + '>'; }
-    var wants = m.is_captain && asked ? T(asked === 1 ? 'thAsked1' : 'thAsked', { n: num(asked) }) : '';
-    if (m.status === 'confirmed') return line(T('tmAllSet'), '', true) + (wants ? line(wants, btn('thAnswer', 'data-tm="go" data-to="squad-' + m.team_id + '"')) : '');
+    if (m.status === 'confirmed') return line(T('tmAllSet'), '', true);
     // the fee is what a place depends on, so its button is the filled one; made first, shown third
     var pay = m.is_captain && !m.paid_at && m.payment_status !== 'waiting' && (m.status === 'forming' || m.status === 'submitted') ? btn('thGoPay', 'data-tm="go" data-to="pay-' + m.team_id + '"') : '';
     var list = [
-      [full, T('thS1'), [T('thS1n', { n: num(all), min: num(m.min_players) }), wants],
-        wants ? btn('thAnswer', 'data-tm="go" data-to="squad-' + m.team_id + '"') : m.is_captain && !full && x.link ? btn('tmShare', 'data-tm="share" data-link="' + esc(x.link) + '"' + name) : ''],
+      [full, T('thS1', { min: num(m.min_players) }), [T(all === 1 ? 'thS1one' : 'thS1n', { n: num(all) })],
+        m.is_captain && !full && x.link ? btn('tmShare', 'data-tm="share" data-link="' + esc(x.link) + '"' + name) : ''],
       m.is_captain && !self.problem
         ? [full && ok === all, T('thS2'), [T('thS2n', { n: num(ok), all: num(all) })], all > ok ? btn('thRemind', 'data-tm="remind"' + name) : '']
         : [!self.problem, T('thS2me'), [self.problem ? T(x.why[self.problem] || 'tmWhyProfile') : ''], MAY_FIX[self.problem] ? btn('thGoProfile', 'href="#profile"', 'a') : ''],
@@ -58,6 +57,17 @@
       return '<li' + (s[0] ? ' class="is-done"' : '') + '><span class="th-dot" aria-hidden="true">' + (s[0] ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : num(i + 1)) + '</span>' +
         '<div class="th-step"><strong>' + esc(s[1]) + (s[0] ? '<span class="acct-visually-hidden">: ' + esc(T('thDone')) + '</span>' : '') + '</strong>' + s[2].filter(Boolean).map(function (t2) { return '<p>' + esc(t2) + '</p>'; }).join('') + s[3] + '</div></li>';
     }).join('') + '</ol>';
+  }
+  // players who ask to join: the captain sees who, and answers right there
+  function requests(m, roster, why) {
+    var list = m.is_captain && !over(m) ? roster.filter(function (r) { return r.status === 'requested'; }) : [];
+    if (!list.length) return '';
+    return '<section class="acct-card th-asks">' + list.map(function (r) {
+      var p = ' data-p="' + r.player_id + '"', who = ' aria-label="';
+      return '<div class="th-ask"><p><strong>' + esc(T('thWants', { name: r.name })) + '</strong><span>' + esc(r.player_code || '') + (r.problem ? ' · ' + esc(T(why[r.problem] || 'tmWhyProfile')) : '') + '</span></p><div class="tm-actions">' +
+        '<button class="acct-btn acct-btn-small" type="button" data-tm="accept"' + p + who + esc(T('thAdd') + ': ' + r.name) + '">' + esc(T('thAdd')) + '</button>' +
+        '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-tm="decline"' + p + who + esc(T('tmDecline') + ': ' + r.name) + '">' + esc(T('tmDecline')) + '</button></div></div>';
+    }).join('') + '<p class="acct-hint">' + esc(T('thWantsHint')) + '</p></section>';
   }
   function line(text, more, good) { return '<div class="th-line' + (good ? ' is-good' : '') + '"><p>' + esc(text) + '</p>' + (more || '') + '</div>'; }
 
@@ -131,5 +141,5 @@
       opened[d.dataset.fold] = d.open; if (d.open) fill(d, db);
     }, true);
   }
-  window.ocTeamHub = { count: count, steps: steps, fold: fold, facts: facts, rules: rules, lists: lists, listsOpen: listsOpen, over: over, watch: watch, today: today, shift: shift };
+  window.ocTeamHub = { count: count, steps: steps, requests: requests, fold: fold, facts: facts, rules: rules, lists: lists, listsOpen: listsOpen, over: over, watch: watch, today: today, shift: shift };
 })();

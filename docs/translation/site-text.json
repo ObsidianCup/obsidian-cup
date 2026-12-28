@@ -8696,14 +8696,21 @@
  {
   "id": "acct.thS1",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "Fill the squad",
+  "en": "Have at least {min} players",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.thS1n",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "{n} players in, at least {min} needed.",
+  "en": "{n} in the team now.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS1one",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "1 in the team now.",
   "bn": "",
   "placeholder": false
  },
@@ -8774,13 +8781,6 @@
   "id": "acct.thGoPay",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "Pay now",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.thAnswer",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "Accept or decline",
   "bn": "",
   "placeholder": false
  },
@@ -8864,7 +8864,7 @@
  {
   "id": "acct.bk5",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "Copy the message from bKash. The transaction ID (TrxID) is in it.",
+  "en": "Copy the transaction ID (TrxID) that bKash shows and enter it below.",
   "bn": "",
   "placeholder": false
  },
@@ -8893,41 +8893,6 @@
   "id": "acct.bkStep",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "Step {n}",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.bkPaste",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "Paste the bKash message, or type the transaction ID",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.bkPasteHint",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "Only the transaction ID is kept, not the message.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.bkFound",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "Transaction ID found: {id}. Now press Send for checking.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.bkTooLittle",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "This message says {amount}, but the entry fee is {price}. Check that it is the right payment.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.bkWrongNumber",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "This message says the money went to {to}, not to {number}. Check that it is the right payment.",
   "bn": "",
   "placeholder": false
  },
@@ -8963,6 +8928,34 @@
   "id": "acct.bkMatchNone",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "Not in the text you pasted.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thWants",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "{name} wants to join your team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thWantsHint",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Add only players you know. Declining removes the request.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAdd",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Add to team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.bkIdHint",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "8 to 12 letters and numbers, for example 9AB3KD82LQ.",
   "bn": "",
   "placeholder": false
  },
@@ -9040,20 +9033,6 @@
   "id": "acct.thGoProfile",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "Open my profile",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.thAsked1",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "1 player asked to join.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.thAsked",
-  "section": "Team dashboard (28 Dec 2026)",
-  "en": "{n} players asked to join.",
   "bn": "",
   "placeholder": false
  },

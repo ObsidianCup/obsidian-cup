@@ -35,20 +35,18 @@ const CASES = {
   const txt = p => p.innerText('#teamApp'), all = p => p.evaluate(() => document.querySelectorAll('.th details').forEach(d => { d.open = true; }));
   await Promise.all([
     (async () => { const p = await open('captain'); const s = await txt(p);
-      ok(/24 days to go/.test(s) && /6 players in, at least 6/.test(s) && /4 of 6 players are ready/.test(s) && /1 player asked to join/.test(s) && /Pay by/.test(s), 'captain: the four steps say how the team stands', s.slice(0, 400));
+      ok(/24 days to go/.test(s) && /at least 6 players/.test(s) && /6 in the team now/.test(s) && /4 of 6 players are ready/.test(s) && /Player Two wants to join your team/.test(s) && /Pay by/.test(s), 'captain: the four steps say how the team stands', s.slice(0, 400));
       ok(await p.locator('#teamApp .th-hero .acct-btn:not(.acct-btn-ghost)').count() === 1 && /Pay now/.test(await p.innerText('.th-hero .acct-btn:not(.acct-btn-ghost)')), 'captain: one filled button, for the most important step');
       ok(await p.evaluate(() => document.querySelectorAll('.th details[open]').length === 0 && document.querySelector('#teamApp').offsetHeight < 1900), 'captain: everything else starts closed', await p.evaluate(() => document.querySelector('#teamApp').offsetHeight));
       await p.click('.th-hero [data-to^=pay]'); await p.waitForFunction(() => { const d = document.querySelector('[id^=pay-]'), t = d.getBoundingClientRect().top; return d.contains(document.activeElement) && t >= 60 && t < 200; }, null, { timeout: 8000 }).catch(() => {});
       const g = await p.evaluate(() => { const d = document.querySelector('[id^=pay-]'); return [d.open, d.contains(document.activeElement), Math.round(d.getBoundingClientRect().top)]; }); ok(g[0] && g[1] && g[2] >= 60 && g[2] < 200 && await p.isVisible('.tm-payform'), 'captain: Pay now opens the payment', g);
-      const say = async m => { await p.fill('.tm-payform [name=txid]', m); return [await p.inputValue('.tm-payform [name=txid]'), await p.innerText('.tm-payform .tm-msg')]; };
-      const sms = (n, a) => `Send Money Tk ${a} to ${n} successful. Ref T-ABC234. Fee Tk 5.00. Balance Tk 20.00. TrxID 9ab3kd82lq at 28/12/2026 14:05`;
-      let q = await say(sms('01700000000', '1,000.00')); ok(q[0] === '9AB3KD82LQ' && /found: 9AB3KD82LQ/.test(q[1]), 'a pasted bKash message leaves only the transaction ID', q);
-      q = await say(sms('01700000000', '100.00')); ok(/৳100, but the entry fee is ৳1,000/.test(q[1]), 'too little money: says so', q);
-      q = await say(sms('01811111111', '1,000.00')); ok(/went to 01811111111/.test(q[1]), 'sent to another number: says so', q);
+      await p.fill('.tm-payform [name=txid]', 'Send Money Tk 1,000.00 to 01700000000 successful. Ref T-ABC234. TrxID 9ab3kd82lq at 28/12/2026 14:05');
+      ok(await p.inputValue('.tm-payform [name=txid]') === '9AB3KD82LQ' && !/message/i.test(await p.innerText('.tm-pay')), 'the box is for the transaction ID only');
       ok(await p.locator('.bk-steps li').count() === 5 && await p.locator('.bk-row .tm-copy').count() === 3 && /never asks for it/.test(await p.innerText('.bk-pinnote')), 'the bKash guide: five steps, three things to copy');
-      await p.click('[id^=squad-] > summary'); ok(!(await p.isVisible('[data-tm=remove]')) && await p.isVisible('[data-tm=accept]'), 'captain: Accept is in sight, Remove only behind Change');
+      await p.click('[id^=squad-] > summary'); ok(!(await p.isVisible('[data-tm=remove]')) && await p.isVisible('.th-asks [data-tm=accept]') && !/Player Two/.test(await p.innerText('[id^=squad-]')), 'captain: a join request stands on its own with both answers, Remove only behind Change');
       await p.click('.th-edit summary >> nth=0'); ok(await p.isVisible('[data-tm=remove]'), 'Change opens the buttons of one player');
-      await p.click('[data-fold^=match] summary'); await p.waitForSelector('.th-rule'); const r = await p.innerText('[data-fold^=match]');
+      await p.click('[data-tm=accept]'); await p.waitForTimeout(300); ok((await p.evaluate(() => window.__team || [])).some(x => x[0] === 'captain_decide' && x[1].p_player === 'u2' && x[1].p_approve === true), 'Add to team accepts that player');
+      if (!(await p.isVisible('[data-fold^=match] .th-body'))) await p.click('[data-fold^=match] summary'); await p.waitForSelector('.th-rule'); const r = await p.innerText('[data-fold^=match]');
       ok(/best of 3 sets/.test(r) && !/FIFA/.test(r), 'the volleyball rules open in place'); await done(p, 'captain'); })(),
     (async () => { const p = await open('captain-paid'); await all(p); const s = await txt(p);
       ok(/OC-ABCD1234/.test(s) && /9AB3KD82LQ/.test(s) && !(await p.$('.tm-payform')), 'paid: the invoice is on the page, the form is gone');

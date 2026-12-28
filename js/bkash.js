@@ -1,6 +1,5 @@
-// bKash help (28 Dec 2026): the picture guide for captains, and finding the transaction ID in
-// a bKash message. Used by js/account-team.js and js/admin-events.js. The message is read on
-// the phone only: nothing but the transaction ID is sent to the database.
+// bKash help (28 Dec 2026): the picture guide for captains (js/account-team.js) and
+// comparing payments for organisers (js/admin-events.js).
 (function () {
   'use strict';
   function esc(s) { return typeof ocEscape === 'function' ? ocEscape(s == null ? '' : String(s)) : String(s == null ? '' : s); }
@@ -8,20 +7,10 @@
   function plain(n) { return String(Math.round(Number(n) || 0)); }
   function taka(n) { return '৳' + Number(n).toLocaleString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-IN'); }
 
-  // "Send Money Tk 1,000.00 to 01712345678 successful. Ref T-ABC234. Fee Tk 5.00. Balance Tk 20.00. TrxID 9AB3KD82LQ at 28/12/2026 14:05"
+  // somebody pastes the whole message into the box: keep only the transaction ID
   function read(text) {
-    text = String(text || '');
-    var id = /Tr(?:x|ansaction)\s*ID\s*[:#-]?\s*([A-Z0-9]{8,12})\b/i.exec(text);
-    if (!id) return null;
-    var sent = /(?:Send Money|Payment)[^.]*?Tk\.?\s*([\d,]+(?:\.\d+)?)\s+to\s+([^.]*?)\s*(?:successful|\.)/i.exec(text);
-    var to = sent && /01[3-9]\d{8}/.exec(sent[2].replace(/[\s-]/g, ''));
-    return { txid: id[1].toUpperCase(), amount: sent ? Number(sent[1].replace(/,/g, '')) : null, to: to ? to[0] : '' };
-  }
-  // what to tell the captain about a pasted message; [kind, text]
-  function check(m, price, number) {
-    if (m.to && number && m.to !== number) return ['error', T('bkWrongNumber', { to: m.to, number: number })];
-    if (m.amount != null && m.amount < price) return ['error', T('bkTooLittle', { amount: taka(m.amount), price: taka(price) })];
-    return ['ok', T('bkFound', { id: m.txid })];
+    var id = /Tr(?:x|ansaction)\s*ID\s*[:#-]?\s*([A-Z0-9]{8,12})\b/i.exec(String(text || ''));
+    return id ? id[1].toUpperCase() : '';
   }
   // organisers: is this payment in the text copied from the bKash app or statement?
   function find(text, txid, amount) {
@@ -53,5 +42,5 @@
       '<p class="acct-visually-hidden" role="status" data-copied></p><p class="acct-hint">' + esc(T('bkFee')) + '</p>' +
       '<h4 class="tm-sub">' + esc(T('bkHow')) + '</h4><ol class="bk-steps">' + steps.map(function (s, i) { return '<li>' + phone(s[0]) + '<div><strong>' + esc(T('bkStep', { n: typeof ocLang === 'function' && ocLang() === 'bn' ? (i + 1).toLocaleString('bn-BD') : i + 1 })) + '</strong><p>' + esc(s[1]) + '</p></div></li>'; }).join('') + '</ol>' + pin;
   }
-  window.ocBkash = { read: read, check: check, find: find, guide: guide };
+  window.ocBkash = { read: read, find: find, guide: guide };
 })();

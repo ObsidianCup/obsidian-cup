@@ -19,6 +19,12 @@ body.acctx .acct-card.th-hero .tm-head h2, .acct-card.th-hero .tm-head h2 { font
 .th-step strong { font-weight: 500; color: #eeeae3; }
 .th-step p { margin: 0; font-size: 0.9375rem; color: #a7b0b2; }
 .th-step .acct-btn { margin-top: 12px; }
+.th > .th-asks { border-color: rgba(168, 224, 188, 0.45) !important; }
+.th-ask + .th-ask { margin-top: 16px; padding-top: 16px; border-top: 1px solid #2a3337; }
+.th-ask p { margin: 0; line-height: 1.5; }
+.th-ask strong { display: block; font-weight: 500; color: #eeeae3; overflow-wrap: anywhere; }
+.th-ask span { font-size: 0.875rem; color: #a7b0b2; }
+.th-ask .tm-actions { margin-top: 12px; }
 .th-line { margin-top: 24px; display: grid; gap: 12px; justify-items: start; }
 .th-line p { margin: 0; line-height: 1.5; font-weight: 500; color: #eeeae3; }
 .th-line.is-good p { color: #a8e0bc; }
