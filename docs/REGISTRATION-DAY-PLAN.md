@@ -5,9 +5,9 @@ Bangla posts below are Claude drafts: the owner reads them once before using the
 
 ## The rule that never changes
 
-**The first verified payment gets the slot.** The time comes from the database (when the
+**Payment gets the place; registering early does not.** There is no limit on teams (owner, 28 Dec). The payment time comes from the database (when the
 transaction ID was saved), never from Instagram messages or screenshots. If the site is down,
-nobody can jump the queue, so there is no need to take payments by DM.
+nobody loses anything, so there is no need to take payments by DM.
 
 ## Before the day (one week ahead)
 
@@ -37,16 +37,16 @@ the organiser page shows the time it was saved.
 **Short delay**
 
 - EN: "Registration is taking a short break: the website is having trouble. Nothing is lost and
-  no slots are given out until it is back. We'll post here the moment it works again."
+  no places are given out until it is back. We'll post here the moment it works again."
 - BN: "রেজিস্ট্রেশন কিছুক্ষণের জন্য বন্ধ: ওয়েবসাইটে সমস্যা চলছে। কোনো তথ্য হারাবে না, আর সাইট
   ঠিক না হওয়া পর্যন্ত কোনো স্লট দেওয়া হবে না। ঠিক হলেই এখানে জানানো হবে।"
 
 **New opening time**
 
-- EN: "Registration now opens at [TIME], [DATE]. The first team to pay on the website gets the
-  slot, exactly as before. Accounts made earlier still work."
-- BN: "রেজিস্ট্রেশন খুলবে [তারিখ], [সময়]-এ। আগের নিয়মই থাকছে: ওয়েবসাইটে যে দল আগে পেমেন্ট
-  করবে, স্লট সেই দলের। আগে খোলা অ্যাকাউন্ট দিয়েই চলবে।"
+- EN: "Registration now opens at [TIME], [DATE]. Every team that pays on the website by
+  the deadline gets a place, exactly as before. Accounts made earlier still work."
+- BN: "রেজিস্ট্রেশন খুলবে [তারিখ], [সময়]-এ। আগের নিয়মই থাকছে: শেষ সময়ের মধ্যে ওয়েবসাইটে
+  পেমেন্ট করলেই জায়গা মিলবে। আগে খোলা অ্যাকাউন্ট দিয়েই চলবে।"
 
 ## Who checks what
 

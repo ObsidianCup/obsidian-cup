@@ -3166,7 +3166,7 @@
  {
   "id": "rules-17",
   "section": "Rules page",
-  "en": "A team's place is confirmed only after we receive its bKash payment and check it. Places go in the order payments are checked: the first team to pay gets the place. Pay within 48 hours of creating your team's registration, or the place is released. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
+  "en": "A team's place is confirmed only after we receive its bKash payment and check it. There is no limit on teams, but registering early without paying does not hold a place. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka, and a team that still does not pay loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
   "bn": "",
   "placeholder": false
  },
@@ -6393,7 +6393,7 @@
  {
   "id": "reg3-15",
   "section": "Register page (30 Nov 2026)",
-  "en": "Slots go to the first teams to pay. Unpaid slots are released after 48 hours and offered to the waitlist.",
+  "en": "There is no limit on teams: every team that pays gets a place. Registering early without paying does not hold one. After the payment deadline, every day of delay adds 100 taka.",
   "bn": "",
   "placeholder": false
  },
@@ -6617,7 +6617,7 @@
  {
   "id": "acct.tmReleased",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The time to pay ran out, so the place was released. If registration is still open, start the team again below. Already paid? Email us the bKash message.",
+  "en": "The time to pay ran out, so the place was released. Still want to play? Email us and ask for a new deadline. Already paid? Email us the bKash message.",
   "bn": "",
   "placeholder": false
  },
@@ -6680,7 +6680,7 @@
  {
   "id": "acct.tmPayBy",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Pay by {when}, or the place goes to the next team.",
+  "en": "Pay by {when}, or the place is gone.",
   "bn": "",
   "placeholder": false
  },
@@ -6944,6 +6944,55 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmPayByLate",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Pay by {when}. After that, every day of delay adds {fee}, until {last}. Then the place is gone.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmLate",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The deadline has passed. The fee now includes a late charge of {charge}, and grows by {fee} a day. Last moment to pay: {last}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmVice",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Vice captain",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmMakeVice",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Make vice captain",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmUnVice",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Not vice captain",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmViceHint",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Choose a vice captain from the squad: payment reminders and team emails go to both of you.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrPayOver",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The last day to pay has passed. Email us to ask for a new deadline.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmWhyGender",
   "section": "Team tab (30 Nov 2026)",
   "en": "This category is for girls only.",
@@ -7093,7 +7142,7 @@
  {
   "id": "acct.evNotReady",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Tournaments could not load. Has migration 026 been run in Supabase?",
+  "en": "Tournaments could not load or save. Has the latest SQL file been run in Supabase?",
   "bn": "",
   "placeholder": false
  },
@@ -7168,23 +7217,121 @@
   "placeholder": false
  },
  {
-  "id": "acct.evPayHours",
+  "id": "acct.evPayBy",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Hours to pay before the place is released",
+  "en": "Payment deadline for every team",
   "bn": "",
   "placeholder": false
  },
  {
-  "id": "acct.evPriceLate",
+  "id": "acct.evLateFee",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Late price (BDT)",
+  "en": "Late charge per day (BDT)",
   "bn": "",
   "placeholder": false
  },
  {
-  "id": "acct.evLateFrom",
+  "id": "acct.evLateDays",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Late price from",
+  "en": "Days a team can still pay late (0 = none)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayByHint",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "One day before the deadline, captains and vice captains who have not paid get a reminder. After the late days, the place is released. You can give one team another deadline in the team list.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNeedLateDays",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Write how many days late a team can still pay (0 = none).",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNeedPayBy",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Set the payment deadline first: Edit details and prices.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evOwnDeadline",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "own deadline",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evLateNow",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "late charge {amount}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evDeadline",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Deadline",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evChangeDeadline",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Change",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evMoreTime",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Give more time",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evNewDeadline",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "New deadline for {team}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evGeneral",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Use the general deadline",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evDeadlineSaved",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Deadline saved for {team}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evErrPast",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Choose a time in the future.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evErrName",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Another team in this category now has this name.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evErrCaptain",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "This captain is already in another team in this category.",
   "bn": "",
   "placeholder": false
  },
@@ -7499,7 +7646,7 @@
  {
   "id": "acct.evReleaseConfirm",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Release the places of teams whose time to pay has run out?",
+  "en": "Release the places of teams whose last day to pay has passed?",
   "bn": "",
   "placeholder": false
  },
@@ -7549,13 +7696,6 @@
   "id": "acct.evNoTeams",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
   "en": "No teams yet.",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.evUntil",
-  "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "until {when}",
   "bn": "",
   "placeholder": false
  },

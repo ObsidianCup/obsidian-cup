@@ -32,9 +32,11 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
-- Emails to captains (28 Dec): place offered, payment not found, place released, team confirmed. The email
-  words are live; they start once **034 is run** (waits for the decision below). 034 also frees the players
-  and the team name after a place is released; before it, they were blocked from the category.
+- Payment rules (owner, 28 Dec): pay to get a place, no limit on teams, one deadline, another deadline for a team
+  that asks, 100 taka per late day, reminder to captain and vice captain a day before. Page and words are live; they
+  work once **034 is run** (given to her 28 Dec). `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
+  is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
+  players and team name after a release. A tournament cannot be opened without a deadline.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
 - Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
 
@@ -49,9 +51,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 ## Decisions waiting for her (ask one at a time)
 
-- **24 more hours after a payment is not found? Asked 28 Dec (card in the registration thread).**
-  Migration 034 is written with "yes". Do NOT give her 034 to run before she answers; if "no", take the
-  `slot_held_until = greatest(...)` part out first (and its test).
+- **How many days late can a team still pay before its place is gone?** Asked 28 Dec in the project chat. It is a
+  box in the tournament form (`late_days`), no code change. Once known: write Payment Policy 1.3 (1.2 still says
+  48 hours, waitlist, late price; captains do not see it yet) and add the number to the Rules page.
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
@@ -61,7 +63,7 @@ From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
 Older open questions:
 
-- Official bKash number. Season 5 dates, venue, fee, slots.
+- Official bKash number. Season 5 dates, venue, fee, payment deadline.
 - Season 4 team lists (U19 boys 5 teams, girls open age 6 teams).
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?
@@ -73,7 +75,7 @@ Older open questions:
    consistent help), B5 design inventory, B6 / section 12 procedures, B1 dry run, email
    capacity, second organiser account.
 2. My account plan section 5 leftovers: short empty states, focus on tab change.
-3. Payments last: bKash number, Season 5 in Tournaments, Payment Policy 1.2 seed
+3. Payments last: bKash number, Season 5 in Tournaments, Payment Policy 1.3 seed
    (`supabase/seed/legal_documents.sql`).
 
 ## Bangla for her to read
@@ -99,19 +101,11 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
   confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
-  up in Bangla sets emails to Bangla. Tests: database 399, emails 74, site checks pass. Bangla drafts for
-  her: acct.tmReleased, tmRdSoon and the four captain emails (`teamLetter` in `templates.mjs`).
+  up in Bangla sets emails to Bangla. Tests: database 429, emails 83, site checks pass. Bangla drafts for
+  her: acct.tmReleased, tmRdSoon and the captain emails (`teamLetter` in `templates.mjs`),
+  tmPayBy*, tmLate, tmVice*, tmErrPayOver, evPayBy to evErrCaptain, reg3-15, rules-17.
 - 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
   `js/account.js`; #authMsg at the top is only for notices). Test: `login-error-checks.js`.
-
-- 20 Dec: all site photos gently sharpened into `assets/photos/s/` (full, s/sm, s/xs; new paths so
-  caches refresh); srcsets now offer the full size too. Old `photos/*.webp`, `sm/`, `xs/` kept for
-  the share-image script; can be removed later. No AI upscaling (would invent detail on players).
-
-- 20 Dec: Volleyball page new layout live (owner said yes): seasons in panels, award tabs per
-  category with MVP tile (`js/awards-v2.js` replaces brand.js there), teams fold away, volleyball
-  gallery (all non-futsal photos). Her 10 new photos added to Glimpse of us. Heading white-block bug
-  in showy mode fixed. Next: offer the same layout for Past seasons and Futsal.
 
 - 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
   header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.

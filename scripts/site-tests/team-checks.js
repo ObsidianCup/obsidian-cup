@@ -6,7 +6,7 @@ const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.str
 const FULL={player_code:'OC-UF023',legal_name:'Uriana Faiha',date_of_birth:'2004-01-01',gender:'female',phone:'+8801711000000',school:'X',sports:['volleyball'],verified_at:'2026-11-30T10:00:00Z',photo_ok:true,avatar_version:1};
 const OPEN=[{category_id:'c1',event_name:'Obsidian Volleyball Cup Season 5',category:'Girls, open age',price:3500,places_left:3,payment_number:'01700000000'}];
 const TEAM={team_id:'t1',team_name:'Night Owls',join_code:'T-ABC234',status:'forming',is_captain:true,my_status:'approved',event_name:'Obsidian Volleyball Cup Season 5',category:'Girls, open age',price:3500,payment_number:'01700000000',slot_held_until:new Date(Date.now()+40*3600e3).toISOString(),paid_at:null,payment_status:null,ready_problem:'not_paid',players:2,min_players:6,max_players:12};
-const ROSTER=[{player_id:'u1',name:'Uriana Faiha',player_code:'OC-UF023',status:'approved',problem:null},{player_id:'u2',name:'Mim Khan',player_code:'OC-MK234',status:'requested',problem:'id_not_checked'}];
+const ROSTER=[{player_id:'u1',name:'Uriana Faiha',player_code:'OC-UF023',status:'approved',problem:null},{player_id:'u2',name:'Mim Khan',player_code:'OC-MK234',status:'requested',problem:'id_not_checked'},{player_id:'u3',name:'Tuli Das',player_code:'OC-TD345',status:'approved',problem:null}];
 async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:1280,height:900}});await c.addInitScript(x=>{window.__scn=x},Object.assign({profile:FULL,level:'amateur'},scn));
  await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
  const p=await c.newPage();p.__e=[];p.on('pageerror',e=>p.__e.push(e.message));await p.goto('http://localhost:8765/pages/account.html'+(url||'#team'));
@@ -23,10 +23,13 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  ok(p.__e.length===0,'start: no script errors',p.__e);await p.context().close();
  // captain view: link, squad, payment
  for(const [n,o] of [['laptop',null],['phone',{...devices['iPhone 13']}]]){
-  p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:OPEN},o);
+  p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:OPEN,terms:[{team_id:'t1',vice_id:null,pay_until:new Date(Date.now()+160*3600e3).toISOString(),late_fee_per_day:100,late_charge:0}]},o);
   const txt=await p.textContent('#teamApp');
   ok(/T-ABC234/.test(await p.inputValue('.tm-linkrow input'))&&/01700000000/.test(txt)&&/3,500|3500/.test(txt),n+': captain sees the team link, the bKash number and the fee');
   ok(/ID not checked/.test(txt),n+': a player who is not ready says why');
+  ok(/every day of delay adds ৳100/.test(txt),n+': the deadline line says what a late day costs');
+  if(await p.locator('[data-tm=vice]').count()){await p.locator('[data-tm=vice]').first().click();await p.waitForTimeout(300);}
+  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='captain_set_vice'&&x[1].p_player),n+': the captain chooses a vice captain');
   await p.click('.tm-payform button[type=submit]');await p.waitForTimeout(100);
   ok((await p.textContent('.tm-payform .tm-msg')).length>5,n+': a missing transaction ID is refused');
   await p.fill('.tm-payform [name=txid]','9ab3kd82lq');await p.click('.tm-payform button[type=submit]');await p.waitForTimeout(300);

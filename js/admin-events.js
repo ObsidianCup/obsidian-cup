@@ -11,12 +11,16 @@
   var TEAMST = { forming: 'tmStForming', submitted: 'tmStSubmitted', confirmed: 'tmStConfirmed', waitlist: 'tmStWaitlist', withdrawn: 'tmStWithdrawn' };
   var READY = { not_paid: 'tmRdNotPaid', too_few_players: 'evRdTooFew', players_not_ready: 'evRdPlayers' };
   var money = function (n) { return n == null ? '—' : '৳' + Number(n).toLocaleString('en-IN'); };
-  var dt = function (d) { return d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—'; };
+  var dt = function (d) { return d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : '—'; };
   var local = function (d) { if (!d) return ''; var x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
   var iso = function (v) { return v ? new Date(v).toISOString() : null; };
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
   function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; }
-  function err(e) { return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : String(e && e.message); }
+  function err(e) {
+    var m = String(e && e.message), own = { deadline_past: 'evErrPast', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady' };
+    for (var k in own) if (m.indexOf(k) >= 0) return T(own[k]);
+    return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : m;
+  }
 
   async function load() {
     var r = await db.from('events').select('*, event_categories(*)').order('starts_on', { ascending: false, nullsFirst: true });
@@ -34,8 +38,10 @@
       f('venue', 'evVenue', 'text', e.venue, ' maxlength="160"') +
       '<div class="acct-row">' + f('registration_opens_at', 'evRegOpens', 'datetime-local', local(e.registration_opens_at)) + f('registration_closes_at', 'evRegCloses', 'datetime-local', local(e.registration_closes_at)) + '</div>' +
       '<div class="acct-row">' + f('price_early', 'evPriceEarly', 'number', e.price_early, ' min="0"') + f('early_until', 'evEarlyUntil', 'datetime-local', local(e.early_until)) + '</div>' +
-      '<div class="acct-row">' + f('fee_bdt', 'evPriceRegular', 'number', e.fee_bdt, ' min="0"') + f('pay_hours', 'evPayHours', 'number', e.pay_hours == null ? 48 : e.pay_hours, ' min="1" max="336"') + '</div>' +
-      '<div class="acct-row">' + f('price_late', 'evPriceLate', 'number', e.price_late, ' min="0"') + f('late_from', 'evLateFrom', 'datetime-local', local(e.late_from)) + '</div>' +
+      '<div class="acct-row">' + f('fee_bdt', 'evPriceRegular', 'number', e.fee_bdt, ' min="0"') + f('pay_by', 'evPayBy', 'datetime-local', local(e.pay_by)) + '</div>' +
+      '<div class="acct-row">' + f('late_fee_per_day', 'evLateFee', 'number', e.id && e.late_fee_per_day != null && e.pay_by ? e.late_fee_per_day : 100, ' min="0"') +
+      f('late_days', 'evLateDays', 'number', e.pay_by ? e.late_days : '', ' min="0" max="60"') + '</div>' +
+      '<p class="acct-hint">' + esc(T('evPayByHint')) + '</p>' +
       f('payment_number', 'evPayNumber', 'tel', e.payment_number, ' inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"') +
       '<p class="acct-hint">' + esc(T('evPayNumberHint')) + '</p>' +
       '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evSave')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-cancel>' + esc(T('cancel')) + '</button></div></form>';
@@ -75,15 +81,38 @@
     }).join('');
     if (openEv) loadTeams(openEv);
   }
+  // the deadline of one team; organisers can change it, also after the place was released (034)
+  function deadlineCell(x, t) {
+    if (x.paid_at || !t || !/^(forming|submitted|withdrawn)$/.test(x.status)) return x.paid_at || !x.slot_held_until ? '—' : esc(dt(x.slot_held_until));
+    var gone = x.status === 'withdrawn';
+    return (gone ? '' : esc(dt(x.slot_held_until)) + (t.own_deadline ? ' <span class="acct-hint">' + esc(T('evOwnDeadline')) + '</span>' : '') +
+      (t.late_charge ? '<br><span class="acct-hint">' + esc(T('evLateNow', { amount: money(t.late_charge) })) + '</span>' : '') + '<br>') +
+      '<button class="acct-link" type="button" data-due="' + x.team_id + '" data-name="' + esc(x.team_name) + '" data-own="' + (t.own_deadline && !gone ? 1 : '') + '" data-at="' + esc(gone ? '' : x.slot_held_until || '') + '">' + esc(T(gone ? 'evMoreTime' : 'evChangeDeadline')) + '</button>';
+  }
+  function deadlineForm(b) {
+    var old = $('.ev-dueform'); if (old) old.remove();
+    var box = b.closest('.ev-teams'), at = b.dataset.at && new Date(b.dataset.at) > new Date() ? b.dataset.at : '';
+    box.insertAdjacentHTML('beforeend', '<form class="ev-dueform" data-team="' + b.dataset.due + '" data-name="' + esc(b.dataset.name) + '" novalidate><div class="acct-field"><label for="evDueAt">' + esc(T('evNewDeadline', { team: b.dataset.name })) +
+      '</label><input class="acct-input" id="evDueAt" name="at" type="datetime-local" value="' + local(at) + '" /></div><div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evSave')) + '</button>' +
+      (b.dataset.own ? '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-due-general>' + esc(T('evGeneral')) + '</button>' : '') +
+      '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-due-cancel>' + esc(T('cancel')) + '</button></div><div class="tm-msg"></div></form>');
+    $('#evDueAt').focus();
+  }
+  async function saveDeadline(f, at) {
+    var r = await db.rpc('admin_set_team_deadline', { p_team: f.dataset.team, p_at: at });
+    if (r.error) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(err(r.error)) + '</p>'; return; }
+    msg(T('evDeadlineSaved', { team: f.dataset.name }), 'ok'); loadTeams(openEv);
+  }
   async function loadTeams(id) {
     var box = document.querySelector('[data-ev-teams="' + id + '"]'); if (!box) return;
-    var r = await db.rpc('admin_event_teams', { p_event: id });
+    var both = await Promise.all([db.rpc('admin_event_teams', { p_event: id }), db.rpc('admin_team_terms', { p_event: id })]), r = both[0];
     if (r.error) { box.innerHTML = '<p class="acct-msg acct-msg-error">' + esc(err(r.error)) + '</p>'; return; }
-    var rows = r.data || [];
+    var rows = r.data || [], terms = {};
+    (both[1].data || []).forEach(function (x) { terms[x.team_id] = x; });
     box.innerHTML = rows.length ? '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>' + esc(T('evTeam')) + '</th><th>' + esc(T('evCat')) + '</th><th>' + esc(T('evStatus')) +
-      '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
+      '</th><th>' + esc(T('evDeadline')) + '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
         return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(TEAMST[x.status] || x.status)) +
-          (x.slot_held_until && !x.paid_at ? '<br><span class="acct-hint">' + esc(T('evUntil', { when: dt(x.slot_held_until) })) + '</span>' : '') + '</td><td>' + x.players + '</td><td>' +
+          '</td><td>' + deadlineCell(x, terms[x.team_id]) + '</td><td>' + x.players + '</td><td>' +
           esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(x.status === 'confirmed' ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="acct-muted">' + esc(T('evNoTeams')) + '</p>';
   }
@@ -122,14 +151,19 @@
       if (e.target.closest('[data-ev-cancel]')) { if (item.id === 'evNewForm') item.remove(); else render(); }
       var del = e.target.closest('[data-cat-del]');
       if (del && window.confirm(T('evRemoveConfirm'))) { var r = await db.from('event_categories').delete().eq('id', del.dataset.catDel); if (r.error) msg(err(r.error)); else load(); }
+      var due = e.target.closest('[data-due]'); if (due) deadlineForm(due);
+      if (e.target.closest('[data-due-cancel]')) e.target.closest('form').remove();
+      if (e.target.closest('[data-due-general]')) saveDeadline(e.target.closest('form'), null);
       if (e.target.closest('[data-ev-confirm]')) { var c = await db.rpc('confirm_ready_teams'); if (c.error) msg(err(c.error)); else { msg(T('evConfirmed', { n: c.data || 0 }), 'ok'); loadTeams(id); } }
       if (e.target.closest('[data-ev-release]') && window.confirm(T('evReleaseConfirm'))) { var rl = await db.rpc('release_unpaid_teams'); if (rl.error) msg(err(rl.error)); else { msg(T('evReleased', { n: rl.data || 0 }), 'ok'); loadTeams(id); } }
     });
     $('#admEvents').addEventListener('change', async function (e) {
       if (!e.target.classList.contains('ev-status')) return;
       var id = e.target.closest('.ev-item').dataset.id;
+      var cur = events.find(function (x) { return x.id === id; });
+      if (e.target.value === 'open' && cur && 'pay_by' in cur && !cur.pay_by) { e.target.value = cur.status; msg(T('evNeedPayBy')); return; }
       var r = await db.from('events').update({ status: e.target.value }).eq('id', id);
-      if (r.error) { msg(err(r.error)); load(); } else msg(T('evSaved'), 'ok');
+      if (r.error) { msg(err(r.error)); load(); } else { if (cur) cur.status = e.target.value; msg(T('evSaved'), 'ok'); }
     });
     $('#admEvents').addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -138,15 +172,20 @@
         var v = function (n) { return f.elements[n].value.trim(); };
         if (!v('name')) { msg(T('evNeedName')); return; }
         if (v('payment_number') && !/^01[3-9]\d{8}$/.test(v('payment_number'))) { msg(T('evBadNumber')); return; }
+        if (v('pay_by') && v('late_days') === '') { msg(T('evNeedLateDays')); return; }
         var row = { name: v('name'), sport: v('sport'), starts_on: v('starts_on') || null, ends_on: v('ends_on') || null, venue: v('venue') || null,
           registration_opens_at: iso(v('registration_opens_at')), registration_closes_at: iso(v('registration_closes_at')),
-          price_early: num(v('price_early')), early_until: iso(v('early_until')), fee_bdt: num(v('fee_bdt')), pay_hours: num(v('pay_hours')) || 48,
-          price_late: num(v('price_late')), late_from: iso(v('late_from')), payment_number: v('payment_number') || null };
+          price_early: num(v('price_early')), early_until: iso(v('early_until')), fee_bdt: num(v('fee_bdt')), pay_by: iso(v('pay_by')), late_fee_per_day: num(v('late_fee_per_day')) || 0, late_days: num(v('late_days')) || 0,
+          price_late: null, late_from: null, payment_number: v('payment_number') || null };
         var r;
         if (f.dataset.ev) r = await db.from('events').update(row).eq('id', f.dataset.ev);
         else { row.slug = (v('name').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36)).slice(0, 40).replace(/^-+/, ''); if (row.slug.length < 3) row.slug = 'event-' + Date.now().toString(36); row.status = 'draft'; r = await db.from('events').insert(row); }
         if (r.error) { msg(err(r.error)); return; }
         msg(T('evSaved'), 'ok'); var nf = $('#evNewForm'); if (nf) nf.remove(); load();
+      }
+      if (f.classList.contains('ev-dueform')) {
+        if (!f.elements.at.value) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('evErrPast')) + '</p>'; return; }
+        saveDeadline(f, iso(f.elements.at.value));
       }
       if (f.classList.contains('cat-form')) {
         var g = function (n) { return f.elements[n].value.trim(); };

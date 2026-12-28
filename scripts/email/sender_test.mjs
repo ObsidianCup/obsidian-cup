@@ -71,11 +71,15 @@ console.log('Emails to captains (034)');
   const { deadline } = await import('./templates.mjs');
   ok(deadline('2026-12-30T08:15:00Z', 'en') === '30 December 2026, 2:15 PM' && deadline('2026-12-30T08:15:00Z', 'bn') === '৩০ ডিসেম্বর ২০২৬, দুপুর ২:১৫', 'the deadline is in Bangladesh time');
   ok(/12:05 AM/.test(deadline('2026-12-29T18:05:00Z', 'en')) && deadline(null, 'en') === '', 'midnight and a missing time are fine');
-  for (const k of ['team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed']) for (const lang of ['en', 'bn']) for (const until of ['2026-12-30T08:15:00Z', null]) {
-    const m = render(k, lang, { team: 'Night <b>Owls</b>', category: 'U19 boys', event_name: 'Test Cup', event: 'e1', until });
+  for (const k of ['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed']) for (const lang of ['en', 'bn']) for (const until of ['2026-12-30T08:15:00Z', null]) {
+    const m = render(k, lang, { team: 'Night <b>Owls</b>', category: 'U19 boys', event_name: 'Test Cup', event: 'e1', until, last: until && '2027-01-04T08:15:00Z', late_fee: 100, late_days: 5 });
     ok(m.subject.includes('Test Cup') && !m.html.includes('<b>Owls') && m.text.includes('#team') && !/undefined|null|NaN|\[tournament\]/.test(m.html + m.text), `${k} (${lang}${until ? '' : ', no deadline'}) renders safely`);
     if (lang === 'bn') ok(!/আপনি|তুমি|আমরা|আপনার|আমাদের/.test(m.text), `${k} (bn) has no pronouns`);
   }
+  const d = { team: 'Owls', category: 'U19 boys', event_name: 'Test Cup', until: '2026-12-30T08:15:00Z', last: '2027-01-04T08:15:00Z', late_fee: 100, late_days: 5 };
+  ok(/late charge of 100 taka/.test(render('team_pay_reminder', 'en', d).text) && /4 January 2027/.test(render('team_pay_reminder', 'en', d).text) && /১০০ টাকা/.test(render('team_pay_reminder', 'bn', d).text), 'the reminder says 100 taka a day and the last day to pay');
+  ok(!/late charge/.test(render('team_pay_reminder', 'en', { ...d, late_days: 0 }).text), 'no late days: no late charge in the reminder');
+  ok(/can no longer be sent/.test(render('team_payment_not_found', 'en', { ...d, last: '2020-01-04T08:15:00Z' }).text), 'payment not found after the last day: asks for the bKash message');
 }
 
 console.log('Tournament details');

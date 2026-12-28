@@ -113,6 +113,8 @@
 .adm-table-wrap { overflow-x: auto; border: 1px solid rgba(192,192,192,0.14); border-radius: 6px; }
 .adm-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .adm-table th, .adm-table td { padding: 0.7rem 0.8rem; text-align: left; border-bottom: 1px solid rgba(192,192,192,0.08); white-space: nowrap; color: rgba(245,240,232,0.88); }
+.ev-dueform { margin-top: 1.5rem; }
+.ev-dueform .tm-msg { margin-top: 0.75rem; }
 .adm-table th { font-weight: 500; font-size: 0.875rem; color: rgba(192,192,192,0.8); background: rgba(255,255,255,0.02); position: sticky; top: 0; }
 .adm-table code { font-size: 0.85rem; color: var(--cream); }
 

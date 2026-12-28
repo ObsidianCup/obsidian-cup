@@ -64,10 +64,12 @@
       if(n==='open_categories') return {data:(scn.openCats||[]),error:null};
       if(n==='team_roster') return {data:(scn.roster||[]),error:null};
       if(n==='team_by_code') return {data:scn.joinTeam?[scn.joinTeam]:[],error:null};
-      if(n==='start_team'||n==='submit_payment'||n==='request_join'||n==='captain_decide'||n==='captain_remove'||n==='leave_team'){ (window.__team=window.__team||[]).push([n,args]); return scn.teamErr?{data:null,error:{message:scn.teamErr}}:{data:'x',error:null}; }
+      if(n==='start_team'||n==='submit_payment'||n==='request_join'||n==='captain_decide'||n==='captain_remove'||n==='captain_set_vice'||n==='leave_team'){ (window.__team=window.__team||[]).push([n,args]); return scn.teamErr?{data:null,error:{message:scn.teamErr}}:{data:'x',error:null}; }
+      if(n==='my_team_terms') return {data:scn.terms||[],error:null};
+      if(n==='admin_team_terms') return {data:scn.evTerms||[],error:null};
       if(n==='admin_payment_queue') return {data:scn.payQueue||[],error:null};
       if(n==='admin_event_teams') return {data:scn.evTeams||[],error:null};
-      if(n==='admin_decide_payment'||n==='confirm_ready_teams'||n==='release_unpaid_teams'){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_decide_payment') scn.payQueue=(scn.payQueue||[]).filter(x=>x.payment_id!==args.p_payment); return {data:n==='admin_decide_payment'?null:1,error:null}; }
+      if(n==='admin_decide_payment'||n==='confirm_ready_teams'||n==='release_unpaid_teams'||n==='admin_set_team_deadline'){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_decide_payment') scn.payQueue=(scn.payQueue||[]).filter(x=>x.payment_id!==args.p_payment); return {data:n==='admin_decide_payment'?null:1,error:null}; }
       if(n==='is_admin_email'||n==='is_admin') return {data:!!scn.admin,error:null};
       if(n==='admin_id_queue') return {data:scn.idQueue||[],error:null};
       if(n==='admin_photo_queue') return {data:scn.photoQueue||[],error:null};

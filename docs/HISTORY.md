@@ -628,3 +628,15 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   reading), bigger/lighter small labels, visible season numbers, grain no longer flickers.
   Next: home page sample for a new look (big bright photos, one signature colour, calmer
   headings, her drawings as a feature, less repetition) — sample only, live after her yes.
+
+## Moved from the handover, 28 Dec 2026
+
+- 20 Dec: all site photos gently sharpened into `assets/photos/s/` (full, s/sm, s/xs; new paths so
+  caches refresh); srcsets now offer the full size too. Old `photos/*.webp`, `sm/`, `xs/` kept for
+  the share-image script; can be removed later. No AI upscaling (would invent detail on players).
+
+- 20 Dec: Volleyball page new layout live (owner said yes): seasons in panels, award tabs per
+  category with MVP tile (`js/awards-v2.js` replaces brand.js there), teams fold away, volleyball
+  gallery (all non-futsal photos). Her 10 new photos added to Glimpse of us. Heading white-block bug
+  in showy mode fixed. Next: offer the same layout for Past seasons and Futsal.
+
