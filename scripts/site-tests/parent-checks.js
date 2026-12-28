@@ -74,6 +74,18 @@ let bad = 0; const say = (ok, m, x) => { console.log(ok ? 'ok  ' : 'FAIL', m, ok
 
   const young = await account({ profile: { date_of_birth: (new Date().getFullYear() - 11) + '-01-05' } }); say(/under 13/.test(await young.textContent('#idState')) && await young.locator('#idForm').isHidden(), 'under 13: stays closed, as before');
   const adult = await account({ profile: { date_of_birth: '2000-01-01' } }); say(await adult.locator('#idParent').isHidden() && await adult.isVisible('#idType'), 'an adult sees no tick');
+  // the ID was seen before (038): only the parent step is left, and it verifies the player
+  await db.query(`delete from public.parent_notices where player_id = $1`, [kid]); await db.query(`update public.profiles set guardian_consent_at = null, verified_at = null where id = $1`, [kid]);
+  const mark = await run(adm, 'aal2', `select public.admin_id_seen($1, 'Sami Rahman', $2, 'male') r`, [kid, dob]); say(mark.data && mark.data[0].r === 'parent', 'the organiser marks the ID as already seen', mark);
+  for (const lang of ['bn', 'en']) {
+    const s = await account({ lang, profile: { id_seen_at: '2026-12-28T00:00:00Z', avatar_version: 0 } });
+    say(await s.isVisible('#paTick') && await s.locator('#idType').isHidden() && await s.locator('#idFile1').isHidden() && await s.isDisabled('#f_legal_name'), lang + ': no photo of the ID is asked for, only the parent step', await s.textContent('#idCard'));
+    await s.addStyleTag({ content: '.acctx-tabs { visibility: hidden }' }); await s.locator('#idCard').screenshot({ path: `${OUT}/seen-kid-${lang}.png` });
+    if (lang === 'en') { await s.check('#paTick'); await s.fill('#paEmail', 'parent2@example.com'); await s.click('#idSend'); await s.waitForTimeout(700);
+      const n = (await got())[0]; say(n.g && n.v && n.ids === 0 && !/error/i.test(await s.innerHTML('#idMsg')), 'the parent step alone verifies the player', [n, await s.textContent('#idCard')]); }
+  }
+  const known = await account({ profile: { date_of_birth: '2000-01-01', id_seen_at: '2026-12-28T00:00:00Z', verified_at: '2026-12-28T00:00:00Z', avatar_version: 0 } });
+  say(/already seen your ID.*Carry the ID.*profile photo/s.test(await known.textContent('#idState')) && await known.locator('#idForm').isHidden(), 'a known adult is told: verified, carry the ID, add a photo', await known.textContent('#idState'));
   const old = await account({ sql: false }); say(await old.locator('#idForm').isHidden(), 'before 032 is run the page works as it does today');
   console.log('failures', bad); await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

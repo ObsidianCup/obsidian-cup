@@ -220,6 +220,8 @@ export const TEMPLATES = {
   },
   // To the parent of a player under 18 (032): both languages in one email, the player's language first.
   parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
+  // An organiser has already seen the ID: no photo of it to send (038).
+  id_seen: { en: (d) => idSeen(d, 'en'), bn: (d) => idSeen(d, 'bn') },
   // To the captain and the vice captain (034).
   ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice']
     .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
@@ -314,6 +316,29 @@ function teamLetter(kind, d, lang) {
     langs: [lang], body: { [lang]: body }, tournaments: tournamentsFor(d), title,
     subject: cup ? `${title} | ${cup}` : title,
     link: [`${SITE}/pages/account.html#team`, lang === 'bn' ? 'দল দেখুন' : 'Open my team'],
+  });
+}
+
+function idSeen(d, lang) {
+  const name = firstName(d);
+  const en = [
+    `${name ? `Hi ${name}. ` : ''}Obsidian Cup has already seen your ID, so there is no need to send a photo of it.`,
+    'Please carry the ID with you on match day, just in case.',
+    d.parent ? 'One step is left: because you are under 18, open the Profile tab, tick that your parent or guardian agrees, and add their email. After that you are verified.'
+      : 'You are now verified. Your name, date of birth and gender are locked, as on the ID. If one of them is wrong, reply to this email.',
+    d.photo ? 'Please also add a profile photo in the Profile tab. Every player in a team needs one.' : '',
+  ];
+  const bn = [
+    `${name ? `${name}, ` : ''}আইডিটা Obsidian Cup আগেই দেখেছে, তাই ছবি পাঠানোর দরকার নেই।`,
+    'ম্যাচের দিন আইডিটা সঙ্গে রাখুন, লাগতে পারে।',
+    d.parent ? 'একটা ধাপ বাকি: বয়স ১৮-র কম হওয়ায় "প্রোফাইল" ট্যাবে মা-বাবা বা অভিভাবকের সম্মতির ঘরে টিক দিয়ে তাঁর ইমেইলটা লিখুন। এরপরই যাচাই সম্পন্ন হবে।'
+      : 'যাচাই এখন সম্পন্ন। নাম, জন্মতারিখ আর জেন্ডার আইডির মতোই লক করা হয়েছে। কোনোটা ভুল থাকলে এই ইমেইলের রিপ্লাই দিন।',
+    d.photo ? '"প্রোফাইল" ট্যাবে একটা প্রোফাইল ছবিও দিন। দলের প্রত্যেক খেলোয়াড়ের ছবি লাগে।' : '',
+  ];
+  const title = lang === 'bn' ? 'আইডির ছবি পাঠাতে হবে না' : 'No need to send your ID';
+  return letter({
+    langs: [lang], body: { [lang]: (lang === 'bn' ? bn : en).filter(Boolean) }, title, subject: `${title} | Obsidian Cup`,
+    link: [`${SITE}/pages/account.html#profile`, lang === 'bn' ? 'অ্যাকাউন্ট খুলুন' : 'Open my account'],
   });
 }
 

@@ -707,3 +707,4 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   (her word; it cannot be checked from the cloud session).
   Not in our migrations: `rls_auto_enable` (Supabase's own). The story form is open on purpose, 40 an hour;
   leaked password protection is off.
+- 28 Dec: "ID already seen" (038). Bangla drafts for her: idVerified to idParentSend, rules3-12, the `id_seen` email. Database 494, emails 118.

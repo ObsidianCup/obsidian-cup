@@ -1290,5 +1290,42 @@ ok(!x.y, 'the inside functions and triggers are closed to everybody');
 await db.query(`update public.events set status = 'done' where id = $1`, [ev]);
 }
 
+console.log('\nID already seen by an organiser (038)');
+{
+await as(null);
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/038_id_already_seen.sql'), 'utf8'));   // older files were run again above
+const born = y => { const d = new Date(); d.setFullYear(d.getFullYear() - y); d.setDate(d.getDate() - 40); return d.toISOString().slice(0, 10); };
+const [A, Y, Q, K] = [await mk('seen-a@example.com'), await mk('seen-y@example.com'), await mk('seen-q@example.com'), await mk('seen-k@example.com')];
+for (const [p, n, b] of [[A, 'Aniq Hasan', born(22)], [Y, 'Yusuf Ali', born(16)], [Q, 'Qadir Khan', born(20)], [K, 'Kabir Das', born(12)]]) await db.query(`update public.profiles set legal_name = $2, date_of_birth = $3, gender = 'male' where id = $1`, [p, n, b]);
+await db.query(`update public.profiles set avatar_version = 1 where id = $1`, [A]);
+await db.query(`insert into public.id_submissions (player_id, id_type) values ($1, 'nid')`, [Q]);
+const seen = `select public.admin_id_seen($1, $2, $3, 'male', $4) r`;
+const pr = async p => { await as(null); return (await db.query(`select * from public.profiles where id = $1`, [p])).rows[0]; };
+const mails = async p => { await as(null); return (await db.query(`select data from public.email_queue where template = 'id_seen' and to_email = (select email from public.profiles where id = $1)`, [p])).rows; };
+await as(A); await expectError(seen, [A, 'Aniq Hasan', born(22), null], /not_admin/, 'a player cannot mark an ID as seen');
+await expectError(`update public.profiles set id_seen_at = now() where id = $1`, [A], /permission denied/, 'or set it directly');
+await as(ADM2, 'aal2');
+await expectError(seen, [A, ' ', born(22), null], /details_required/, 'the name on the ID is needed');
+await expectError(seen, [Q, 'Qadir Khan', born(20), null], /id_waiting/, 'a photo that was sent is checked the normal way');
+await expectError(seen, [K, 'Kabir Das', born(12), null], /guardian_required_under_13/, 'under 13 stays closed');
+ok((await db.query(seen, [A, 'Aniq Hasan Khan', born(22), 'nid'])).rows[0].r === 'verified', 'a known player is verified without a photo of the ID');
+let p = await pr(A);
+ok(p.verified_at && p.verified_by === ADM2 && p.id_seen_at && p.id_seen_by === ADM2 && p.legal_name === 'Aniq Hasan Khan' && p.id_type === 'nid', 'who, when and which ID are kept');
+ok(!p.photo_ok, 'the profile photo still waits for its own approval');
+let m = await mails(A); ok(m.length === 1 && m[0].data.parent === false && m[0].data.photo === false, 'one email to the player', m);
+await as(A); await expectError(`update public.profiles set legal_name = 'Other' where id = $1`, [A], /locked_after_verification/, 'the name is locked');
+await as(ADM2, 'aal2'); await expectError(seen, [A, 'Aniq', born(22), null], /already_checked/, 'a verified player is not marked twice');
+// 13 to 17: the parent step comes first
+ok((await db.query(seen, [Y, 'Yusuf Ali', born(16), null])).rows[0].r === 'parent', 'under 18: waits for the parent step');
+await db.query(seen, [Y, 'Yusuf Ali', born(16), null]);
+p = await pr(Y); m = await mails(Y); ok(!p.verified_at && p.id_seen_at && m.length === 1 && m[0].data.parent && m[0].data.photo, 'not verified yet, and one email even when pressed twice', m);
+await as(Y); await expectError(`update public.profiles set date_of_birth = $2 where id = $1`, [Y, born(19)], /locked_after_verification/, 'the date of birth cannot be changed meanwhile');
+await db.query(`select public.parent_agrees('seen-parent@example.com')`);
+p = await pr(Y); ok(p.verified_at && p.verified_by === ADM2 && p.guardian_consent_at, 'the parent step verifies the player');
+ok((await db.query(`select template from public.email_claim(500, 100000)`)).rows.some(r => r.template === 'id_seen'), 'the email job sends it');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_set_verified($1, false)`, [Y]);
+p = await pr(Y); ok(!p.verified_at && !p.id_seen_at && !p.id_seen_by, 'Undo forgets that the ID was seen');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
