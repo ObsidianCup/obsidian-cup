@@ -87,7 +87,7 @@
       if(n==='send_id_for_check'){ scn.idSub={id_type:args.p_type,submitted_at:new Date().toISOString()}; window.__idArgs=args; return {data:null,error:null}; }
       if(n==='request_photo_change'){ profile.photo_ok=false; return {data:null,error:null}; }
       return {data:null,error:null}; },
-    storage:{ from(){ return { download: async()=>({data:null,error:{message:'none'}}), upload: async()=>({error:null}), remove: async()=>({error:null}), createSignedUrl: async()=>({data:null,error:null}) }; } },
+    storage:{ from(){ return { download: async()=>({data:null,error:{message:'none'}}), upload: async()=>({error:null}), remove: async(f)=>{ (window.__removed=window.__removed||[]).push(f); return {error:window.__removeFails?{message:'Failed to fetch'}:null}; }, createSignedUrl: async()=>({data:null,error:null}) }; } },
     channel(){ return builder('x'); }, removeChannel(){},
   }; }};
 })();

@@ -205,7 +205,8 @@ grant execute on function public.admin_undo_payment(uuid) to authenticated;
 
 -- ---------- Payment Policy 1.3 ----------
 insert into public.legal_documents (key, version, lang, title, sha256, url) values
-  ('payment', '1.3', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', 'af2f6bb16df848abfdc9ebdfcb4271e03abe1215b41c3f9c139b3e04a88eb321', '/legal/en/payment-1.3.md')
+  ('payment', '1.3', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', 'af2f6bb16df848abfdc9ebdfcb4271e03abe1215b41c3f9c139b3e04a88eb321', '/legal/en/payment-1.3.md'),
+  ('privacy', '1.5', 'en', 'Obsidian Cup Privacy Notice', '4d1ec1773bfbbe35ce48d294d65200aa8c162b93a7d8ac5eb02c96756fa4cc77', '/legal/en/privacy-1.5.md')
 on conflict (key, version, lang) do update set title = excluded.title, sha256 = excluded.sha256, url = excluded.url;
 
 -- ---------- Supabase Advisor, 28 Dec ----------

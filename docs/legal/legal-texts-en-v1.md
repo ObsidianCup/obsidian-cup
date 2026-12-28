@@ -40,7 +40,14 @@ Shown once at sign-up. A player must agree before creating a profile.
 
 Shown at sign-up, and linked in the footer of every page. Written to cover what Bangladesh's [Personal Data Protection Ordinance 2025](https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401) asks for: why data is collected, how it is used, who sees it, how long it is kept, and the right to withdraw consent.
 
-**Obsidian Cup Privacy Notice — version 1.4**
+**Obsidian Cup Privacy Notice — version 1.5**
+
+**In short**
+
+- We ask only for what we need to run tournaments safely and fairly.
+- Your ID photo is deleted as soon as an organiser has checked it. We never ask for or keep the ID number.
+- We never sell your data. The website has no advertising and no tracking cookies.
+- Under 18? Your parent or guardian must agree before you send an ID or play, and we email them.
 
 **What we collect**
 
@@ -50,40 +57,52 @@ Shown at sign-up, and linked in the footer of every page. Written to cover what 
 | Full legal name, date of birth, gender, phone number | Yes | To check eligibility for categories and age limits, and to contact you about events |
 | School, college or club | For school and age-group categories | To check eligibility |
 | Emergency contact: name, relationship, phone | Yes, to play in an event | To reach someone if you are injured or unwell at an event |
-| Parent or guardian: name, relationship, phone, email | Only if you are under 18 | To get and record their consent |
-| Photo of your ID document | Yes, to play in an event | To confirm you are the person who registered |
-| Medical notes, such as allergies or conditions | Optional | To help first aid staff if you need care at an event |
+| Parent or guardian: email | Only if you are 13 to 17, with the ID check | To tell them you are taking part and how to say no. We keep the time you told us they agree and the time our email went out |
+| Photo of your ID document (and, with a birth certificate in an age category, of your school or college ID) | Yes, to play in an event | To check your name, date of birth and gender. We keep only the type of ID, who checked it and when, never the number |
+| A medical condition, if you or your parent tell the organisers | Optional. The website does not ask for it | To help you if you need care at an event |
 | Instagram handle | Optional | To tag you in event posts, only if you choose |
 | Sports you play, and a sports profile: height, weight, standing reach, jump height, playing hand and foot, year you started, preferred jersey number, shirt size, a short bio. You choose your playing level once; after that, only organisers can change it | Sports: yes. The rest: optional | To build your player profile, help organisers balance teams and categories, and keep sports records over the seasons |
 | Profile photo | Optional | Shown on your player card so organisers can recognise you when they check you in at an event. We crop it to a square and make it small before saving |
 | Team, position, jersey number, results | Yes, to play | To run the tournament and keep records of results |
-| bKash transaction ID | Captains only | To confirm the team's payment |
+| bKash transaction ID, and the last 4 digits of the number that paid if you add them | Captains only | To confirm the team's payment |
+| Coach's name | Optional, added by the captain, who tells the coach first | To know who the coach is on match day |
+| A story you send on the Player stories page, with your name and email if you add them | Optional | To read it and reply. We ask before we publish one |
 | Records of what you agreed to, with date and time | Yes | To prove consent was given |
 
 **Who can see your data**
 
 - **You** can see and edit your own profile.
-- **Your team captain** can see your name, position, jersey number and whether your registration is complete. Captains cannot see your phone number, date of birth, ID photo, emergency contact or medical notes.
-- **Obsidian Cup organisers** can see everything, only to run events and keep them safe. At an event, organisers may ask to see the player card in your account, which shows your name, photo, player code, date of birth, whether your ID has been checked, and your team.
-- **The public** can see team names, rosters (player names only), results and event photos. If you switch on "show my stats", your public player page also shows your height, reach, jump, playing hand and foot, level and year you started. Your weight is never shown publicly.
-- **First aid or medical staff** at an event may be told your emergency contact and medical notes if you need care.
+- **Your team captain** can see your name, position, jersey number and whether your registration is complete. Captains cannot see your phone number, date of birth, ID photo, parent's email or emergency contact.
+- **Obsidian Cup organisers**, with a two-step login, can see everything, only to run events and keep them safe. At an event, organisers may ask to see the player card in your account, which shows your name, photo, player code, date of birth, whether your ID has been checked, and your team.
+- **Logged-in players** can see the final team lists (team and player names only) from 5 days before an event.
+- **The public** can see results, winners' names and event photos. Public player pages are not open. If they open later, your sports details appear there only if you switch on "show my stats", and your weight is never shown.
+- **First aid or medical staff** at an event may be told your emergency contact and any medical condition you told us about, if you need care.
 - **Authorities**, only if the law requires it.
 
-We never sell your data or use it for advertising, and we never use it to make automated decisions about you. Players under 13 cannot add a sports profile or a profile photo until a parent or guardian has given consent.
+We never sell your data or use it for advertising, and we never use it to make automated decisions about you. Players under 13 cannot add a sports profile, a photo or an ID, or join a team.
+
+**Players under 18**
+
+By law, a parent or guardian decides about a child's data until the child is 18. If you are 13 to 17, you tell us that your parent or guardian agrees and give us their email. We write to them. A parent or guardian can say no, ask what we hold, or ask us to delete it, at any time, by replying to that email or writing to obsidiancup.official@gmail.com. If they say no, you cannot take part, and an ID photo waiting for a check is deleted.
 
 **Where it is stored**
 
-Your data is stored with our service provider Supabase, on servers in Singapore, and our website is hosted by Vercel. Both use encryption and access controls. By creating an account, you agree to your data being stored outside Bangladesh with these providers.
+Your data is stored with our service provider Supabase, on servers in Singapore, and our website is hosted by Vercel. Our emails are sent through Gmail (Google) by an automatic job on GitHub. When you log in or sign up, Cloudflare checks that you are not a robot, and Google confirms who you are if you choose to log in with Google. They use encryption and access controls. By creating an account, you agree to your data being stored and handled outside Bangladesh by these providers.
+
+Your own browser remembers your language, that you are logged in, and a small copy of your profile photo for the menu. This stays on your device; logging out removes the login and the photo.
 
 **How long we keep it**
 
 | Data | Kept until |
 | --- | --- |
-| ID photos | Deleted 30 days after the event you registered for. We keep only a note that your ID was checked |
-| Medical notes | Deleted 30 days after each event, unless you choose to keep them on your profile |
+| ID photos | Deleted when an organiser has checked the ID or turned it down. We keep only a note of the type of ID, who checked it and when |
+| A medical condition you told us about | Deleted within 30 days after the event |
+| Coach's name | Deleted when the tournament is marked as finished |
+| Player stories you send | Until we remove them, or you ask us to |
+| Copies of the emails we send | 6 months |
 | Profile, sports profile, profile photo and contact details | Until your account is deleted (14 days after you ask), or 3 years after your last event. You can clear any sports detail or remove your photo yourself at any time |
 | Results, team names and rosters | Kept permanently as part of the tournament history |
-| Payment records and consent records | 6 years, to meet legal and accounting needs |
+| Payment records and consent records, including a parent's agreement | 6 years, to meet legal and accounting needs |
 
 **Your rights**
 
@@ -91,11 +110,13 @@ You can: see the data we hold about you; correct it; download a copy; withdraw a
 
 **If something goes wrong**
 
-If a data breach could affect you, we will report it to the authorities as the law requires and tell affected players as soon as we can.
+If your data is lost, or seen by someone who should not see it, and this could harm you, we will tell you (and your parent or guardian if you are under 18) as soon as we can: what happened, which data, and what to do. We will also report it to the authorities as the law requires.
+
+If you think something is wrong with your account or your data, write to us with the word Safety in the subject.
 
 **Complaints**
 
-Contact us first. You may also complain to Bangladesh's data protection authority.
+Contact us first. You may also complain to the National Data Management Authority of Bangladesh.
 
 **Contact:** obsidiancup.official@gmail.com
 

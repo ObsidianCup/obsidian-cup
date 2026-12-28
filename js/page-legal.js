@@ -6,7 +6,9 @@
 (function () {
   const DOCS = ['terms', 'privacy', 'media'];
   const VERSIONS = OC_LEGAL;
-  const AVAILABLE = { en: DOCS, bn: [] };   // add keys to bn as Bangla versions are published
+  // Bangla documents that exist, by version (legal/bn/). English is the one players agree to.
+  const BN = { privacy: '1.5' };
+  const AVAILABLE = { en: DOCS, bn: DOCS.filter(d => BN[d] === VERSIONS[d]) };
   // Short names for the document switcher (the full title comes from the document itself).
   const SHORT = {
     terms: ['Terms of use', 'ব্যবহারের শর্তাবলি'], privacy: ['Privacy', 'গোপনীয়তা'], media: ['Media consent', 'মিডিয়া সম্মতি'],

@@ -130,14 +130,17 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
   sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`). The .webp copies (share images only) are unsharpened.
-- Privacy Notice 1.4 still says ID photos are deleted 30 days after the event; the code deletes them after the
-  check. Put it right in the next version of the notice.
+- Privacy Notice 1.5 (ID photos, parent email, coach, stories; Bangla copy in `legal/bn/`) is written, NOT live. After Nur runs
+  the seed: `privacy: '1.5'` in `js/oc-accounts.js`, and the version in `fake-supabase.js` and `account-flows.js`. Never before.
 - `pages/fixtures.html` with `tournamentActive: true` shows only a heading from `js/config.js` (still Season 4,
   English only), no match list. Needs the Season 5 dates first.
 - Team, category and payment problems found while reading the code on 28 Dec are with the registration thread.
 
 ## Log
 
+- 28 Dec, safety: `docs/IF-SOMETHING-GOES-WRONG.md` (worry about a child, data leak, lost phone, fake payment, backups). Full
+  backup now holds teams, payments and events too (new table = add it to `BACKUP_TABLES` in `js/admin.js`). An ID photo that
+  could not be deleted shows a button. Google Analytics addresses are out of the security policy while it is off.
 - 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
   one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
   Volleyball page banner: enhanced `block-at-net-2.webp`, with the original pixels on the hitter's name and sleeve; the

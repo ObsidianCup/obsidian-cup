@@ -40,8 +40,8 @@ Written 13 Nov 2026 after a full security pass. Plain words on purpose.
   `js/config.js`). It had been running with cookies and without telling
   visitors, and the Privacy notice did not mention it. With it off there is
   nothing to ask permission for, so no cookie banner is needed.
-  Turning it back on needs two things first: a line in the Privacy notice (a
-  new version) and a cookie choice for visitors.
+  Turning it back on needs three things first: a line in the Privacy notice (a
+  new version), a cookie choice for visitors, and Google's addresses back in `vercel.json`.
 - Fonts are served from the site itself (`assets/fonts`), no longer from
   Google. Google is gone from the security policy for styles and fonts.
 - What the browser remembers on the visitor's own device, never sent anywhere:
@@ -85,6 +85,8 @@ Written 13 Nov 2026 after a full security pass. Plain words on purpose.
 The list is finished.
 
 ## If something goes wrong
+
+Step by step for a data leak, a lost phone, a fake payment or a worry about a child: `docs/IF-SOMETHING-GOES-WRONG.md`.
 
 - A real player's email is refused: Supabase → Table Editor →
   `blocked_email_domains` → delete the row for that domain.

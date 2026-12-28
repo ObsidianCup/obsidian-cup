@@ -28,8 +28,13 @@ for(const w of [1280,375]){
  const cl=await p.$('[data-qpanel="claims"]');await cl.screenshot({path:`${O}/adm-claims-${w}.png`});
  await p.click('[data-qpanel="claims"] [data-q="approve"]');await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='admin_decide_claim'&&x[1].p_approve===true),w+' approve calls the database');
+ await p.evaluate(()=>{window.__removeFails=true});
  await p.click('[data-qtab="ids"]');await p.click('[data-qpanel="ids"] [data-q="approve"]');await p.waitForTimeout(300);
  const ck=(await p.evaluate(()=>window.__admin)).find(x=>x[0]==='admin_check_id');ok(ck&&ck[1].p_dob==='2004-05-01'&&ck[1].p_gender==='female',w+' ID approval sends name, DOB and gender');
+ // an ID photo that could not be deleted is not passed over in silence
+ await p.waitForSelector('#aqMsg button',{timeout:8000});await p.evaluate(()=>{window.__removeFails=false});
+ await p.click('#aqMsg button');await p.waitForTimeout(300);
+ ok(/deleted/.test(await p.textContent('#aqMsg'))&&!(await p.$('#aqMsg button')),w+' ID photo can be deleted again after a lost connection');
  await p.click('[data-qtab="photos"]');await p.waitForTimeout(200);
  ok(/Ask for a new photo/.test(await p.textContent('[data-qpanel="photos"]')),w+' new photos can be sent back');
  await p.click('[data-qpanel="photos"] [data-q="reject"]');await p.waitForTimeout(300);
@@ -43,5 +48,13 @@ for(const w of [1280,375]){
  ok(/picked before/.test(await p.textContent('#admLook')),w+' look-up shows the old level');
  ok(/Volleyball Season 3[\s\S]*Pythons/.test(await p.textContent('#admLookPast'))&&/Best setter[\s\S]*Waiting/i.test(await p.textContent('#admLookPast')),w+' look-up shows past seasons and awards',await p.textContent('#admLookPast'));
  const tr=await p.$('.adm-table-wrap');await tr.screenshot({path:`${O}/adm-table-${w}.png`});
+ // the backup holds every table a season needs, and says so when one could not be read
+ const save=async()=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click('#admBackup')]);return {name:d.suggestedFilename(),j:JSON.parse(fs.readFileSync(await d.path(),'utf8'))};};
+ const b1=await save();
+ ok(['profiles','consent_records','parent_notices','id_submissions','events','event_categories','teams','team_members','team_payments','captain_codes','player_history','player_awards','player_stories','email_queue'].every(k=>k in b1.j),w+' backup holds every table',Object.keys(b1.j));
+ ok(b1.j.profiles.length===2,w+' backup holds the players');
+ await p.evaluate(()=>{window.__fail=/^team_payments:/});const b2=await save();
+ ok(/NOT-COMPLETE/.test(b2.name)&&/team_payments/.test(await p.textContent('#admMsg')),w+' a backup with a gap says what is missing');
+ await p.evaluate(()=>{window.__fail=null});
  ok(errs.length===0,w+' no script errors',errs);await c.close();}
 console.log(out.join('\n'));await b.close();})();

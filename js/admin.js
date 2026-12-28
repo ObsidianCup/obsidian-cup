@@ -107,37 +107,46 @@
   }
 
   // Everything the organiser can read, as one file for the Google Drive.
+  // Everything needed to rebuild the database: each table with the column(s) that keep its pages
+  // in a fixed order (without an order, rows can repeat or go missing between pages of 1,000).
+  // Photos are files, not rows, so they are not in it. A new table must be added here.
+  const BACKUP_TABLES = {
+    profiles: ['id'], consent_records: ['id'], parent_notices: ['id'], id_submissions: ['player_id'],
+    events: ['id'], event_categories: ['id'], teams: ['id'], team_members: ['team_id', 'player_id'],
+    team_payments: ['id'], captain_codes: ['code'], player_history: ['id'], player_awards: ['id'],
+    player_stories: ['id'], email_queue: ['id'],
+  };
   async function backup() {
-    const btn = $('#admBackup'); btn.disabled = true;
+    const btn = $('#admBackup'); if (ocIsBusy(btn)) return;
+    ocBusy(btn, true);
+    const out = { made_at: new Date().toISOString(), rows: {} }, missing = [];
     try {
-      const all = async (table) => {
+      for (const [table, keys] of Object.entries(BACKUP_TABLES)) {
         const rows = [];
-        for (let from = 0; ; from += 1000) {
-          const { data, error } = await db.from(table).select('*').range(from, from + 999);
-          if (error) throw error;
-          rows.push(...data);
-          if (data.length < 1000) return rows;
-        }
-      };
-      const out = {
-        made_at: new Date().toISOString(),
-        profiles: await all('profiles'),
-        consent_records: await all('consent_records'),
-        email_queue: await all('email_queue'),
-        player_history: await all('player_history'),
-        player_awards: await all('player_awards'),
-        parent_notices: await all('parent_notices').catch(() => 'not in the database yet (032)'),
-      };
+        try {
+          for (let from = 0; ; from += 1000) {
+            let q = db.from(table).select('*');
+            for (const k of keys) q = q.order(k);
+            const { data, error } = await q.range(from, from + 999);
+            if (error) throw error;
+            rows.push(...data);
+            if (data.length < 1000) break;
+          }
+          out[table] = rows; out.rows[table] = rows.length;
+        } catch (e) { out[table] = 'NOT SAVED'; missing.push(table); }
+      }
       const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `obsidian-cup-backup-${out.made_at.slice(0, 10)}.json`;
+      a.download = `obsidian-cup-backup-${out.made_at.slice(0, 10)}${missing.length ? '-NOT-COMPLETE' : ''}.json`;
       a.click();
       URL.revokeObjectURL(a.href);
-      $('#admMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t('adminBackupNote'))}</p>`;
+      $('#admMsg').innerHTML = missing.length
+        ? `<p class="acct-msg acct-msg-error">${ocEscape(t('adminBackupPart', { tables: missing.join(', ') }))}</p>`
+        : `<p class="acct-msg acct-msg-ok">${ocEscape(t('adminBackupNote'))} ${ocEscape(t('adminBackupCount', { players: out.rows.profiles, teams: out.rows.teams, payments: out.rows.team_payments }))}</p>`;
     } catch (e) {
       $('#admMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('genericError'))}</p>`;
-    } finally { btn.disabled = false; }
+    } finally { ocBusy(btn, false); }
   }
 
   const initialsOf = p => (p.display_name || p.legal_name || '').trim().split(/\s+/).slice(0, 2).map(w => (w[0] || '').toUpperCase()).join('');
@@ -362,8 +371,9 @@
       const r = await db.rpc('admin_parent_answer', { p_player: id, p_agrees: !!no });
       ocBusy(b, false);
       if (r.error) { box.querySelector('[data-pa-msg]').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(r.error))}</p>`; return; }
-      if (!no) await db.storage.from('id-docs').remove([id + '/id-1.webp', id + '/id-2.webp']);
+      const kept = !no && !(await removeIdPhotos([id + '/id-1.webp', id + '/id-2.webp']));
       await load(); await loadQueues(); lookUp(id);
+      if (kept) idPhotoLeft([id + '/id-1.webp', id + '/id-2.webp']);
     });
   }
   async function onQueueClick(e) {
@@ -372,14 +382,14 @@
     const say = (text, k) => { item.querySelector('.adm-qmsg').innerHTML = `<p class="acct-msg acct-msg-${k || 'error'}">${ocEscape(text)}</p>`; };
     if (!ok && !window.confirm(t(kind === 'photo' ? 'aqAskNewConfirm' : 'aqRejectConfirm'))) return;
     b.disabled = true;
-    let res;
+    let res, left = null;
     if (kind === 'id') {
       const files = [id + '/id-1.webp'].concat(item.dataset.photos === '2' ? [id + '/id-2.webp'] : []);
       if (ok) {
         const f = k => item.querySelector(`[data-f="${k}"]`).value;
         res = await db.rpc('admin_check_id', { p_player: id, p_legal_name: f('name').trim(), p_dob: f('dob') || null, p_gender: f('gender') });
       } else res = await db.rpc('admin_reject_id', { p_player: id });
-      if (!res.error) await db.storage.from('id-docs').remove(files);   // the ID photo is deleted either way
+      if (!res.error && !(await removeIdPhotos(files))) left = files;   // the ID photo is deleted either way
     } else if (kind === 'photo') {
       res = ok ? await db.rpc('admin_approve_photo', { p_player: id, p_ok: true }) : await askNewPhoto(id);
     } else {
@@ -392,6 +402,28 @@
     await load();
     await loadQueues();
     $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t(ok ? 'aqApproved' : kind === 'photo' ? 'aqAskedNew' : 'aqRejected'))}</p>`;
+    if (left) idPhotoLeft(left);
+  }
+  // The site promises that ID photos are deleted after the check. The check itself is one request and
+  // the photo another, so a lost connection in between must be seen, not passed over in silence.
+  async function removeIdPhotos(files) {
+    for (let i = 0; i < 3; i++) {
+      const r = await db.storage.from('id-docs').remove(files).catch(e => ({ error: e }));
+      if (!r || !r.error) return true;
+      if (i < 2) await new Promise(res => setTimeout(res, 800));
+    }
+    return false;
+  }
+  function idPhotoLeft(files) {
+    const m = $('#aqMsg');
+    m.innerHTML = `<div class="acct-msg acct-msg-error"><p>${ocEscape(t('aqIdLeft'))}</p><button class="acct-btn acct-btn-ghost acct-btn-small" type="button">${ocEscape(t('aqIdLeftTry'))}</button></div>`;
+    m.querySelector('button').addEventListener('click', async (e) => {
+      const b = e.currentTarget; if (ocIsBusy(b)) return;
+      ocBusy(b, true);
+      const ok = await removeIdPhotos(files);
+      ocBusy(b, false);
+      if (ok) m.innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t('aqIdLeftDone'))}</p>`;
+    });
   }
   // Remove a player's photo and ask for a new one (030). The account tells the player.
   async function askNewPhoto(id) {

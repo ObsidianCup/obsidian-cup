@@ -8370,5 +8370,54 @@
   "en": "Pictures cannot be saved inside this app. Take a screenshot, or open this page in Chrome or Safari.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.adminBackupCount",
+  "section": "Organiser page: backup and ID photos",
+  "en": "In it: {players} players, {teams} teams, {payments} payments. Photos are not part of it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.adminBackupPart",
+  "section": "Organiser page: backup and ID photos",
+  "en": "This backup is not complete. Missing: {tables}. Check the internet connection and download it again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqIdLeft",
+  "section": "Organiser page: backup and ID photos",
+  "en": "The check is saved, but the ID photo could not be deleted. Try again now, so no ID photo stays behind.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqIdLeftTry",
+  "section": "Organiser page: backup and ID photos",
+  "en": "Delete the ID photo",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqIdLeftDone",
+  "section": "Organiser page: backup and ID photos",
+  "en": "The ID photo is deleted.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "faq-32",
+  "section": "Questions page",
+  "en": "What if something feels wrong or unsafe?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "faq-33",
+  "section": "Questions page",
+  "en": "Tell any Obsidian Cup organiser at the venue, or email obsidiancup.official@gmail.com with the word Safety in the subject. It can be about bullying, unwanted messages, photos, or how an adult treats a young player. Players, parents and friends can all write. In danger, call 999. The Child Helpline, 1098, is open day and night for children and parents. Women and girls who are harassed online can call Police Cyber Support for Women, 01320000888.",
+  "bn": "",
+  "placeholder": false
  }
 ]
