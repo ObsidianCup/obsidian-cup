@@ -68,7 +68,7 @@ body.acctx .acct-card.th-hero .tm-head h2, .acct-card.th-hero .tm-head h2 { font
 .th .tm-roster { margin-bottom: 16px; }
 .th .tm-roster li { align-items: flex-start; line-height: 1.5; }
 .th .tm-roster li:first-child { padding-top: 0; }
-.th-edit > summary { display: inline-flex; justify-content: flex-end; min-width: 44px; align-items: center; min-height: 44px; margin: -10px 0; cursor: pointer; list-style: none; font-size: 0.875rem; color: #c9cfd0; text-decoration: underline; text-underline-offset: 3px; }
+.th-edit > summary { display: inline-flex; justify-content: flex-end; min-width: 44px; align-items: center; min-height: 44px; margin: -10px 0; cursor: pointer; white-space: nowrap; list-style: none; font-size: 0.875rem; color: #c9cfd0; text-decoration: underline; text-underline-offset: 3px; }
 .th-edit > summary::-webkit-details-marker { display: none; }
 .th-edit > summary:focus-visible { outline: 2px solid #d7e9ec; outline-offset: 2px; }
 .th-edit > div { display: grid; justify-items: end; gap: 4px; padding-top: 8px; }

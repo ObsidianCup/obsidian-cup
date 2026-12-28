@@ -719,3 +719,4 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   step or tab takes focus and the page title, tab bar never covers focus, "Find a rule" list and full-width text on Rules,
   "For parents" on Questions, to-do items link to the right part of Profile, skip link readable. Test: `ease-checks.js`.
   Still by hand: TalkBack on a real Android phone.
+- 28 Dec: registration walkthrough videos, captain and player (Library `season-5/walkthrough/`, filmed on the practice copy with `practice-run/film.js`, `story.js`, `comp.py`; run again after the Team page changes). "Change" in the squad list no longer breaks over two lines.
