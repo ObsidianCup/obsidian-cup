@@ -37,7 +37,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions
   logged-in players may call (`my_team_terms`, `admin_team_terms`, `admin_set_team_deadline`, `captain_set_vice`),
   so expect 85 warnings, not 81.
-- Last gaps in registration (28 Dec): **migration 035 waits for her to run it**. A category with teams cannot be removed
+- Last gaps in registration (28 Dec): migration 035, she ran it 28 Dec (her word). A category with teams cannot be removed
   (and can be edited); a captain can withdraw an unpaid team, organisers any team; the first "not found" gives 24 hours
   at the price of the day it was sent (once per team); a confirmed team can change players until 5 days before; invoice
   email when a payment is received. A tournament opens only with fee, deadline, bKash number and a category. 035 adds
