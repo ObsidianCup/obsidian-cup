@@ -59,6 +59,29 @@
   function num(n) { return typeof ocLang === 'function' && ocLang() === 'bn' ? Number(n).toLocaleString('bn-BD') : String(n); }
   function money(n) { return n == null ? '—' : '৳' + Number(n).toLocaleString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-IN'); }
 
+  // What a player agrees to when joining, and a captain when starting a team. Saved in consent_records with
+  // the version; somebody who agreed to this version before is not asked again.
+  var agreed = {}, PLAY = ['participation'], CAPTAIN = ['participation', 'captain_declaration', 'payment'];
+  function missing(docs) { return docs.filter(function (k) { return agreed[k] !== OC_LEGAL[k]; }); }
+  function docLink(k, word) { return '<a href="/pages/legal.html?doc=' + k + '" target="_blank" rel="noopener">' + esc(T(word)) + '</a>'; }
+  function ticks(docs, id) {
+    var need = missing(docs), box = function (n, html) { return '<label class="acct-check"><input type="checkbox" data-agree id="' + id + n + '" /><span>' + html + '</span></label>'; };
+    if (!need.length) return '';
+    return '<div class="tm-agree" data-docs="' + need.join(' ') + '">' +
+      (need.indexOf('participation') >= 0 ? box(1, esc(T('agPlay')).replace('{doc}', docLink('participation', 'agPlayDoc')) + ' ' + esc(T('agUnder18'))) : '') +
+      (need.indexOf('payment') >= 0 || need.indexOf('captain_declaration') >= 0 ? box(2, esc(T('agPay')).replace('{doc1}', docLink('captain_declaration', 'agCapDoc')).replace('{doc2}', docLink('payment', 'agPayDoc'))) : '') + '</div>';
+  }
+  async function agree(root, where) {   // true when everything needed is ticked and saved
+    var a = $('.tm-agree', root); if (!a) return true;
+    var open = $('[data-agree]:not(:checked)', a); if (open) { say(where, T('agNeed')); open.focus(); return false; }
+    if (busy) return false; busy = true;
+    var r = await db.from('consent_records').insert(a.dataset.docs.split(' ').map(function (k) { return { doc_key: k, doc_version: OC_LEGAL[k], doc_lang: 'en', choice: 'accepted', context: 'team', user_agent: navigator.userAgent.slice(0, 400) }; }));
+    busy = false;
+    if (r.error) { say(where, errText(r.error)); return false; }
+    a.dataset.docs.split(' ').forEach(function (k) { agreed[k] = OC_LEGAL[k]; });
+    return true;
+  }
+
   // drawn once at a time: a slower, older answer never replaces a newer one, or what is being typed
   var turn = 0, drawnIn = null, me = null;
   async function render() {
@@ -68,7 +91,7 @@
     var join = joinFromAddress() || joinRead();
     var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name, event_id, events(sport, starts_on, ends_on, venue, status), event_categories(gender, max_age, special_role, max_special)'),
       db.from('team_payments').select('id, team_id, txid, amount, submitted_at').eq('status', 'received'),
-      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle()]);
+      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle(), db.from('my_consents').select('*')]);
     if (mineTurn !== turn) return;
     if (res[0].error || res[1].error) { var bad = res[0].error || res[1].error, down = typeof ocIsDown === 'function' && ocIsDown(bad);
       box.innerHTML = '<p class="acct-msg acct-msg-' + (down ? 'error' : 'info') + '">' + esc(down ? ocErrorMessage(bad) : T('tmNotReady')) + '</p>'; return; }
@@ -78,6 +101,7 @@
     (res[3].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) { m.coach = x.coach_name || ''; m.info = x; } }); });   // 036
     (res[4].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.invoice = x; }); });
     me = res[5].data && !Array.isArray(res[5].data) ? res[5].data : null;   // the player's own photo and ID, to say what is left to do
+    (res[7].data || []).forEach(function (c) { if (c.choice === 'accepted') agreed[c.doc_key] = c.doc_version; });
     if (me) me.id_sent = !!(res[6].data && res[6].data.submitted_at);
     var html = '';
     if (join) {
@@ -88,7 +112,7 @@
     }
     if (join) {
       html += '<section class="acct-card tm-join"><h2>' + esc(T('tmJoinTitle')) + '</h2>' +
-        (tm ? '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p><p class="acct-muted">' + esc(T('tmJoinHow')) + '</p>' +
+        (tm ? '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p><p class="acct-muted">' + esc(T('tmJoinHow')) + '</p>' + ticks(PLAY, 'agJoin') +
               '<div class="tm-actions"><button class="acct-btn" type="button" data-tm="join" data-code="' + esc(join) + '">' + esc(T('tmJoinBtn')) + '</button>' +
               '<button class="acct-btn acct-btn-ghost" type="button" data-tm="join-cancel">' + esc(T('cancel')) + '</button></div>'
             : '<p class="acct-muted">' + esc(T('tmErrJoinCode')) + '</p><button class="acct-btn acct-btn-ghost" type="button" data-tm="join-cancel">' + esc(T('adminClose')) + '</button>') +
@@ -106,7 +130,7 @@
           return '<option value="' + c.category_id + '">' + esc(c.event_name + ' · ' + c.category + ' · ' + money(c.price) +
             (c.places_left === 0 ? ' · ' + T('tmWaitlistOnly') : c.places_left === 1 ? ' · ' + T('tmPlaceLeft') : c.places_left != null ? ' · ' + T('tmPlacesLeft', { n: num(c.places_left) }) : '')) + '</option>';
         }).join('') + '</select></div>' +
-        '<div class="acct-field"><label for="tmName">' + esc(T('tmTeamName')) + '</label><input class="acct-input" id="tmName" maxlength="40" autocomplete="off" /></div>' +
+        '<div class="acct-field"><label for="tmName">' + esc(T('tmTeamName')) + '</label><input class="acct-input" id="tmName" maxlength="40" autocomplete="off" /></div>' + ticks(CAPTAIN, 'agStart') +
         '<div class="tm-msg" id="tmStartMsg"></div><button class="acct-btn" type="submit">' + esc(T('tmStartBtn')) + '</button></form>';
       html += '<section class="acct-card tm-start">' + (aside ? H.fold('start', T(join ? 'thStartOwn' : 'thStartMore'), start) : '<h2>' + esc(T('tmStartTitle')) + '</h2>' + start) + '</section>';
     }
@@ -261,7 +285,7 @@
     box.addEventListener('click', async function (e) {
       var b = e.target.closest('[data-tm]'); if (!b) return;
       var team = b.closest('[data-team]'), id = team && team.dataset.team, k = b.dataset.tm;
-      if (k === 'join') act('request_join', { p_join_code: b.dataset.code }, '#tmJoinMsg', T('tmJoined'), joinForget);
+      if (k === 'join' && await agree(b.closest('.tm-join'), '#tmJoinMsg')) act('request_join', { p_join_code: b.dataset.code }, '#tmJoinMsg', T('tmJoined'), joinForget);
       if (k === 'join-cancel') { joinForget(); render(); }
       if (k === 'accept') act('captain_decide', { p_team: id, p_player: b.dataset.p, p_approve: true }, '[data-team="' + id + '"] .tm-team-msg');
       if (k === 'decline') act('captain_decide', { p_team: id, p_player: b.dataset.p, p_approve: false }, '[data-team="' + id + '"] .tm-team-msg');
@@ -288,6 +312,7 @@
         var cat = $('#tmCat', box).value, name = $('#tmName', box).value.trim();
         if (!cat) { say('#tmStartMsg', T('tmErrCategory')); return; }
         if (name.length < 2) { say('#tmStartMsg', T('tmErrName')); return; }
+        if (!(await agree(e.target, '#tmStartMsg'))) return;
         act('start_team', { p_category: cat, p_team_name: name }, '#tmStartMsg', T('tmStarted'));
       }
       if (e.target.classList.contains('tm-coach')) act('captain_set_coach', { p_team: e.target.dataset.team, p_name: e.target.coach.value }, '[data-team="' + e.target.dataset.team + '"] .tm-team-msg', T('tmCoachSaved'));

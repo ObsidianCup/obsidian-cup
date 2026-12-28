@@ -9940,5 +9940,54 @@
   "en": "Choose the reason first, so that the player knows what to fix.",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.agPlay",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "I have read and agree to the {doc}. It covers injuries and risks, first aid, fair play, and photos and videos at the event.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.agPlayDoc",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "taking-part agreement",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.agPay",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "As captain, I have read and agree to the {doc1} and the {doc2}. If the team withdraws, half the fee comes back, and only until 24 hours before the event.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.agCapDoc",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "captain declaration",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.agPayDoc",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "payment and refund rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.agUnder18",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "Under 18? Read it with your parent or guardian first.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.agNeed",
+  "section": "Agreements in the Team tab (29 Dec 2026)",
+  "en": "Tick the box to go on.",
+  "bn": "",
+  "placeholder": false
  }
 ]

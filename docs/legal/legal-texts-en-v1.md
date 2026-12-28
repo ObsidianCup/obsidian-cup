@@ -21,12 +21,12 @@ This is the English source for every legal text players will see in the Obsidian
 
 Shown once at sign-up. A player must agree before creating a profile.
 
-**Obsidian Cup Account Terms of Use — version 1.2**
+**Obsidian Cup Account Terms of Use — version 1.3**
 
 1. **Who we are.** Obsidian Cup is a sports tournament organiser based in Bangladesh, run by its founder and head organiser, Uriana Faiha, trading as Obsidian Cup ("Obsidian Cup", "we", "us"). These terms apply to your Obsidian Cup account and to your use of obsidiancup.vercel.app and any domain we later use.
 2. **Your account.** You sign in with your own Google account, or with your own email address and a password you choose. Keep your password private; Obsidian Cup will never ask for it. You may hold only one Obsidian Cup account. You must not create an account for someone else, share your account, or let anyone else use it.
 3. **Accurate information.** You must give true, complete and current information, including your full name, date of birth and contact details. You must update it if it changes. Giving false information, including a false date of birth or another person's identity, may lead to your account being suspended and to disqualification from any event, without refund.
-4. **Age.** You may create an account yourself from age 13. Under 13, your account can be used only after your parent or legal guardian has given consent. If you are 13 to 17, you can create and use your account, but you cannot join a team for a tournament, upload ID documents or take part in any event until your parent or legal guardian has given consent through the guardian consent process.
+4. **Age.** Players must be 13 or older. You may create an account yourself from age 13. If you are under 13, you cannot use an account until you turn 13. If you are 13 to 17, you can create and use your account, but you cannot join a team for a tournament, upload ID documents or take part in any event until your parent or legal guardian has given consent through the guardian consent process.
 5. **Captains.** A team captain must be a player on that team. A captain under 18 needs consent from their parent or legal guardian before submitting the team. Captains see whether each player is eligible for the category, not their date of birth.
 6. **Acceptable use.** You must not: misuse the website or try to access data that is not yours; try to get around limits, rules or security; upload false, offensive or someone else's documents; harass other players or our staff; or use the platform for any unlawful purpose.
 7. **Our rights.** We may refuse, suspend or close an account, remove a player from a team, or cancel a registration if these terms, the tournament rules or the law are broken. Where reasonable, we will tell you why.
@@ -156,7 +156,7 @@ For players under 18, a parent or guardian must agree to part A and choose part 
 
 Every player agrees to this personally, once per event, before their team's registration can be completed. The event's own rules (category, eligibility, squad requirements, code of conduct) are shown with it and form part of it.
 
-**Obsidian Cup Event Participation Agreement — version 1.0**
+**Obsidian Cup Event Participation Agreement — version 1.1**
 
 This agreement is between you and Uriana Faiha, trading as Obsidian Cup ("Obsidian Cup") for the event named on your registration ("the Event").
 
@@ -189,7 +189,7 @@ This agreement is between you and Uriana Faiha, trading as Obsidian Cup ("Obsidi
 
 **5. Risks**
 
-I understand that volleyball, football and other sports involve risk of injury, including sprains, fractures, head injuries, and in rare cases serious injury. These risks can come from my own actions, other players, equipment, the playing surface, heat and weather. I choose to take part knowing these risks.
+I understand that volleyball, futsal and other sports involve risk of injury, including sprains, fractures, head injuries, and in rare cases serious injury. These risks can come from my own actions, other players, equipment, the playing surface, heat and weather. I choose to take part knowing these risks.
 
 **6. Liability**
 

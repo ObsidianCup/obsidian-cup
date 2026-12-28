@@ -21,7 +21,7 @@
       if(table==='profiles' && scn.admin && st.op==='select') return {data:(scn.players||[]).slice(),error:null};
       if(table==='profiles'){ if(st.op==='update'){ Object.assign(profile, st.payload); } return {data: profile?Object.assign({},profile):null, error:null}; }
       if(table==='my_consents') return {data:consents.slice(),error:null};
-      if(table==='consent_records'){ if(st.op==='insert'){ [].concat(st.payload).forEach(r=>{consents=consents.filter(c=>c.doc_key!==r.doc_key).concat([r])}); } return {data:null,error:null}; }
+      if(table==='consent_records'){ if(st.op==='insert'){ [].concat(st.payload).forEach(r=>{(window.__agreed=window.__agreed||[]).push(r.doc_key+' '+r.doc_version);consents=consents.filter(c=>c.doc_key!==r.doc_key).concat([r])}); } return {data:null,error:null}; }
       if(table==='site_settings') return {data:{on_off:!!scn.liveCard},error:null};
       if(table==='history_seasons') return {data:HS,error:null};
       if(table==='history_teams') return {data:HT,error:null};

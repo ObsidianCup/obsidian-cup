@@ -1,10 +1,9 @@
 // Page script for pages/legal.html (no inline scripts: the site's security policy blocks them).
-// Shows one legal document: legal.html?doc=terms (privacy, media, payment).
-// Documents that matter for having an account, and the payment policy: a captain must be able to
-// read the refund rules before paying. Other tournament documents (participation, guardian, captain_code, captain_declaration)
-// are shown inside team registration when that is built, to the people they apply to.
+// Shows one legal document: legal.html?doc=terms (privacy, participation, captain_declaration, payment, media).
+// Everything a player or captain is asked to agree to can be read here first, by anyone, before
+// an account exists. guardian and captain_code are not used on the site, so they are not listed.
 (function () {
-  const DOCS = ['terms', 'privacy', 'media', 'payment'];
+  const DOCS = ['terms', 'privacy', 'participation', 'captain_declaration', 'payment', 'media'];
   const VERSIONS = OC_LEGAL;
   // Bangla documents that exist, by version (legal/bn/). English is the one players agree to.
   const BN = { privacy: '1.5' };
@@ -12,12 +11,14 @@
   // Short names for the document switcher (the full title comes from the document itself).
   const SHORT = {
     terms: ['Terms of use', 'ব্যবহারের শর্তাবলি'], privacy: ['Privacy', 'গোপনীয়তা'], media: ['Media consent', 'ছবি ও ভিডিওতে সম্মতি'],
+    participation: ['Taking part', 'অংশগ্রহণ'], captain_declaration: ['Captain declaration', 'অধিনায়কের ঘোষণা'],
     payment: ['Payment and refunds', 'পেমেন্ট ও টাকা ফেরত'],
   };
   // Full titles shown before the document arrives, so the heading does not grow and push the page.
   // The document's own first line still wins (shape below), so keep these in step with legal/en/.
   const TITLES = { terms: 'Obsidian Cup Account Terms of Use', privacy: 'Obsidian Cup Privacy Notice', media: 'Obsidian Cup Media Consent',
-    payment: 'Obsidian Cup Payment, Refund and Event Change Policy' };
+    payment: 'Obsidian Cup Payment, Refund and Event Change Policy',
+    participation: 'Obsidian Cup Event Participation Agreement', captain_declaration: 'Captain Declaration' };
   const $ = id => document.getElementById(id);
   const slug = (s, i) => 'sec-' + (i + 1) + '-' + s.toLowerCase().replace(/[^a-z0-9ঀ-৿]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
