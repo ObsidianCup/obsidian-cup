@@ -293,6 +293,9 @@
       if (f.classList.contains('cat-form')) {
         var g = function (n) { return f.elements[n].value.trim(); };
         if (!g('name')) { msg(T('evNeedCatName')); return; }
+        // the name alone stops nobody: "U19" without an oldest age lets a 25-year-old in
+        var under = /\bu-?\s?(\d{1,2})\b/i.exec(g('name'));
+        if (under && !g('max_age')) { msg(T('evNeedMaxAge', { u: under[1] })); f.elements.max_age.focus(); return; }
         var cr = { event_id: f.dataset.ev, name: g('name'), gender: g('gender'), max_age: num(g('max_age')), team_slots: num(g('team_slots')),
           min_players: num(g('min_players')) || 6, max_players: num(g('max_players')) || 12, special_role: g('special_role') || null,
           max_special: g('special_role') ? num(g('max_special')) : null, allowed_levels: g('levels') ? g('levels').split(',') : null };

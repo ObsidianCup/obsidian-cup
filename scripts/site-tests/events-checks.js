@@ -41,6 +41,8 @@ for(const w of [1280,375]){
  ok(due.length===2&&due[0].p_team==='t1'&&due[0].p_at==='2027-02-09T17:59:59.000Z'&&due[1].p_at===null,w+' one team gets its own deadline, and goes back to the general one',due);
  await p.selectOption('.ev-status','draft');await p.waitForTimeout(200);await p.selectOption('.ev-status','open');await p.waitForTimeout(200);
  ok(/still needs: .*deadline/.test(await p.textContent('#evMsg'))&&await p.inputValue('.ev-status')==='draft',w+' a tournament without a payment deadline cannot open',await p.textContent('#evMsg'));
+ await p.fill('.cat-form [name=name]','Girls U19');await p.fill('.cat-form [name=max_age]','');await p.click('.cat-form button[type=submit]');await p.waitForTimeout(200);
+ ok(/U19/.test(await p.textContent('#evMsg'))&&!(await p.evaluate(()=>window.__ev||[])).some(x=>x[1]==='insert'),w+' a U19 category without an oldest age is refused',await p.textContent('#evMsg'));
  await p.fill('.cat-form [name=name]','Boys, open age');await p.click('.cat-form button[type=submit]');await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__ev||[])).some(x=>x[0]==='event_categories'&&x[1]==='insert'),w+' category is added');
  await p.click('[data-ev-confirm]');await p.waitForTimeout(300);

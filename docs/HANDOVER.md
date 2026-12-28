@@ -47,7 +47,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Critical review (29 Dec), organiser side: a photo sent again showed as the OLD one until a reload, only the newest 1,000 accounts were listed,
   typed corrections were lost after each approval (all fixed). New: "Show players", "Match-day list" to print, emergency contact in the look-up,
   payment policy at `legal.html?doc=payment`. Open: nobody agrees to the participation agreement, captain declaration or payment policy anywhere
-  (sample on branch `agree-sample`, waits for a yes). Turned-down ID now needs a reason, which the player reads (040, NOT RUN YET; works without it, minus the reason).
+  (sample on branch `agree-sample`, waits for a yes; run `supabase/seed/legal_documents.sql` BEFORE merging: Terms 1.3, participation 1.1). Turned-down ID now needs a reason, which the player reads (040, NOT RUN YET; works without it, minus the reason).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to
@@ -128,25 +128,21 @@ Photo descriptions, button names for screen readers and browser tab titles are i
 The Terms, media, payment and guardian texts still have no Bangla. Registration-day posts are in `docs/REGISTRATION-DAY-PLAN.md`.
 
 ## Things that expire
-
 - Email job key in Supabase Vault (`github_email_job_token`): 29 Nov 2027.
 - `/.well-known/security.txt` date: renew before 1 Nov 2027.
 - The domain, once bought: yearly.
 
 ## Known small issues
-
 - Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
-  sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`). The .webp copies (share images only) are unsharpened.
+  sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`).
 - Privacy Notice 1.5 is live (28 Dec), Bangla copy in `legal/bn/`: players agree again at log in. Before raising a version, run
   `site-check.yml` and read its log: it lists texts the database does not know yet.
 - `pages/fixtures.html` with `tournamentActive: true` shows only a heading from `js/config.js` (still Season 4,
   English only), no match list. Needs the Season 5 dates first.
 
 ## Log
-
 - 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
   one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
-  Volleyball page banner: enhanced `block-at-net-2.webp`, with the original pixels on the hitter's name and sleeve; the
-  blocker's shirt and the faces at the right edge are redrawn (Nur told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
+  Volleyball page banner: enhanced `block-at-net-2.webp`, original pixels on the hitter's name and sleeve (Nur told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
   behind the net, so those three spots are the original photo's own pixels. Check every enhanced photo for changed
   names and numbers before using it.

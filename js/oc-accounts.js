@@ -964,6 +964,7 @@ const OC_TEXT = {
     evNewDeadline: "New deadline for {team}",
     evGeneral: "Use the general deadline",
     evDeadlineSaved: "Deadline saved for {team}.",
+    evNeedMaxAge: "This category is called U{u}, but “Maximum age” is empty, so a player of any age could join. Fill in the maximum age.",
     evErrPast: "Choose a time in the future.",
     evErrName: "Another team in this category now has this name.",
     evErrCaptain: "This captain is already in another team in this category.",
