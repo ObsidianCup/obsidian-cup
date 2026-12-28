@@ -14,7 +14,7 @@ const PAID = { paid_at: at(-48), payment_status: 'received', status: 'confirmed'
 const INV = { payRows: [{ id: 'abcd1234-0000-0000-0000-000000000000', team_id: 't1', txid: '9AB3KD82LQ', amount: 1000, submitted_at: at(-50) }] };
 const ready = ROSTER.slice(1).map(r => ({ ...r, problem: null }));
 const CASES = {
-  captain: scn(), 'captain-paid': scn(PAID, { ...INV, roster: ready }), player: scn({ is_captain: false, join_code: null }, { roster: ROSTER.slice(1).map(r => ({ ...r, problem: r.player_id === 'u1' ? 'id_not_checked' : null })) }),
+  captain: scn(), 'captain-ready': scn({}, { roster: ready.concat(ROSTER[0]) }), 'captain-paid': scn(PAID, { ...INV, roster: ready }), player: scn({ is_captain: false, join_code: null }, { roster: ROSTER.slice(1).map(r => ({ ...r, problem: r.player_id === 'u1' ? 'id_not_checked' : null })) }),
   vice: scn({ is_captain: false, join_code: null, ...PAID }, { ...INV, roster: ready, terms: [{ team_id: 't1', vice_id: 'u1' }] }),
   first: scn({ players: 1, terms: null }, { roster: [R('u1', 'Rina Akter', 'OC-RA427', 'approved', 'id_not_checked')] }),
   waiting: scn({ is_captain: false, join_code: null, my_status: 'requested' }, { roster: [] }),
@@ -36,9 +36,13 @@ const CASES = {
   const txt = p => p.innerText('#teamApp'), all = p => p.evaluate(() => document.querySelectorAll('.th details').forEach(d => { d.open = true; }));
   await Promise.all([
     (async () => { const p = await open('captain'); const s = await txt(p);
-      ok(/24 days to go/.test(s) && /at least 6 players/.test(s) && /6 in the team now/.test(s) && /4 of 6 players are ready/.test(s) && /Player Two wants to join your team/.test(s) && /Pay by/.test(s), 'captain: the four steps say how the team stands', s.slice(0, 400));
-      ok(await p.locator('#teamApp .th-hero .acct-btn:not(.acct-btn-ghost)').count() === 1 && /Pay now/.test(await p.innerText('.th-hero .acct-btn:not(.acct-btn-ghost)')), 'captain: one filled button, for the most important step');
+      ok(/24 days to go/.test(s) && /at least 6 players/.test(s) && /6 in the team now/.test(s) && /4 of 6 players are ready/.test(s) && /Player Two wants to join your team/.test(s) && /Pay by/.test(s) && /Do not pay yet/.test(s), 'captain: the four steps say how the team stands', s.slice(0, 400));
+      ok(await p.locator('#teamApp .th-hero .acct-btn:not(.acct-btn-ghost)').count() === 1 && /remind/i.test(await p.innerText('.th-hero .acct-btn:not(.acct-btn-ghost)')), 'captain: one filled button, for the most important step', await p.innerText('.th-hero .acct-btn:not(.acct-btn-ghost)'));
       ok(await p.evaluate(() => document.querySelectorAll('.th details[open]').length === 0 && document.querySelector('#teamApp').offsetHeight < 1900), 'captain: everything else starts closed', await p.evaluate(() => document.querySelector('#teamApp').offsetHeight));
+      await p.click('[id^=pay-] > summary'); const w = await p.innerText('.tm-pay'); ok(!(await p.$('.tm-payform')) && !/01700000000/.test(w) && /Player Four: ID/.test(w) && /Player Seven: /.test(w), 'captain: no bKash number while somebody is not ready, and it says who', w);
+      await p.context().close(); } )(),
+    (async () => { const p = await open('captain-ready');
+      ok(await p.locator('#teamApp .th-hero .acct-btn:not(.acct-btn-ghost)').count() === 1 && /Pay now/.test(await p.innerText('.th-hero .acct-btn:not(.acct-btn-ghost)')), 'everybody ready: the filled button is Pay now');
       await p.click('.th-hero [data-to^=pay]'); await p.waitForFunction(() => { const d = document.querySelector('[id^=pay-]'), t = d.getBoundingClientRect().top; return d.contains(document.activeElement) && t >= 60 && t < 200; }, null, { timeout: 8000 }).catch(() => {});
       const g = await p.evaluate(() => { const d = document.querySelector('[id^=pay-]'); return [d.open, d.contains(document.activeElement), Math.round(d.getBoundingClientRect().top)]; }); ok(g[0] && g[1] && g[2] >= 60 && g[2] < 200 && await p.isVisible('.tm-payform'), 'captain: Pay now opens the payment', g);
       await p.fill('.tm-payform [name=txid]', 'Send Money Tk 1,000.00 to 01700000000 successful. Ref T-ABC234. TrxID 9ab3kd82lq at 28/12/2026 14:05');

@@ -14,7 +14,7 @@ insert into public.legal_documents (key, version, lang, title, sha256, url) valu
   ('media', '1.0', 'en', 'Obsidian Cup Media Consent', '8f2a9764914b9fd81872ce89314c27d85f877c55eff0b7812f502a5b6ad65fe3', '/legal/en/media-1.0.md'),
   ('participation', '1.1', 'en', 'Obsidian Cup Event Participation Agreement', '7f031f7678166e80b0dc8376175fa429ab57ba8e51350ab9fefb15081090166f', '/legal/en/participation-1.1.md'),
   ('participation', '1.0', 'en', 'Obsidian Cup Event Participation Agreement', '7e7ec520bc7890d1575552617ec68e02b41147432e609bc8fe0564643c5a4f9c', '/legal/en/participation-1.0.md'),
-  ('payment', '1.5', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', 'ca9b49dd9644f7455b3b0d92e766a0f98e3e4c0be68f60f97a0c97337a11e181', '/legal/en/payment-1.5.md'),
+  ('payment', '1.5', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', '16cb6aba7264956118a7782f6825b6aa26d8378a4513fdb399779e1da550ae2f', '/legal/en/payment-1.5.md'),
   ('payment', '1.0', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', '6ebc3b07e976cbd7547e2acf45374bba31cbcc63df3f7b88e3ae953c533de9d0', '/legal/en/payment-1.0.md'),
   ('payment', '1.1', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', 'bdf8c6c04eb4ca1d6970a02153ae6b3382d4b809f37fd38696b5ed83487ca04f', '/legal/en/payment-1.1.md'),
   ('payment', '1.2', 'en', 'Obsidian Cup Payment, Refund and Event Change Policy', '5560ea8ca6dac744fd9cded4a848449769de6a82df70d00566887971832bab77', '/legal/en/payment-1.2.md'),

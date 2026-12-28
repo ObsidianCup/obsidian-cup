@@ -229,7 +229,7 @@ export const TEMPLATES = {
   photo_again: { en: (d) => sendAgain('photo', d, 'en'), bn: (d) => sendAgain('photo', d, 'bn') },
   organiser_waiting: { en: organiserWaiting },
   // To the captain and the vice captain (034, 039).
-  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_waitlisted', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice',
+  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_waitlisted', 'team_payment_not_found', 'team_released', 'team_ids_off', 'team_lost_ids', 'team_confirmed', 'team_invoice',
     'team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks']
     .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
 };
@@ -259,35 +259,39 @@ function teamLetter(kind, d, lang) {
         `The payment deadline for ${team} (${cat}) is ${until} (Bangladesh time). The entry fee has not come in yet.`,
         late ? `From that point, every day of delay adds a late charge of ${taka} taka if the team wishes to play. Payments are accepted until ${last}. After that, no payment is taken and the place is gone.`
           : 'After that, the place is gone.',
-        'The amount and the bKash number are in the Team tab. Pay only to the number shown there. The captain then enters the transaction ID.',
+        'The captain can pay only when every player is ready, with a checked ID and an approved photo. The Team tab shows who is missing what.',
+        'The amount and the bKash number are in the Team tab too. Pay only to the number shown there. The captain then enters the transaction ID.',
         'This email goes to the captain and the vice captain.']],
       bn: [`${team}: এন্ট্রি ফি দেওয়ার শেষ সময় ${until}`, [
         `${team} (${cat}) দলের পেমেন্টের শেষ সময় ${until}। এন্ট্রি ফি এখনো পাওয়া যায়নি।`,
         late ? `এরপর প্রতিদিনের দেরির জন্য ${taka} টাকা করে লেট ফি যোগ হবে। ${last} পর্যন্ত পেমেন্ট নেওয়া হবে। তারপর আর নেওয়া হবে না, জায়গাও থাকবে না।`
           : 'এর মধ্যে পেমেন্ট না হলে জায়গা থাকবে না।',
-        'টাকার পরিমাণ আর bKash নম্বর আছে "দল" ট্যাবে। টাকা পাঠান শুধু ওই নম্বরেই। তারপর অধিনায়ক ট্রানজেকশন আইডি লিখে দেবেন।',
+        'দলের সবার আইডি আর ছবি যাচাই শেষ হলে তবেই পেমেন্ট করা যাবে। কার কী বাকি, তা দেখা যাবে "দল" ট্যাবে।',
+        'টাকার পরিমাণ আর bKash নম্বরও ওখানেই। টাকা পাঠান শুধু ওই নম্বরেই। তারপর অধিনায়ক ট্রানজেকশন আইডি লিখে দেবেন।',
         'অধিনায়ক আর সহ-অধিনায়ক, দুজনের কাছেই এই ইমেইল পাঠানো হয়েছে।']],
     },
     team_place_offered: {
       en: [`A place is free for ${team}`, [
         `Good news: a place has opened in ${cat}, and ${team} is next on the waitlist.`,
         until ? `Pay the entry fee by ${until} (Bangladesh time) to take it. After that, the place goes to the next team.` : 'Pay the entry fee within 24 hours to take it. After that, the place goes to the next team.',
+        'The captain can pay only when every player is ready, with a checked ID and an approved photo. The Team tab shows who is missing what.',
         'The amount and the bKash number are in the Team tab of your account. Pay only to the number shown there.']],
       bn: [`${team}: জায়গা খালি হয়েছে`, [
         `সুখবর: ${cat} বিভাগে একটা জায়গা খালি হয়েছে, আর অপেক্ষমাণ তালিকায় এবার ${team}-এর পালা।`,
         until ? `খেলতে চাইলে ${until}-এর মধ্যে এন্ট্রি ফি দিতে হবে। না হলে সুযোগ পাবে পরের দল।` : 'খেলতে চাইলে ২৪ ঘণ্টার মধ্যে এন্ট্রি ফি দিতে হবে। না হলে সুযোগ পাবে পরের দল।',
+        'দলের সবার আইডি আর ছবি যাচাই শেষ হলে তবেই পেমেন্ট করা যাবে। কার কী বাকি, তা দেখা যাবে "দল" ট্যাবে।',
         'টাকার পরিমাণ আর bKash নম্বর আছে অ্যাকাউন্টের "দল" ট্যাবে। টাকা পাঠান শুধু ওই নম্বরেই।']],
     },
     team_waitlisted: {
       en: [`${team} is on the waitlist`, [
-        `All places in ${cat} are taken now. Places go to the teams that pay first, and there is no payment from ${team} yet.`,
+        `All places in ${cat} are taken now. Places go to the first teams that finish everything and pay, and there is no payment from ${team} yet.`,
         'Do not send any money now. The team, its players and its name stay as they are.',
-        'If a place opens, we will email the captain, and the team then has 24 hours to pay.',
+        'If a place opens, it goes to the first team on the waitlist with every player ready: ID checked and photo approved. So finish that now. We will email the captain, and the team then has 24 hours to pay.',
         'Already sent the money? Reply to this email with a screenshot of the bKash message, and all of it is sent back.']],
       bn: [`${team} এখন অপেক্ষমাণ তালিকায়`, [
-        `${cat} বিভাগের সব জায়গা পূর্ণ। আগে পেমেন্ট করলে আগে জায়গা মেলে, আর ${team}-এর পেমেন্ট এখনো আসেনি।`,
+        `${cat} বিভাগের সব জায়গা পূর্ণ। যে দল আগে সব শেষ করে পেমেন্ট করে, জায়গা পায় সেই দল। আর ${team}-এর পেমেন্ট এখনো আসেনি।`,
         'এখন টাকা পাঠাবেন না। দল, খেলোয়াড় আর দলের নাম আগের মতোই থাকছে।',
-        'জায়গা খালি হলে অধিনায়কের কাছে ইমেইল যাবে। তারপর পেমেন্টের জন্য থাকবে ২৪ ঘণ্টা।',
+        'জায়গা খালি হলে সুযোগ পাবে তালিকার প্রথম সেই দল, যার সব খেলোয়াড়ের আইডি আর ছবি যাচাই হয়ে গেছে। তাই এই কাজ এখনই শেষ করে রাখা ভালো। অধিনায়কের কাছে ইমেইল যাবে, তারপর পেমেন্টের জন্য থাকবে ২৪ ঘণ্টা।',
         'টাকা আগেই পাঠানো হয়ে থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন। পুরো টাকা ফেরত দেওয়া হবে।']],
     },
     team_payment_not_found: {
@@ -309,6 +313,27 @@ function teamLetter(kind, d, lang) {
       bn: [`${team}: জায়গা বাতিল হয়েছে`, [
         `সময়মতো পেমেন্ট না হওয়ায় ${cat} বিভাগে ${team} দলের জায়গা বাতিল হয়েছে।`,
         'টাকা আগেই পাঠানো হয়ে থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন।']],
+    },
+    // 044: the lists locked and an ID was still missing
+    team_ids_off: {
+      en: [`${team}: ${n === 1 ? '1 player' : `${n} players`} without an ID cannot play`, [
+        `The team lists for ${cup || 'the tournament'} are locked. ${n === 1 ? '1 player' : `${n} players`} in ${team} (${cat}) had no ID with us, so ${n === 1 ? 'that player is' : 'they are'} off the list and cannot play.`,
+        'The rest of the team keeps its place. The Team tab shows the list as it stands now.',
+        'Is this a mistake? Reply to this email today.']],
+      bn: [`${team}: আইডি না থাকায় ${bnDate(n)} জন খেলতে পারবেন না`, [
+        `${cup || 'টুর্নামেন্ট'}-এর দলের তালিকা লক হয়েছে। ${team} (${cat}) দলের ${bnDate(n)} জনের আইডি জমা ছিল না, তাই তালিকা থেকে বাদ, খেলতে পারবেন না।`,
+        'দলের বাকিরা খেলবেন, জায়গাও আগের মতোই আছে। এখনকার তালিকা দেখা যাবে "দল" ট্যাবে।',
+        'কোথাও ভুল মনে হলে আজই এই ইমেইলের রিপ্লাই দিন।']],
+    },
+    team_lost_ids: {
+      en: [`${team} lost its place: IDs were missing`, [
+        `The team lists are locked, and ${team} (${cat}) has too few players with an ID, so the team cannot play. Its place goes to the next team.`,
+        'Half of the entry fee is sent back by bKash to the number it was paid from. If a fake ID was used, nothing is refunded.',
+        'Is this a mistake? Reply to this email today.']],
+      bn: [`${team}: আইডি না থাকায় জায়গা বাতিল`, [
+        `দলের তালিকা লক হয়েছে। ${team} (${cat}) দলে আইডিসহ খেলোয়াড় যথেষ্ট নেই, তাই দলটা খেলতে পারবে না। জায়গা পাবে পরের দল।`,
+        'এন্ট্রি ফি-র অর্ধেক টাকা bKash-এ ফেরত যাবে, যে নম্বর থেকে এসেছিল সেখানেই। নকল আইডি দেওয়া হয়ে থাকলে কোনো টাকা ফেরত নেই।',
+        'কোথাও ভুল মনে হলে আজই এই ইমেইলের রিপ্লাই দিন।']],
     },
     team_invoice: {
       en: [`Invoice: entry fee received for ${team}`, [
@@ -342,11 +367,11 @@ function teamLetter(kind, d, lang) {
       en: [`${team} is paid but not complete yet`, [
         `The entry fee for ${team} (${cat}) is in, but the team cannot be confirmed yet.`,
         n ? `${n === 1 ? '1 player still has' : `${n} players still have`} something missing, such as a checked ID or an approved photo.` : `The squad needs at least ${d.min} accepted players.`,
-        `Team lists lock on ${lock}. Finish it before that day. The Team tab shows what each player is missing.`]],
+        `Team lists lock on ${lock}. Finish it before that day: a player without an ID then cannot play. The Team tab shows what each player is missing.`]],
       bn: [`${team}: পেমেন্ট হয়েছে, দলের কিছু কাজ বাকি`, [
         `${team} (${cat}) দলের এন্ট্রি ফি পাওয়া গেছে, তবে দলের জায়গা এখনো নিশ্চিত হয়নি।`,
         n ? `${bnDate(n)} জন খেলোয়াড় এখনো তৈরি নন। আইডি যাচাই বা ছবির অনুমোদনের মতো কাজ বাকি।` : `স্কোয়াডে অন্তত ${bnDate(d.min)} জন খেলোয়াড় থাকতে হবে, অধিনায়কের অনুমোদনসহ।`,
-        `দলের তালিকা লক হবে ${lock}। তার আগেই সব শেষ করুন। কার কী বাকি, তা আছে "দল" ট্যাবে।`]],
+        `দলের তালিকা লক হবে ${lock}। তার আগেই সব শেষ করুন, আইডি না থাকলে সেই খেলোয়াড় খেলতে পারবেন না। কার কী বাকি, তা আছে "দল" ট্যাবে।`]],
     },
     team_details: {
       en: [`New dates or venue for ${cup || 'the tournament'}`, [

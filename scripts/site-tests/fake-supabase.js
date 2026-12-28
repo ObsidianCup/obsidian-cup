@@ -58,6 +58,7 @@
         challengeAndVerify: async({code})=>{ if(code!=='123456') return {error:{message:'Invalid TOTP code entered'}}; scn.coded=true; return {error:null}; } } },
     from: builder,
     rpc: async(n,args)=>{ log.push('rpc:'+n);
+      if(n==='team_ids_missing') return window.__scn.noId ? {data:window.__scn.noId.map(x=>({player_id:x})),error:null} : {data:null,error:{message:'not there yet'}};
       if(window.__sql && /parent|send_id|check_id|id_queue/.test(n)) return window.__sql(n,args||{});   // parent-checks.js runs the real SQL
       if(n==='request_account_deletion') return window.__delErr?{data:null,error:{message:window.__delErr}}:{data:'2026-11-27T10:00:00Z',error:null};
       if(n==='cancel_account_deletion'){ if(profile) profile.deletion_requested_at=null; return {data:true,error:null}; }

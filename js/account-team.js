@@ -38,7 +38,7 @@
     var map = { registration_closed: 'tmErrClosed', already_in_team: 'tmErrAlready', team_name_taken: 'tmErrNameTaken', team_name_required: 'tmErrName',
                 txid_invalid: 'tmErrTxid', txid_used: 'tmErrTxidUsed', pay_time_over: 'tmErrPayOver', no_price: 'tmErrNoPrice', withdraw_paid: 'tmErrWithdrawPaid', team_locked: 'tmErrLocked',
                 player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', coach_name: 'tmErrCoach', no_request: 'tmErrNoRequest', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
-                join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', category_full: 'tmErrFull', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
+                join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', category_full: 'tmErrFull', pay_too_few: 'tmErrTooFew', pay_not_ready: 'tmErrPayReady', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
     for (var k in map) if (m.indexOf(k) >= 0) return T(map[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : T('genericError');
   }
@@ -91,7 +91,8 @@
     var join = joinFromAddress() || joinRead();
     var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name, event_id, events(sport, starts_on, ends_on, venue, status), event_categories(gender, max_age, special_role, max_special)'),
       db.from('team_payments').select('id, team_id, txid, amount, submitted_at').eq('status', 'received'),
-      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle(), db.from('my_consents').select('*'), db.from('teams').select('id, category_id, place_held_until')]);
+      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle(), db.from('my_consents').select('*'), db.from('teams').select('id, category_id, place_held_until'),
+      db.from('teams').select('id, release_why').eq('release_why', 'ids')]);
     if (mineTurn !== turn) return;
     if (res[0].error || res[1].error) { var bad = res[0].error || res[1].error, down = typeof ocIsDown === 'function' && ocIsDown(bad);
       box.innerHTML = '<p class="acct-msg acct-msg-' + (down ? 'error' : 'info') + '">' + esc(down ? ocErrorMessage(bad) : T('tmNotReady')) + '</p>'; return; }
@@ -102,6 +103,7 @@
     (res[8].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id !== x.id) return;   // 042: a category with a limit
       m.held = x.place_held_until && new Date(x.place_held_until) > new Date() ? x.place_held_until : null;
       m.places = (res[1].data || []).filter(function (c) { return c.category_id === x.category_id && c.team_slots; })[0]; }); });
+    (res[9].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) m.lostIds = x.release_why === 'ids'; }); });   // 044
     (res[4].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.invoice = x; }); });
     me = res[5].data && !Array.isArray(res[5].data) ? res[5].data : null;   // the player's own photo and ID, to say what is left to do
     (res[7].data || []).forEach(function (c) { if (c.choice === 'accepted') agreed[c.doc_key] = c.doc_version; });
@@ -179,8 +181,13 @@
   async function teamCard(m) {
     // the time to pay ran out: say so, instead of the team just disappearing (034)
     if (m.status === 'withdrawn') return '<section class="acct-card tm-team" data-team="' + m.team_id + '"><div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) +
-      '</p><h2>' + esc(m.team_name) + '</h2></div><span class="tm-st tm-st-withdrawn">' + esc(T(STATUS.withdrawn)) + '</span></div><p class="tm-need">' + esc(T('tmReleased')) + '</p></section>';
+      '</p><h2>' + esc(m.team_name) + '</h2></div><span class="tm-st tm-st-withdrawn">' + esc(T(STATUS.withdrawn)) + '</span></div><p class="tm-need">' + esc(T(m.lostIds ? 'tmReleasedIds' : 'tmReleased')) + '</p></section>';
     var roster = (await db.rpc('team_roster', { p_team: m.team_id })).data || [];
+    // 044: the captain can pay only when enough players are in and every one of them is ready
+    var ids = m.my_status === 'approved' && !m.paid_at ? await db.rpc('team_ids_missing', { p_team: m.team_id }) : null, noId = ids && !ids.error && Array.isArray(ids.data) ? ids.data.map(function (x) { return x.player_id; }) : null;
+    var why = function (r) { return T(r.problem === 'id_not_checked' && noId && r.status === 'approved' ? (noId.indexOf(r.player_id) >= 0 ? 'tmWhyNoId' : 'tmWhyIdWait') : WHY[r.problem] || 'tmWhyProfile'); };
+    var squadIn = roster.filter(function (r) { return r.status === 'approved'; }), waitFor = squadIn.filter(function (r) { return r.problem; }), few = m.min_players - squadIn.length;
+    var notYet = m.is_captain && !m.paid_at && (m.status === 'forming' || m.status === 'waitlist') && m.payment_status !== 'rejected' && (waitFor.length > 0 || few > 0);
     var link = m.join_code ? location.origin + '/pages/account.html?join=' + m.join_code : '';
     var vice = m.terms && m.terms.vice_id, lead = m.is_captain || (!!vice && vice === myId), over = H.over(m), asking = m.my_status === 'requested';
     var st = '<span class="tm-st tm-st-' + m.status + '">' + esc(T(STATUS[m.status] || 'tmStForming')) + '</span>';
@@ -191,11 +198,13 @@
     var x = m.terms || {}, by = m.slot_held_until && date(m.slot_held_until, true);
     var fee = sent ? T('tmPayWaiting') : !m.is_captain ? (by ? T('thS3cap', { when: by }) : T('tmRdCaptainPays')) : m.payment_status === 'rejected' ? T('tmPayRejected') : !by ? '' : x.late_charge ? payBy(m) : T('thS3by', { when: by });
     if (m.is_captain && !sent && !m.paid_at && m.price != null) fee = T('thS3one', { amount: money(m.price) }) + (fee ? ' ' + fee : '');
+    if (notYet && !sent) fee = T('tmIdsFirst') + (m.status === 'forming' && by && !x.late_charge ? ' ' + T('thS3by', { when: by }) : '');
+    if (m.status === 'waitlist') fee = '';
     var part = function (id, title, body, side) { return H.fold(id + ':' + m.team_id, title, body, side, id + '-' + m.team_id); };
     var card = function (title, body) { return '<section class="acct-card th-card"><h3 class="tm-sub">' + esc(title) + '</h3>' + body + '</section>'; };
     var top = '<div class="tm-team th" data-team="' + m.team_id + '"><section class="acct-card th-hero">' +
       '<div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) + '</p><h2>' + esc(m.team_name) + '</h2></div>' + (m.status === 'waitlist' ? st : '') + '</div>' + H.count(m) + '<div class="tm-msg tm-team-msg" role="status"></div>' +
-      H.steps(m, roster, myId, { me: me, why: WHY, need: need, link: link, fee: fee }) + '</section>';
+      H.steps(m, roster, myId, { me: me, why: WHY, need: need, link: link, fee: fee, notYet: notYet }) + '</section>';
     var asks = H.requests(m, roster, WHY);   // somebody is waiting for an answer: that comes first
     if (asks) top = top.replace('<section class="acct-card th-hero">', asks + '<section class="acct-card th-hero">');
     var facts = part('cup', T('thCup'), H.facts(m), m.info && m.info.events && m.info.events.venue) + H.lists(m), rules = card(T('thRules'), H.rules(m)), h = '';
@@ -203,7 +212,7 @@
     // squad: a confirmed team can still change players until the lists lock, 5 days before (035)
     var open = !over && (m.status !== 'confirmed' || !m.starts_on || new Date().toISOString().slice(0, 10) < H.shift(m.starts_on, -5));
     h = '<ul class="tm-roster">' + roster.filter(function (r) { return !m.is_captain || r.status !== 'requested'; }).map(function (r) {
-      var prob = r.problem ? '<span class="tm-prob">' + esc(T(WHY[r.problem] || 'tmWhyProfile')) + '</span>' : (r.status === 'approved' && (m.is_captain || r.player_id === myId) ? '<span class="tm-ok">' + esc(T('tmPlayerOk')) + '</span>' : '');
+      var prob = r.problem ? '<span class="tm-prob">' + esc(why(r)) + '</span>' : (r.status === 'approved' && (m.is_captain || r.player_id === myId) ? '<span class="tm-ok">' + esc(T('tmPlayerOk')) + '</span>' : '');
       var btns = '';
       if (m.is_captain && r.status === 'approved' && r.player_id !== myId && open) btns = '<button class="acct-link" type="button" data-tm="remove" data-p="' + r.player_id + '">' + esc(T('tmRemove')) + '</button>';
       if (m.is_captain && !over && m.terms && r.status === 'approved' && r.player_id !== myId) btns = '<button class="acct-link" type="button" data-tm="vice" data-p="' + (r.player_id === vice ? '' : r.player_id) + '">' + esc(T(r.player_id === vice ? 'tmUnVice' : 'tmMakeVice')) + '</button>' + btns;
@@ -225,10 +234,16 @@
     // payment
     if (over && !m.paid_at) h += '';
     else if (m.is_captain && !m.paid_at && (m.status === 'forming' || m.status === 'submitted')) {
+      var when = (m.held ? '<p class="tm-deadline">' + esc(T('tmPlaceHeld', { when: date(m.held, true) })) + '</p>' : (m.slot_held_until ? '<p class="tm-deadline">' + esc(payBy(m)) + '</p>' : '') +
+            (m.places ? '<p class="tm-deadline">' + esc(T('tmPlacesPay', { n: num(m.places.places_left), all: num(m.places.team_slots) })) + '</p>' : ''));
       if (m.payment_status === 'waiting') h += '<p class="acct-msg acct-msg-info">' + esc(T('tmPayWaiting')) + '</p>';
+      else if (notYet) {
+        h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + when + '<p>' + esc(T('tmIdsFirst')) + '</p><ul class="tm-wait">' +
+          (few > 0 ? '<li>' + esc(T(few === 1 ? 'tmFewOne' : 'tmFewMore', { n: num(few), min: num(m.min_players) })) + '</li>' : '') +
+          waitFor.map(function (r) { return '<li><strong>' + esc(r.name) + '</strong>: ' + esc(why(r)) + '</li>'; }).join('') + '</ul><p class="acct-muted">' + esc(T('tmIdsHow')) + '</p></div>';
+      }
       else {
-        h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + (m.held ? '<p class="tm-deadline">' + esc(T('tmPlaceHeld', { when: date(m.held, true) })) + '</p>' : (m.slot_held_until ? '<p class="tm-deadline">' + esc(payBy(m)) + '</p>' : '') +
-            (m.places ? '<p class="tm-deadline">' + esc(T('tmPlacesPay', { n: num(m.places.places_left), all: num(m.places.team_slots) })) + '</p>' : '')) +
+        h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + when +
           (m.payment_status === 'rejected' ? '<p class="acct-msg acct-msg-error">' + esc(T('tmPayRejected')) + '</p>' : '') +
           (m.payment_number ? '<p class="acct-muted th-payhow">' + esc(T('thPayHow')) + ' <a href="/pages/legal.html?doc=payment" target="_blank" rel="noopener">' + esc(T('thPayRules')) + '</a></p>' + ocBkash.guide(m, copyBtn) : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
           (!m.payment_number ? '</div>' : '<form class="tm-payform" data-team="' + m.team_id + '" novalidate><div class="acct-field"><label for="txid-' + m.team_id + '">' + esc(T('tmTxid')) + '</label><input class="acct-input" id="txid-' + m.team_id + '" name="txid" aria-describedby="payHint-' + m.team_id + ' payMsg-' + m.team_id + '" autocomplete="off" autocapitalize="characters" spellcheck="false" /><p class="acct-hint" id="payHint-' + m.team_id + '">' + esc(T('bkIdHint')) + '</p></div>' +

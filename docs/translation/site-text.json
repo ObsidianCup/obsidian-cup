@@ -814,7 +814,7 @@
  {
   "id": "faq-13",
   "section": "Questions page",
-  "en": "No. A team's place is confirmed only after the entry fee is paid, we have checked the payment and every player is ready. The captain enters the bKash transaction ID in the team's registration on this website, and the place is confirmed there.",
+  "en": "No. A team's place is confirmed only after the entry fee is paid, we have checked the payment and every player is ready. The captain can pay only when every player's ID is checked and nothing is missing. The first teams to finish everything get the places, so do it on time. The captain enters the bKash transaction ID in the team's registration on this website, and the place is confirmed there.",
   "bn": "না। নিবন্ধন খোলা থাকলে ফর্ম জমা দেওয়া শুধু প্রথম ধাপ। পেমেন্ট পাওয়ার পর এবং ইনভয়েস দেওয়া হলে স্লট নিশ্চিত হয়। নির্দিষ্ট ইভেন্টের পেমেন্ট নির্দেশনা অনুসরণ করে ট্রানজেকশন আইডি ও স্ক্রিনশট obsidiancup.official@gmail.com-এ ইমেইল করুন।",
   "placeholder": false
  },
@@ -3166,7 +3166,7 @@
  {
   "id": "rules-17",
   "section": "Rules page",
-  "en": "A team's place is confirmed only after we receive its bKash payment and check it. Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold a place. When a category is full, other teams go on a waitlist, and the next one has 24 hours to pay if a place opens. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. The last day to pay is 5 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
+  "en": "A team's place is confirmed only after we receive its bKash payment and check it. The captain can pay only when every player in the team is ready, with a checked ID and an approved photo. Places can be limited, and they go to the first teams that finish everything and pay. Registering early without paying does not hold a place. When a category is full, other teams go on a waitlist, and the next one has 24 hours to pay if a place opens. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. There is no late charge for the time we need to check IDs, if the whole team sent them before the deadline. The last day to pay is 5 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
   "bn": "",
   "placeholder": false
  },
@@ -4825,7 +4825,7 @@
  {
   "id": "rules3-15",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Team lists are published 5 days before the tournament and are then locked. A team that pays late is added once it is confirmed, and its list is then locked too. A player can be replaced only for an injury, with the organisers' approval.",
+  "en": "Team lists are published 5 days before the tournament and are then locked. A team that pays late is added once it is confirmed, and its list is then locked too. A player whose ID has to be sent again and is still missing on that day cannot play, but the rest of the team can. If too few players are left for a team, it counts as pulling out: half of the fee is refunded and the place goes to the next team. A player can be replaced only for an injury, with the organisers' approval.",
   "bn": "",
   "placeholder": false
  },
@@ -4902,7 +4902,7 @@
  {
   "id": "rules3-26",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "A player who lied on purpose cannot play the next season. A team disqualified because of an ineligible player gets no refund.",
+  "en": "A player who gives a fake ID is disqualified, and nothing is refunded. A player who lied on purpose cannot play the next season. A team disqualified because of an ineligible player gets no refund.",
   "bn": "",
   "placeholder": false
  },
@@ -6512,7 +6512,7 @@
  {
   "id": "reg3-13",
   "section": "Register page (30 Nov 2026)",
-  "en": "The captain pays by bKash to the number shown on this website and enters the transaction ID. Once we see the payment and every player is ready, the place is confirmed.",
+  "en": "The captain can pay only when every player's ID is checked and nothing is missing. The fee goes by bKash to the number shown on this website, and the captain enters the transaction ID. Once we see the payment, the place is confirmed.",
   "bn": "",
   "placeholder": false
  },
@@ -6526,7 +6526,7 @@
  {
   "id": "reg3-15",
   "section": "Register page (30 Nov 2026)",
-  "en": "Places can be limited, and they go to the teams that pay first. Registering early without paying does not hold one. When a category is full, new teams go on a waitlist. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 5 days before the tournament.",
+  "en": "Places can be limited, and they go to the first teams that finish everything and pay. Registering early does not hold one. When a category is full, new teams go on a waitlist. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 5 days before the tournament.",
   "bn": "",
   "placeholder": false
  },
@@ -6555,6 +6555,13 @@
   "id": "reg3-19",
   "section": "Register page (30 Nov 2026)",
   "en": "Read the rules",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "reg3-20",
+  "section": "Register page (30 Nov 2026)",
+  "en": "Everything must be finished on time. One player without a checked ID holds up the whole team, and the first teams that finish all four steps get the places. So send your ID the day you sign up.",
   "bn": "",
   "placeholder": false
  },
@@ -6617,7 +6624,7 @@
  {
   "id": "acct.tmStartIntro",
   "section": "Team tab (30 Nov 2026)",
-  "en": "This part is for the captain. One person starts the team, then invites the others with a link.",
+  "en": "This part is for the captain. One person starts the team, then invites the others with a link. Starting a team does not hold a place: the first teams with every ID checked and the fee paid get in. Everything must be finished on time.",
   "bn": "",
   "placeholder": false
  },
@@ -6701,7 +6708,7 @@
  {
   "id": "acct.tmHow3",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The captain pays the fee for the whole team in the bKash app, then enters the transaction ID here.",
+  "en": "When every player's ID is checked, the captain pays the fee for the whole team in the bKash app and enters the transaction ID here.",
   "bn": "",
   "placeholder": false
  },
@@ -6778,7 +6785,7 @@
  {
   "id": "acct.tmPlacesPay",
   "section": "Team tab (30 Nov 2026)",
-  "en": "{n} of {all} places left in this category. They go to the teams that pay first.",
+  "en": "{n} of {all} places left in this category. They go to the first teams that finish everything and pay.",
   "bn": "",
   "placeholder": false
  },
@@ -6793,6 +6800,69 @@
   "id": "acct.tmErrFull",
   "section": "Team tab (30 Nov 2026)",
   "en": "The last place has just gone to another team, so this payment was not saved. Have you already sent the money? Email us the bKash message, and all of it is sent back.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyIdWait",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "ID sent, the organisers are checking it",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrPayReady",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Not every player is ready yet, so the team cannot pay yet. The list shows who is missing what.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrTooFew",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The team does not have enough accepted players yet, so it cannot pay yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmWhyNoId",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "ID not sent yet",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmIdsFirst",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Do not pay yet. The bKash number opens here when every player's ID is checked and nothing is missing.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmFewOne",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "1 more accepted player is needed. The smallest squad is {min}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmFewMore",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "{n} more accepted players are needed. The smallest squad is {min}.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmIdsHow",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The first teams to finish everything and pay get the places, so tell these players today. If every ID is sent before the deadline, there is no late charge while we check them.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmReleasedIds",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "When the lists locked, too few players had an ID in order, so the team lost its place. The email to the captain says what happens with the fee.",
   "bn": "",
   "placeholder": false
  },
@@ -7198,7 +7268,7 @@
  {
   "id": "acct.tmErrNotReady",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The team is confirmed, so a new player needs a checked ID and photo first.",
+  "en": "The team has already paid, so a new player needs a checked ID and photo first.",
   "bn": "",
   "placeholder": false
  },

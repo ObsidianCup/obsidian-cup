@@ -24,9 +24,15 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  ok(await p.evaluate(()=>['participation','captain_declaration','payment'].every(k=>(window.__agreed||[]).includes(k+' '+OC_LEGAL[k]))),'what the captain agreed to is saved with its version');
  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='start_team'&&x[1].p_team_name==='Night Owls'),'a team is started with the chosen category and name');
  ok(p.__e.length===0,'start: no script errors',p.__e);await p.context().close();
+ // every ID first, then the payment (044)
+ p=await open(b,{teams:[TEAM],roster:ROSTER.map(r=>({...r,problem:'id_not_checked'})),openCats:OPEN,noId:['u3']},{...devices['iPhone 13']});
+ {await p.evaluate(()=>document.querySelectorAll('.th details').forEach(d=>{d.open=true;}));const t=await p.textContent('#teamApp');
+ ok(!/01700000000/.test(t)&&!(await p.$('.tm-payform')),'an ID is missing: no bKash number and nothing to fill in');
+ ok(/Tuli Das: ID not sent yet/.test(await p.textContent('.tm-wait'))&&/Uriana Faiha: ID sent/.test(await p.textContent('.tm-wait'))&&/4 more accepted players/.test(await p.textContent('.tm-wait')),'the captain reads who is missing',await p.textContent('.tm-wait'));
+ await p.locator('.tm-pay').scrollIntoViewIfNeeded();await p.screenshot({path:`${O}/team-ids-first.png`});ok(p.__e.length===0,'ids first: no script errors',p.__e);await p.context().close();}
  // captain view: link, squad, payment
  for(const [n,o] of [['laptop',null],['phone',{...devices['iPhone 13']}]]){
-  p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:OPEN,terms:[{team_id:'t1',vice_id:null,pay_until:new Date(Date.now()+160*3600e3).toISOString(),late_fee_per_day:100,late_charge:0}],teamRows:[{id:'t1',coach_name:null}]},o);
+  p=await open(b,{teams:[{...TEAM,min_players:2}],roster:ROSTER,openCats:OPEN,terms:[{team_id:'t1',vice_id:null,pay_until:new Date(Date.now()+160*3600e3).toISOString(),late_fee_per_day:100,late_charge:0}],teamRows:[{id:'t1',coach_name:null}]},o);
   await p.evaluate(()=>document.querySelectorAll('.th details').forEach(d=>{d.open=true;}));   // rows of the dashboard
   const txt=await p.textContent('#teamApp');
   ok(/T-ABC234/.test(await p.inputValue('.tm-link input'))&&/01700000000/.test(txt)&&/3,500|3500/.test(txt),n+': captain sees the team link, the bKash number and the fee');
@@ -49,7 +55,7 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
   ok(p.__e.length===0,n+': no script errors',p.__e);await p.context().close();}
  // a category with a limit (042): places left, a place held after the waitlist, and the waitlist itself
  for(const [n,row,left,st,re] of [['places left',{},2,'forming',/2 of 6 places left/],['held place',{place_held_until:new Date(Date.now()+20*3600e3).toISOString()},0,'forming',/A place is held for this team until/],['waitlist',{},0,'waitlist',/do not send any money now/]]){
-  p=await open(b,{teams:[{...TEAM,status:st}],roster:ROSTER,openCats:[{...OPEN[0],team_slots:6,places_left:left}],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}],teamRows:[{id:'t1',category_id:'c1',coach_name:null,...row}]});
+  p=await open(b,{teams:[{...TEAM,status:st,min_players:2}],roster:ROSTER,openCats:[{...OPEN[0],team_slots:6,places_left:left}],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}],teamRows:[{id:'t1',category_id:'c1',coach_name:null,...row}]});
   const t=await p.textContent('#teamApp');ok(re.test(t)&&(st==='waitlist')===!(await p.$('.tm-payform'))&&p.__e.length===0,'limit: '+n,t.slice(0,300));await p.context().close();}
  // confirmed: players can still change until 5 days before; unpaid: the captain can withdraw (035)
  for(const [days,yes] of [[20,true],[4,false]]){p=await open(b,{teams:[{...TEAM,status:'confirmed',paid_at:new Date().toISOString(),starts_on:new Date(Date.now()+days*864e5).toISOString().slice(0,10)}],roster:ROSTER,openCats:[],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}]});

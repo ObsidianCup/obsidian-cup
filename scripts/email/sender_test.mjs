@@ -112,7 +112,7 @@ console.log('Automatic reminders (039)');
   const cup = { id: 'e1', name: 'Test Cup', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Test Gym' };
   const pronoun = /আপনি|তুমি|আমরা|আপনার|আমাদের/;
   for (const lang of ['en', 'bn']) for (const n of [0, 1, 3]) {
-    for (const k of ['team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks']) {
+    for (const k of ['team_requests', 'team_not_ready', 'team_ids_off', 'team_lost_ids', 'team_details', 'team_match_day', 'team_thanks']) {
       const m = render(k, lang, { name: 'Rina', team: 'Night <b>Owls', category: 'U19 boys', event: 'e1', event_name: 'Test Cup', n, min: 6, lock: '2027-02-07', tournaments: [cup] });
       ok(m.subject && !m.html.includes('<b>Owls') && !/undefined|null|NaN|\[tournament\]/.test(m.html + m.text) && !(lang === 'bn' && pronoun.test(m.text)), `${k} (${lang}, ${n}) renders safely`);
       if (/details|match_day/.test(k)) ok(/Test Gym/.test(m.text), `${k} (${lang}) has the venue`);

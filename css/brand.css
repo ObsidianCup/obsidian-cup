@@ -511,6 +511,7 @@ body.br::after { mix-blend-mode: normal; opacity: 0.025; }
 .br .br-wall:not(.is-visible) .br-wall-track { animation-play-state: paused; }
 
 /* Register page (30 Nov 2026) */
+.br .reg-ontime { margin-top: var(--s4); padding-left: var(--s4); border-left: 3px solid var(--gold, #f2c97a); max-width: 60ch; }
 .br .reg-flow { margin-top: var(--s8); }
 .br .reg-know { list-style: disc; margin: var(--s6) 0 0; padding-left: 1.25rem; display: grid; gap: var(--s3); max-width: 65ch; color: var(--soft); line-height: 1.6; }
 .br .reg-know li::marker { color: var(--mist); }

@@ -55,7 +55,7 @@
     function btn(text, attrs, tag) { var first = !main; main = 'x'; return '<' + (tag || 'button type="button"') + ' class="acct-btn acct-btn-small' + (first ? '' : ' acct-btn-ghost') + '" ' + attrs + '>' + esc(T(text)) + '</' + (tag || 'button') + '>'; }
     if (m.status === 'confirmed') return line(T('tmAllSet'), '', true);
     // the fee is what a place depends on, so its button is the filled one; made first, shown third
-    var pay = m.is_captain && !m.paid_at && m.payment_status !== 'waiting' && (m.status === 'forming' || m.status === 'submitted') ? btn('thGoPay', 'data-tm="go" data-to="pay-' + m.team_id + '"') : '';
+    var pay = m.is_captain && !m.paid_at && !x.notYet && m.payment_status !== 'waiting' && (m.status === 'forming' || m.status === 'submitted') ? btn('thGoPay', 'data-tm="go" data-to="pay-' + m.team_id + '"') : '';
     var how = m.is_captain && !full && x.link ? '<div class="th-how"><p>' + esc(T('thAddTitle')) + '</p><ol><li>' + ['thAdd1', 'thAdd2', 'thAdd3'].map(function (k) { return esc(T(k)); }).join('</li><li>') + '</li></ol></div>' : '';
     var todo = self.problem ? own(self.problem, mine, x.why) : null;
     var list = [

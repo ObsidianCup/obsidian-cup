@@ -65,6 +65,8 @@ await db.exec(fs.readFileSync(path.join(root, 'supabase/seed/legal_documents.sql
 for (const f of fs.readdirSync(path.join(root, 'supabase/migrations')).sort()) {   // whole setup re-run is safe
   await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations', f), 'utf8'));
 }
+// The older blocks test payments with players who are not ready. "Ready first, then pay" has its own block, (044), which puts the real rule back.
+await db.exec(`create or replace function public.team_pay_problem(p_team uuid) returns text language sql stable security definer set search_path = '' as 'select null::text'`);
 console.log('setup ran twice without errors');
 
 // --- Users -------------------------------------------------------------
@@ -1467,6 +1469,69 @@ await db.exec(m43); await db.exec(m43);
 ok((await one(`select public.event_last_pay('2027-02-20') = '2027-02-15 23:59:59+06' y`)).y && (await one(`select pay_by = public.event_last_pay(starts_on) y from public.events where id = $1`, [ev])).y, 'payments close at the end of the day 5 days before, and a later deadline moves back to it');
 for (const who of [cap[0], 'anon']) { await as(who); await expectError(`select public.settle_places($1)`, [cat], /permission denied/, 'players and visitors cannot move the queue'); }
 await as(null); ok((await db.query(`select template from public.email_claim(500, 100000)`)).rows.some(r => r.template === 'team_waitlisted'), 'the email job sends the waitlist letter');
+}
+
+console.log('\nEverybody ready first, then the payment (044)');
+{
+await as(null);
+const m44 = fs.readFileSync(path.join(root, 'supabase/migrations/044_ready_first_then_pay.sql'), 'utf8');
+await db.exec(m44); await db.exec(m44);   // also puts team_pay_problem back
+const one = async (q, a) => (await db.query(q, a)).rows[0];
+const ev = (await one(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, pay_by, late_fee_per_day, payment_number) values ('ids44', 'ID Cup', 'volleyball', current_date + 30, 'open', 3000, now() + interval '15 days', 100, '01700000000') returning id`)).id;
+const cat = (await one(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys', 'male', 2, 12, 1) returning id`, [ev])).id;
+const P = {}; for (const k of ['capA', 'matA', 'capB', 'matB', 'capC', 'newA']) P[k] = await mkp(`${k.toLowerCase()}44@example.com`, `Player ${k}`, '2003-03-03', 'male');
+const sendId = async k => { await as(null); await db.query(`insert into public.id_submissions (player_id, id_type) values ($1, 'nid') on conflict do nothing`, [P[k]]); };
+const check = async (k, photo = true) => { await as(null); await db.query(`delete from public.id_submissions where player_id = $1`, [P[k]]); await db.query(`update public.profiles set verified_at = now(), photo_ok = $2 where id = $1`, [P[k], photo]); };
+const again = async (k, ago) => { await as(null); await db.query(`update public.profiles set verified_at = null, id_redo_at = now() - $2::interval where id = $1`, [P[k], ago]); };
+const team = async (c, name) => { await as(P[c]); const t = (await one(`select public.start_team($1, $2) t`, [cat, name])).t; return [t, (await one(`select join_code c from public.my_teams() where team_id = $1`, [t])).c]; };
+const ask = async (k, code) => { await as(P[k]); await db.query(`select public.request_join($1)`, [code]); };
+const join = async (k, c, t, code) => { await ask(k, code); await as(P[c]); await db.query(`select public.captain_decide($1, $2, true)`, [t, P[k]]); };
+const st = async t => { await as(null); return one(`select status, release_why, place_held_until > now() held from public.teams where id = $1`, [t]); };
+const mail = async (t, to) => { await as(null); return (await one(`select count(*)::int c from public.email_queue where template = $1 and to_email = $2`, [t, to + '44@example.com'])).c; };
+const timer = async () => { await as(null); await db.query(`select public.release_unpaid_teams()`); };
+const mine = async (k, t) => { await as(P[k]); return one(`select m.price, m.slot_held_until, x.late_charge from public.my_teams() m join public.my_team_terms() x on x.team_id = m.team_id where m.team_id = $1`, [t]); };
+const [TC] = await team('capC', 'Gamma'), [TA, ca] = await team('capA', 'Alpha'), [TB, cb] = await team('capB', 'Beta');
+const pay = (t, tx) => [`select public.submit_payment($1, '${tx}') p`, [t]];
+await as(P.capA); await expectError(...pay(TA, 'IDS4400001'), /pay_too_few/, 'a team without its minimum of players cannot pay');
+await join('matA', 'capA', TA, ca); await join('matB', 'capB', TB, cb);
+await as(P.capA); await expectError(...pay(TA, 'IDS4400001'), /pay_not_ready/, 'no IDs: no payment');
+await sendId('capA'); await as(P.capA); ok((await db.query(`select * from public.team_ids_missing($1)`, [TA])).rows.map(r => r.player_id).join() === P.matA, 'the captain sees who has not sent an ID');
+await as(P.capB); ok((await db.query(`select * from public.team_ids_missing($1)`, [TA])).rows.length === 0, 'another team does not');
+await as('anon'); await expectError(`select * from public.team_ids_missing($1)`, [TA], /permission denied/, 'nor does a visitor');
+ await sendId('matA'); await as(P.capA);
+await expectError(...pay(TA, 'IDS4400001'), /pay_not_ready/, 'IDs sent but not checked yet: still no payment');
+// the deadline passes while the organisers have not checked
+const due = async i => { await as(null); await db.query(`update public.events set pay_by = now() + $2::interval where id = $1`, [ev, i]); };
+await as(null); await db.query(`update public.profiles set id_sent_at = now() - interval '3 days' where id = any($1)`, [[P.capA, P.matA]]);
+await due('-2 days');
+let a = await mine('capA', TA), b = await mine('capB', TB);
+ok(a.late_charge === 0 && a.price === 3000 && a.slot_held_until > new Date() && b.late_charge > 0, 'every ID sent in time: no late charge while they wait for us; a team that sent none pays it', [a, b]);
+await due('5 hours'); await timer(); ok(await mail('team_pay_reminder', 'capa') === 0 && await mail('team_pay_reminder', 'capb') === 1, 'a team that waits for us gets no reminder to pay');
+await due('-2 days'); await check('capA'); await check('matA', false); await as(P.capA);
+await expectError(...pay(TA, 'IDS4400001'), /pay_not_ready/, 'a photo that is not approved: no payment yet');
+await check('matA'); a = await mine('capA', TA); ok(a.late_charge === 0 && a.slot_held_until > new Date(Date.now() + 23 * 3600e3), 'after the check: 24 hours to pay without a late charge', a);
+await as(P.capA); const pa = (await one(...pay(TA, 'IDS4400001'))).p; ok(!!pa, 'everybody ready: the captain can pay');
+await ask('newA', ca); await sendId('newA'); await as(P.capA);
+await expectError(`select public.captain_decide($1, $2, true)`, [TA, P.newA], /player_not_ready/, 'after the payment is sent, only a ready player is taken in');
+ok((await st(TB)).status === 'waitlist' && (await st(TC)).status === 'waitlist', 'the place is taken, the others wait');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_decide_payment($1, true)`, [pa]);
+await as(null); await db.query(`select public.confirm_ready_teams()`); ok((await st(TA)).status === 'confirmed', 'the payment is found: the team is confirmed at once');
+await check('newA'); await as(P.capA); await db.query(`select public.captain_decide($1, $2, true)`, [TA, P.newA]);
+// the lists lock
+await as(null); await db.query(`update public.events set starts_on = (now() at time zone 'Asia/Dhaka')::date + 4, pay_by = now() - interval '3 days' where id = $1`, [ev]);
+const mem = async () => { await as(null); return (await one(`select status s from public.team_members where team_id = $1 and player_id = $2`, [TA, P.newA])).s; };
+await again('newA', '1 hour'); await timer(); ok(await mem() === 'approved', 'an ID to send again: 24 hours for that');
+await again('newA', '25 hours'); await sendId('newA'); await timer(); ok(await mem() === 'approved', 'an ID that only waits for our check costs nothing');
+await db.query(`delete from public.id_submissions where player_id = $1`, [P.newA]); await timer(); await timer();
+ok(await mem() === 'removed' && (await st(TA)).status === 'confirmed' && await mail('team_ids_off', 'capa') === 1, 'a player without an ID comes off the list, the others play, the captain is told once');
+await check('capB'); await check('matB'); await again('matA', '25 hours'); await timer();
+a = await st(TA); b = await st(TB);
+ok(a.status === 'withdrawn' && a.release_why === 'ids' && await mail('team_lost_ids', 'capa') === 1 && await mail('team_released', 'capa') === 0, 'too few players left: the team loses its place and is told why', a);
+ok(b.status === 'forming' && b.held && (await st(TC)).status === 'waitlist', 'the place goes to the team that is ready, not to the one that waited longer', b);
+ok((await mine('capB', TB)).price === 3000, 'without a late charge'); await as(P.capB); ok(!!(await one(...pay(TB, 'IDS4400002'))).p, 'and it can pay after the last day, while the place is held');
+await as(null); ok((await db.query(`select template from public.email_claim(500, 100000)`)).rows.filter(r => /team_lost_ids|team_ids_off/.test(r.template)).length === 2, 'the email job sends those letters');
+for (const f of ['player_id_sent', 'team_pay_problem', 'team_waits_for_us', 'team_deadline']) { await as(P.capB); await expectError(`select public.${f}($1)`, [TA], /permission denied/, `${f} is closed to players`); }
+await as(null);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

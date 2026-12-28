@@ -346,3 +346,6 @@ body.pp .acctx-part-title { font-family: var(--font-body, 'Figtree', sans-serif)
 
 /* one very long word in a name breaks onto the next line instead of pushing the page wide */
 #welcomeTitle, .acct-title, .acct-card h2, .acct-card h3, .tm-roster, .acct-pc-name { overflow-wrap: anywhere; }
+
+.tm-wait { margin: 0 0 12px; padding-left: 20px; }
+.tm-wait li + li { margin-top: 6px; }
