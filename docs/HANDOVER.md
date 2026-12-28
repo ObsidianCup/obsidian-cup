@@ -95,7 +95,7 @@ From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
 1. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
    Depends on fee × number of teams paying on one day.
-2. Buy the domain and leave the free Vercel plan (non-commercial only) before teams pay. She has not chosen a name.
+2. Buy the domain and leave the free Vercel plan (non-commercial only) before teams pay. She has chosen a name and buys it in January 2027 (28 Dec); keep the name out of this public repo until it is bought.
 
 Safety, in this order (28 Dec): backup file and recovery codes; second organiser; named adult for child safety; first aid person and
 hospital for match day; should a parent answer yes before the ID check (today the player says it, the parent can say no)?
