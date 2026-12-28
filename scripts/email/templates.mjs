@@ -222,6 +222,8 @@ export const TEMPLATES = {
   },
   // To the parent of a player under 18 (032): both languages in one email, the player's language first.
   parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
+  // Three days before the deadline: what this player still has to do (045).
+  player_finish: { en: (d) => playerFinish(d, 'en'), bn: (d) => playerFinish(d, 'bn') },
   // An organiser has already seen the ID: no photo of it to send (038).
   id_seen: { en: (d) => idSeen(d, 'en'), bn: (d) => idSeen(d, 'bn') },
   // Something has to be sent again, and what waits for the organisers (039).
@@ -229,7 +231,7 @@ export const TEMPLATES = {
   photo_again: { en: (d) => sendAgain('photo', d, 'en'), bn: (d) => sendAgain('photo', d, 'bn') },
   organiser_waiting: { en: organiserWaiting },
   // To the captain and the vice captain (034, 039).
-  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_waitlisted', 'team_payment_not_found', 'team_released', 'team_ids_off', 'team_lost_ids', 'team_confirmed', 'team_invoice',
+  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_waitlisted', 'team_payment_not_found', 'team_released', 'team_ids_off', 'team_lost_ids', 'team_no_place', 'team_new_captain', 'team_finish', 'team_confirmed', 'team_invoice',
     'team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks']
     .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
 };
@@ -334,6 +336,39 @@ function teamLetter(kind, d, lang) {
         `দলের তালিকা লক হয়েছে। ${team} (${cat}) দলে আইডিসহ খেলোয়াড় যথেষ্ট নেই, তাই দলটা খেলতে পারবে না। জায়গা পাবে পরের দল।`,
         'এন্ট্রি ফি-র অর্ধেক টাকা bKash-এ ফেরত যাবে, যে নম্বর থেকে এসেছিল সেখানেই। নকল আইডি দেওয়া হয়ে থাকলে কোনো টাকা ফেরত নেই।',
         'কোথাও ভুল মনে হলে আজই এই ইমেইলের রিপ্লাই দিন।']],
+    },
+    // 045
+    team_no_place: {
+      en: [`No place opened for ${team} this time`, [
+        `${team} (${cat}) was on the waitlist for ${cup || 'the tournament'}. The team lists are locked now, and no place opened.`,
+        'There is nothing to pay. Every player keeps the checked ID and photo, so the next season starts much faster.',
+        'Already sent money? Reply to this email with a screenshot of the bKash message, and all of it is sent back.']],
+      bn: [`${team}: এবার আর জায়গা খালি হয়নি`, [
+        `${cup || 'টুর্নামেন্ট'}-এর অপেক্ষমাণ তালিকায় ছিল ${team} (${cat})। দলের তালিকা এখন লক, আর কোনো জায়গা খালি হয়নি।`,
+        'টাকা দিতে হবে না। যাচাই হয়ে যাওয়া আইডি আর ছবি থেকে যাচ্ছে, তাই পরের আসরে কাজ অনেক কম।',
+        'টাকা আগেই পাঠানো হয়ে থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন। পুরো টাকা ফেরত দেওয়া হবে।']],
+    },
+    team_new_captain: {
+      en: [`${d.captain || 'Another player'} now leads ${team}`, [
+        `The captain of ${team} (${cat}) had no ID with us when the team lists locked, so the captain cannot play. ${d.captain || 'Another player'} is the captain now.`,
+        'The team keeps its place. The Team tab shows the list, the coach and everything else for match day. Please tell the whole team.',
+        'Is this a mistake? Reply to this email today.']],
+      bn: [`${team}: নতুন অধিনায়ক ${d.captain || ''}`.trim(), [
+        `দলের তালিকা লক হওয়ার সময় ${team} (${cat}) দলের অধিনায়কের আইডি জমা ছিল না, তাই আগের অধিনায়ক খেলতে পারবেন না। ${d.captain ? `এখন অধিনায়ক ${d.captain}।` : 'দলে এখন নতুন অধিনায়ক।'}`,
+        'দলের জায়গা আগের মতোই আছে। তালিকা, কোচ আর ম্যাচের দিনের সব তথ্য আছে "দল" ট্যাবে। দলের সবাইকে জানিয়ে দিন।',
+        'কোথাও ভুল মনে হলে আজই এই ইমেইলের রিপ্লাই দিন।']],
+    },
+    team_finish: {
+      en: [`3 days left: finish ${team}`, [
+        `${team} (${cat}) cannot pay yet, and the deadline is ${until} (Bangladesh time).`,
+        n ? `${n === 1 ? '1 player still has' : `${n} players still have`} something to do. Each of them got an email today that says what.` : `The team needs at least ${d.min} accepted players.`,
+        'The Team tab shows who is missing what. We check every ID by hand, which takes time, so everything should be sent today.',
+        'The place goes to the first teams that finish everything and pay.']],
+      bn: [`আর ৩ দিন: ${team}-এর কাজ বাকি`, [
+        `${team} (${cat}) দলের পেমেন্ট এখনো করা যাচ্ছে না। শেষ সময় ${until}।`,
+        n ? `${bnDate(n)} জন খেলোয়াড়ের কিছু কাজ বাকি। কী বাকি, তা জানিয়ে আজ তাঁদের কাছেও ইমেইল গেছে।` : `দলে অন্তত ${bnDate(d.min)} জন অনুমোদন পাওয়া খেলোয়াড় লাগবে।`,
+        'কার কী বাকি, তা আছে "দল" ট্যাবে। প্রতিটা আইডি আয়োজকেরা নিজেরা দেখেন, তাতে সময় লাগে। তাই সব আজই পাঠানো দরকার।',
+        'যে দল আগে সব শেষ করে পেমেন্ট করে, জায়গা পায় সেই দল।']],
     },
     team_invoice: {
       en: [`Invoice: entry fee received for ${team}`, [
@@ -472,6 +507,32 @@ function organiserWaiting(d) {
   ].filter(Boolean);
   const title = Number(d.payments) > 0 ? `Waiting for you: ${list[0]}` : 'Waiting for you on the organiser page';
   return letter({ langs: ['en'], title, subject: title, body: { en: [...list, 'This email comes only when something is waiting.'] }, link: [`${SITE}/pages/admin.html`, 'Open the organiser page'] });
+}
+
+// To one player: the one thing that keeps the team from paying (045).
+const FINISH = {
+  guardian_required: ['Tick that your parent or guardian agrees, and add their email. You are under 18, so the ID can only be sent after that.', 'মা-বাবা বা অভিভাবকের সম্মতি নিয়ে টিক দিন, অভিভাবকের ইমেইলও লিখুন। বয়স ১৮-র কম, তাই এর পরেই আইডি পাঠানো যাবে।'],
+  level_missing: ['Choose your playing level.', 'খেলার লেভেল বেছে নিন।'],
+  id_not_checked: ['Send a clear photo of your ID.', 'আইডির পরিষ্কার একটা ছবি পাঠান।'],
+  photo_not_approved: ['Add a profile photo: only you, the face clear and from the front, no sunglasses.', 'প্রোফাইল ছবি দিন। ছবিতে আর কেউ থাকবে না, সামনে থেকে মুখ পরিষ্কার দেখা যাবে, চোখে সানগ্লাস থাকবে না।'],
+};
+function playerFinish(d, lang) {
+  const name = firstName(d), team = String(d.team || '').trim(), until = deadline(d.until, lang), todo = FINISH[d.why] || ['Finish your profile.', 'প্রোফাইলের কাজ শেষ করুন।'];
+  const en = [
+    `${name ? `Hi ${name}. ` : ''}${team} is waiting for you. The team can pay for its place only when every player is ready, and the deadline is ${until} (Bangladesh time).`,
+    `Next step, in the Profile tab: ${todo[0].charAt(0).toLowerCase()}${todo[0].slice(1)}`,
+    'It takes a few minutes. Please do it today: we check every ID by hand, and that takes time.',
+  ];
+  const bn = [
+    `${name ? `${name}, ` : ''}${team} দলের একটা কাজ আটকে আছে। সব খেলোয়াড় তৈরি হলে তবেই দলের পেমেন্ট করা যাবে, আর শেষ সময় ${until}।`,
+    `এখন যা করতে হবে, "প্রোফাইল" ট্যাবে: ${todo[1]}`,
+    'কয়েক মিনিটের কাজ। আজই শেষ করুন, কারণ প্রতিটা আইডি আয়োজকেরা নিজেরা দেখেন, তাতে সময় লাগে।',
+  ];
+  const title = lang === 'bn' ? `${team} দলের জন্য একটা কাজ বাকি` : `${team} is waiting for you`;
+  return letter({
+    langs: [lang], body: { [lang]: lang === 'bn' ? bn : en }, title, subject: d.event_name ? `${title} | ${d.event_name}` : title,
+    link: [`${SITE}/pages/account.html#profile`, lang === 'bn' ? 'প্রোফাইল খুলুন' : 'Open my profile'],
+  });
 }
 
 function idSeen(d, lang) {

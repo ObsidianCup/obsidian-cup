@@ -3817,7 +3817,7 @@
  {
   "id": "acct.deleteErrDeadline",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are on a team after its registration deadline. Ask the organisers to remove you first: obsidiancup.official@gmail.com.",
+  "en": "Your team has paid, or registration is closed. Ask the captain to replace you in the team first, or write to us: obsidiancup.official@gmail.com.",
   "bn": "",
   "placeholder": false
  },
@@ -6965,6 +6965,13 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmReleasedFull",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The team lists are locked and no place opened for your team this time. There is nothing to pay. Checked IDs and photos stay for the next season.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmRdNotPaid",
   "section": "Team tab (30 Nov 2026)",
   "en": "Next step: pay the entry fee.",
@@ -7374,6 +7381,13 @@
   "id": "acct.tmErrMinimum",
   "section": "Team tab (30 Nov 2026)",
   "en": "The team would have too few players. Accept the new player first, then remove this one.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmErrNeedsYou",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The team has paid and would have too few players without you. Ask the captain to add somebody first, then leave.",
   "bn": "",
   "placeholder": false
  },

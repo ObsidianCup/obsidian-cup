@@ -76,6 +76,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   player off, others play; too few left: place lost, half back; fake ID: disqualified, no refund. `2026-12-29-ready-first.sql` is run
   (site-check, 29 Dec 04:27: nothing left to register), Payment Policy 1.5 in use. Must-read pages live in the Team tab (`mustRead` in
   js/account-team.js, texts `mrCap*`/`mrPly*`), once per tournament and device.
+- BUG HUNT (045, 29 Dec): `supabase/run-once/2026-12-29-bug-hunt.sql`, waits for her to run it; the page works with or without it. Paid teams keep
+  their minimum and lock 5 days before (Dhaka midnight); captain without an ID: the vice captain (else the longest member) leads; "Give the place
+  back" for a team lost over IDs by mistake; waitlist told when no place opens; letters 3 days before the deadline (`team_finish`, `player_finish`);
+  somebody who only asked to join sees no payment or players; bKash number only for the captain of a ready team; urgent IDs first in the queue.
 - Payment rules (owner, 28 Dec): pay to get a place, a limit per category (042), one deadline, another deadline for a team
   that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034
   on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions

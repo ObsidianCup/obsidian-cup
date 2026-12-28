@@ -65,6 +65,11 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
   ok((await p.locator('[data-tm=remove]').count()>0)===yes&&await p.locator('[data-tm=withdraw]').count()===0,'confirmed, '+days+' days before: players '+(yes?'can':'cannot')+' change');await p.context().close();}
  p=await open(b,{teams:[TEAM],roster:ROSTER,openCats:[],terms:[{team_id:'t1',vice_id:null,late_fee_per_day:100,late_charge:0}]});p.on('dialog',d=>d.accept());await p.click('[data-tm=withdraw]');await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='withdraw_team'),'an unpaid team can be withdrawn by its captain');await p.context().close();
+ // 045: lost places say why; a player cannot walk out of a locked list; a double press sends once
+ for(const [why,re] of [['ids',/too few players had an ID/],['full',/no place opened for your team/],[null,/./]]){p=await open(b,{teams:[{...TEAM,status:'withdrawn'}],teamRows:why?[{id:'t1',release_why:why}]:[]});ok(re.test(await p.textContent('.tm-need')),'withdrawn, '+why+': the card says why');await p.context().close();}
+ for(const [days,yes] of [[20,true],[4,false]]){p=await open(b,{teams:[{...TEAM,is_captain:false,status:'submitted',paid_at:new Date().toISOString(),starts_on:new Date(Date.now()+days*864e5).toISOString().slice(0,10)}],roster:ROSTER});ok((await p.locator('[data-tm=leave]').count()>0)===yes,'paid, '+days+' days before: a player '+(yes?'can':'cannot')+' leave');await p.context().close();}
+ p=await open(b,{teams:[{...TEAM,min_players:2}],roster:ROSTER.filter(r=>!r.problem),openCats:OPEN});await p.evaluate(()=>document.querySelectorAll('.th details').forEach(d=>{d.open=true;}));await p.fill('.tm-payform [name=txid]','9AB3KD82LQ');await p.evaluate(()=>{const x=document.querySelector('.tm-payform [type=submit]');x.click();x.click();x.click();});await p.waitForTimeout(500);
+ ok((await p.evaluate(()=>window.__team||[])).filter(x=>x[0]==='submit_payment').length===1,'pressing three times sends the payment once');await p.context().close();
  // join with a link
  p=await open(b,{joinTeam:{team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',status:'forming'}},null,'?join=T-ABC234');
  ok(/Night Owls/.test(await p.textContent('.tm-join')),'the team link shows which team');

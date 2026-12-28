@@ -353,7 +353,7 @@
       <article class="adm-qitem" data-qid="${x.player_id}" data-kind="photo" data-v="${Number(x.avatar_version) || 0}">
         <div class="adm-qphotos"><figure><div class="adm-qimg" data-img="avatars|${x.player_id}/avatar.webp|${Number(x.avatar_version) || 0}"></div><figcaption>${ocEscape(t('aqNewPhoto'))}</figcaption></figure></div>
         <div class="adm-qbody"><p><strong>${ocEscape(x.legal_name || '—')}</strong> · <code>${ocEscape(x.player_code || '')}</code></p>
-          <p class="acct-hint">${ocEscape(t('aqPhotoHint'))}</p>
+          <p class="acct-hint">${ocEscape(t('aqPhotoHint'))}</p>${(players.find(y => y.id === x.player_id) || {}).verified_at ? `<p class="acct-msg acct-msg-info">${ocEscape(t('aqPhotoSwap'))}</p>` : ''}
           <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
             <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqAskNew'))}</button></div>
           <div class="adm-qmsg"></div></div>

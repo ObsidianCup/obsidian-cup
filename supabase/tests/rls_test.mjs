@@ -853,7 +853,7 @@ const EV7 = (await db.query(`insert into public.events (slug, name, sport, start
 const CPAY = (await db.query(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys open', 'male', 1, 12, 1) returning id`, [EV7])).rows[0].id;
 await as(P1);
 const oc = (await db.query(`select * from public.open_categories()`)).rows.find(r => r.category_id === CPAY);
-ok(oc && oc.price === 3500 && oc.payment_number === '01700000000' && oc.places_left === 1, 'logged-in players see open categories with today\'s price, the bKash number and places left');
+ok(oc && oc.price === 3500 && oc.payment_number === null && oc.places_left === 1, 'logged-in players see open categories with today\'s price and places left, no bKash number (045)');
 await as(null);
 ok((await db.query(`select public.event_price($1, now() + interval '5 days') p`, [EV7])).rows[0].p === 3800, 'after the early date the regular price applies');
 ok((await db.query(`select public.event_price($1, now() + interval '25 days') p`, [EV7])).rows[0].p === 4000, 'late registrations pay the late price');
@@ -1475,7 +1475,8 @@ console.log('\nEverybody ready first, then the payment (044)');
 {
 await as(null);
 const m44 = fs.readFileSync(path.join(root, 'supabase/migrations/044_ready_first_then_pay.sql'), 'utf8');
-await db.exec(m44); await db.exec(m44);   // also puts team_pay_problem back
+const m45 = fs.readFileSync(path.join(root, 'supabase/migrations/045_first_bug_hunt.sql'), 'utf8');
+await db.exec(m44); await db.exec(m45); await db.exec(m45);   // also puts team_pay_problem back
 const one = async (q, a) => (await db.query(q, a)).rows[0];
 const ev = (await one(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, pay_by, late_fee_per_day, payment_number) values ('ids44', 'ID Cup', 'volleyball', current_date + 30, 'open', 3000, now() + interval '15 days', 100, '01700000000') returning id`)).id;
 const cat = (await one(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys', 'male', 2, 12, 1) returning id`, [ev])).id;
@@ -1531,6 +1532,71 @@ ok(b.status === 'forming' && b.held && (await st(TC)).status === 'waitlist', 'th
 ok((await mine('capB', TB)).price === 3000, 'without a late charge'); await as(P.capB); ok(!!(await one(...pay(TB, 'IDS4400002'))).p, 'and it can pay after the last day, while the place is held');
 await as(null); ok((await db.query(`select template from public.email_claim(500, 100000)`)).rows.filter(r => /team_lost_ids|team_ids_off/.test(r.template)).length === 2, 'the email job sends those letters');
 for (const f of ['player_id_sent', 'team_pay_problem', 'team_waits_for_us', 'team_deadline']) { await as(P.capB); await expectError(`select public.${f}($1)`, [TA], /permission denied/, `${f} is closed to players`); }
+await as(null);
+}
+
+console.log('\nWhat the bug hunt found (045)');
+{
+await as(null);
+const one = async (q, a) => (await db.query(q, a)).rows[0];
+const ev = (await one(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, pay_by, late_fee_per_day, payment_number) values ('bugs45', 'Bug Cup', 'volleyball', (now() at time zone 'Asia/Dhaka')::date + 20, 'open', 3000, now() + interval '2 days', 100, '01700000000') returning id`)).id;
+const cat = (await one(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys', 'male', 2, 12, 1) returning id`, [ev])).id;
+const P = {}; for (const k of ['cap', 'vice', 'mat', 'kid', 'wait', 'seen']) P[k] = await mkp(`${k}45@example.com`, `Player ${k}`, k === 'kid' || k === 'seen' ? '2011-03-03' : '2003-03-03', 'male');
+const ready = async k => { await as(null); await db.query(`update public.profiles set guardian_consent_at = case when date_of_birth > '2009-06-01' then now() end where id = $1`, [P[k]]); await db.query(`update public.profiles set verified_at = now(), photo_ok = true where id = $1`, [P[k]]); };
+const mails = async (t, k) => { await as(null); return (await one(`select count(*)::int c from public.email_queue where template = $1 and to_email = $2`, [t, k + '45@example.com'])).c; };
+const start = async (k, name) => { await as(P[k]); const t = (await one(`select public.start_team($1, $2) t`, [cat, name])).t; return [t, (await one(`select join_code c from public.my_teams() where team_id = $1`, [t])).c]; };
+const [T, code] = await start('cap', 'Bug Team');
+const join = async k => { await as(P[k]); await db.query(`select public.request_join($1)`, [code]); await as(P.cap); await db.query(`select public.captain_decide($1, $2, true)`, [T, P[k]]); };
+await join('vice'); await join('mat'); await join('kid');
+await as(P.cap); await db.query(`select public.captain_set_vice($1, $2)`, [T, P.vice]);
+const why = async k => (await one(`select problem w from public.team_roster($1) where player_id = $2`, [T, P[k]])).w;
+await as(P.cap); ok(await why('kid') === 'guardian_required' && await why('mat') === 'id_not_checked', 'under 18 without a parent\'s yes: that is named first');
+await as(null); await db.query(`update public.profiles set id_seen_at = now() where id = $1`, [P.kid]); await as(P.cap);
+ok(!(await db.query(`select * from public.team_ids_missing($1)`, [T])).rows.some(r => r.player_id === P.kid), 'an ID an organiser saw in person is never "not sent"');
+await as(null); await db.query(`update public.profiles set id_seen_at = null where id = $1`, [P.kid]);
+// three days before the deadline
+await db.query(`select public.team_reminders(10)`); await db.query(`select public.team_reminders(10)`);
+ok(await mails('team_finish', 'cap') === 1 && await mails('team_finish', 'vice') === 1 && await mails('player_finish', 'mat') === 1 && await mails('player_finish', 'kid') === 1, 'a letter to the captain and to each player with something left to do, once');
+// somebody who only asked to join
+await as(P.seen); await db.query(`select public.request_join($1)`, [code]);
+ok((await db.query(`select * from public.team_roster($1)`, [T])).rows.length === 0 && (await db.query(`select * from public.team_ids_missing($1)`, [T])).rows.length === 0, 'asking to join does not show the players');
+await as(P.mat); { const r = (await db.query(`select * from public.team_roster($1)`, [T])).rows; ok(r.length === 4 && r.every(x => x.player_id === P.mat ? x.player_code : x.player_code === null && x.guardian_needed === null), 'team mates see names, not codes or who needs a parent', r); }
+const num45 = async t => (await one(`select payment_number n from public.my_teams() where team_id = $1`, [t])).n;
+await as(P.cap); ok(await num45(T) === null && (await db.query(`select payment_number n from public.open_categories()`)).rows.every(r => r.n === null), 'no bKash number before the team is ready');
+await as(null); await db.query(`insert into public.id_submissions (player_id, id_type, photo_count, submitted_at) values ($1, 'nid', 1, now() - interval '3 days'), ($2, 'nid', 1, now())`, [P.seen, P.mat]);
+await as(ADM2, 'aal2'); { const q = (await db.query(`select player_id from public.admin_id_queue()`)).rows.map(r => r.player_id); ok(q.indexOf(P.mat) >= 0 && q.indexOf(P.mat) < q.indexOf(P.seen), 'IDs of a team with a deadline come before older ones without'); }
+await as(null); await db.query(`delete from public.id_submissions where player_id = any($1)`, [[P.seen, P.mat]]);
+for (const k of ['cap', 'vice', 'mat', 'kid']) await ready(k);
+await as(P.cap); ok(!!(await num45(T)), 'the captain gets it once everybody is ready'); await as(P.vice); ok(await num45(T) === null, 'nobody else does');
+await as('anon'); await expectError(`select payment_number from public.events`, [], /permission denied/, 'a visitor cannot read it either');
+const [W] = await start('wait', 'Waiting Team');
+await as(P.cap); const pay = (await one(`select public.submit_payment($1, 'BUG4500001') p`, [T])).p;
+await as(P.seen); ok((await db.query(`select * from public.team_payments`)).rows.length === 0, 'nor the payment'); await as(P.vice); ok((await db.query(`select * from public.team_payments`)).rows.length === 1, 'the team does see it'); await as(P.cap);
+await db.query(`select public.captain_remove($1, $2)`, [T, P.mat]); await as(P.kid); await db.query(`select public.leave_team($1)`, [T]);
+await as(P.cap); await expectError(`select public.captain_remove($1, $2)`, [T, P.vice], /squad_at_minimum/, 'after a payment is sent the squad never drops below its minimum');
+await as(P.vice); await expectError(`select public.leave_team($1)`, [T], /team_needs_you/, 'nor by leaving');
+await asLogin(P.vice, 1); await expectError(`select public.request_account_deletion('DELETE')`, [], /on_team_after_deadline/, 'nor by deleting an account');
+await as(P.mat); await db.query(`select public.request_join($1)`, [code]); await as(P.cap); await db.query(`select public.captain_decide($1, $2, true)`, [T, P.mat]);
+await as(null); await db.query(`update public.events set starts_on = (now() at time zone 'Asia/Dhaka')::date + 5, pay_by = now() - interval '9 days' where id = $1`, [ev]);
+await as(P.cap); await expectError(`select public.captain_remove($1, $2)`, [T, P.mat], /team_locked/, 'its list locks 5 days before, also while the payment waits for a check');
+// the lists are locked
+const timer = async () => { await as(null); await db.query(`select public.release_unpaid_teams()`); };
+await as(null); await db.query(`update public.events set starts_on = starts_on - 1 where id = $1`, [ev]);
+const gone = async (k, ago) => { await as(null); await db.query(`update public.profiles set verified_at = null, photo_ok = false, id_redo_at = now() - $2::interval where id = $1`, [P[k], ago]); };
+await gone('cap', '25 hours'); await gone('mat', '25 hours'); await timer(); const st = async t => { await as(null); return one(`select status, release_why, captain_id, vice_id from public.teams where id = $1`, [t]); };
+ok((await st(T)).status === 'submitted', 'a payment that waits for our check is decided first');
+await ready('mat'); await as(ADM2, 'aal2'); await db.query(`select public.admin_decide_payment($1, true)`, [pay]); await timer();
+let t = await st(T); ok(t.status !== 'withdrawn' && t.captain_id === P.vice && t.vice_id === null && await mails('team_new_captain', 'vice') === 1 && await mails('team_ids_off', 'cap') === 1, 'the captain has no ID: the vice captain leads the team, both are told', t);
+await as(null); await db.query(`select public.confirm_ready_teams()`); ok((await st(T)).status === 'confirmed', 'and the team plays');
+await as(P.vice); ok((await one(`select is_captain c from public.my_teams() where team_id = $1`, [T])).c === true, 'the new captain sees the team as captain');
+await gone('mat', '1 hour'); await timer(); ok((await st(T)).status === 'confirmed', 'while somebody still has time to send an ID again, nothing is decided');
+await gone('mat', '25 hours'); await timer(); t = await st(T); ok(t.status === 'withdrawn' && t.release_why === 'ids', 'after that, too few players: the place is gone');
+await as(P.vice); await expectError(`select public.admin_restore_team($1)`, [T], /not_admin/, 'only an organiser gives a place back');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_restore_team($1)`, [T]); await timer(); ok((await st(T)).status === 'submitted' && (await one(`select count(*)::int c from public.team_members where team_id = $1 and status = 'approved'`, [T])).c === 2, 'after a mistake the organiser gives the place back, with 24 hours for the ID');
+await ready('mat'); await as(null); await db.query(`select public.confirm_ready_teams()`); ok((await st(T)).status === 'confirmed', 'and the team is in again');
+await as(null); await db.query(`update public.events set starts_on = starts_on - 1 where id = $1`, [ev]); await timer(); ok((await st(W)).status === 'waitlist', 'the waitlist stays while a place can still open');
+await as(null); await db.query(`update public.events set starts_on = starts_on - 1 where id = $1`, [ev]); await timer(); t = await st(W); ok(t.status === 'withdrawn' && t.release_why === 'full' && await mails('team_no_place', 'wait') === 1 && await mails('team_released', 'wait') === 0, 'after the last offers, waiting teams are told that no place opened', t);
+await as(P.wait); for (const f of ['player_off_list($1, $1)', 'player_id_sent($1)']) await expectError(`select public.${f}`, [P.cap], /permission denied/, `${f.split('(')[0]} is closed to players`);
 await as(null);
 }
 

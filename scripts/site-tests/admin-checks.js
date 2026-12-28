@@ -6,7 +6,8 @@ const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.str
 const scn={admin:true,profile:{},players:[
  {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1,emergency_name:'Selina Akter',emergency_relationship:'Mother',emergency_phone:'+8801722000000'},
  {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',old_level:'club'},
- {id:'p4',player_code:'OC-TAS44',legal_name:'Tasnim Noor',email:'t@example.com',date_of_birth:'2003-02-02',gender:'female',created_at:'2026-11-22T10:00:00Z'}],
+ {id:'p4',player_code:'OC-TAS44',legal_name:'Tasnim Noor',email:'t@example.com',date_of_birth:'2003-02-02',gender:'female',created_at:'2026-11-22T10:00:00Z'},
+ {id:'p3',player_code:'OC-NEW01',legal_name:'Nila Rahman',email:'n@example.com',date_of_birth:'2002-02-02',gender:'female',created_at:'2026-11-23T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',avatar_version:1}],
  idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
  photoQueue:[{player_id:'p3',player_code:'OC-NEW01',legal_name:'Nila Rahman',avatar_version:1}],history:[{id:'h1',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',status:'approved'}],awards:[{id:'a1',season_key:'vb-s3',category:'Girls, open age',award:'setter',status:'waiting'}],
  claimQueue:[{kind:'season',id:'c1',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:true,award:null,winner_name:null,created_at:'2026-11-30'},
@@ -47,6 +48,7 @@ for(const w of [1280,375]){
  ok(/deleted/.test(await p.textContent('#aqMsg'))&&!(await p.$('#aqMsg button')),w+' ID photo can be deleted again after a lost connection');
  await p.click('[data-qtab="photos"]');await p.waitForTimeout(200);
  ok(/Ask for a new photo/.test(await p.textContent('[data-qpanel="photos"]')),w+' new photos can be sent back');
+ ok((await p.locator('[data-qpanel="photos"] .acct-msg-info').count())===1,w+' a new photo after the ID check comes with a warning');
  await p.click('[data-qpanel="photos"] [data-q="reject"]');await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__admin)).some(x=>x[0]==='admin_ask_new_photo'&&x[1].p_player==='p3'),w+' asking for a new photo calls the database');
  ok(/photo removed/i.test(await p.textContent('#aqMsg')),w+' and says so');
@@ -72,7 +74,7 @@ for(const w of [1280,375]){
  const save=async()=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click('#admBackup')]);return {name:d.suggestedFilename(),j:JSON.parse(fs.readFileSync(await d.path(),'utf8'))};};
  const b1=await save();
  ok(['profiles','consent_records','parent_notices','id_submissions','events','event_categories','teams','team_members','team_payments','captain_codes','player_history','player_awards','player_stories','email_queue'].every(k=>k in b1.j),w+' backup holds every table',Object.keys(b1.j));
- ok(b1.j.profiles.length===3,w+' backup holds the players');
+ ok(b1.j.profiles.length===4,w+' backup holds the players');
  await p.evaluate(()=>{window.__fail=/^team_payments:/});const b2=await save();
  ok(/NOT-COMPLETE/.test(b2.name)&&/team_payments/.test(await p.textContent('#admMsg')),w+' a backup with a gap says what is missing');
  await p.evaluate(()=>{window.__fail=null});

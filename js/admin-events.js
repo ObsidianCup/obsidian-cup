@@ -6,7 +6,7 @@
   function $(q, r) { return (r || document).querySelector(q); }
   function esc(s) { return typeof ocEscape === 'function' ? ocEscape(s == null ? '' : String(s)) : String(s == null ? '' : s); }
   function T(k, v) { return typeof t === 'function' ? t(k, v) : k; }
-  var db, events = [], openEv = null;
+  var db, events = [], openEv = null, lost = {};
   var STATUS = ['draft', 'open', 'closed', 'done'];
   var TEAMST = { forming: 'tmStForming', submitted: 'tmStSubmitted', confirmed: 'tmStConfirmed', waitlist: 'tmStWaitlist', withdrawn: 'tmStWithdrawn' };
   var READY = { not_paid: 'tmRdNotPaid', too_few_players: 'evRdTooFew', players_not_ready: 'evRdPlayers' };
@@ -22,7 +22,7 @@
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
   function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; if (text) $('#evMsg').scrollIntoView({ block: 'nearest' }); }   // the form is long: bring the answer on screen
   function err(e) {
-    var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady', fee_bdt: 'evNotReady' };
+    var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', not_released: 'evErrNotReleased', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady', fee_bdt: 'evNotReady' };
     var ev = events.find(function (x) { return x.id === openEv; });
     if (m.indexOf('deadline_after_last_day') >= 0 && ev && ev.starts_on) return T('evErrLastDay', { last: showDay(lastPayDay(ev.starts_on)) });
     for (var k in own) if (m.indexOf(k) >= 0) return T(own[k]);
@@ -92,6 +92,8 @@
   }
   // the deadline of one team; organisers can change it, also after the place was released (034)
   function deadlineCell(x, t) {
+    // lost over missing IDs, but it was a mistake: the place back, with everybody who was in it (045)
+    if (x.status === 'withdrawn' && x.paid_at && lost[x.team_id] === 'ids') return '<button class="acct-link" type="button" data-back="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evGiveBack')) + '</button>';
     if (x.paid_at || !t || !/^(forming|submitted|withdrawn)$/.test(x.status)) return x.paid_at || !x.slot_held_until ? '—' : esc(dt(x.slot_held_until));
     var gone = x.status === 'withdrawn';
     if (gone && !t.pay_until) return '—';   // withdrawn, not released: nothing to give more time for
@@ -115,11 +117,11 @@
   }
   async function loadTeams(id) {
     var box = document.querySelector('[data-ev-teams="' + id + '"]'); if (!box) return;
-    var both = await Promise.all([db.rpc('admin_event_teams', { p_event: id }), db.rpc('admin_team_terms', { p_event: id }), db.from('teams').select('id, coach_name').eq('event_id', id)]), r = both[0];
+    var both = await Promise.all([db.rpc('admin_event_teams', { p_event: id }), db.rpc('admin_team_terms', { p_event: id }), db.from('teams').select('id, coach_name, release_why').eq('event_id', id)]), r = both[0];
     if (r.error) { box.innerHTML = '<p class="acct-msg acct-msg-error">' + esc(err(r.error)) + '</p>'; return; }
     var rows = r.data || [], terms = {};
     (both[1].data || []).forEach(function (x) { terms[x.team_id] = x; });
-    var coach = {}; (both[2].data || []).forEach(function (x) { coach[x.id] = x.coach_name; });
+    var coach = {}; (both[2].data || []).forEach(function (x) { coach[x.id] = x.coach_name; lost[x.id] = x.release_why; });
     box.innerHTML = rows.length ? '<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>' + esc(T('evTeam')) + '</th><th>' + esc(T('evCat')) + '</th><th>' + esc(T('evStatus')) +
       '</th><th>' + esc(T('evDeadline')) + '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
         return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + (coach[x.team_id] ? '<br>' + esc(T('tmCoach') + ': ' + coach[x.team_id]) : '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(x.status === 'withdrawn' && terms[x.team_id] && !terms[x.team_id].pay_until ? 'evWithdrawn' : TEAMST[x.status] || x.status)) +
@@ -243,6 +245,8 @@
       var due = e.target.closest('[data-due]'); if (due) deadlineForm(due);
       if (e.target.closest('[data-due-cancel]')) e.target.closest('form').remove();
       if (e.target.closest('[data-due-general]')) saveDeadline(e.target.closest('form'), null);
+      var bk = e.target.closest('[data-back]');
+      if (bk && window.confirm(T('evGiveBackConfirm', { team: bk.dataset.name }))) { var g = await db.rpc('admin_restore_team', { p_team: bk.dataset.back }); if (g.error) msg(err(g.error)); else { msg(T('evGivenBack', { team: bk.dataset.name }), 'ok'); loadTeams(id); } }
       var up = e.target.closest('[data-unpay]');
       if (up && window.confirm(T('evUnpayConfirm', { team: up.dataset.name }))) { var u = await db.rpc('admin_undo_payment', { p_team: up.dataset.unpay }); if (u.error) msg(err(u.error)); else { msg(T('evUnpaid', { team: up.dataset.name }), 'ok'); loadTeams(id); payments(); } }
       if (e.target.closest('[data-ev-confirm]')) { var c = await db.rpc('confirm_ready_teams'); if (c.error) msg(err(c.error)); else { msg(T('evConfirmed', { n: c.data || 0 }), 'ok'); loadTeams(id); } }

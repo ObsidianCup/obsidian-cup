@@ -37,7 +37,7 @@
     var w = m.match(/not_eligible_([a-z_]+)/); if (w && WHY[w[1]]) return T(WHY[w[1]]);
     var map = { registration_closed: 'tmErrClosed', already_in_team: 'tmErrAlready', team_name_taken: 'tmErrNameTaken', team_name_required: 'tmErrName',
                 txid_invalid: 'tmErrTxid', txid_used: 'tmErrTxidUsed', pay_time_over: 'tmErrPayOver', no_price: 'tmErrNoPrice', withdraw_paid: 'tmErrWithdrawPaid', team_locked: 'tmErrLocked',
-                player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', coach_name: 'tmErrCoach', no_request: 'tmErrNoRequest', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
+                player_not_ready: 'tmErrNotReady', squad_at_minimum: 'tmErrMinimum', team_needs_you: 'tmErrNeedsYou', coach_name: 'tmErrCoach', no_request: 'tmErrNoRequest', payment_waiting: 'tmErrPayWaiting', squad_full: 'tmErrSquadFull',
                 join_code_invalid: 'tmErrJoinCode', team_not_payable: 'tmErrNotPayable', category_full: 'tmErrFull', pay_too_few: 'tmErrTooFew', pay_not_ready: 'tmErrPayReady', last4_invalid: 'tmErrLast4', captain_cannot_leave: 'tmErrCaptainLeave' };
     for (var k in map) if (m.indexOf(k) >= 0) return T(map[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : T('genericError');
@@ -101,7 +101,7 @@
     var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name, event_id, events(sport, starts_on, ends_on, venue, status), event_categories(gender, max_age, special_role, max_special)'),
       db.from('team_payments').select('id, team_id, txid, amount, submitted_at').eq('status', 'received'),
       db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle(), db.from('my_consents').select('*'), db.from('teams').select('id, category_id, place_held_until'),
-      db.from('teams').select('id, release_why').eq('release_why', 'ids')]);
+      db.from('teams').select('id, release_why').not('release_why', 'is', null)]);
     if (mineTurn !== turn) return;
     if (res[0].error || res[1].error) { var bad = res[0].error || res[1].error, down = typeof ocIsDown === 'function' && ocIsDown(bad);
       box.innerHTML = '<p class="acct-msg acct-msg-' + (down ? 'error' : 'info') + '">' + esc(down ? ocErrorMessage(bad) : T('tmNotReady')) + '</p>'; return; }
@@ -112,7 +112,7 @@
     (res[8].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id !== x.id) return;   // 042: a category with a limit
       m.held = x.place_held_until && new Date(x.place_held_until) > new Date() ? x.place_held_until : null;
       m.places = (res[1].data || []).filter(function (c) { return c.category_id === x.category_id && c.team_slots; })[0]; }); });
-    (res[9].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) m.lostIds = x.release_why === 'ids'; }); });   // 044
+    (res[9].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) m.gone = x.release_why; }); });   // 044
     (res[4].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.invoice = x; }); });
     me = res[5].data && !Array.isArray(res[5].data) ? res[5].data : null;   // the player's own photo and ID, to say what is left to do
     (res[7].data || []).forEach(function (c) { if (c.choice === 'accepted') agreed[c.doc_key] = c.doc_version; });
@@ -195,7 +195,7 @@
   async function teamCard(m) {
     // the time to pay ran out: say so, instead of the team just disappearing (034)
     if (m.status === 'withdrawn') return '<section class="acct-card tm-team" data-team="' + m.team_id + '"><div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) +
-      '</p><h2>' + esc(m.team_name) + '</h2></div><span class="tm-st tm-st-withdrawn">' + esc(T(STATUS.withdrawn)) + '</span></div><p class="tm-need">' + esc(T(m.lostIds ? 'tmReleasedIds' : 'tmReleased')) + '</p></section>';
+      '</p><h2>' + esc(m.team_name) + '</h2></div><span class="tm-st tm-st-withdrawn">' + esc(T(STATUS.withdrawn)) + '</span></div><p class="tm-need">' + esc(T(m.gone === 'ids' ? 'tmReleasedIds' : m.gone === 'full' ? 'tmReleasedFull' : 'tmReleased')) + '</p></section>';
     var roster = (await db.rpc('team_roster', { p_team: m.team_id })).data || [];
     // 044: the captain can pay only when enough players are in and every one of them is ready
     var ids = m.my_status === 'approved' && !m.paid_at ? await db.rpc('team_ids_missing', { p_team: m.team_id }) : null, noId = ids && !ids.error && Array.isArray(ids.data) ? ids.data.map(function (x) { return x.player_id; }) : null;
@@ -224,7 +224,7 @@
     var facts = part('cup', T('thCup'), H.facts(m), m.info && m.info.events && m.info.events.venue) + H.lists(m), rules = card(T('thRules'), H.rules(m)), h = '';
     if (asking) return top + card(T('thMore'), facts) + rules + '<p class="th-end"><button class="acct-link" type="button" data-tm="leave" data-team="' + m.team_id + '">' + esc(T('tmLeave')) + '</button></p></div>';
     // squad: a confirmed team can still change players until the lists lock, 5 days before (035)
-    var open = !over && (m.status !== 'confirmed' || !m.starts_on || new Date().toISOString().slice(0, 10) < H.shift(m.starts_on, -5));
+    var open = !over && (!(m.paid_at || m.status === 'confirmed' || m.status === 'submitted') || !m.starts_on || H.today() < H.shift(m.starts_on, -5));
     h = '<ul class="tm-roster">' + roster.filter(function (r) { return !m.is_captain || r.status !== 'requested'; }).map(function (r) {
       var prob = r.problem ? '<span class="tm-prob">' + esc(why(r)) + '</span>' : (r.status === 'approved' && (m.is_captain || r.player_id === myId) ? '<span class="tm-ok">' + esc(T('tmPlayerOk')) + '</span>' : '');
       var btns = '';
@@ -267,7 +267,7 @@
     } else if (m.paid_at) h += '<p class="tm-paid">' + esc(T('tmPaid', { when: date(m.paid_at) })) + '</p>' + (lead && m.invoice ? invoice(m) : '');
     else if (lead) h += '<p class="acct-muted">' + esc(m.status === 'waitlist' ? T('tmWaitlistNote') : sent ? T('tmPayWaiting') : T('tmRdCaptainPays')) + '</p>';
     var pay = lead && h ? part('pay', T('thPayment'), h, T(m.paid_at ? 'thPaid' : sent ? 'thFeeWait' : 'thNotPaid')) : ''; h = '';
-    if (!m.is_captain && m.status !== 'confirmed' && !over) h += '<button class="acct-link" type="button" data-tm="leave" data-team="' + m.team_id + '">' + esc(T('tmLeave')) + '</button>';
+    if (!m.is_captain && m.status !== 'confirmed' && open) h += '<button class="acct-link" type="button" data-tm="leave" data-team="' + m.team_id + '">' + esc(T('tmLeave')) + '</button>';
     if (m.is_captain && !m.paid_at && m.payment_status !== 'waiting' && m.terms && !over) h += '<button class="acct-link tm-withdraw" type="button" data-tm="withdraw">' + esc(T('tmWithdraw')) + '</button>';
     // the fee comes first until it is paid
     return top + card(T('thMore'), (m.paid_at ? squad + pay : pay + squad) + facts) + rules + (h ? '<p class="th-end">' + h + '</p>' : '') + '</div>';

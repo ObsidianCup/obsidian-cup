@@ -76,7 +76,7 @@
       if(n==='admin_team_terms') return {data:scn.evTerms||[],error:null};
       if(n==='admin_payment_queue') return {data:scn.payQueue||[],error:null};
       if(n==='admin_event_teams') return {data:scn.evTeams||[],error:null};
-      if(n==='admin_decide_payment'||n==='confirm_ready_teams'||n==='release_unpaid_teams'||n==='admin_set_team_deadline'||n==='withdraw_team'){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_decide_payment') scn.payQueue=(scn.payQueue||[]).filter(x=>x.payment_id!==args.p_payment); return {data:n==='admin_decide_payment'?null:1,error:null}; }
+      if(n==='admin_decide_payment'||n==='confirm_ready_teams'||n==='release_unpaid_teams'||n==='admin_set_team_deadline'||n==='admin_restore_team'||n==='withdraw_team'){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_decide_payment') scn.payQueue=(scn.payQueue||[]).filter(x=>x.payment_id!==args.p_payment); return {data:n==='admin_decide_payment'?null:1,error:null}; }
       if(n==='is_admin_email'||n==='is_admin') return {data:!!scn.admin,error:null};
       if(n==='admin_id_queue') return {data:scn.idQueue||[],error:null};
       if(n==='admin_photo_queue') return {data:scn.photoQueue||[],error:null};
