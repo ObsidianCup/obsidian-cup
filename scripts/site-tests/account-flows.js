@@ -52,7 +52,7 @@ for(const lang of ['en','bn']){
  // forgot
  p=await open(b,{scn:{session:false},lang});await p.waitForSelector('[data-view="auth"]:not([hidden])');await p.fill('#authEmail','rina@example.com');await p.click('#forgotBtn');
  ok(await view(p)==='forgot'&&await p.inputValue('#forgotEmail')==='rina@example.com',`${lang} forgot keeps the typed email`);
- await p.click('#forgotForm button[type=submit]');await p.waitForTimeout(150);const fm=await txt(p,'#forgotMsg');ok(fm.length>10,`${lang} reset shows a message`);if(lang==='en')ok(/spam/i.test(fm),'en reset mentions spam folder',fm);
+ await p.evaluate(()=>{const x=document.querySelector('#forgotForm button[type=submit]');x.click();x.click()});await p.waitForTimeout(250);ok(await p.evaluate(()=>window.__log.filter(x=>x==='reset').length)===1&&!(await p.$eval('#forgotForm button[type=submit]',e=>e.dataset.busy)),`${lang} double press sends one reset email`);const fm=await txt(p,'#forgotMsg');ok(fm.length>10,`${lang} reset shows a message`);if(lang==='en')ok(/spam/i.test(fm),'en reset mentions spam folder',fm);
  await p.context().close();
 }
 // security check blocked

@@ -391,10 +391,16 @@
       e.preventDefault();
       const email = $('#forgotEmail').value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formMsg('forgotMsg', t('errEmail'), 'error'); return; }
+      // One press, one email: a second email makes the link in the first one stop working.
+      const btn = $('#forgotForm button[type="submit"]');
+      if (ocIsBusy(btn)) return;
+      ocBusy(btn, true);
+      msg('forgotMsg', '');
       let error;
       try {
         ({ error } = await db.auth.resetPasswordForEmail(email, { redirectTo: PAGE, captchaToken: await captchaToken('captchaForgot') }));
       } catch (err) { error = err; }
+      finally { ocBusy(btn, false); }
       captchaReset('captchaForgot');
       // Same message either way, so nobody can test which emails have accounts.
       const m = (error && error.message) || '';
