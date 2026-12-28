@@ -24,8 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const showCount = () => {
     const len = textarea.value.trim().length;
     count.textContent = document.documentElement.lang === 'bn'
-      ? `${bnDigits(len)} / সর্বনিম্ন ২০টি অক্ষর`
-      : `${len} / 20 minimum`;
+      ? (len < 20 ? `অন্তত ২০টি অক্ষর${len ? `, আর বাকি ${bnDigits(20 - len)}টি` : ''}` : '')
+      : (len < 20 ? `At least 20 characters${len ? `, ${20 - len} to go` : ''}` : '');
     return len;
   };
   textarea.addEventListener('input', () => { if (showCount() >= 20) setErr('expMessage', ''); });
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('expEmail', say(MSG.email)); ok = false; }
     if (!tourney) { setErr('expTourney', say(MSG.tourney)); ok = false; }
     if (message.length < 20) { setErr('expMessage', say(MSG.message)); ok = false; }
-    if (!ok) return;
+    if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }   // go to the first box to fix
     const btn = form.querySelector('button[type="submit"]');
     const note = (text) => {
       $('expDone').innerHTML = '';

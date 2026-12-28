@@ -499,3 +499,12 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
 .acct-inapp .acct-hint { margin: 0 0 0.75rem; }
 .acctx .acct-inapp a.acct-btn { color: var(--cream); margin: 0 0 0.75rem; width: 100%; }
 .acctx .acct-slow a.acct-btn { margin: 0; }
+
+/* 28 Dec 2026: borders of boxes 3:1; the bottom tab bar never covers what Tab lands on; a step's
+   heading takes focus for screen readers without a ring */
+body.acctx.acctx .acct-input, body.acctx.acctx .acct-select { border-color: #6d7a7e !important; }
+body.acctx.acctx .acct-input:focus, body.acctx.acctx .acct-select:focus { border-color: rgba(215, 233, 236, 0.8) !important; }
+body.acctx.acctx .acct-input[aria-invalid="true"], body.acctx.acctx .acct-select[aria-invalid="true"] { border-color: #e08a8a !important; }
+h1[tabindex="-1"]:focus, .acctx-panel:focus { outline: none; }
+@media (max-width: 1023px) { html:has(body.acctx) { scroll-padding-bottom: 112px; } }
+body.theme-glass:not(.acctx) :is(.acct-input, .acct-select):not(:focus):not([aria-invalid="true"]) { border-color: #6d7a7e; }

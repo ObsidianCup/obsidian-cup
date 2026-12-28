@@ -20,7 +20,7 @@
   var lastPayDay = function (starts) { return new Date(new Date(starts + 'T00:00:00Z').getTime() - 3 * 864e5).toISOString().slice(0, 10); };
   var showDay = function (v) { return new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
-  function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; }
+  function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; if (text) $('#evMsg').scrollIntoView({ block: 'nearest' }); }   // the form is long: bring the answer on screen
   function err(e) {
     var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady', fee_bdt: 'evNotReady' };
     var ev = events.find(function (x) { return x.id === openEv; });

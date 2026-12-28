@@ -81,8 +81,8 @@ body.theme-glass {
 .theme-glass h1, .theme-glass h2, .theme-glass h3 { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
 
 .g-wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.g-skip { position: absolute; left: var(--s4); top: -100px; background: var(--ice); color: var(--glass); padding: var(--s3) var(--s4); min-height: 44px; border-radius: var(--radius); z-index: 100; }
-.g-skip:focus { top: var(--s4); }
+.theme-glass .g-skip { position: absolute; left: var(--s4); top: -100px; background: var(--ice); color: var(--glass); padding: var(--s3) var(--s4); min-height: 44px; border-radius: var(--radius); z-index: 100; }
+.theme-glass .g-skip:focus { top: var(--s4); }
 
 /* ---------- Buttons ---------- */
 .g-btn {
@@ -556,3 +556,36 @@ html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwar
 
 /* shown or hidden by registrationOpen in js/config.js (js/components.js) */
 [data-reg][hidden] { display: none !important; }
+
+/* ---------- easier to read and use (28 Dec 2026) ---------- */
+/* Borders of boxes to fill in: 3:1 against the panel (WCAG 1.4.11), so a box is seen on a dim phone. */
+:root { --line-control: #6d7a7e; }
+.g-field input, .g-field select, .g-field textarea { border-color: var(--line-control); }
+.g-field [aria-invalid="true"] { border-color: #e7a28f; }
+/* Bangla has marks above and below the line and letters joined by one bar on top: headings need
+   room between lines and no tightened letters. */
+html[lang="bn"] :is(h1, h2, h3, h4, .v2-sport-name, .br-sport-name, .g-btn, .v2-kicker, .fl-ribbon span, .g-menu a, .acctx-tabs a, .acctx-tabs span, .br-stats b, .g-flow b, dd):not([lang="en"]) { letter-spacing: 0 !important; }
+html[lang="bn"] :is(h1, h2, h3, h4, .v2-sport-name, .br-sport-name):not([lang="en"]) { line-height: 1.25 !important; }
+html[lang="bn"] .g-rules > li::before { content: counter(rule, bengali); }
+/* Rules on phones: the number sits above its heading, so the text gets the full width. */
+@media (max-width: 600px) {
+  .g-rules > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s1); }
+  .g-rules > li::before { grid-row: auto; }
+  .g-rules .g-rule-points { grid-column: 1; }
+  html .br .g-event .g-champ + .g-champ { padding-left: 0; border-left: 0 !important; }
+}
+.g-rules > li { scroll-margin-top: 88px; }
+.g-rulefind { max-width: 70ch; margin-top: var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-m); }
+.g-rulefind summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 var(--s6); cursor: pointer; font-weight: 500; list-style: none; }
+.g-rulefind summary::-webkit-details-marker { display: none; }
+.g-rulefind summary::after { content: "+"; font-family: var(--font-display); color: var(--mist); }
+.g-rulefind[open] summary::after { content: "\2212"; }
+.g-rulefind ol { margin: 0; padding: 0 var(--s6) var(--s4); list-style: none; counter-reset: find; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); column-gap: var(--s6); }
+.g-rulefind li { counter-increment: find; }
+.g-rulefind a { display: flex; gap: var(--s3); align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
+.g-rulefind a::before { content: counter(find); flex: 0 0 1.5rem; color: var(--mist); font-size: 0.875rem; }
+html[lang="bn"] .g-rulefind a::before { content: counter(find, bengali); }
+.g-rulefind a:hover { color: var(--bone); text-decoration: underline; text-underline-offset: 4px; }
+.g-nb { display: inline-block; }
+/* 404 on phones: buttons always one under the other, so the page does not jump when the Bangla letters load */
+@media (max-width: 480px) { .br-404 .g-actions { flex-direction: column; align-items: flex-start; } }

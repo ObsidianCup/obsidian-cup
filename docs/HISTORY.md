@@ -694,3 +694,16 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   be swiped on phones (`swipe` in `js/flair.js`, test `swipe-checks.js`).
 - 28 Dec: late payments until 3 days before the tournament (037), Payment Policy 1.3. Bangla drafts for her: rules-17, rules3-15,
   faq-31, reg3-15, tmPayByLate, tmReleased, tmErrPayOver, evLateFee, evPayByHint, evErrLastDay, `teamLetter` reminder. Database 473, emails 96.
+
+## Moved from the handover, 28 Dec 2026
+
+- 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
+  header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.
+- Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
+- Late reset email (28 Dec): the email itself took 1 second. The page refused a press made before Cloudflare's check was ready, so nothing was sent. It now waits up to 10 seconds (log in, sign up and reset).
+- Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
+  players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
+  Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
+  (her word; it cannot be checked from the cloud session).
+  Not in our migrations: `rls_auto_enable` (Supabase's own). The story form is open on purpose, 40 an hour;
+  leaked password protection is off.

@@ -62,16 +62,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   12 players with the captain (already the default and in the Rules). Form values: project Library, `season-5/`. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
-- Late reset email (28 Dec): the email itself took 1 second. The page refused a press made before Cloudflare's check was ready, so nothing was sent. It now waits up to 10 seconds (log in, sign up and reset).
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
-- Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
-
-- Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
-  players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
-  Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
-  (her word; it cannot be checked from the cloud session).
-  Not in our migrations: `rls_auto_enable` (Supabase's own). The story form is open on purpose, 40 an hour;
-  leaked password protection is off.
 
 - **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
@@ -112,12 +103,13 @@ Older open questions:
 1. Rest of `docs/PERFECTION-PLAN.md`: B2 manual checks (TalkBack, drag alternatives,
    consistent help), B5 design inventory, B6 / section 12 procedures, B1 dry run, email
    capacity, second organiser account.
-2. My account plan section 5 leftovers: short empty states, focus on tab change.
-3. Payments last: bKash number, Season 5 in Tournaments, Payment Policy 1.3 seed
+2. Payments last: bKash number, Season 5 in Tournaments, Payment Policy 1.3 seed
    (`supabase/seed/legal_documents.sql`).
 
 ## Bangla for her to read
 
+Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, stories-29 to 31, acct.cardNoTournament,
+cardGoTeam, sportNoFacts, sportAdd, story form counter in `js/page-experiences.js`.
 Claude drafts she has not checked yet: 28 Dec (delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
 errExists, errEmailNotAllowed, levelNeed, codeNeedOk, laterIntro, laterIdWhy, privId, checkId, ppBIdHow, faq-13, 15, 30, 31,
 regopen-1 to 3, acct.inApp*, retry*, slowNote, errDown, linkCancelled, rules3-01, story form messages), under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
@@ -145,12 +137,14 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - 28 Dec, safety: `docs/IF-SOMETHING-GOES-WRONG.md` (worry about a child, data leak, lost phone, fake payment, backups). Full
   backup now holds teams, payments and events too (new table = add it to `BACKUP_TABLES` in `js/admin.js`). An ID photo that
   could not be deleted shows a button. Google Analytics addresses are out of the security policy while it is off.
+- 28 Dec, easier for everyone: Bangla headings get room (line height 1.25, no tightened letters; rule at the end of
+  `css/glass.css`), box borders 3:1 (`--line-control`), hints and errors tied to boxes (`linkHelp` in `js/account.js`), a new
+  step or tab takes focus and the page title, tab bar never covers focus, "Find a rule" list and full-width text on Rules,
+  "For parents" on Questions, to-do items link to the right part of Profile, skip link readable. Test: `ease-checks.js`.
+  Still by hand: TalkBack on a real Android phone.
 - 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
   one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
   Volleyball page banner: enhanced `block-at-net-2.webp`, with the original pixels on the hitter's name and sleeve; the
   blocker's shirt and the faces at the right edge are redrawn (Nur told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
   behind the net, so those three spots are the original photo's own pixels. Check every enhanced photo for changed
   names and numbers before using it.
-- 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
-  header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.
-

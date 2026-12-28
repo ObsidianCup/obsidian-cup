@@ -107,18 +107,18 @@
         <form id="expForm" class="g-form" novalidate>
           <p class="g-form-title" data-key="stories-14">Tell us about your time at Obsidian Cup</p>
           <div class="g-field">
-            <label for="expName" data-key="stories-15">Your name</label>
+            <label for="expName" data-key="stories-29">Your name (optional)</label>
             <input type="text" id="expName" maxlength="120" autocomplete="name" placeholder="Full name" data-key-ph="stories-27" />
           </div>
           <div class="g-field">
-            <label for="expEmail" data-key="stories-16">Email address</label>
-            <input type="email" id="expEmail" maxlength="200" autocomplete="email" inputmode="email" placeholder="your@email.com" />
+            <label for="expEmail" data-key="stories-30">Email address (optional)</label>
+            <input type="email" id="expEmail" maxlength="200" autocomplete="email" inputmode="email" placeholder="your@email.com" aria-describedby="expEmailErr" />
             <span class="g-field-error" id="expEmailErr" aria-live="polite"></span>
           </div>
           <div class="g-field">
-            <label for="expTourney" data-key="stories-17">Tournament</label>
-            <select id="expTourney">
-              <option value="" selected data-key="stories-18">Which tournament were you at?</option>
+            <label for="expTourney" data-key="stories-18">Which tournament were you at?</label>
+            <select id="expTourney" aria-describedby="expTourneyErr">
+              <option value="" selected data-key="stories-31">Choose one</option>
               <option value="Obsidian Volleyball Cup — Season 4" data-key="stories-19">Obsidian Volleyball Cup, Season 4</option>
               <option value="Obsidian Futsal Cup — Season 1" data-key="stories-20">Obsidian Futsal Cup, Season 1</option>
               <option value="Obsidian Volleyball Super Cup — Season 3" data-key="stories-21">Obsidian Volleyball Super Cup, Season 3</option>
@@ -129,8 +129,8 @@
           </div>
           <div class="g-field">
             <label for="expMessage" data-key="stories-11">Your experience</label>
-            <textarea id="expMessage" rows="5" maxlength="4000" placeholder="Tell us about your experience..." data-key-ph="stories-28"></textarea>
-            <span class="g-meta" id="charCount" aria-live="polite">0 / 20 minimum</span>
+            <textarea id="expMessage" aria-describedby="charCount expMessageErr" rows="5" maxlength="4000" placeholder="Tell us about your experience..." data-key-ph="stories-28"></textarea>
+            <span class="g-meta" id="charCount">At least 20 characters</span>
             <span class="g-field-error" id="expMessageErr" aria-live="polite"></span>
           </div>
           <p class="g-meta" data-key="stories-25">Your story goes straight to the organisers. Name and email are optional and only used to reply.</p>

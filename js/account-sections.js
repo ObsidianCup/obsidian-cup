@@ -141,6 +141,7 @@
           else if (r > nav.scrollLeft + nav.clientWidth - 40) nav.scrollLeft = r - nav.clientWidth + 48;
         } else a.removeAttribute('aria-current');
       });
+      document.title = t(SECTIONS.filter(function (s) { return s.id === id; })[0].key) + ' | Obsidian Cup';
       if (focus) panels[id].focus({ preventScroll: true });
     }
     window.addEventListener('hashchange', function () {
@@ -148,7 +149,7 @@
       if (panels[h]) { showSection(h, true); window.scrollTo(0, Math.max(0, app.getBoundingClientRect().top + window.scrollY - 80)); }
       else if (h) {   // a link to something inside a section, e.g. #x-contact
         var target = document.getElementById(h), p = target && target.closest('.acctx-panel');
-        if (p) showSection(p.dataset.panel, false);
+        if (p) { showSection(p.dataset.panel, false); target.scrollIntoView({ block: 'start' }); }
       }
     });
     showSection(current(), false);

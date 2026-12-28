@@ -67,7 +67,10 @@
       var d = el('details', 'aw2-teams');
       var s = el('summary', null);
       s.appendChild(el('span', 'aw2-teams-t', h.textContent.trim()));
-      s.appendChild(el('span', 'aw2-teams-n', String(n)));
+      var c = el('span', 'aw2-teams-n');
+      var count = function () { c.textContent = document.documentElement.lang === 'bn' ? String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(n); };
+      count(); document.addEventListener('oc:site-language', count);
+      s.appendChild(c);
       d.appendChild(s);
       // the heading stays for screen readers (the summary shows its text), so the outline keeps h2, h3, h4
       h.className = 'fl-sr';

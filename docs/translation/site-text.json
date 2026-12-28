@@ -3411,7 +3411,7 @@
  {
   "id": "acct.cardNoTournament",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "No current tournament. Join a team to play in the next one.",
+  "en": "No tournament right now. The next one starts with a team.",
   "bn": "",
   "placeholder": false
  },
@@ -8431,6 +8431,104 @@
   "id": "faq-35",
   "section": "Questions page",
   "en": "The official bKash number is shown only in the Team tab of the captain's account on this website. Never pay to a number that comes in a message, even if it uses our name or logo. Obsidian Cup never asks for a bKash PIN or a code. If anything looks odd, email obsidiancup.official@gmail.com before paying.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-1",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "For parents",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-2",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "Can my child play?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-3",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "Players can open an account themselves from the age of 13. Before a player under 18 sends their ID or joins a team, a parent or guardian has to agree. Each tournament has its own age limits, announced with its registration.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-4",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "What does a parent need to do?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-5",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "Talk it over with your child and agree before they send their ID. They give us your email address, and we send you one email about it. If you do not agree, the email explains how to tell us.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-6",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "Who sees my child's details?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "par-7",
+  "section": "Questions page: for parents (28 Dec 2026)",
+  "en": "Only organisers see the date of birth, the phone number, the profile photo and the photo of the ID. The ID photo is deleted after the check. A team captain sees whether a player is ready to play, not their date of birth. Team lists with players' names are published before a tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "rules5-01",
+  "section": "Rules page: list of rules (28 Dec 2026)",
+  "en": "Find a rule",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "stories-29",
+  "section": "Player stories page",
+  "en": "Your name (optional)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "stories-30",
+  "section": "Player stories page",
+  "en": "Email address (optional)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "stories-31",
+  "section": "Player stories page",
+  "en": "Choose one",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.cardGoTeam",
+  "section": "Account: empty states (28 Dec 2026)",
+  "en": "See how teams work",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.sportNoFacts",
+  "section": "Account: empty states (28 Dec 2026)",
+  "en": "No position added yet.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.sportAdd",
+  "section": "Account: empty states (28 Dec 2026)",
+  "en": "Add it in Profile",
   "bn": "",
   "placeholder": false
  }

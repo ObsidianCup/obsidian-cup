@@ -28,10 +28,18 @@
   let deleting = false;       // true while a deletion request is being made
 
   // ---------- Views ----------
+  let lastView = '';
   function show(view) {
     $$('[data-view]').forEach(el => { el.hidden = el.dataset.view !== view; });
     $('#main').classList.toggle('acct-wrap-app', view === 'app');   // player card beside the profile on wide screens
     window.scrollTo(0, 0);
+    // A new step: screen readers start at its heading, and Tab carries on from there.
+    // Not on the first screen, which the browser reads by itself.
+    if (lastView && lastView !== 'loading' && lastView !== view) {
+      const h = $(`[data-view="${view}"] h1`);
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }
+    lastView = view;
     // Outside the auth callback, so the login library is not blocked.
     if (view === 'newpass') setTimeout(() => newpassFactor().catch(() => {}), 0);
   }
@@ -79,8 +87,30 @@
     $$('#authForm [aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
   }
 
+  // Screen readers: the hint and the error under a box are read together with it, and answers
+  // from the page ("Saved", "Check the marked fields") are spoken.
+  let helpId = 0;
+  function linkHelp(root) {
+    $$('.acct-field, .lv-q, #idParent', root).forEach(f => {
+      const own = q => $$(q, f).filter(e => e.closest('.acct-field, .lv-q, #idParent') === f);
+      const help = own('.acct-hint, .acct-err');
+      help.forEach(h => { if (!h.id) h.id = 'help' + (++helpId); });
+      const box = f.matches('.lv-q') ? [f] : own('input, select, textarea').filter(i => !i.id.endsWith('_cc'));
+      if (help.length) box.forEach(i => i.setAttribute('aria-describedby', help.map(h => h.id).join(' ')));
+    });
+  }
+  function errMark(el, text) {
+    if (!el) return;
+    el.textContent = text || '';
+    if (!el.id) return;
+    $$(`[aria-describedby~="${el.id}"]`).forEach(i => { if (i.matches('input, select, textarea')) i.setAttribute('aria-invalid', text ? 'true' : 'false'); });
+  }
+
   // ---------- Start ----------
   document.addEventListener('DOMContentLoaded', async () => {
+    linkHelp(document);
+    $$('[data-err]').forEach(e => e.setAttribute('aria-live', 'polite'));   // these appear after leaving a box
+    $$('[id$="Msg"]').forEach(b => { if (!b.getAttribute('role')) b.setAttribute('role', 'status'); });
     ocApplyText();
     // Someone already logged in on this device: use the wide layout from the start,
     // so the page does not jump sideways when the account appears.
@@ -907,7 +937,7 @@
     { k: 'abroad', q: 'lvQAbroad', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
     { k: 'former', q: 'lvQFormer', opts: [['false', 'lvNo'], ['true', 'lvYes']] },
   ];
-  function lvErr(k, text) { const el = document.querySelector('[data-lverr="' + k + '"]'); if (el) el.textContent = text || ''; }
+  function lvErr(k, text) { const el = document.querySelector('[data-lverr="' + k + '"]'); errMark(el, text); }
   function fillLevelForm() {
     const box = $('#lvQuestions');
     const keep = {};
@@ -918,6 +948,7 @@
         <div class="acct-chips">${q.opts.map(([v, key]) => `<label class="acct-chip"><input type="radio" name="lv_${q.k}" value="${v}"${keep['lv_' + q.k] === v ? ' checked' : ''} /><span>${ocEscape(t(key))}</span></label>`).join('')}</div>
         <span class="acct-err" data-lverr="${q.k}"></span>
       </fieldset>`).join('');
+    linkHelp(box);
     $('#lvLeftOn').max = new Date().toISOString().slice(0, 10);
     $('#lvLeftWrap').hidden = keep.lv_former !== 'true';
     $('#lvForm').hidden = false; $('#lvResult').hidden = true;
@@ -1189,7 +1220,7 @@
       parent = (!r.error && r.data && r.data.parent_email) ? r.data : null;
     }
   }
-  function idErr(k, text) { const el = document.querySelector('[data-iderr="' + k + '"]'); if (el) el.textContent = text || ''; }
+  function idErr(k, text) { const el = document.querySelector('[data-iderr="' + k + '"]'); errMark(el, text); }
   function renderIdCard() {
     const card = $('#idCard'); if (!card) return;
     const pc = document.querySelector('.pp-photo-card');
@@ -1351,7 +1382,7 @@
   }
   function reqErr(name, text) {
     const el = document.querySelector('[data-rerr="' + name + '"]');
-    if (el) el.textContent = text || '';
+    errMark(el, text);
   }
   function reqYoungView() {
     const young = isYoung($('#r_dob').value || null);
@@ -1455,9 +1486,9 @@
       (!plays.includes('football') || profile.dominant_foot));
     const items = [
       { key: 'checkConsent', state: 'done' },
-      { key: 'checkBasics', state: basics ? 'done' : 'todo' },
-      { key: 'checkContact', state: under13 ? 'soon' : (contact ? 'done' : 'todo') },
-      { key: 'checkSports', state: under13 ? 'soon' : (sports ? 'done' : 'todo') },
+      { key: 'checkBasics', go: 'x-basics', state: basics ? 'done' : 'todo' },
+      { key: 'checkContact', go: 'x-contact', state: under13 ? 'soon' : (contact ? 'done' : 'todo') },
+      { key: 'checkSports', go: 'x-sports', state: under13 ? 'soon' : (sports ? 'done' : 'todo') },
     ];
 
     const actionable = items.filter(i => i.state !== 'soon');
@@ -1471,7 +1502,7 @@
     $('#laterList').innerHTML = later.map(([a, b]) => `<li><strong>${ocEscape(t(a))}</strong><span>${ocEscape(t(b))}</span></li>`).join('');
     $('#checklist').innerHTML = items.map(i => `
       <li><span class="acct-dot ${i.state === 'done' ? 'is-done' : i.state === 'soon' ? 'is-soon' : ''}" aria-hidden="true">✓</span>
-      <span>${ocEscape(t(i.key))}</span>
+      <span>${i.state === 'todo' && i.go ? `<a class="acct-link" href="#${i.go}">${ocEscape(t(i.key))}</a>` : ocEscape(t(i.key))}</span>
       <span class="acct-tag">${ocEscape(t(i.state === 'done' ? 'done' : i.state === 'soon' ? 'soon' : 'todo'))}</span></li>`).join('');
     const allDone = done === actionable.length;
     let dismissed = false;
@@ -1532,7 +1563,8 @@
       if (pos || facts) filled = true;
       return `<div class="acct-pc-sport"><p class="acct-pc-sub">${ocEscape(t('sport_' + sp))}</p>` +
         (pos ? `<p class="acct-pc-pos">${ocEscape(pos)}</p>` : '') +
-        (facts ? `<dl class="acct-pc-stats">${facts}</dl>` : '') + '</div>';
+        (facts ? `<dl class="acct-pc-stats">${facts}</dl>` : '') +
+        (pos || facts ? '' : `<p class="acct-muted">${ocEscape(t('sportNoFacts'))} <a class="acct-link" href="#x-sports">${ocEscape(t('sportAdd'))}</a></p>`) + '</div>';
     }).join('');
     $('#pcEmpty').hidden = filled;
     $('#playerCard').hidden = age !== null && age < 13 && !p.guardian_consent_at;
@@ -1568,7 +1600,7 @@
       ? '<ul class="acct-pc-teams">' + teamsCache.map(x =>
           `<li><strong>${ocEscape(x.team)}</strong><span>${ocEscape(x.event)} · ${ocEscape(x.category)}${x.jersey != null ? ' · #' + ocEscape(String(x.jersey)) : ''}</span>` +
           (x.status === 'approved' ? '' : `<span class="acct-tag">${ocEscape(t('cardWaiting'))}</span>`) + '</li>').join('') + '</ul>'
-      : `<p class="acct-muted">${ocEscape(t('cardNoTournament'))}</p>`;
+      : `<p class="acct-muted">${ocEscape(t('cardNoTournament'))}</p><p><a class="acct-link" href="#team">${ocEscape(t('cardGoTeam'))}</a></p>`;
   }
 
   let clockTimer = null;

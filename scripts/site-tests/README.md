@@ -48,3 +48,6 @@ Second argument: only the steps whose name matches, e.g. `'team|my-'`. Must end 
 `bad-day-checks.js <folder> [filter]`: what could go wrong for real visitors: no internet, a database that does not
 answer, a missing script, Instagram's browser, blocked storage, an iPhone's ID photo, very long names, switching
 language halfway, the Back button, expired links, an old browser. Must end with 0 failed.
+
+`ease-checks.js`: what scanners do not see: box borders strong enough to notice, hints and errors read with their
+box, new steps and tabs announced, nothing hidden behind the bottom tab bar, Bangla headings with room, Find a rule.

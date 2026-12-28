@@ -30,6 +30,7 @@
     const want = ocLang();
     const lang = AVAILABLE[want].includes(doc) ? want : 'en';
     $('legalNote').innerHTML = want !== lang ? `<p class="acct-msg acct-msg-info">${ocEscape(t('legalNoTranslation'))}</p>` : '';
+    body.lang = $('legalTitle').lang = lang;   // screen readers use the right voice when only English exists
     $('legalVersion').textContent = t('legalVersion', { version: VERSIONS[doc] });
     if (!$('legalTitle').textContent) $('legalTitle').textContent = TITLES[doc];
     try {
