@@ -728,6 +728,104 @@
   "placeholder": false
  },
  {
+  "id": "partnerTitle",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "Partner with us",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerLead",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "Reach young athletes, their friends and their families on the days of the tournament.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerN1",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "tournaments so far",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerN2",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "teams",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerN3",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerDone",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "What partners have done with us",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerA",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "A stall at the venue",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerAT",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "For players and everybody who comes to watch.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerB",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "Gifts for players",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerBT",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "For the people on the court.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerC",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "Drinks",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerCT",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "For players between matches.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerHow",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "Money, products or services: tell us what suits you, and we find the right place for it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "partnerBtn",
+  "section": "About page: partner with us (29 Dec 2026)",
+  "en": "Email us about partnering",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "faq-01",
   "section": "Questions page",
   "en": "Help",

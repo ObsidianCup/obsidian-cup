@@ -6,6 +6,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 ## State today
 
+- About has "Partner with us" (`#partner`, her yes 29 Dec); its numbers are the ones on Home, change both together.
 - VERCEL LIMIT: free plan, 100 deployments in 24 h. Reached 28 Dec 22:30 UTC, half of it previews, so `redesign` no longer
   builds (vercel.json `git`). Collect changes and push rarely; a push that was refused goes live with the next one.
 - Live: https://obsidiancup.vercel.app (Vercel, every push to `main`). Cloudflare Worker copy
