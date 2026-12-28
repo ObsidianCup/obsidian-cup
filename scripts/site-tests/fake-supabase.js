@@ -30,6 +30,7 @@
       if(table==='player_awards') return {data:awards.filter(mine),error:null};
       if(table==='events'||table==='event_categories'){ if(st.op!=='select') (window.__ev=window.__ev||[]).push([table,st.op,st.payload]); return {data:st.op==='select'?(scn.events||[]).slice():null,error:null}; }
       if(table==='teams') return {data:scn.teamRows||[],error:null};
+      if(table==='team_payments') return {data:scn.payRows||[],error:null};
       if(table==='parent_notices') return window.__parentRow ? {data:await window.__parentRow(),error:null} : {data:null,error:{message:'no such table'}};
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       if(table==='player_stories'){ if(st.op==='delete') scn.stories=(scn.stories||[]).filter(x=>x.id!==(st.eq||{}).id); return {data:st.op==='select'?(scn.stories||[]).slice():null,error:null}; }
@@ -64,6 +65,7 @@
       if(n==='my_teams') return {data:(scn.teams||[]),error:null};
       if(n==='open_categories') return {data:(scn.openCats||[]),error:null};
       if(n==='team_roster') return {data:(scn.roster||[]),error:null};
+      if(n==='public_team_lists') return {data:scn.lists||[],error:null};
       if(n==='team_by_code') return {data:scn.joinTeam?[scn.joinTeam]:[],error:null};
       if(n==='start_team'||n==='submit_payment'||n==='request_join'||n==='captain_decide'||n==='captain_remove'||n==='captain_set_vice'||n==='captain_set_coach'||n==='withdraw_team'&&!scn.admin||n==='leave_team'){ (window.__team=window.__team||[]).push([n,args]); return scn.teamErr?{data:null,error:{message:scn.teamErr}}:{data:'x',error:null}; }
       if(n==='my_team_terms') return {data:scn.terms||[],error:null};

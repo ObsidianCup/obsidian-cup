@@ -1,0 +1,94 @@
+/* The team dashboard in My account -> Team (28 Dec 2026). Phones first: one column, big
+   targets, what to do now on top. Laptops: the same cards, the tournament beside the rules. */
+.th { display: grid; gap: 16px; }
+.th > .acct-card { margin: 0; min-width: 0; }
+.th .tm-sub { margin: 0 0 16px; }
+.th [id] { scroll-margin-top: 96px; }
+.th-card:focus { outline: none; }
+.th-hero { position: relative; overflow: hidden; isolation: isolate; border-color: rgba(215, 233, 236, 0.32) !important;
+  background: radial-gradient(110% 70% at 90% 0%, rgba(215, 233, 236, 0.12), rgba(215, 233, 236, 0) 65%), linear-gradient(180deg, #182124 0%, #10171a 100%) !important; }
+.th-art { position: absolute; z-index: -1; right: -28px; top: 8px; width: 200px; aspect-ratio: 3 / 4; pointer-events: none; opacity: 0.13; background: #d7e9ec;
+  -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+.th-art-vb { --art: url("../assets/lineart/set.svg"); }
+.th-art-fb { --art: url("../assets/lineart/fb-strike.svg"); aspect-ratio: 6 / 5; }
+body.acctx .acct-card.th-hero .tm-head h2, .acct-card.th-hero .tm-head h2 { font-family: var(--font-display) !important; font-weight: 600 !important; line-height: 1.15; font-size: clamp(1.625rem, 7.5vw, 2.5rem) !important; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.th-count { margin: 4px 0 0; color: #c9cfd0; }
+.th-count strong { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: #d7e9ec; }
+
+/* how far the team is */
+.th-track { list-style: none; margin: 24px 0; padding: 0; display: grid; }
+.th-track li { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 0 0 16px; }
+.th-track li:last-child { padding-bottom: 0; }
+.th-track li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: #3d484c; }
+.th-track li.is-done:not(:last-child)::before { background: #a8e0bc; }
+.th-dot { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #6b787c; display: grid; place-items: center; background: #10171a; }
+.is-done .th-dot { background: #a8e0bc; border-color: #a8e0bc; color: #0b1012; }
+.th-step { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: space-between; flex: 1; min-width: 0; line-height: 1.5; padding-top: 2px; }
+.th-step strong { font-weight: 500; color: #eeeae3; }
+.th-step > span { font-size: 0.875rem; color: #a7b0b2; }
+.is-done .th-step > span { color: #a8e0bc; }
+
+.th-todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.th-todo li { display: grid; gap: 8px; justify-items: start; }
+.th-todo .tm-need { margin: 0; line-height: 1.5; }
+.th-hero .tm-deadline { margin: 16px 0 0; line-height: 1.5; }
+.th-hero .tm-msg:not(:empty) { margin-top: 16px; }
+
+.th-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* three buttons: one row, not two and one */
+.th-jump:has(button:nth-child(3):last-child) { grid-template-columns: repeat(3, auto); }
+.th-jump:has(button:nth-child(3):last-child) button { padding: 0 8px; }
+.th-jump button { min-height: 44px; padding: 0 16px; border: 1px solid #6b787c; border-radius: 999px; background: none; color: #c9cfd0; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.th-jump button:hover { border-color: #d7e9ec; color: #eeeae3; }
+.th-jump button:focus-visible { outline: 2px solid #d7e9ec; outline-offset: 2px; }
+
+.th .tm-pay { margin: 0; padding: 0; border: 0; }
+.th .tm-paid { margin: 0 0 16px; }
+.th .tm-roster li:first-child { padding-top: 0; }
+.th-end { margin: 0; }
+.th a.acct-btn-ghost { color: #eeeae3; }
+.th .acct-hint { margin-top: 8px; }
+
+.th-facts { margin: 0; }
+.th-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 12px 0; border-top: 1px solid #2a3337; line-height: 1.5; }
+.th-facts > div:first-child { border-top: 0; padding-top: 0; }
+.th-facts dt { color: #a7b0b2; font-size: 0.875rem; }
+.th-facts dd { margin: 0; color: #eeeae3; min-width: 0; overflow-wrap: anywhere; }
+
+/* rules and lists that open in place */
+.th-fold { border-top: 1px solid #2a3337; }
+.th-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; cursor: pointer; font-weight: 500; color: #eeeae3; list-style: none; }
+.th-fold > summary::-webkit-details-marker { display: none; }
+.th-fold > summary::after { content: ""; flex: 0 0 9px; height: 9px; margin-right: 4px; border: solid #d7e9ec; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.th-fold[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.th-fold > summary:focus-visible { outline: 2px solid #d7e9ec; outline-offset: 2px; }
+.th-body { padding: 0 0 16px; }
+.th-body h4 { margin: 16px 0 8px; font-size: 1rem; font-weight: 500; color: #d7e9ec; }
+.th-body p, .th-body li { line-height: 1.6; color: #c9cfd0; max-width: 75ch; }
+.th-body p { margin: 0 0 8px; }
+.th-body ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; }
+.th-list strong { color: #eeeae3; font-weight: 500; }
+
+.th-invoice { margin: 0 0 16px; padding: 16px; border: 1px solid #3d484c; border-radius: 10px; }
+.th-invoice h4 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 500; font-size: 1rem; }
+.th-invoice-brand { display: none; }
+
+@media (min-width: 720px) {
+  .th { gap: 24px; }
+  .th-track { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 32px 0; }
+  .th-track li { flex-direction: column; padding: 0 16px 0 0; }
+  .th-track li:not(:last-child)::before { left: 28px; right: 0; top: 13px; bottom: auto; width: auto; height: 2px; }
+  .th-step { flex-direction: column; justify-content: flex-start; }
+  .th-art { width: 260px; right: 16px; top: 24px; opacity: 0.09; }
+  .th-todo li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: stretch; }
+  .th-jump { display: flex; }
+}
+/* only the invoice goes on paper */
+@media print {
+  body:has(.th-invoice.is-printing) { background: #fff !important; }
+  body:has(.th-invoice.is-printing) * { visibility: hidden; }
+  body:has(.th-invoice.is-printing)::after { display: none; }
+  body .th .th-invoice.is-printing, body .th .th-invoice.is-printing * { visibility: visible; color: #000 !important; }
+  .th-invoice.is-printing { position: fixed; inset: 24px 24px auto; border-color: #999; }
+  .is-printing .th-invoice-brand { display: block; margin: 0 0 8px; font-weight: 500; }
+}
