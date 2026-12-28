@@ -1647,7 +1647,7 @@
  {
   "id": "acct.laterTeamWhy",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Your captain shares the team link, or you create a team yourself and share its link.",
+  "en": "Playing in a friend's team? Ask the captain for the team link and open it. Captains start the team themselves and share its link.",
   "bn": "",
   "placeholder": false
  },
@@ -3411,7 +3411,7 @@
  {
   "id": "acct.cardNoTournament",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "No tournament right now. The next one starts with a team.",
+  "en": "You are not in a team yet. Captains start a team; players open the link their captain sends.",
   "bn": "",
   "placeholder": false
  },
@@ -6498,7 +6498,7 @@
  {
   "id": "reg3-11",
   "section": "Register page (30 Nov 2026)",
-  "en": "Any player with a checked account can create a team and share one link. The website checks every player's age, category and level as they join.",
+  "en": "The captain starts a team in My account and sends the team link to the people they want in it. Each player opens the link and asks to join, and the captain accepts them. The website checks age, category and level.",
   "bn": "",
   "placeholder": false
  },
@@ -6596,14 +6596,14 @@
  {
   "id": "acct.tmJoined",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Request sent. The captain will accept you.",
+  "en": "Request sent. Tell your captain: they accept you on their Team page.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.tmJoinLogin",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Your team invite is saved. Log in, or sign up if this is your first time, and it opens by itself.",
+  "en": "You are invited to a team. First time here? Tap \"Create account\". Already have an account? Log in. After that, the invite opens by itself.",
   "bn": "",
   "placeholder": false
  },
@@ -6617,7 +6617,7 @@
  {
   "id": "acct.tmStartIntro",
   "section": "Team tab (30 Nov 2026)",
-  "en": "You become the captain. Share the team link with your players; the website checks each player as they join.",
+  "en": "This part is for the captain. One person starts the team, then invites the others with a link.",
   "bn": "",
   "placeholder": false
  },
@@ -6645,7 +6645,7 @@
  {
   "id": "acct.tmStarted",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Team started. Share the link with your players.",
+  "en": "Team started. Now add your players: share the team link.",
   "bn": "",
   "placeholder": false
  },
@@ -6687,21 +6687,21 @@
  {
   "id": "acct.tmHow1",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The captain starts the team and shares one link.",
+  "en": "The captain starts a team and sends the team link to the people they want in it.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.tmHow2",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Players join with the link; the website checks age, category and level.",
+  "en": "Each player opens the link and asks to join. The captain accepts them.",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.tmHow3",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The captain pays by bKash and enters the transaction ID.",
+  "en": "The captain pays the fee for the whole team in the bKash app, then enters the transaction ID here.",
   "bn": "",
   "placeholder": false
  },
@@ -6869,7 +6869,7 @@
  {
   "id": "acct.tmLinkLabel",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Team link: share it in your team's group",
+  "en": "Team link. Send it to the people you want in your team. They ask to join, then you accept them.",
   "bn": "",
   "placeholder": false
  },
@@ -6883,7 +6883,7 @@
  {
   "id": "acct.tmShareText",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Join {team} on Obsidian Cup",
+  "en": "Join {team} on Obsidian Cup. Open the link, log in or create an account, then tap \"Join the team\".",
   "bn": "",
   "placeholder": false
  },
@@ -8409,7 +8409,7 @@
  {
   "id": "regopen-1",
   "section": "Registration open (shown when the switch is on)",
-  "en": "Season 5 registration is open. The captain starts the team here and shares one link; players join with it.",
+  "en": "Season 5 registration is open. Captain: start the team here, then invite your players with one link. Player: ask your captain for that link.",
   "bn": "",
   "placeholder": false
  },
@@ -8661,7 +8661,7 @@
  {
   "id": "acct.cardGoTeam",
   "section": "Account: empty states (28 Dec 2026)",
-  "en": "See how teams work",
+  "en": "Open the Team page",
   "bn": "",
   "placeholder": false
  },
@@ -9090,7 +9090,7 @@
  {
   "id": "acct.thS3cap",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "The captain pays by {when}.",
+  "en": "The captain pays for the whole team by {when}. Players do not pay here.",
   "bn": "",
   "placeholder": false
  },
@@ -9104,7 +9104,7 @@
  {
   "id": "acct.thS4auto",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "This happens by itself after the first 3 steps.",
+  "en": "This happens by itself when steps 1 to 3 are done. The page shows it here.",
   "bn": "",
   "placeholder": false
  },
@@ -9279,7 +9279,7 @@
  {
   "id": "acct.thWantsHint",
   "section": "Team dashboard (28 Dec 2026)",
-  "en": "Add only players you know. Declining removes the request.",
+  "en": "They opened your team link and asked to join. Add only people you know. If you decline, the request is removed.",
   "bn": "",
   "placeholder": false
  },
@@ -9609,6 +9609,188 @@
   "id": "acct.thInvMail",
   "section": "Team dashboard (28 Dec 2026)",
   "en": "The same invoice went by email to the captain and the vice captain.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmStartNot",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Playing in someone else's team? Do not start a new one. Ask the captain for the team link and open it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmJoinHow",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Tap the button to ask. The captain then accepts you.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thStartOwn",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Or start your own team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thStartMore",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Start a team in another category",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAddTitle",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "To add players:",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAdd1",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Share the team link with the people you want in your team.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAdd2",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "They open it, log in or create an account, and ask to join.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thAdd3",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Their names come up on this page. Tap \"Add to team\" to accept them.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thShareLink",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Share the team link",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thShareCopied",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Link copied. Paste it in your team's chat.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thShareManual",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Copy this link and send it to your players.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS2id",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Get your photo and ID checked",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS2how",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Each player adds a photo and sends their ID from their own account. A captain cannot do it for them, but can remind them.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMePhotoAdd",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Add a profile photo first, then send a photo of your ID. Both are in your profile.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMeIdSend",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Send a photo of your ID from your profile. An organiser checks it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMeIdWait",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Your ID is sent. An organiser is checking it, so there is nothing to do right now.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMePhotoWait",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Your photo is waiting for an organiser to approve it, so there is nothing to do right now.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMePhotoOnly",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Add a profile photo. An organiser approves it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thMeParent",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Under 18: a parent or guardian has to agree. Do this in your profile.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thS3one",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "One fee for the whole team: {amount}. The captain pays it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thWaitHow",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The captain accepts you on their own Team page. If it takes long, send them a message. The answer shows here.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thWaitNext",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "While you wait",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thWaitReady",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Your photo and ID are checked. You are ready to play.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.thPayHow",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "The fee is paid in the bKash app, not on this page. After paying, come back here and enter the transaction ID, so the organisers can find the payment.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.stepOf",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "Step {n} of {all}",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.stepThen",
+  "section": "Team dashboard (28 Dec 2026)",
+  "en": "After these steps your account opens, with your profile and your team.",
   "bn": "",
   "placeholder": false
  }

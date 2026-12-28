@@ -60,14 +60,15 @@
   function money(n) { return n == null ? '—' : '৳' + Number(n).toLocaleString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-IN'); }
 
   // drawn once at a time: a slower, older answer never replaces a newer one, or what is being typed
-  var turn = 0, drawnIn = null;
+  var turn = 0, drawnIn = null, me = null;
   async function render() {
     if (!box || !db) return;
     var mineTurn = ++turn; drawnIn = typeof ocLang === 'function' ? ocLang() : 'en';
     if (!myId) { var ses = await db.auth.getSession(); myId = ses && ses.data && ses.data.session && ses.data.session.user ? ses.data.session.user.id : null; }
     var join = joinFromAddress() || joinRead();
     var res = await Promise.all([db.rpc('my_teams'), db.rpc('open_categories'), db.rpc('my_team_terms'), db.from('teams').select('id, coach_name, event_id, events(sport, starts_on, ends_on, venue, status), event_categories(gender, max_age, special_role, max_special)'),
-      db.from('team_payments').select('id, team_id, txid, amount, submitted_at').eq('status', 'received')]);
+      db.from('team_payments').select('id, team_id, txid, amount, submitted_at').eq('status', 'received'),
+      db.from('profiles').select('avatar_version, photo_ok, verified_at').eq('id', myId).maybeSingle(), db.from('id_submissions').select('submitted_at').eq('player_id', myId).maybeSingle()]);
     if (mineTurn !== turn) return;
     if (res[0].error || res[1].error) { var bad = res[0].error || res[1].error, down = typeof ocIsDown === 'function' && ocIsDown(bad);
       box.innerHTML = '<p class="acct-msg acct-msg-' + (down ? 'error' : 'info') + '">' + esc(down ? ocErrorMessage(bad) : T('tmNotReady')) + '</p>'; return; }
@@ -76,6 +77,8 @@
     (res[2].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.terms = x; }); });
     (res[3].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.id) { m.coach = x.coach_name || ''; m.info = x; } }); });   // 036
     (res[4].data || []).forEach(function (x) { mine.forEach(function (m) { if (m.team_id === x.team_id) m.invoice = x; }); });
+    me = res[5].data && !Array.isArray(res[5].data) ? res[5].data : null;   // the player's own photo and ID, to say what is left to do
+    if (me) me.id_sent = !!(res[6].data && res[6].data.submitted_at);
     var html = '';
     if (join) {
       var info = await db.rpc('team_by_code', { p_join_code: join });
@@ -85,7 +88,7 @@
     }
     if (join) {
       html += '<section class="acct-card tm-join"><h2>' + esc(T('tmJoinTitle')) + '</h2>' +
-        (tm ? '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p>' +
+        (tm ? '<p class="tm-join-name"><strong>' + esc(tm.team_name) + '</strong> · ' + esc(tm.event_name) + ' · ' + esc(tm.category) + '</p><p class="acct-muted">' + esc(T('tmJoinHow')) + '</p>' +
               '<div class="tm-actions"><button class="acct-btn" type="button" data-tm="join" data-code="' + esc(join) + '">' + esc(T('tmJoinBtn')) + '</button>' +
               '<button class="acct-btn acct-btn-ghost" type="button" data-tm="join-cancel">' + esc(T('cancel')) + '</button></div>'
             : '<p class="acct-muted">' + esc(T('tmErrJoinCode')) + '</p><button class="acct-btn acct-btn-ghost" type="button" data-tm="join-cancel">' + esc(T('adminClose')) + '</button>') +
@@ -95,14 +98,17 @@
     // a category the player already has a team in is not offered again
     open = open.filter(function (c) { return !mine.some(function (m) { return m.status !== 'withdrawn' && m.event_name === c.event_name && m.category === c.category; }); });
     if (open.length) {
-      html += '<section class="acct-card tm-start"><h2>' + esc(T('tmStartTitle')) + '</h2><p class="acct-muted">' + esc(T('tmStartIntro')) + '</p>' +
+      // a player with an invite or a team does not need this form in front of them: one closed row
+      var aside = !!join || mine.some(function (m) { return m.status !== 'withdrawn'; });
+      var start = '<p class="acct-muted">' + esc(T('tmStartIntro')) + '</p><p class="tm-start-not">' + esc(T('tmStartNot')) + '</p>' +
         '<form id="tmStartForm" novalidate><div class="acct-field"><label for="tmCat">' + esc(T('tmCategory')) + '</label><select class="acct-select" id="tmCat">' +
         '<option value="">' + esc(T('choose')) + '</option>' + open.map(function (c) {
           return '<option value="' + c.category_id + '">' + esc(c.event_name + ' · ' + c.category + ' · ' + money(c.price) +
             (c.places_left === 0 ? ' · ' + T('tmWaitlistOnly') : c.places_left === 1 ? ' · ' + T('tmPlaceLeft') : c.places_left != null ? ' · ' + T('tmPlacesLeft', { n: num(c.places_left) }) : '')) + '</option>';
         }).join('') + '</select></div>' +
         '<div class="acct-field"><label for="tmName">' + esc(T('tmTeamName')) + '</label><input class="acct-input" id="tmName" maxlength="40" autocomplete="off" /></div>' +
-        '<div class="tm-msg" id="tmStartMsg"></div><button class="acct-btn" type="submit">' + esc(T('tmStartBtn')) + '</button></form></section>';
+        '<div class="tm-msg" id="tmStartMsg"></div><button class="acct-btn" type="submit">' + esc(T('tmStartBtn')) + '</button></form>';
+      html += '<section class="acct-card tm-start">' + (aside ? H.fold('start', T(join ? 'thStartOwn' : 'thStartMore'), start) : '<h2>' + esc(T('tmStartTitle')) + '</h2>' + start) + '</section>';
     }
     if (!mine.length && !open.length) {
       html += '<section class="acct-card acctx-team"><span class="acctx-art acctx-art-set" aria-hidden="true"></span><p class="acctx-badge">' + esc(T('teamBadge')) +
@@ -130,7 +136,13 @@
   }
   function share(b, text, url) {   // the phone's own share sheet; on a laptop the text is copied
     if (navigator.share) navigator.share({ title: 'Obsidian Cup', text: text, url: url }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.tm === 'share' ? url : text + ' ' + url).then(function () { b.textContent = T('copied'); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { say('.tm-team-msg', T('thShareCopied'), 'ok'); }, function () { byHand(b); });
+    else byHand(b);
+  }
+  function byHand(b) {   // no share sheet and no copying: show the link itself
+    var i = $('.tm-link input', b.closest('[data-team]')); if (!i) return;
+    var d = i.closest('details'); if (d) d.open = true;
+    say('.tm-team-msg', T('thShareManual'), 'info'); i.focus(); i.select();
   }
   function payBy(m) {
     var x = m.terms || {}, v = { when: date(m.slot_held_until, true), last: date(x.pay_until, true), fee: money(x.late_fee_per_day), charge: money(x.late_charge) };
@@ -151,11 +163,14 @@
     if (unpaid) need = sent ? T('tmPayWaiting') : m.is_captain ? '' : T('tmRdCaptainPays');
     var x = m.terms || {}, by = m.slot_held_until && date(m.slot_held_until, true);
     var fee = sent ? T('tmPayWaiting') : !m.is_captain ? (by ? T('thS3cap', { when: by }) : T('tmRdCaptainPays')) : m.payment_status === 'rejected' ? T('tmPayRejected') : !by ? '' : x.late_charge ? payBy(m) : T('thS3by', { when: by });
+    if (m.is_captain && !sent && !m.paid_at && m.price != null) fee = T('thS3one', { amount: money(m.price) }) + (fee ? ' ' + fee : '');
     var part = function (id, title, body, side) { return H.fold(id + ':' + m.team_id, title, body, side, id + '-' + m.team_id); };
     var card = function (title, body) { return '<section class="acct-card th-card"><h3 class="tm-sub">' + esc(title) + '</h3>' + body + '</section>'; };
     var top = '<div class="tm-team th" data-team="' + m.team_id + '"><section class="acct-card th-hero">' +
-      '<div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) + '</p><h2>' + esc(m.team_name) + '</h2></div>' + (m.status === 'waitlist' ? st : '') + '</div>' + H.count(m) +
-      H.steps(m, roster, myId, { why: WHY, need: need, link: link, fee: fee }) + '<div class="tm-msg tm-team-msg" role="status"></div></section>' + H.requests(m, roster, WHY);
+      '<div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) + '</p><h2>' + esc(m.team_name) + '</h2></div>' + (m.status === 'waitlist' ? st : '') + '</div>' + H.count(m) + '<div class="tm-msg tm-team-msg" role="status"></div>' +
+      H.steps(m, roster, myId, { me: me, why: WHY, need: need, link: link, fee: fee }) + '</section>';
+    var asks = H.requests(m, roster, WHY);   // somebody is waiting for an answer: that comes first
+    if (asks) top = top.replace('<section class="acct-card th-hero">', asks + '<section class="acct-card th-hero">');
     var facts = part('cup', T('thCup'), H.facts(m), m.info && m.info.events && m.info.events.venue) + H.lists(m), rules = card(T('thRules'), H.rules(m)), h = '';
     if (asking) return top + card(T('thMore'), facts) + rules + '<p class="th-end"><button class="acct-link" type="button" data-tm="leave" data-team="' + m.team_id + '">' + esc(T('tmLeave')) + '</button></p></div>';
     // squad: a confirmed team can still change players until the lists lock, 5 days before (035)
@@ -187,7 +202,7 @@
       else {
         h += '<div class="tm-pay"><h4 class="tm-sub">' + esc(T('tmPayTitle', { amount: money(m.price) })) + '</h4>' + (m.slot_held_until ? '<p class="tm-deadline">' + esc(payBy(m)) + '</p>' : '') +
           (m.payment_status === 'rejected' ? '<p class="acct-msg acct-msg-error">' + esc(T('tmPayRejected')) + '</p>' : '') +
-          (m.payment_number ? ocBkash.guide(m, copyBtn) : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
+          (m.payment_number ? '<p class="acct-muted th-payhow">' + esc(T('thPayHow')) + '</p>' + ocBkash.guide(m, copyBtn) : '<p class="acct-muted">' + esc(T('tmPayNoNumber')) + '</p>') +
           (!m.payment_number ? '</div>' : '<form class="tm-payform" data-team="' + m.team_id + '" novalidate><div class="acct-field"><label for="txid-' + m.team_id + '">' + esc(T('tmTxid')) + '</label><input class="acct-input" id="txid-' + m.team_id + '" name="txid" aria-describedby="payHint-' + m.team_id + ' payMsg-' + m.team_id + '" autocomplete="off" autocapitalize="characters" spellcheck="false" /><p class="acct-hint" id="payHint-' + m.team_id + '">' + esc(T('bkIdHint')) + '</p></div>' +
           '<div class="acct-field"><label for="last4-' + m.team_id + '">' + esc(T('tmLast4')) + '</label><input class="acct-input" id="last4-' + m.team_id + '" name="last4" aria-describedby="payMsg-' + m.team_id + '" maxlength="4" inputmode="numeric" /></div>' +
           '<div class="tm-msg" id="payMsg-' + m.team_id + '" role="alert"></div><button class="acct-btn acct-btn-small" type="submit">' + esc(T('tmPaySend')) + '</button></form></div>');

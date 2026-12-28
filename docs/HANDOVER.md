@@ -42,6 +42,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   filled button, the rest in rows that open, picture guide for bKash (`js/bkash.js`). A pasted bKash message leaves only the transaction ID;
   the organiser page compares payments with text from the bKash app. Her bKash number is a personal account (28 Dec), so Send Money
   (`bkashWay` in `js/config.js`); the number itself goes only in Tournaments, never in the repo.
+- First-timers (29 Dec): every step says what to do and what happens next; keep it that way. The tabs Home, Profile, Team, Trophy room show only
+  inside My account after the 5 sign-up steps; logged-in people also find them in the menu on every page (`.g-menu-acc`).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to
@@ -88,8 +90,6 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   A late team joins the published list when confirmed and is locked at once (`rules3-15`).
 
 ## Decisions waiting for her (ask one at a time)
-
-- Nothing on late payments any more. Match dates, venue, deadline and bKash number: see older open questions.
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 

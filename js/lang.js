@@ -38,7 +38,7 @@ const TRANSLATIONS = {
     gSeasonsMeta: "Five events, 48 teams and more than 575 players since January 2026",
     gPartnersTitle: "Partners who believed early",
     navHome: "Home", navFutsal: "Futsal", navVolleyball: "Volleyball", navTournaments: "Tournaments", navAbout: "About",
-    navFaq: "FAQ", navRegister: "Register", navAccount: "Log in or sign up", navAccountShort: "Log in", navMyAccount: "My account", navMyAccountShort: "Account",
+    navFaq: "FAQ", navRegister: "Register", navAccount: "Log in or sign up", navAccountShort: "Log in", navMyAccount: "My account", navMyAccountShort: "Account", navAccTeam: "My team", navAccProfile: "My profile", navAccTrophies: "Trophy room", navAccHome: "Account home",
     heroEst: "Est. 2026", heroLocation: "Bangladesh",
     heroTitle: "Obsidian Cup",
     heroTagline: "Carved by Legacy · Crowned in Obsidian",
@@ -191,6 +191,10 @@ const TRANSLATIONS = {
     navAccountShort: "লগ ইন",
     navMyAccount: "অ্যাকাউন্ট",
     navMyAccountShort: "অ্যাকাউন্ট",
+    navAccTeam: "নিজের দল",
+    navAccProfile: "নিজের প্রোফাইল",
+    navAccTrophies: "ট্রফি রুম",
+    navAccHome: "অ্যাকাউন্টের হোম",
   }
 };
 

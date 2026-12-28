@@ -590,3 +590,7 @@ html[lang="bn"] .g-rulefind a::before { content: counter(find, bengali); }
 .g-nb { display: inline-block; }
 /* 404 on phones: buttons always one under the other, so the page does not jump when the Bangla letters load */
 @media (max-width: 480px) { .br-404 .g-actions { flex-direction: column; align-items: flex-start; } }
+
+/* the logged-in player's own pages, first in the menu (29 Dec 2026) */
+.g-menu-acc { margin-bottom: var(--s6); }
+.g-menu-acc p { margin: 0; font-size: 0.875rem; color: #a7b0b2; }

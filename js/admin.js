@@ -575,7 +575,7 @@
     const list = teams || [];
     $('#admLookTeams').innerHTML = list.length
       ? '<ul class="acct-pc-teams">' + list.map(x => `<li><strong>${ocEscape(x.team)}</strong><span>${ocEscape(x.event)} · ${ocEscape(x.category)}${x.jersey != null ? ' · #' + ocEscape(String(x.jersey)) : ''}</span>${x.status === 'approved' ? '' : `<span class="acct-tag">${ocEscape(t('cardWaiting'))}</span>`}</li>`).join('') + '</ul>'
-      : `<p class="acct-muted">${ocEscape(t('cardNoTournament'))}</p>`;
+      : `<p class="acct-muted">${ocEscape(t('checkNoTeam'))}</p>`;
     if (p.avatar_version) {
       box.querySelector('.acct-pc-facts').insertAdjacentHTML('afterend', `<div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('aqProfilePhoto'))}</p><div class="adm-qbtns"><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" id="lookAskPhoto">${ocEscape(t('aqAskNew'))}</button></div><div id="lookPhotoMsg"></div></div>`);
       $('#lookAskPhoto').addEventListener('click', async () => {

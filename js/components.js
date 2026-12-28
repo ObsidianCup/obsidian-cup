@@ -245,6 +245,8 @@ function injectGlassChrome() {
         <span class="g-tip" role="tooltip" id="gTipClose"><span data-key="navCloseMenu">Close menu</span><kbd>Esc</kbd></span>
       </span>
     </div>
+    <nav class="g-menu-acc" aria-label="My account"${ocSignedIn() ? '' : ' hidden'}><p data-key="navMyAccount">My account</p><ul>${[['team', 'navAccTeam', 'My team'], ['profile', 'navAccProfile', 'My profile'], ['trophies', 'navAccTrophies', 'Trophy room'], ['overview', 'navAccHome', 'Account home']]
+      .map(([h, key, label]) => `<li><a href="${p('pages/account.html')}#${h}" data-key="${key}">${label}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Main"><ul>${glassLinks()}</ul></nav>${lang}`;
   header.after(menu);
   menu.before(scrim);
@@ -356,7 +358,8 @@ document.addEventListener('DOMContentLoaded', ocBootChrome);
 // Log in or out in another tab (or on the account page): update the menu words.
 function ocRefreshAccountWords() {
   const w = ocAccountWords(ocSignedIn());
-  document.querySelectorAll('[data-key="navAccount"],[data-key="navMyAccount"]').forEach(el => { el.dataset.key = w.long; el.textContent = w.longText; });
+  document.querySelectorAll('.g-menu-acc').forEach(el => { el.hidden = !ocSignedIn(); });
+  document.querySelectorAll('[data-key="navAccount"],[data-key="navMyAccount"]:not(.g-menu-acc p)').forEach(el => { el.dataset.key = w.long; el.textContent = w.longText; });
   document.querySelectorAll('[data-key="navAccountShort"],[data-key="navMyAccountShort"]').forEach(el => { el.dataset.key = w.short; el.textContent = w.shortText; });
   if (typeof setLanguage === 'function') { try { setLanguage(localStorage.getItem('oc_lang') || 'en'); } catch (e) { /* language stays as it is */ } }
 }

@@ -34,28 +34,42 @@
 
   // The four steps to a confirmed place. Each step says how it stands and holds its own
   // button; only the first thing to do gets a filled button.
-  // x = { why: texts for a player's problem, need: the team's own line, link: the team link, fee: text for step 3 }
+  // What a player still has to do about their own photo and ID: [what to do, does the profile button help]
+  function own(problem, me, why) {
+    if (problem === 'id_not_checked') return !me.avatar_version ? ['thMePhotoAdd', true] : me.id_sent ? ['thMeIdWait', false] : ['thMeIdSend', true];
+    if (problem === 'photo_not_approved') return me.avatar_version ? ['thMePhotoWait', false] : ['thMePhotoOnly', true];
+    if (problem === 'guardian_required') return ['thMeParent', true];
+    return [why[problem] || 'tmWhyProfile', !!MAY_FIX[problem]];
+  }
+  // x = { me: the player's own photo and ID, why: texts for a player's problem, need: the team's own line, link: the team link, fee: text for step 3 }
   function steps(m, roster, me, x) {
     if (over(m)) return line(T('thOver'), '<a class="acct-btn acct-btn-ghost acct-btn-small" href="/pages/experiences.html">' + esc(T('thOverBtn')) + '</a>');
-    if (m.my_status === 'requested') return line(T('tmWaitingCaptain'));
+    var mine = x.me || {};
+    if (m.my_status === 'requested') {
+      var miss = !mine.verified_at ? 'id_not_checked' : !mine.photo_ok ? 'photo_not_approved' : '', o = miss ? own(miss, mine, x.why) : ['thWaitReady', false];
+      return line(T('tmWaitingCaptain'), '<p class="th-soft">' + esc(T('thWaitHow')) + '</p>') + (x.me ? '<div class="th-line"><p>' + esc(T('thWaitNext')) + '</p><p class="th-soft">' + esc(T(o[0])) + '</p>' +
+        (o[1] ? '<a class="acct-btn acct-btn-small" href="#profile">' + esc(T('thGoProfile')) + '</a>' : '') + '</div>' : '');
+    }
     var self = roster.find(function (r) { return r.player_id === me; }) || {};
     var name = ' data-name="' + esc(m.team_name) + '"', main = '', all = m.players, ok = ready(roster), full = all >= m.min_players;
     function btn(text, attrs, tag) { var first = !main; main = 'x'; return '<' + (tag || 'button type="button"') + ' class="acct-btn acct-btn-small' + (first ? '' : ' acct-btn-ghost') + '" ' + attrs + '>' + esc(T(text)) + '</' + (tag || 'button') + '>'; }
     if (m.status === 'confirmed') return line(T('tmAllSet'), '', true);
     // the fee is what a place depends on, so its button is the filled one; made first, shown third
     var pay = m.is_captain && !m.paid_at && m.payment_status !== 'waiting' && (m.status === 'forming' || m.status === 'submitted') ? btn('thGoPay', 'data-tm="go" data-to="pay-' + m.team_id + '"') : '';
+    var how = m.is_captain && !full && x.link ? '<div class="th-how"><p>' + esc(T('thAddTitle')) + '</p><ol><li>' + ['thAdd1', 'thAdd2', 'thAdd3'].map(function (k) { return esc(T(k)); }).join('</li><li>') + '</li></ol></div>' : '';
+    var todo = self.problem ? own(self.problem, mine, x.why) : null;
     var list = [
       [full, T('thS1', { min: num(m.min_players) }), [T(all === 1 ? 'thS1one' : 'thS1n', { n: num(all) })],
-        m.is_captain && !full && x.link ? btn('tmShare', 'data-tm="share" data-link="' + esc(x.link) + '"' + name) : ''],
+        m.is_captain && !full && x.link ? btn('thShareLink', 'data-tm="share" data-link="' + esc(x.link) + '"' + name) : '', how],
       m.is_captain && !self.problem
-        ? [full && ok === all, T('thS2'), [T('thS2n', { n: num(ok), all: num(all) })], all > ok ? btn('thRemind', 'data-tm="remind"' + name) : '']
-        : [!self.problem, T('thS2me'), [self.problem ? T(x.why[self.problem] || 'tmWhyProfile') : ''], MAY_FIX[self.problem] ? btn('thGoProfile', 'href="#profile"', 'a') : ''],
+        ? [full && ok === all, T('thS2'), [T('thS2n', { n: num(ok), all: num(all) }), all > ok ? T('thS2how') : ''], all > ok ? btn('thRemind', 'data-tm="remind"' + name) : '']
+        : [!todo, T(!todo || /^(id_not|photo_not|guardian)/.test(self.problem) ? 'thS2id' : 'thS2me'), [todo ? T(todo[0]) : ''], todo && todo[1] ? btn('thGoProfile', 'href="#profile"', 'a') : ''],
       [!!m.paid_at, T('thS3'), [m.paid_at ? '' : x.fee], pay]
     ];
     list.push([false, T('thS4'), [m.status === 'waitlist' || list.every(function (s) { return s[0]; }) ? x.need : T('thS4auto')], '']);
     return '<h3 class="tm-sub">' + esc(T('thSteps')) + '</h3><ol class="th-steps">' + list.map(function (s, i) {
       return '<li' + (s[0] ? ' class="is-done"' : '') + '><span class="th-dot" aria-hidden="true">' + (s[0] ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : num(i + 1)) + '</span>' +
-        '<div class="th-step"><strong>' + esc(s[1]) + (s[0] ? '<span class="acct-visually-hidden">: ' + esc(T('thDone')) + '</span>' : '') + '</strong>' + s[2].filter(Boolean).map(function (t2) { return '<p>' + esc(t2) + '</p>'; }).join('') + s[3] + '</div></li>';
+        '<div class="th-step"><strong>' + esc(s[1]) + (s[0] ? '<span class="acct-visually-hidden">: ' + esc(T('thDone')) + '</span>' : '') + '</strong>' + s[2].filter(Boolean).map(function (t2) { return '<p>' + esc(t2) + '</p>'; }).join('') + (s[4] || '') + s[3] + '</div></li>';
     }).join('') + '</ol>';
   }
   // players who ask to join: the captain sees who, and answers right there

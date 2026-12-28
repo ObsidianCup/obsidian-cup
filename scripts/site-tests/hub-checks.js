@@ -16,6 +16,7 @@ const ready = ROSTER.slice(1).map(r => ({ ...r, problem: null }));
 const CASES = {
   captain: scn(), 'captain-paid': scn(PAID, { ...INV, roster: ready }), player: scn({ is_captain: false, join_code: null }, { roster: ROSTER.slice(1).map(r => ({ ...r, problem: r.player_id === 'u1' ? 'id_not_checked' : null })) }),
   vice: scn({ is_captain: false, join_code: null, ...PAID }, { ...INV, roster: ready, terms: [{ team_id: 't1', vice_id: 'u1' }] }),
+  first: scn({ players: 1, terms: null }, { roster: [R('u1', 'Rina Akter', 'OC-RA427', 'approved', 'id_not_checked')] }),
   waiting: scn({ is_captain: false, join_code: null, my_status: 'requested' }, { roster: [] }),
   futsal: scn({ category: 'Girls, futsal' }, {}, { sport: 'football' }),
   week: scn({ ...PAID, starts_on: day(3) }, { roster: ready, lists: [{ category: 'Girls, open age', team_name: 'Sample Team', players: ['Player Three', 'Rina Akter'] }] }, { starts_on: day(3), ends_on: day(4) }),
@@ -54,11 +55,14 @@ const CASES = {
       ok(await p.evaluate(() => getComputedStyle(document.querySelector('.th-invoice')).visibility === 'visible' && getComputedStyle(document.querySelector('.th-hero h2')).visibility === 'hidden'), 'printing shows only the invoice');
       await p.screenshot({ path: O + '/hub-invoice-print.png' }); await done(p, 'paid'); })(),
     (async () => { const p = await open('player'); await all(p); const s = await txt(p);
-      ok(/Finish your profile\s+ID not checked/.test(s) && /The captain pays by/.test(s) && !/01700000000|T-ABC234/.test(s) && !(await p.$('[id^=pay-]')), 'player: own missing step, no payment box, no team code');
+      ok(/Get your photo and ID checked\s+Send a photo of your ID/.test(s) && /The captain pays for the whole team by/.test(s) && !/01700000000|T-ABC234/.test(s) && !(await p.$('[id^=pay-]')), 'player: own missing step, no payment box, no team code');
       ok(/Player Three/.test(s) && /Volleyball rules/.test(s) && /Sample Venue/.test(s), 'player: squad, rules and tournament are there');
       const pdf = await p.getAttribute('#teamApp a[href$=".pdf"]', 'href'); ok((await p.request.get('http://localhost:8765' + pdf)).ok(), 'the rules PDF is there', pdf); await done(p, 'player'); })(),
+    (async () => { const p = await open('first'); const s = await txt(p);
+      ok(/To add players:/.test(s) && /Share the team link with the people you want/.test(s) && /ask to join/.test(s) && /Add to team/.test(s), 'first day of a captain: how to add players is written out', s.slice(0, 600));
+      await p.click('.g-menu-btn'); await p.waitForTimeout(400); await p.screenshot({ path: O + '/hub-menu.png' }); await done(p, 'first'); })(),
     (async () => { const p = await open('vice'); await all(p); ok(/OC-ABCD1234/.test(await txt(p)), 'vice captain: sees the invoice'); await done(p, 'vice'); })(),
-    (async () => { const p = await open('waiting'); const s = await txt(p); ok(/Waiting for the captain/.test(s) && /Leave this team/.test(s) && /Volleyball rules/.test(s) && !(await p.$('[id^=squad-]')), 'waiting player: says so, rules can be read', s.slice(0, 300)); await done(p, 'waiting'); })(),
+    (async () => { const p = await open('waiting'); const s = await txt(p); ok(/Waiting for the captain/.test(s) && /While you wait/.test(s) && /Leave this team/.test(s) && /Volleyball rules/.test(s) && !(await p.$('[id^=squad-]')), 'waiting player: says so, rules can be read', s.slice(0, 300)); await done(p, 'waiting'); })(),
     (async () => { const p = await open('futsal'); await p.click('[data-fold^=match] summary'); await p.waitForSelector('.th-rule'); const r = await p.innerText('[data-fold^=match]'); ok(/Futsal rules/.test(r) && /FIFA/.test(r) && !/best of 3 sets/.test(r), 'futsal: futsal rules'); await done(p, 'futsal'); })(),
     (async () => { const p = await open('week'); await p.click('[data-fold^=lists] summary'); await p.waitForSelector('.th-list'); ok(/Player Three, Rina Akter/.test(await p.innerText('[data-fold^=lists]')) && !(await p.$('[data-tm=remove]')), 'last 5 days: the team lists open, players cannot change'); await done(p, 'week'); })(),
     (async () => { const p = await open('over'); const s = await txt(p); ok(/tournament is over/.test(s) && !/days to go/.test(s) && !(await p.$('[data-tm=remove], [data-tm=vice], .tm-payform, .tm-link')), 'after the tournament: thanks, nothing left to press'); await done(p, 'over'); })(),

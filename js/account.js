@@ -29,9 +29,19 @@
 
   // ---------- Views ----------
   let lastView = '';
+  // "Step 2 of 5" above every page between signing up and the open account
+  const STEPS = ['consent', 'sports', 'required', 'level', 'history'];
+  function stepLine(view) {
+    const n = STEPS.indexOf(view) + 1, box = n && $(`[data-view="${view}"]`); if (!box) return;
+    let el = box.querySelector('.acct-steps'); if (!el) { el = document.createElement('p'); el.className = 'acct-steps'; box.prepend(el); }
+    const nf = x => ocLang() === 'bn' ? x.toLocaleString('bn-BD') : String(x);
+    el.innerHTML = `<strong>${ocEscape(t('stepOf', { n: nf(n), all: nf(STEPS.length) }))}</strong> <span>${ocEscape(t('stepThen'))}</span>`;
+  }
+  document.addEventListener('oc:language', () => stepLine(lastView));
   function show(view) {
     $$('[data-view]').forEach(el => { el.hidden = el.dataset.view !== view; });
     $('#main').classList.toggle('acct-wrap-app', view === 'app');   // player card beside the profile on wide screens
+    stepLine(view);
     window.scrollTo(0, 0);
     // A new step: screen readers start at its heading, and Tab carries on from there.
     // Not on the first screen, which the browser reads by itself.
@@ -1512,7 +1522,7 @@
     const later = [['laterTeam', 'laterTeamWhy'], ['laterAgreement', 'laterAgreementWhy']];
     if (age === null || (age >= 13 && age < 18 && !profile.guardian_consent_at)) later.push(['laterGuardian', 'laterGuardianWhy']);
     later.push(['laterId', 'laterIdWhy']);
-    $('#laterList').innerHTML = later.map(([a, b]) => `<li><strong>${ocEscape(t(a))}</strong><span>${ocEscape(t(b))}</span></li>`).join('');
+    $('#laterList').innerHTML = later.map(([a, b]) => `<li><strong>${/^later(Team|Id|Guardian)$/.test(a) ? `<a class="acct-link" href="#${a === 'laterTeam' ? 'team' : 'profile'}">${ocEscape(t(a))}</a>` : ocEscape(t(a))}</strong><span>${ocEscape(t(b))}</span></li>`).join('');
     $('#checklist').innerHTML = items.map(i => `
       <li><span class="acct-dot ${i.state === 'done' ? 'is-done' : i.state === 'soon' ? 'is-soon' : ''}" aria-hidden="true">✓</span>
       <span>${i.state === 'todo' && i.go ? `<a class="acct-link" href="#${i.go}">${ocEscape(t(i.key))}</a>` : ocEscape(t(i.key))}</span>
