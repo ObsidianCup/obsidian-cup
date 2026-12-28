@@ -38,7 +38,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   (`team_reminders`), each once (`auto_notices`): captain and vice: join requests waiting a day, paid but not complete (12 and 7 days before),
   new dates or venue (after an hour), match day (1 to 2 days before, needs a venue), thank you. Organisers: how much waits (morning; evening
   if a payment waits). At once: player whose ID or photo is turned down. A person still accepts players and marks payments.
-- Team dashboard (branch `team-dashboard-3`, waits for her yes; third sample 28 Dec: join requests on their own, only the transaction ID): four steps with one
+- Team dashboard (branch `team-dashboard-4`, waits for her yes; third sample 28 Dec: join requests on their own, only the transaction ID): four steps with one
   filled button, the rest in rows that open, picture guide for bKash (`js/bkash.js`). A pasted bKash message leaves only the transaction ID;
   the organiser page compares payments with text from the bKash app. Her bKash number is a personal account (28 Dec), so Send Money
   (`bkashWay` in `js/config.js`); the number itself goes only in Tournaments, never in the repo.
