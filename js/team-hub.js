@@ -90,13 +90,13 @@
     var i = m.info || {}, e = i.events || {}, c = i.event_categories || {}, rows = [];
     var start = e.starts_on || m.starts_on;
     if (start) rows.push([T(e.ends_on && e.ends_on !== start ? 'thDates' : 'thDate'), showDays(start, e.ends_on)]);
-    if (e.venue) rows.push([T('thVenue'), e.venue]);
+    if (e.venue) rows.push([T('thVenue'), e.venue, 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.venue)]);
     rows.push([T('thCategory'), m.category + (c.max_age ? ' (' + T('thUpTo', { n: num(c.max_age) }) + ')' : '')]);
     rows.push([T('thSize'), T('thSizeN', { min: num(m.min_players), max: num(m.max_players) })]);
     if (c.special_role === 'libero' && c.max_special) rows.push([T('thLibero'), T('thUpToN', { n: num(c.max_special) })]);
     if (c.special_role === 'goalkeeper' && c.max_special) rows.push([T('thKeeper'), T('thUpToN', { n: num(c.max_special) })]);
     if (start) rows.push([T('thLock'), showDay(shift(start, -5))]);
-    return '<dl class="th-facts">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
+    return '<dl class="th-facts">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + (r[2] ? '<a href="' + esc(r[2]) + '" target="_blank" rel="noopener">' + esc(r[1]) + '</a>' : esc(r[1])) + '</dd></div>'; }).join('') + '</dl>';
   }
 
   // one row that opens in place; side = the short answer, so most people need not open it

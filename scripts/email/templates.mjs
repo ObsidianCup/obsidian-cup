@@ -75,6 +75,8 @@ function tournamentRows(e, lang) {
     [w.contact, INSTAGRAM[e.sport] ? `Instagram @${INSTAGRAM[e.sport]}` : ''],
   ].filter((r) => r[1]);
 }
+// The venue opens in the phone's map app.
+const mapLink = (venue) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`;
 const heading = (t, lang) => (t.own || t.list.length === 1 ? WORDS[lang].one : WORDS[lang].many);
 function tournamentHtml(t, lang) {
   if (!t.list.length) return '';
@@ -82,7 +84,7 @@ function tournamentHtml(t, lang) {
 <p style="margin:0 0 4px;font-size:13px;color:#4a5a5e;">${esc(heading(t, lang))}</p>
 ${t.list.map((e, i) => `<p style="margin:${i ? '18px' : '0'} 0 8px;font-size:18px;line-height:1.4;font-weight:bold;color:#0b1012;">${esc(e.name)}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${tournamentRows(e, lang).map(([k, v]) =>
-    `<tr><td style="padding:3px 16px 3px 0;font-size:14px;line-height:1.5;color:#4a5a5e;vertical-align:top;white-space:nowrap;">${esc(k)}</td><td style="padding:3px 0;font-size:14px;line-height:1.5;color:#1a1a1a;vertical-align:top;">${esc(v)}</td></tr>`).join('')}</table>`).join('\n')}
+    `<tr><td style="padding:3px 16px 3px 0;font-size:14px;line-height:1.5;color:#4a5a5e;vertical-align:top;white-space:nowrap;">${esc(k)}</td><td style="padding:3px 0;font-size:14px;line-height:1.5;color:#1a1a1a;vertical-align:top;">${k === WORDS[lang].venue ? `<a href="${esc(mapLink(v))}" style="color:#1a1a1a;">${esc(v)}</a>` : esc(v)}</td></tr>`).join('')}</table>`).join('\n')}
 </div>`;
 }
 const tournamentText = (t, lang) => (t.list.length

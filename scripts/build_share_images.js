@@ -26,8 +26,9 @@ const html = (kicker, title, photo, art) => `<!doctype html><html><head><meta ch
 @font-face{font-family:F;font-weight:500;src:url(/assets/fonts/figtree-latin-500-normal.woff2)}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#0b1012;color:#eeeae3;font-family:F,sans-serif;position:relative}
 .glow{position:absolute;inset:0;background:radial-gradient(70% 90% at 15% 0%,rgba(215,233,236,.18),transparent 60%)}
-.photo{position:absolute;right:0;top:0;width:58%;height:100%;background:url(/assets/photos/${photo}) center/cover;filter:saturate(.9) contrast(1.05) brightness(.8)}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1012 0%,rgba(11,16,18,.85) 22%,rgba(11,16,18,.2) 60%,rgba(11,16,18,.35) 100%)}
+.photo{position:absolute;right:0;top:0;width:58%;height:100%;background:url(/assets/photos/${photo}) center/cover;filter:saturate(.9) contrast(1.05) brightness(.8);
+ -webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,#000 55%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,#000 55%)}
+.photo::after{content:"";position:absolute;inset:0;background:rgba(11,16,18,.25)}
 .art{position:absolute;right:${photo ? '6%' : '4%'};bottom:-4%;height:${photo ? '70%' : '108%'};aspect-ratio:.7;background:#d7e9ec;opacity:${photo ? '.22' : '.16'};
  -webkit-mask:url(/assets/lineart/${art}.svg) center/contain no-repeat;mask:url(/assets/lineart/${art}.svg) center/contain no-repeat}
 .txt{position:absolute;left:72px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;gap:22px}
