@@ -33,7 +33,7 @@
       if(table==='teams') return {data:scn.teamRows||[],error:null};
       if(table==='team_payments') return {data:scn.payRows||[],error:null};
       if(table==='parent_notices') return window.__parentRow ? {data:await window.__parentRow(),error:null} : {data:null,error:{message:'no such table'}};
-      if(table==='id_submissions' && scn.admin && st.eq && st.eq.player_id){ const q=(scn.idQueue||[]).find(x=>x.player_id===st.eq.player_id); return {data:q?{submitted_at:window.__resent||q.submitted_at}:null,error:null}; }
+      if(table==='id_submissions' && scn.admin && st.eq && st.eq.player_id){ const q=(window.__sql?(await window.__sql('admin_id_queue',{})).data||[]:scn.idQueue||[]).find(x=>x.player_id===st.eq.player_id); return {data:q?{submitted_at:window.__resent||q.submitted_at}:null,error:null}; }
       if(table==='team_members') return {data:scn.memberRows||[],error:null};
       if(table==='id_submissions') return {data:scn.idSub||null,error:null};
       if(table==='player_stories'){ if(st.op==='delete') scn.stories=(scn.stories||[]).filter(x=>x.id!==(st.eq||{}).id); return {data:st.op==='select'?(scn.stories||[]).slice():null,error:null}; }
