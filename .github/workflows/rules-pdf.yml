@@ -1,0 +1,54 @@
+# When the rules change, builds the PDFs in assets/rules/ again from the same words
+# (scripts/build_rules_pdf.py) and saves them to main, so the PDF and the Rules page
+# always agree. No secrets here.
+name: Rules PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pages/rules.html
+      - docs/translation/bn-received.json
+      - site.json
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Build again even if the rules did not change
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rules-pdf
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'ObsidianCup/obsidian-cup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write      # saves the new PDFs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Build
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python3 scripts/build_rules_pdf.py $FORCE
+      - name: Save if something changed
+        run: |
+          git add assets/rules
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rules PDF built again from the Rules page"
+          for try in 1 2 3; do
+            if git push origin HEAD:main; then git push origin HEAD:redesign; exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1

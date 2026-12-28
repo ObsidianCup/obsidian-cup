@@ -8491,6 +8491,20 @@
   "placeholder": false
  },
  {
+  "id": "rules6-01",
+  "section": "Rules page: list of rules (28 Dec 2026)",
+  "en": "Download PDF (English)",
+  "bn": "PDF ডাউনলোড (English)",
+  "placeholder": false
+ },
+ {
+  "id": "rules6-02",
+  "section": "Rules page: list of rules (28 Dec 2026)",
+  "en": "Download PDF (বাংলা)",
+  "bn": "PDF ডাউনলোড (বাংলা)",
+  "placeholder": false
+ },
+ {
   "id": "stories-29",
   "section": "Player stories page",
   "en": "Your name (optional)",

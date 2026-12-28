@@ -71,6 +71,7 @@ Instagram's own browser). Design and test every change there first, then on lapt
   also `js/lang.js` and `js/oc-accounts.js` (OC_TEXT)
 - Pages other than home: `pages/`; each has its own `js/page-*.js` (no inline scripts or styles)
 - Database: `supabase/migrations/` (numbered), tests in `supabase/tests/`
+- Rules PDF for players: `assets/rules/`, built from `pages/rules.html` by `scripts/build_rules_pdf.py`; never edit it by hand
 - Legal texts (English source): `docs/legal/legal-texts-en-v1.md`
 - Plans: `docs/PERFECTION-PLAN.md`, `docs/SEASON-5-LAUNCH-PLAN.md`, `docs/PLAYER-ACCOUNTS-PLAN.md`
 - Security state: `docs/SECURITY.md`

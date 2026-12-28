@@ -575,6 +575,7 @@ html[lang="bn"] .g-rules > li::before { content: counter(rule, bengali); }
   html .br .g-event .g-champ + .g-champ { padding-left: 0; border-left: 0 !important; }
 }
 .g-rules > li { scroll-margin-top: 88px; }
+.g-rulepdf { gap: var(--s3); padding: var(--s4) 0 0; }
 .g-rulefind { max-width: 70ch; margin-top: var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-m); }
 .g-rulefind summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 var(--s6); cursor: pointer; font-weight: 500; list-style: none; }
 .g-rulefind summary::-webkit-details-marker { display: none; }

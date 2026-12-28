@@ -62,8 +62,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   12 players with the captain (already the default and in the Rules). Form values: project Library, `season-5/`. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
-- Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
-
+- Rules in the menu (`rulesVisible: true`). Analytics off. No cookies. Rules PDF (28 Dec): `/assets/rules/obsidian-cup-rules.pdf` and `-bn.pdf`,
+  built from the Rules page by `scripts/build_rules_pdf.py`; `rules-pdf.yml` builds them again when the rules change.
 - **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
   `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
@@ -96,7 +96,7 @@ Older open questions:
 - Season 4 team lists (U19 boys 5 teams, girls open age 6 teams).
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?
-- Rules page: slot order and forfeit timing disagree; no futsal rules yet.
+- Rules page does not say that players must be 13 or older (Questions and the Terms do). Add it?
 
 ## Next work, in order
 
@@ -108,7 +108,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, stories-29 to 31, acct.cardNoTournament,
+Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, rules6-01, 02, the first page of the Bangla rules PDF, stories-29 to 31, acct.cardNoTournament,
 cardGoTeam, sportNoFacts, sportAdd, story form counter in `js/page-experiences.js`.
 Claude drafts she has not checked yet: 28 Dec (delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
 errExists, errEmailNotAllowed, levelNeed, codeNeedOk, laterIntro, laterIdWhy, privId, checkId, ppBIdHow, faq-13, 15, 30, 31,
