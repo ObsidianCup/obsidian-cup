@@ -126,8 +126,8 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
   sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`). The .webp copies (share images only) are unsharpened.
-- Privacy Notice 1.5 (ID photos, parent email, coach, stories; Bangla copy in `legal/bn/`) is written, NOT live. After Nur runs
-  the seed: `privacy: '1.5'` in `js/oc-accounts.js`, and the version in `fake-supabase.js` and `account-flows.js`. Never before.
+- Privacy Notice 1.5 is live (28 Dec), Bangla copy in `legal/bn/`: players agree again at log in. Before raising a version, run
+  `site-check.yml` and read its log: it lists texts the database does not know yet.
 - `pages/fixtures.html` with `tournamentActive: true` shows only a heading from `js/config.js` (still Season 4,
   English only), no match list. Needs the Season 5 dates first.
 - Team, category and payment problems found while reading the code on 28 Dec are with the registration thread.

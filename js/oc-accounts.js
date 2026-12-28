@@ -9,7 +9,7 @@
 // to make every player agree again.
 const OC_LEGAL = {
   terms: '1.2',
-  privacy: '1.4',
+  privacy: '1.5',
   media: '1.0',
   dob_declaration: '1.2',
   media_feature: '1.0',

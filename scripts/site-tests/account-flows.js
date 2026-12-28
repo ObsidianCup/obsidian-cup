@@ -66,7 +66,7 @@ for(const kind of ['slow','tap']){const p=await open(b,{scn:{session:false},capt
  const m=await txt(p,'#authErr');ok(/security check did not load/i.test(m),'blocked security check gives a clear message',m);ok(!(await p.$eval('#authSubmit',e=>e.dataset.busy)),'button not stuck after blocked check');await p.context().close();}
 // ---------- consent, sports ----------
 for(const lang of ['en','bn']){
- let p=await open(b,{scn:{consents:[['terms','1.1'],['privacy','1.3'],['dob_declaration','1.2']].map(([k,v])=>({doc_key:k,doc_version:v,choice:'accepted'}))},lang});
+ let p=await open(b,{scn:{consents:[['terms','1.1'],['privacy','1.4'],['dob_declaration','1.2']].map(([k,v])=>({doc_key:k,doc_version:v,choice:'accepted'}))},lang});
  await p.waitForSelector('[data-view="consent"]:not([hidden])');ok(true,`${lang} old agreement asks again`);
  await p.click('#consentBtn');ok((await txt(p,'#consentMsg')).length>5,`${lang} consent needs all boxes`);
  ok(await p.$$eval('#cTermsText a,#cPrivacyText a',a=>a.length===2&&a.every(x=>x.href.includes('legal.html?doc='))),`${lang} consent links to documents`);
