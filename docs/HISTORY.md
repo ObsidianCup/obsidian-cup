@@ -685,3 +685,10 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
 - 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
   `js/account.js`; #authMsg at the top is only for notices). Test: `login-error-checks.js`.
 
+## Moved from HANDOVER, 28 Dec 2026
+
+- 28 Dec: banners fit the screen height as well as the width (`100svh` rules at the end of `css/pages-v2.css` and
+  `css/home-v2.css`): title and lead show on opening from 320 px phones to big screens and short laptop windows.
+  About: huddle on the right with the words beside it on wide screens, photo above the words on upright ones. Sideways
+  scrollbar on About, Past seasons and Volleyball gone (partner strip uses 100vw; `.v2p main` clips it). Partner logos can
+  be swiped on phones (`swipe` in `js/flair.js`, test `swipe-checks.js`).

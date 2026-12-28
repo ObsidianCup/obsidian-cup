@@ -140,11 +140,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
-- 28 Dec: banners fit the screen height as well as the width (`100svh` rules at the end of `css/pages-v2.css` and
-  `css/home-v2.css`): title and lead show on opening from 320 px phones to big screens and short laptop windows.
-  About: huddle on the right with the words beside it on wide screens, photo above the words on upright ones. Sideways
-  scrollbar on About, Past seasons and Volleyball gone (partner strip uses 100vw; `.v2p main` clips it). Partner logos can
-  be swiped on phones (`swipe` in `js/flair.js`, test `swipe-checks.js`).
 - 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
   one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
   Volleyball page banner: enhanced `block-at-net-2.webp`, with the original pixels on the hitter's name and sleeve; the
