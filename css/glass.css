@@ -529,6 +529,7 @@ html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwar
   .g-login-short { display: inline; }
 }
 @media (max-width: 380px) { .g-brand span { font-size: 1rem; } }
+@media (max-width: 350px) { .g-brand span { font-size: 0.875rem; } .g-brand { gap: 8px; } .g-header-inner, .g-tools { gap: 8px; } }
 .g-menu:focus { outline: none; }
 
 /* Menu links sit in the middle of the bar, whatever is on the right

@@ -124,12 +124,38 @@ html.m-on .v2p .br-pagehead h1 { -webkit-background-clip: text; background-clip:
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* About: the team huddle is a tall photo, so its banner reaches further down and shows the
-   whole circle of players, heads to shoes (owner, 28 Dec 2026) */
-.v2p .br-pagehead:has(.br-pos-huddle) { padding-top: clamp(300px, 43vw, 560px); }
-.v2p .br-pos-huddle { object-position: 50% 80%; }
-@media (max-width: 700px) {
-  .v2p .br-pagehead:has(.br-pos-huddle) { padding-top: 400px; }
-  .v2p .br-pos-huddle { height: 460px; object-position: 50% 80%;
-    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 110px); mask-image: linear-gradient(to top, transparent 0, #000 110px); }
+/* Banners fit the screen, not only its width (owner, 28 Dec 2026): on a short laptop window the
+   title and the line under it show as soon as the page opens. 73px is the menu bar; the rest is
+   the room the words need. */
+.v2p main { overflow-x: clip; }   /* full-width strips use 100vw, which counts the scrollbar too */
+@media (min-width: 701px) {
+  .v2p .br-pagehead:has(.br-pagehead-photo) { padding-top: clamp(72px, min(28vw, 100svh - 73px - 352px), 380px); padding-bottom: clamp(32px, 5svh, 72px); }
+  .v2p .br-pagehead:has(.br-pagehead-photo) h1 { font-size: clamp(2.75rem, min(6.4vw, 11.5svh), 6rem); }
 }
+
+/* About: the team huddle is a tall photo in a wide banner, so it gets its own layout.
+   Upright screens: the photo on top, the words under it. */
+.v2p .br-pagehead:has(.br-pos-huddle) { --hud: clamp(230px, min(100svh - 295px, 108vw), 620px); padding-top: calc(var(--hud) - 40px); padding-bottom: 32px; margin-bottom: var(--s8); }
+.v2p .br-pagehead:has(.br-pos-huddle) h1 { font-size: clamp(2rem, 9.4vw, 5rem); margin-bottom: 0; }
+.v2p .br-pagehead:has(.br-pos-huddle) .g-lead { margin-top: var(--s4); }
+.v2p .br-pos-huddle { height: var(--hud); object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 90px); mask-image: linear-gradient(to top, transparent 0, #000 90px); }
+.v2p .br-pagehead:has(.br-pos-huddle)::before { background: linear-gradient(to top, rgba(10, 13, 15, 1) 0, rgba(10, 13, 15, 0.75) 200px, rgba(10, 13, 15, 0) 300px); }
+/* Wide screens: the whole circle on the right, the words beside it. */
+@media (min-width: 701px) and (min-aspect-ratio: 11/10) {
+  .v2p .br-pagehead:has(.br-pos-huddle) { --hud: clamp(300px, 100svh - 73px, 660px); min-height: var(--hud); padding-top: 20px; padding-bottom: clamp(20px, 6svh, 48px);
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .v2p .br-pagehead:has(.br-pos-huddle) h1 { font-size: clamp(2rem, min(5.6vw, 13svh), 5rem); max-width: 5.6em; }
+  .v2p .br-pagehead:has(.br-pos-huddle) .g-lead { max-width: 30ch; }
+  .v2p .br-pos-huddle { left: auto; right: 0; width: min(calc(var(--hud) * 1.45), 78%); height: 100%; object-position: 50% 80%; --hud-right: #000;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%, #000 92%, var(--hud-right) 100%), linear-gradient(to top, transparent 0, #000 90px);
+    mask-image: linear-gradient(to right, transparent 0, #000 38%, #000 92%, var(--hud-right) 100%), linear-gradient(to top, transparent 0, #000 90px);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .v2p .br-pagehead:has(.br-pos-huddle)::before { background: none; }
+}
+/* big screens: the banner stops before the window does, so its right edge fades as well */
+@media (min-width: 1300px) and (min-aspect-ratio: 11/10) { .v2p .br-pos-huddle { --hud-right: transparent; } }
+/* a banner with a row of numbers is taller, so its shade reaches further up behind the words */
+.v2p .br-pagehead:has(.br-pagehead-photo):has(.br-stats)::before { background:
+    linear-gradient(to top, rgba(10, 13, 15, 1) 0%, rgba(10, 13, 15, 0.78) 45%, rgba(10, 13, 15, 0.25) 80%, rgba(10, 13, 15, 0.3) 100%),
+    linear-gradient(90deg, rgba(10, 13, 15, 0.6) 0%, rgba(10, 13, 15, 0) 62%); }
