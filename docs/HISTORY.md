@@ -640,3 +640,34 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   gallery (all non-futsal photos). Her 10 new photos added to Glimpse of us. Heading white-block bug
   in showy mode fixed. Next: offer the same layout for Past seasons and Futsal.
 
+## Moved from the handover log, 28 Dec 2026
+
+- 20 Dec: she found the gold cheap and the film photos stretched. Fixed the stretch (object-fit
+  lived in home.css), photo wall back, three-palette study, she chose Obsidian ice: home is ice now.
+  Next: sample of the other pages in the new home style (bright photo headers, no faint drawings
+  over photos, calmer headings, less repetition).
+
+- 18 Dec: NEW HOME LOOK LIVE (owner said yes after two samples): warm gold palette, see
+  `.ux-profile.md` "Home page, warm gold". `css/home-v2.css`; home.css, page-home.js and hero.js no
+  longer load on the home page. Volleyball panel uses her new photo `set-at-net.webp`. New Bangla
+  lines home-v2-01..06 (Claude drafts, for her to read). Next: offer the warm look for other pages.
+
+- 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
+  Tests: database 355 pass, admin-checks and account-flows all ok.
+- 17 Dec: rules review. Design rule decided (small fixes live, new looks sample first).
+  Rule files rewritten to Anthropic's CLAUDE.md guide: short `CLAUDE.md`, topic rules in
+  `.claude/rules/` (bangla, design, database), old handover moved to `docs/HISTORY.md`,
+  outdated lines fixed in `.ux-profile.md`, legal texts and README.
+- 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
+  run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
+- 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
+  public pages (owner); no school or contact details next to them.
+
+- 23 Dec: practice run fixes (`js/account.js`, `js/account-team.js`): coming back from another app no
+  longer reloads the account and empties the details form; a team link survives sign-up (kept 7 days
+  in localStorage, the confirmation email opens a new tab); the ID form opens right after the photo is
+  saved; no pay form without a bKash number; clearer words for players and after paying.
+  Tests: database 357 pass, team, sign-up and account checks pass. Bangla drafts for her to read:
+  tmJoinLogin, tmPlaceLeft, tmRdCaptainPays.
+
+- 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. The set-at-net photo is from Obsidian Cup (owner, 25 Dec 2026), so it stays. Do not ask again.

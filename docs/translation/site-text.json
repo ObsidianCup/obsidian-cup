@@ -814,7 +814,7 @@
  {
   "id": "faq-13",
   "section": "Questions page",
-  "en": "No. A team's slot is confirmed only after the entry fee is paid and we have checked the payment. From Season 5, the captain enters the bKash transaction ID in the team's registration on this website and we confirm the slot there.",
+  "en": "No. A team's place is confirmed only after the entry fee is paid, we have checked the payment and every player is ready. The captain enters the bKash transaction ID in the team's registration on this website, and the place is confirmed there.",
   "bn": "না। নিবন্ধন খোলা থাকলে ফর্ম জমা দেওয়া শুধু প্রথম ধাপ। পেমেন্ট পাওয়ার পর এবং ইনভয়েস দেওয়া হলে স্লট নিশ্চিত হয়। নির্দিষ্ট ইভেন্টের পেমেন্ট নির্দেশনা অনুসরণ করে ট্রানজেকশন আইডি ও স্ক্রিনশট obsidiancup.official@gmail.com-এ ইমেইল করুন।",
   "placeholder": false
  },
@@ -828,7 +828,7 @@
  {
   "id": "faq-15",
   "section": "Questions page",
-  "en": "Your slot is not confirmed until the transaction ID is entered. Without it we cannot match the payment to your team, so enter it as soon as you pay.",
+  "en": "Your place is not confirmed until the transaction ID is entered. Without it we cannot match the payment to your team, so enter it as soon as you pay.",
   "bn": "আপনার স্লট নিশ্চিত হবে না। ট্রানজেকশন আইডি ও স্ক্রিনশট ছাড়া আমরা পেমেন্ট দলের সাথে মেলাতে পারব না।",
   "placeholder": false
  },
@@ -1591,7 +1591,7 @@
  {
   "id": "acct.laterIntro",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "Nothing to do yet. When you or your captain register a team for an event, we will ask for these, and you can finish them in a few minutes:",
+  "en": "Get these ready before the next tournament. Checking takes time, so early is better:",
   "bn": "এখনই কিছু করার নেই। আপনি অথবা আপনার অধিনায়ক কোনো ইভেন্টে দলের নিবন্ধন করলে আমরা নিচের তথ্যগুলো চাইব। কয়েক মিনিটেই সেগুলো পূরণ করতে পারবেন:",
   "placeholder": false
  },
@@ -1633,7 +1633,7 @@
  {
   "id": "acct.laterIdWhy",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "To confirm your age for the category. It is private and deleted 30 days after the event.",
+  "en": "To confirm your name and age. It is private, and deleted after the check.",
   "bn": "বিভাগ অনুযায়ী আপনার বয়স নিশ্চিত করার জন্য এটি প্রয়োজন। এটি গোপন রাখা হবে এবং ইভেন্টের ৩০ দিন পর মুছে ফেলা হবে।",
   "placeholder": false
  },
@@ -1682,7 +1682,7 @@
  {
   "id": "acct.checkId",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "ID photo (asked when you register for a tournament)",
+  "en": "ID photo (send it from your profile)",
   "bn": "পরিচয়পত্রের ছবি (টুর্নামেন্টে নিবন্ধনের সময় চাওয়া হবে)",
   "placeholder": false
  },
@@ -2900,35 +2900,35 @@
  {
   "id": "stories-19",
   "section": "Player stories page",
-  "en": "Obsidian Volleyball Cup — Season 4",
+  "en": "Obsidian Volleyball Cup, Season 4",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "stories-20",
   "section": "Player stories page",
-  "en": "Obsidian Futsal Cup — Season 1",
+  "en": "Obsidian Futsal Cup, Season 1",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "stories-21",
   "section": "Player stories page",
-  "en": "Obsidian Volleyball Super Cup — Season 3",
+  "en": "Obsidian Volleyball Super Cup, Season 3",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "stories-22",
   "section": "Player stories page",
-  "en": "Obsidian Volleyball All Stars Cup — Season 2",
+  "en": "Obsidian Volleyball All Stars Cup, Season 2",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "stories-23",
   "section": "Player stories page",
-  "en": "Obsidian Volleyball Cup — Season 1",
+  "en": "Obsidian Volleyball Cup, Season 1",
   "bn": "",
   "placeholder": false
  },
@@ -4251,7 +4251,7 @@
  {
   "id": "acct.privId",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "when an event asks for it: private, and deleted 30 days after the event.",
+  "en": "to check your name and age: private, and deleted after the check.",
   "bn": "কোনো টুর্নামেন্টে চাওয়া হলে: গোপন থাকে, আর টুর্নামেন্ট শেষ হওয়ার ৩০ দিন পর মুছে ফেলা হয়।",
   "placeholder": false
  },
@@ -6379,7 +6379,7 @@
  {
   "id": "reg3-13",
   "section": "Register page (30 Nov 2026)",
-  "en": "The captain pays by bKash to the number shown on this website and enters the transaction ID. Once we see the payment and every player is ready, the slot is confirmed.",
+  "en": "The captain pays by bKash to the number shown on this website and enters the transaction ID. Once we see the payment and every player is ready, the place is confirmed.",
   "bn": "",
   "placeholder": false
  },
@@ -8138,6 +8138,55 @@
   "section": "Player account pages (log in, profile, admin)",
   "en": "Another account has the same name and date of birth: {codes}. Check it is not the same person.",
   "bn": "একই নাম ও জন্মতারিখের আরেকটা অ্যাকাউন্ট আছে: {codes}। একই মানুষ কি না দেখে নিন।",
+  "placeholder": false
+ },
+ {
+  "id": "acct.ppBIdHow",
+  "section": "Player account",
+  "en": "Send a photo of your ID. Organisers check it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "faq-30",
+  "section": "Questions page",
+  "en": "What happens if we pay late?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "faq-31",
+  "section": "Questions page",
+  "en": "The payment deadline is shown on the team's page. After it, every day of delay adds 100 taka, for a limited number of days. If the fee is still unpaid after that, the team's place is released.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "regopen-1",
+  "section": "Registration open (shown when the switch is on)",
+  "en": "Season 5 registration is open. The captain starts the team here and shares one link; players join with it.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "regopen-2",
+  "section": "Registration open (shown when the switch is on)",
+  "en": "Register a team",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "regopen-3",
+  "section": "Registration open (shown when the switch is on)",
+  "en": "Registration is open. Start a team on this website.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "footerReg",
+  "section": "Registration open (shown when the switch is on)",
+  "en": "Team registration",
+  "bn": "",
   "placeholder": false
  }
 ]

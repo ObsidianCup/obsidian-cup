@@ -1464,6 +1464,7 @@
       card.dataset.sport = sp0;
       card.dataset.height = p.height_cm ? p.height_cm + ' cm' : '';
       card.dataset.verified = p.verified_at ? '1' : '';
+      card.dataset.joined = p.created_at || '';   // Founding player badge
       document.dispatchEvent(new CustomEvent('oc:card'));
     }
     $('#pcDob').textContent = p.date_of_birth

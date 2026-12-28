@@ -120,6 +120,7 @@ function glassLinks() {
     ['pages/about.html', 'navAbout', 'About'],
     ['pages/faq.html', 'navQuestions', 'Questions'],
   ];
+  if (SITE_CONFIG.registrationOpen) links.push(['pages/register.html', 'navRegister', 'Register']);
   if (SITE_CONFIG.tournamentActive) links.push(['pages/fixtures.html', 'navFixtures', 'Fixtures']);
   if (SITE_CONFIG.rulesVisible) links.push(['pages/rules.html', 'navRules', 'Rules']);
   const here = location.pathname.replace(/\/$/, '/index.html');
@@ -275,6 +276,8 @@ function injectGlassChrome() {
           <li><a href="https://www.facebook.com/share/1Cb8jWH5Gy/" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="${p('pages/experiences.html')}" data-key="navExperiences">Player stories</a></li>
           <li><a href="mailto:${SITE_CONFIG.contactEmail}" data-key="footerEmail">Email us</a></li>
+          <li><a href="${p('pages/register.html')}" data-key="footerReg">Team registration</a></li>
+          <li><a href="${p('pages/rules.html')}" data-key="navRules">Rules</a></li>
           ${SITE_CONFIG.accountsEnabled ? `<li><a href="${p('pages/legal.html')}?doc=privacy" data-key="footerPrivacy">Privacy</a></li><li><a href="${p('pages/legal.html')}?doc=terms" data-key="footerTerms">Terms</a></li>` : ''}
         </ul></nav>
       </div>
@@ -291,6 +294,9 @@ function injectGlassChrome() {
 // The language pass runs once more when the page is ready, for parts other scripts add later.
 // The menu words switch to the menu button whenever they do not fit on one line (longer Bangla words,
 // an extra link such as Rules, mid-size screens). Measured, not guessed from the screen width.
+function ocShowRegistration() {
+  document.querySelectorAll('[data-reg]').forEach(el => { el.hidden = (el.dataset.reg === 'open') !== !!SITE_CONFIG.registrationOpen; });
+}
 function ocFitNav() {
   const header = document.querySelector('.g-header');
   const inner = header && header.querySelector('.g-header-inner');
@@ -313,6 +319,7 @@ function ocBootChrome() {
     if (document.body.classList.contains('theme-glass')) injectGlassChrome();
     else { injectNav(); injectFooter(); injectBackToTop(); }
   }
+  ocShowRegistration();
   if (typeof initLanguage === 'function') initLanguage();
   ocFitNav();
 }

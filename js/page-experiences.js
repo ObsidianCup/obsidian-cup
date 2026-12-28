@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const bn = () => document.documentElement.lang === 'bn';
   const MSG = {
-    email: ['Check the email address, for example name@gmail.com.', 'ইমেইল ঠিকানাটি দেখে নিন, যেমন name@gmail.com।'],
-    tourney: ['Choose the tournament you were at.', 'আপনি যে টুর্নামেন্টে ছিলেন, সেটি বেছে নিন।'],
-    message: ['Write at least 20 characters so we know what it was like.', 'কমপক্ষে ২০টি অক্ষর লিখুন, যাতে আমরা আপনার অভিজ্ঞতাটা বুঝতে পারি।'],
+    email: ['Check the email address, for example name@gmail.com.', 'ইমেইল ঠিকানাটা দেখে নিন, যেমন name@gmail.com।'],
+    tourney: ['Choose the tournament you were at.', 'কোন টুর্নামেন্টের গল্প, সেটা বেছে নিন।'],
+    message: ['Write at least 20 characters so we know what it was like.', 'অন্তত ২০টি অক্ষর লিখুন, যাতে অভিজ্ঞতাটা বোঝা যায়।'],
     done: ['Thanks. Your story reached the organisers.', 'ধন্যবাদ, গল্পটা আয়োজকদের কাছে পৌঁছে গেছে।'],
     mail: to => [`Could not send it from here, so your email app should open with the message ready. If it does not, email it to ${to}.`, `এখান থেকে পাঠানো গেল না, তাই ইমেইল অ্যাপে মেসেজটা তৈরি অবস্থায় খোলার কথা। না খুললে ${to} ঠিকানায় ইমেইল করুন।`],
   };

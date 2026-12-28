@@ -33,3 +33,7 @@ organiser sees, a parent's no, the email text. Runs the real migrations in an in
 (`PGLITE=<folder with @electric-sql/pglite>`).
 
 `login-error-checks.js`: a wrong password or unfinished sign-up shows its message on screen, right above the button.
+
+`quality-checks.js`: accessibility (axe-core, `AXE=/path/to/axe.min.js`), jumping
+layout and page weight on every page, and the registration switch
+(`registrationOpen` in `js/config.js`) off and on.

@@ -108,9 +108,9 @@ const TRANSLATIONS = {
     faq1q4: "What sports do you cover?",
     faq1a4: "Volleyball is where we started, and futsal has now joined the story. More sports, more athletes, and more carefully run tournament stages are part of the plan.",
     faq2q1: "Does filling the registration form confirm my team's spot?",
-    faq2q1a: "No. A team's slot is confirmed only after the entry fee is paid and we have checked the payment. From Season 5, the captain enters the bKash transaction ID in the team's registration on this website and we confirm the slot there.",
+    faq2q1a: "No. A team's place is confirmed only after the entry fee is paid, we have checked the payment and every player is ready. The captain enters the bKash transaction ID in the team's registration on this website, and the place is confirmed there.",
     faq2q2: "What happens if we pay but don't enter the transaction ID?",
-    faq2a2: "Your slot is not confirmed until the transaction ID is entered. Without it we cannot match the payment to your team, so enter it as soon as you pay.",
+    faq2a2: "Your place is not confirmed until the transaction ID is entered. Without it we cannot match the payment to your team, so enter it as soon as you pay.",
     faq2q3: "What is the refund policy?",
     faq2a3: "If your team cannot participate, send a written cancellation via email at least 24 hours before the event and we will issue a 50% refund. No refund is issued after this window.",
     faq2q4: "Can we change a player after registering?",
@@ -127,7 +127,7 @@ const TRANSLATIONS = {
 
   bn: {
     navHome: "হোম", navFutsal: "ফুটসাল", navVolleyball: "ভলিবল", navTournaments: "টুর্নামেন্ট", navAbout: "আমাদের সম্পর্কে",
-    navFaq: "প্রশ্নোত্তর", navRegister: "নিবন্ধন",
+    navFaq: "প্রশ্নোত্তর", navRegister: "রেজিস্ট্রেশন",
     heroEst: "প্রতিষ্ঠিত ২০২৬", heroLocation: "ঢাকা · বাংলাদেশ",
     heroTitle: "Obsidian Cup",
     heroTagline: "লেগেসিতে খোদাই · অবসিডিয়ানে মুকুটপ্রাপ্ত",

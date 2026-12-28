@@ -17,10 +17,10 @@ for(const lang of ['en','bn'])for(const w of [1280,768,375]){const c=await ctx(b
 ok(true,'accounts-on crawl finished (failures listed above, if any)');
 // home with accounts on
 {const c=await ctx(b,{w:1280});const p=await c.newPage();await p.goto('http://localhost:8765/');await p.waitForTimeout(500);
- ok(await p.$eval('#flowTitle',e=>!!e.offsetParent),'steps section shows when accounts are on');ok(await p.$eval('.g-actions [data-needs-accounts]',e=>!!e.offsetParent),'create account button shows when accounts are on');
+ ok(await p.$eval('.g-login',e=>!!e.offsetParent),'log in button shows when accounts are on');
  await p.screenshot({path:S+'/shots2/home-accounts-on.png'});
  // (c) the two sport panels are real links you can reach with the keyboard (tabs replaced 28 Nov 2026)
- const sp=await p.$$eval('.br-sport',els=>els.map(e=>[e.tagName,e.getAttribute('href'),e.offsetWidth>0]));
+ const sp=await p.$$eval('.v2-sport',els=>els.map(e=>[e.tagName,e.getAttribute('href'),e.offsetWidth>0]));
  ok(sp.length===2&&sp.every(x=>x[0]==='A'&&x[2])&&sp[0][1].includes('volleyball')&&sp[1][1].includes('futsal'),'two sport panels link to Volleyball and Futsal',sp);
  await c.close();}
 // (b) reduced motion

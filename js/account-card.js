@@ -334,7 +334,7 @@
     var EXTRA = [
       { id: 'og', name: 'ppBOg', how: 'ppBOgHow', icon: '<path d="M12 2l2.6 6.2L21 9l-5 4.4L17.5 20 12 16.7 6.5 20 8 13.4 3 9l6.4-.8z"/>', earned: function () { return card.dataset.og === '1'; } },
       { id: 'veteran', name: 'ppBVeteran', how: 'ppBVeteranHow', icon: '<path d="M6 3h12v6l-6 4-6-4z"/><path d="M6 13l6 4 6-4M6 17l6 4 6-4"/>', earned: function () { return Number(card.dataset.seasons || 0) >= 2; } },
-      { id: 'founding', name: 'ppBFounding', how: 'ppBFoundingHow', icon: '<path d="M4 20h16M6 20V10l6-6 6 6v10"/><path d="M10 20v-5h4v5"/>', earned: function () { return !!txt('#pcCode') && !(window.SITE_CONFIG && SITE_CONFIG.registrationOpen); } }
+      { id: 'founding', name: 'ppBFounding', how: 'ppBFoundingHow', icon: '<path d="M4 20h16M6 20V10l6-6 6 6v10"/><path d="M10 20v-5h4v5"/>', earned: function () { return !!txt('#pcCode') && (!SITE_CONFIG.foundingUntil || new Date(card.dataset.joined || 0) < new Date(SITE_CONFIG.foundingUntil + 'T00:00:00+06:00')); } }
     ];
     function badges() {
       var list = $('.pp-badge-list'); if (!list) return;

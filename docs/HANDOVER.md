@@ -57,6 +57,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   `rls_auto_enable` (not in our migrations, Supabase's own), the story form (open on purpose, 40 an hour) and
   leaked password protection (off). More than 81, or a new name, means look again.
 
+- **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
+  time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
+  `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
+
 ## Decisions waiting for her (ask one at a time)
 
 - **How many days late can a team still pay before its place is gone?** Asked 28 Dec in the project chat. It is a
@@ -88,7 +92,9 @@ Older open questions:
 
 ## Bangla for her to read
 
-Claude drafts she has not checked yet: under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
+Claude drafts she has not checked yet: 28 Dec (delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
+errExists, errEmailNotAllowed, levelNeed, codeNeedOk, laterIntro, laterIdWhy, privId, checkId, ppBIdHow, faq-13, 15, 30, 31,
+regopen-1 to 3, rules3-01, story form messages), under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
 stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
 
@@ -102,11 +108,19 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 - Hero photo: no bigger original exists (she sent all she has, 18 Dec). Live copy is gently
   sharpened (`hero-spike-v2.jpg`, `-tall-v2.jpg`). The .webp copies (share images only) are unsharpened.
-- Two old Dependabot PRs (#1, #2): merge, then check the email job runs.
-- `css/motion.css` still has the unused `.m-ball` style (the ball was removed 15 Dec).
+- Privacy Notice 1.4 still says ID photos are deleted 30 days after the event; the code deletes them after the
+  check. Put it right in the next version of the notice.
+- `pages/fixtures.html` with `tournamentActive: true` shows only a heading from `js/config.js` (still Season 4,
+  English only), no match list. Needs the Season 5 dates first.
+- Team, category and payment problems found while reading the code on 28 Dec are with the registration thread.
 
 ## Log
 
+- 28 Dec: proofread every page in both languages. Register switch (above); 29 account lines that showed English in Bangla;
+  ID wording matches what happens; late payment question; Founding player badge works; lighter photos on Futsal and
+  Player stories; six unused files gone (main, hero, gallery, brand .js, home, style .css); phone tilt sensors allowed
+  for the card. Her asks: "Next up" fades into the page, whole huddle on About (`.br-pos-huddle`), also in the film.
+  Tests: all site tests, axe 0 issues, database 429, emails 83.
 - 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
   confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
   up in Bangla sets emails to Bangla. Tests: database 453, emails 93, site checks pass. Bangla drafts for
@@ -118,32 +132,3 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 - 20 Dec: all public pages now in the new style (owner said yes): `css/pages-v2.css`. Volleyball
   header photo is her new `block-at-net.webp`. Account, organiser and legal pages unchanged.
 
-- 20 Dec: she found the gold cheap and the film photos stretched. Fixed the stretch (object-fit
-  lived in home.css), photo wall back, three-palette study, she chose Obsidian ice: home is ice now.
-  Next: sample of the other pages in the new home style (bright photo headers, no faint drawings
-  over photos, calmer headings, less repetition).
-
-- 18 Dec: NEW HOME LOOK LIVE (owner said yes after two samples): warm gold palette, see
-  `.ux-profile.md` "Home page, warm gold". `css/home-v2.css`; home.css, page-home.js and hero.js no
-  longer load on the home page. Volleyball panel uses her new photo `set-at-net.webp`. New Bangla
-  lines home-v2-01..06 (Claude drafts, for her to read). Next: offer the warm look for other pages.
-
-- 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
-  Tests: database 355 pass, admin-checks and account-flows all ok.
-- 17 Dec: rules review. Design rule decided (small fixes live, new looks sample first).
-  Rule files rewritten to Anthropic's CLAUDE.md guide: short `CLAUDE.md`, topic rules in
-  `.claude/rules/` (bangla, design, database), old handover moved to `docs/HISTORY.md`,
-  outdated lines fixed in `.ux-profile.md`, legal texts and README.
-- 17 Dec: guardian consent decided: full flow after payments; parent tick now (029). She must
-  run 029. Tests: database 341 pass, signup-checks 14 ok, account-flows 0 fail.
-- 18 Dec: bKash account type: decide later (with payments). Under-18 players keep full names on
-  public pages (owner); no school or contact details next to them.
-
-- 23 Dec: practice run fixes (`js/account.js`, `js/account-team.js`): coming back from another app no
-  longer reloads the account and empties the details form; a team link survives sign-up (kept 7 days
-  in localStorage, the confirmation email opens a new tab); the ID form opens right after the photo is
-  saved; no pay form without a bKash number; clearer words for players and after paying.
-  Tests: database 357 pass, team, sign-up and account checks pass. Bangla drafts for her to read:
-  tmJoinLogin, tmPlaceLeft, tmRdCaptainPays.
-
-- 22 Dec 2026: Past seasons and Futsal pages now use the Volleyball layout (award tabs and tiles, teams fold away, season jump row on Past seasons, futsal gallery). Her yes on a sample. The set-at-net photo is from Obsidian Cup (owner, 25 Dec 2026), so it stays. Do not ask again.

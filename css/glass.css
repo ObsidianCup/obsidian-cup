@@ -537,3 +537,6 @@ html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwar
   .g-header-inner { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
   .g-header-inner > .g-tools { justify-self: end; }
 }
+
+/* shown or hidden by registrationOpen in js/config.js (js/components.js) */
+[data-reg][hidden] { display: none !important; }

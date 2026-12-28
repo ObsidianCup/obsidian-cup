@@ -9,7 +9,13 @@ const SITE_CONFIG = {
 
   // ---- SEASON TOGGLES ----
   tournamentActive: false,
+  // true = Season 5 registration is open: "Register" appears in the menu, and the
+  // home page and the registration page say it is open and link to "Start a team".
+  // Turn it on together with "Open for registration" on the organiser page.
   registrationOpen: false,
+  // The day registration opened ("2027-01-05"). Accounts made before it keep the
+  // "Founding player" badge. Empty = it has not opened yet, so everyone has it.
+  foundingUntil: "",
   rulesVisible: true,   // shown in the menu since 14 Dec 2026 (owner: "do whatever is best")
 
   // ---- CURRENT SEASON INFO ----

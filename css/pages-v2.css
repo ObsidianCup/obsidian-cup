@@ -123,3 +123,13 @@ html.m-on .v2p .br-pagehead h1 { -webkit-background-clip: text; background-clip:
 }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* About: the team huddle is a tall photo, so its banner reaches further down and shows the
+   whole circle of players, heads to shoes (owner, 28 Dec 2026) */
+.v2p .br-pagehead:has(.br-pos-huddle) { padding-top: clamp(300px, 43vw, 560px); }
+.v2p .br-pos-huddle { object-position: 50% 80%; }
+@media (max-width: 700px) {
+  .v2p .br-pagehead:has(.br-pos-huddle) { padding-top: 400px; }
+  .v2p .br-pos-huddle { height: 460px; object-position: 50% 80%;
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 110px); mask-image: linear-gradient(to top, transparent 0, #000 110px); }
+}
