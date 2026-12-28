@@ -33,8 +33,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
 - Payment rules (owner, 28 Dec): pay to get a place, no limit on teams, one deadline, another deadline for a team
-  that asks, 100 taka per late day, reminder to captain and vice captain a day before. Page and words are live; they
-  work once **034 is run** (given to her 28 Dec). `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
+  that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034
+  on 28 Dec (her word; it cannot be checked from the cloud session). Security Advisor: 034 adds functions
+  logged-in players may call (`my_team_terms`, `admin_team_terms`, `admin_set_team_deadline`, `captain_set_vice`),
+  so expect 85 warnings, not 81. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
