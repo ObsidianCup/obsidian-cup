@@ -39,7 +39,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   so expect 85 warnings, not 81. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
-- Slow reset email (28 Dec): Supabase sends these itself through Gmail, not our 15-minute job. Waiting for her "Show original" screenshot to see where the delay is.
+- Late reset email (28 Dec): the email itself took 1 second. The page refused a press made before Cloudflare's check was ready, so nothing was sent. It now waits up to 10 seconds (log in, sign up and reset).
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
 - Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
 

@@ -1,12 +1,14 @@
 const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');
 const out=[];const ok=(c,name,extra)=>{out.push((c?'ok   ':'FAIL ')+name+(c?'':' '+JSON.stringify(extra||'')))};
-async function open(b,{scn,lang='en',w=375,captcha=false,blockCaptcha=false,hash=''}){
+// Stand-in for Cloudflare's check: 'slow' gives its answer after 1.5 seconds, 'tap' waits for the visitor.
+const fakeTurnstile=k=>`(()=>{let n=0;const t0=Date.now();window.turnstile={render:(s,o)=>{if('${k}'==='tap')setTimeout(o['before-interactive-callback'],0);return 'w'+n++},getResponse:()=>'${k}'==='slow'&&Date.now()-t0>1500?'tok':'',reset(){}};window.ocTurnstileLoaded()})()`;
+async function open(b,{scn,lang='en',w=375,captcha=false,blockCaptcha=false,fakeCaptcha=null,hash=''}){
  const c=await b.newContext({viewport:{width:w,height:900}});
  await c.addInitScript(([l,s])=>{try{localStorage.setItem('oc_lang',l)}catch(e){};window.__scn=s},[lang,scn]);
  await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
  await c.route('**/js/config.js',async r=>{const res=await r.fetch();let t=await res.text();if(!captcha)t=t.replace(/turnstileSiteKey:\s*"[^"]*"/,'turnstileSiteKey: ""');r.fulfill({response:res,body:t})});
  await c.route(/googletagmanager|google-analytics|fonts\.g/,r=>r.abort());
- await c.route(/challenges\.cloudflare/,r=>blockCaptcha?r.abort():r.continue());
+ await c.route(/challenges\.cloudflare/,r=>blockCaptcha?r.abort():fakeCaptcha?r.fulfill({contentType:'application/javascript',body:fakeTurnstile(fakeCaptcha)}):r.continue());
  const p=await c.newPage();p.setDefaultTimeout(8000);p.__errs=[];p.on('pageerror',e=>p.__errs.push(e.message));
  await p.goto('http://localhost:8765/pages/account.html'+hash);return p;}
 const view=p=>p.evaluate(()=>{const v=[...document.querySelectorAll('[data-view]')].find(e=>!e.hidden);return v&&v.dataset.view});
@@ -55,6 +57,10 @@ for(const lang of ['en','bn']){
  await p.evaluate(()=>{const x=document.querySelector('#forgotForm button[type=submit]');x.click();x.click()});await p.waitForTimeout(250);ok(await p.evaluate(()=>window.__log.filter(x=>x==='reset').length)===1&&!(await p.$eval('#forgotForm button[type=submit]',e=>e.dataset.busy)),`${lang} double press sends one reset email`);const fm=await txt(p,'#forgotMsg');ok(fm.length>10,`${lang} reset shows a message`);if(lang==='en')ok(/spam/i.test(fm),'en reset mentions spam folder',fm);
  await p.context().close();
 }
+// security check slow (the press waits for it) or asking for a tap (says so at once)
+for(const kind of ['slow','tap']){const p=await open(b,{scn:{session:false},captcha:true,fakeCaptcha:kind});await p.waitForSelector('[data-view="auth"]:not([hidden])');await p.fill('#authEmail','rina@example.com');await p.click('#forgotBtn');await p.click('#forgotForm button[type=submit]');
+ await p.waitForTimeout(kind==='slow'?2500:500);const sent=await p.evaluate(()=>window.__log.includes('reset'));const m=await txt(p,'#forgotMsg');
+ ok(kind==='slow'?sent&&/on its way/i.test(m):!sent&&/check above the button/i.test(m),`reset email with a security check: ${kind}`,m);await p.context().close();}
 // security check blocked
 {const p=await open(b,{scn:{session:false},captcha:true,blockCaptcha:true});await p.waitForSelector('[data-view="auth"]:not([hidden])');await p.fill('#authEmail','rina@example.com');await p.fill('#authPassword','goodpass12');await p.click('#authSubmit');await p.waitForTimeout(600);
  const m=await txt(p,'#authErr');ok(/security check did not load/i.test(m),'blocked security check gives a clear message',m);ok(!(await p.$eval('#authSubmit',e=>e.dataset.busy)),'button not stuck after blocked check');await p.context().close();}

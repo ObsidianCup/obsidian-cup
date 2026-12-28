@@ -277,7 +277,7 @@
   // ---------- Anti-bot check (Cloudflare Turnstile) ----------
   // Only when a site key is set in config.js. Each token works once, so the
   // widget is reset after every attempt.
-  const captcha = { ready: null, ids: {} };
+  const captcha = { ready: null, ids: {}, needsTap: {} };
   function loadCaptcha() {
     if (!SITE_CONFIG.turnstileSiteKey) return;
     captcha.ready = new Promise((resolve, reject) => {
@@ -294,6 +294,8 @@
         captcha.ids[id] = window.turnstile.render('#' + id, {
           sitekey: SITE_CONFIG.turnstileSiteKey, theme: 'dark', size: 'flexible',
           language: ocLang() === 'bn' ? 'bn' : 'en', 'refresh-expired': 'auto',
+          'before-interactive-callback': () => { captcha.needsTap[id] = true; },
+          'after-interactive-callback': () => { captcha.needsTap[id] = false; },
         });
       });
       fitCaptcha();
@@ -315,7 +317,14 @@
   async function captchaToken(id) {
     if (!captcha.ready) return undefined;
     await captcha.ready;
-    const tok = window.turnstile.getResponse(captcha.ids[id]);
+    // The check often needs a few seconds after the page opens. Wait for it (up to 10 seconds)
+    // instead of refusing the press: nothing was sent then, and people waited for an email in vain.
+    // When it wants a tap from the visitor, say so at once.
+    let tok = window.turnstile.getResponse(captcha.ids[id]);
+    for (let i = 0; !tok && !captcha.needsTap[id] && i < 40; i++) {
+      await new Promise(r => setTimeout(r, 250));
+      tok = window.turnstile.getResponse(captcha.ids[id]);
+    }
     if (!tok) throw new Error('captcha_missing');
     return tok;
   }
