@@ -84,8 +84,11 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   12 players with the captain (already the default and in the Rules). Form values: project Library, `season-5/`. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
   is now one team's own deadline; `pay_hours` and the late price are no longer used. Emails: `teamLetter`. 034 also frees
   players and team name after a release. A tournament cannot be opened without a deadline.
-- Rules in the menu (`rulesVisible: true`). Analytics off. No cookies. Rules PDF (28 Dec): `/assets/rules/obsidian-cup-rules.pdf` and `-bn.pdf`,
+- Rules in the menu (`rulesVisible: true`). Rules PDF (28 Dec): `/assets/rules/obsidian-cup-rules.pdf` and `-bn.pdf`,
   built from the Rules page by `scripts/build_rules_pdf.py`; `rules-pdf.yml` builds them again when the rules change.
+- GOOGLE ANALYTICS (29 Dec, Nur asked for it): built, still OFF. To switch on, in this order: her yes to the cookie question; `2026-12-29-places.sql` done; she runs
+  `supabase/run-once/2026-12-29-privacy.sql`; `site-check.yml` log no longer lists privacy 1.6; then in one commit `privacy: '1.6'` in `js/oc-accounts.js` and `BN` in
+  `js/page-legal.js`, 1.6 in `fake-supabase.js`, `analyticsEnabled: true`. After it: check her Realtime report (the real Google was never reachable from the cloud session). Test: `cookie-checks.js`.
 - **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
   `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
@@ -131,6 +134,7 @@ All of the site's Bangla was rewritten on 28 Dec so it no longer reads like a tr
 on the pages, the account, errors, emails and the Bangla privacy page. She has not read it all yet; ask her to look at the Rules page,
 the level questions and the parent email first. How it is written now: `docs/translation/BANGLA-VOICE.md`, rules 5 to 9.
 Photo descriptions, button names for screen readers and browser tab titles are in Bangla too (attr-* in site-text.json, `ocPutNames` in `js/lang.js`).
+New 29 Dec: the cookie question (`cookies*`, `footerCookies` in `js/lang.js`) and the cookie part of `legal/bn/privacy-1.6.md`.
 The Terms, media, payment and guardian texts still have no Bangla. Registration-day posts are in `docs/REGISTRATION-DAY-PLAN.md`.
 
 ## Things that expire

@@ -56,8 +56,8 @@ const SITE_CONFIG = {
 
   // ---- VISITOR COUNTING (Google Analytics) ----
   // false = the site sets no cookies and sends nothing to Google.
-  // Before turning this on, the Privacy notice must mention it and visitors
-  // must be asked first (a cookie choice); ask Claude to build that.
+  // true = visitors are asked first (js/analytics.js). Turn it on only together
+  // with Privacy Notice 1.6; the steps are in docs/HANDOVER.md.
   analyticsEnabled: false,
   analyticsId: "G-C1KZSFD68V",
 

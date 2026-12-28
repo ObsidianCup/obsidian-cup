@@ -594,3 +594,21 @@ html[lang="bn"] .g-rulefind a::before { content: counter(find, bengali); }
 /* the logged-in player's own pages, first in the menu (29 Dec 2026) */
 .g-menu-acc { margin-bottom: var(--s6); }
 .g-menu-acc p { margin: 0; font-size: 0.875rem; color: #a7b0b2; }
+
+/* the cookie question and its link in the footer (js/analytics.js; only when Analytics is on) */
+.g-cookies { position: fixed; z-index: 48; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 440px; padding: var(--s4);
+  background: var(--facet); border: 1px solid var(--line-strong); border-radius: var(--r-m); max-height: calc(100vh - 96px); overflow-y: auto; }
+.g-cookies p { margin: 0; }
+.g-cookies-title { font: 500 1rem/1.4 var(--font-text); color: var(--bone); }
+.g-cookies .g-cookies-text { margin-top: var(--s1); font-size: 0.875rem; line-height: 1.5; color: var(--soft); }
+.g-cookies-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s3); }
+.g-cookies-row .g-btn { flex: 1 1 120px; min-height: 44px; padding: var(--s2) var(--s3); }
+.g-cookies-text a { color: var(--bone); text-decoration: underline; text-underline-offset: 4px; padding: 6px 0; white-space: nowrap; }
+.g-footer-btn { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--soft); text-align: left; cursor: pointer; }
+.g-footer-btn:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) {   /* laptops: one low bar, so the page behind stays readable */
+  .g-cookies { left: 24px; right: 24px; bottom: 16px; max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: var(--s8); padding: var(--s3) var(--s6); }
+  .g-cookies-row { flex: 0 0 auto; margin: 0; }
+  .g-cookies-row .g-btn { flex: 0 0 auto; min-width: 124px; }
+}
+@media print { .g-cookies { display: none; } }

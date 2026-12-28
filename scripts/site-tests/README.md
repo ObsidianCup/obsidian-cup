@@ -38,6 +38,9 @@ organiser sees, a parent's no, the email text. Runs the real migrations in an in
 layout and page weight on every page, and the registration switch
 (`registrationOpen` in `js/config.js`) off and on.
 
+`cookie-checks.js <folder>`: the cookie question and Google Analytics, with the switch on and a stand-in for Google:
+nothing before Allow, No removes the cookies, never when logged in or on account and legal pages.
+
 `swipe-checks.js`: on a phone the partner logos move by themselves, follow a finger and carry on.
 
 `phone-checks.js <folder>`: phone users come first. Every page and account step at 320, 360 and 412px, with

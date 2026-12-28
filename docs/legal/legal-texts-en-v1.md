@@ -40,13 +40,13 @@ Shown once at sign-up. A player must agree before creating a profile.
 
 Shown at sign-up, and linked in the footer of every page. Written to cover what Bangladesh's [Personal Data Protection Ordinance 2025](https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401) asks for: why data is collected, how it is used, who sees it, how long it is kept, and the right to withdraw consent.
 
-**Obsidian Cup Privacy Notice — version 1.5**
+**Obsidian Cup Privacy Notice — version 1.6**
 
 **In short**
 
 - We ask only for what we need to run tournaments safely and fairly.
 - Your ID photo is deleted as soon as an organiser has checked it. We never ask for or keep the ID number.
-- We never sell your data. The website has no advertising and no tracking cookies.
+- We never sell your data. The website has no advertising. We count visits with Google Analytics only if you press Allow.
 - Under 18? Your parent or guardian must agree before you send an ID or play, and we email them.
 
 **What we collect**
@@ -68,6 +68,7 @@ Shown at sign-up, and linked in the footer of every page. Written to cover what 
 | Coach's name | Optional, added by the captain, who tells the coach first | To know who the coach is on match day |
 | A story you send on the Player stories page, with your name and email if you add them | Optional | To read it and reply. We ask before we publish one |
 | Records of what you agreed to, with date and time | Yes | To prove consent was given |
+| Visit statistics through Google Analytics: pages opened, time and clicks on them, the site or app you came from, type of phone or computer, browser and language, and your rough area (city or region) | Optional. Only if you press Allow in the cookie question | To see which pages are useful and make the website better |
 
 **Who can see your data**
 
@@ -91,6 +92,16 @@ Your data is stored with our service provider Supabase, on servers in Singapore,
 
 Your own browser remembers your language, that you are logged in, and a small copy of your profile photo for the menu. This stays on your device; logging out removes the login and the photo.
 
+**Cookies and visit statistics**
+
+Our public pages ask if we may count your visit with Google Analytics, a service of Google. Until you press Allow, nothing is loaded from Google Analytics and it sets no cookies. If you press No thanks, the website works exactly the same.
+
+If you press Allow, Google Analytics puts cookies (their names start with _ga) on your device. They hold a random number, not your name, so that two visits from the same device count as one visitor. They last at most 6 months. Your internet address (IP address) reaches Google when your browser contacts it; Google says Analytics does not log or store it. Google handles these statistics for us on servers outside Bangladesh. We have switched off its advertising features.
+
+We never send Google Analytics your name, email, player code or anything else from your account. It does not run on the account pages or while you are logged in. If you are under 18, ask your parent or guardian before you press Allow.
+
+Your answer is kept in your own browser for 6 months, then we ask again. You can change it at any time with "Cookie choice" at the bottom of our public pages. If you change it to No thanks, the counting stops and the cookies are deleted from your device. If your browser sends a "do not track" or "global privacy control" signal, we take that as a no and do not ask.
+
 **How long we keep it**
 
 | Data | Kept until |
@@ -100,6 +111,7 @@ Your own browser remembers your language, that you are logged in, and a small co
 | Coach's name | Deleted when the tournament is marked as finished |
 | Player stories you send | Until we remove them, or you ask us to |
 | Copies of the emails we send | 6 months |
+| Visit statistics in Google Analytics, if you pressed Allow | Cookies: at most 6 months. Records of single visits: at most 14 months. Totals, such as how many people opened a page, may be kept longer |
 | Profile, sports profile, profile photo and contact details | Until your account is deleted (14 days after you ask), or 3 years after your last event. You can clear any sports detail or remove your photo yourself at any time |
 | Results, team names and rosters | Kept permanently as part of the tournament history |
 | Payment records and consent records, including a parent's agreement | 6 years, to meet legal and accounting needs |

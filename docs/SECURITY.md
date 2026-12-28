@@ -40,8 +40,10 @@ Written 13 Nov 2026 after a full security pass. Plain words on purpose.
   `js/config.js`). It had been running with cookies and without telling
   visitors, and the Privacy notice did not mention it. With it off there is
   nothing to ask permission for, so no cookie banner is needed.
-  Turning it back on needs three things first: a line in the Privacy notice (a
-  new version), a cookie choice for visitors, and Google's addresses back in `vercel.json`.
+- Since 29 Dec 2026 the cookie choice is built (`js/analytics.js`): nothing from Google until the visitor
+  presses Allow, never for logged-in players, never on account, organiser or legal pages. Google's addresses are in the
+  general security policy again; the account and organiser pages have their own policy without them.
+  It is switched on only together with Privacy Notice 1.6 (steps in `docs/HANDOVER.md`).
 - Fonts are served from the site itself (`assets/fonts`), no longer from
   Google. Google is gone from the security policy for styles and fonts.
 - What the browser remembers on the visitor's own device, never sent anywhere:
