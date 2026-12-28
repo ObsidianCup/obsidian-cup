@@ -96,7 +96,6 @@ Older open questions:
 - Season 4 team lists (U19 boys 5 teams, girls open age 6 teams).
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?
-- Rules page does not say that players must be 13 or older (Questions and the Terms do). Add it?
 
 ## Next work, in order
 
@@ -108,7 +107,7 @@ Older open questions:
 
 ## Bangla for her to read
 
-Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, rules6-01, 02, the first page of the Bangla rules PDF, stories-29 to 31, acct.cardNoTournament,
+Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, rules6-01, 02, "13 or older" (rules3-01, reg3-07, par-3, acct.signupAge, reqU13, under13, errUnder13Save), the first page of the Bangla rules PDF, stories-29 to 31, acct.cardNoTournament,
 cardGoTeam, sportNoFacts, sportAdd, story form counter in `js/page-experiences.js`.
 Claude drafts she has not checked yet: 28 Dec (delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
 errExists, errEmailNotAllowed, levelNeed, codeNeedOk, laterIntro, laterIdWhy, privId, checkId, ppBIdHow, faq-13, 15, 30, 31,

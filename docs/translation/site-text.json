@@ -2172,7 +2172,7 @@
  {
   "id": "acct.under13",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "You are under 13. A parent or guardian must give consent before you can add more details or take part. Guardian consent will be available here soon.",
+  "en": "You are under 13. Players must be 13 or older, so more details, an ID or a team can be added once you turn 13.",
   "bn": "আপনার বয়স ১৩ বছরের কম। আরও তথ্য যোগ করতে বা অংশ নিতে হলে অভিভাবকের সম্মতি প্রয়োজন। অভিভাবকের সম্মতির সুবিধা শিগগিরই এখানে চালু হবে।",
   "placeholder": false
  },
@@ -2214,7 +2214,7 @@
  {
   "id": "acct.errUnder13Save",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "A parent or guardian must give consent before you can add this.",
+  "en": "Players must be 13 or older, so this can be added once you turn 13.",
   "bn": "এটি যোগ করার আগে অভিভাবকের সম্মতি প্রয়োজন।",
   "placeholder": false
  },
@@ -4727,7 +4727,7 @@
  {
   "id": "rules3-01",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Every player must meet the rules of their category: age, gender and playing level. Age is counted on the first day of the tournament. Each event publishes its categories and age limits with its registration. A player may play in two categories of the same tournament if their matches do not clash, but for only one team in each category. The team captain must be a player on the team; a captain under 18 needs consent from a parent or guardian. Each team names a vice-captain, and may also have one coach who does not play.",
+  "en": "Players must be 13 or older. Every player must also meet the rules of their category: age, gender and playing level. Age is counted on the first day of the tournament. Each event publishes its categories and age limits with its registration. A player may play in two categories of the same tournament if their matches do not clash, but for only one team in each category. The team captain must be a player on the team; a captain under 18 needs consent from a parent or guardian. Each team names a vice-captain, and may also have one coach who does not play.",
   "bn": "",
   "placeholder": false
  },
@@ -6470,7 +6470,7 @@
  {
   "id": "reg3-07",
   "section": "Register page (30 Nov 2026)",
-  "en": "Sign up once, answer the playing-level questions and add a photo. It stays for every season.",
+  "en": "Players must be 13 or older. Sign up once, answer the playing-level questions and add a photo. It stays for every season.",
   "bn": "",
   "placeholder": false
  },
@@ -8584,7 +8584,7 @@
  {
   "id": "par-3",
   "section": "Questions page: for parents (28 Dec 2026)",
-  "en": "Players can open an account themselves from the age of 13. Before a player under 18 sends their ID or joins a team, a parent or guardian has to agree. Each tournament has its own age limits, announced with its registration.",
+  "en": "Players must be 13 or older. They can open an account themselves. Before a player under 18 sends their ID or joins a team, a parent or guardian has to agree. Each tournament has its own age limits, announced with its registration.",
   "bn": "",
   "placeholder": false
  },

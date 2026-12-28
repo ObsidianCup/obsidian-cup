@@ -33,6 +33,7 @@
 
   function errText(e) {
     var m = String((e && (e.message || '')) + ' ' + ((e && e.hint) || ''));
+    if (/not_eligible_guardian_required/.test(m)) return T('errUnder13Save');   // joining or starting a team: only under 13
     var w = m.match(/not_eligible_([a-z_]+)/); if (w && WHY[w[1]]) return T(WHY[w[1]]);
     var map = { registration_closed: 'tmErrClosed', already_in_team: 'tmErrAlready', team_name_taken: 'tmErrNameTaken', team_name_required: 'tmErrName',
                 txid_invalid: 'tmErrTxid', txid_used: 'tmErrTxidUsed', pay_time_over: 'tmErrPayOver', no_price: 'tmErrNoPrice', withdraw_paid: 'tmErrWithdrawPaid', team_locked: 'tmErrLocked',
