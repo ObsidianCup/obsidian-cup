@@ -68,11 +68,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Practice run of Season 5 registration done 23 Dec on a private copy (real migrations, test
   players, phone screen): sign up, ID check, start team, join, pay, confirm, waitlist, release.
   Page fixes are live. Migration 031 (team list shows who is really ready): she ran it 24 Dec
-  (her word; it cannot be checked from the cloud session). Security Advisor 25 Dec, after 032: 81
-  warnings, full list compared by name with the migrations, nothing open. 78 are functions logged-in players may
-  call (organiser ones check for an organiser) or trigger functions nobody can call directly; the other 3:
-  `rls_auto_enable` (not in our migrations, Supabase's own), the story form (open on purpose, 40 an hour) and
-  leaked password protection (off). More than 81, or a new name, means look again.
+  (her word; it cannot be checked from the cloud session).
+  Not in our migrations: `rls_auto_enable` (Supabase's own). The story form is open on purpose, 40 an hour;
+  leaked password protection is off.
 
 - **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
@@ -80,7 +78,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 - Late payments (owner, 28 Dec): after the deadline a team can pay any day, 100 taka per day, until the end of the day
   3 days before the first day; then no payment. **Migration 037: waiting for her to run it.** It also registers Payment Policy
-  1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes, closes 5 trigger functions and lets organisers take back a payment marked as received by mistake (`admin_undo_payment`). After it the Advisor shows
+  1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes, closes 5 trigger functions and lets organisers take back a payment marked as received by mistake (`admin_undo_payment`), and deletes
+  copies of emails after 6 months (nightly, `oc-delete-old-emails`). After it the Advisor shows
   about 78 warnings instead of 87. `late_days` is no longer used; late charge 0 = no late payments; the form takes whole
   days (23:59:59 Dhaka); no team deadline can be later than that last day; a wrong transaction ID can still be
   corrected for 24 hours, never past the first day. A tournament needs a first day before it can open.

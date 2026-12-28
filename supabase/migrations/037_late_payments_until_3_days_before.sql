@@ -12,7 +12,8 @@
 --   transaction ID (035), also after the last day, but never past the first day.
 -- * No first day set: nobody loses a place until there is one.
 -- * A payment marked as received by mistake can be taken back: it waits in the list again.
--- Also: Payment Policy 1.3, five indexes, and trigger functions closed to visitors.
+-- Also: Payment Policy 1.3, five indexes, trigger functions closed to visitors, and
+-- copies of emails deleted after 6 months.
 -- =====================================================================
 
 create or replace function public.event_last_pay(p_starts date)
@@ -219,5 +220,16 @@ revoke all on function public.email_queue_kick() from public, anon, authenticate
 revoke all on function public.team_members_category() from public, anon, authenticated;
 revoke all on function public.teams_confirm_guard() from public, anon, authenticated;
 revoke all on function public.teams_waitlist_guard() from public, anon, authenticated;
+
+-- ---------- copies of emails are kept for 6 months ----------
+-- Nothing looks at older rows: the daily count and the goodbye email only use recent ones.
+-- Every night at 03:27 Dhaka time. Uses pg_cron, like 015.
+do $$
+begin
+  execute $cron$select cron.schedule('oc-delete-old-emails', '27 21 * * *', $job$delete from public.email_queue where created_at < now() - interval '6 months'$job$)$cron$;
+  raise notice 'Nightly clean-up of old emails scheduled.';
+exception when others then
+  raise notice 'Nightly clean-up of old emails not scheduled: %', sqlerrm;
+end $$;
 
 notify pgrst, 'reload schema';
