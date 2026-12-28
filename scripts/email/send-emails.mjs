@@ -9,6 +9,9 @@ const KEY = process.env.SUPABASE_SECRET_KEY;
 const GMAIL_USER = process.env.GMAIL_USER;
 const GMAIL_PASS = process.env.GMAIL_APP_PASSWORD;
 const BATCH = Number(process.env.EMAIL_BATCH || 50);
+// Gmail takes 500 emails a day, and the confirm-email and reset-password emails go through the same
+// Gmail. The queue stops at 300 so that on a busy sign-up day those can still go out.
+const DAILY_CAP = Number(process.env.EMAIL_DAILY_CAP || 300);
 // EMAIL_MODE: 'off' sends nothing; 'test' (the default) sends only to the
 // addresses in EMAIL_TEST_TO and leaves everything else waiting; 'live'
 // sends to players. Set it in GitHub: Settings > Secrets and variables >
@@ -65,7 +68,7 @@ export async function run({ fetchImpl = fetch, transport, log = console.log } = 
   const total = { sent: 0, failed: 0 }, stop = Date.now() + 8 * 60e3;
   let tournaments, mailer = transport;
   for (;;) {
-  let rows = await rpc('email_claim', { p_limit: BATCH });
+  let rows = await rpc('email_claim', { p_limit: BATCH, p_daily_cap: DAILY_CAP });
   const claimed = rows.length;
   if (MODE !== 'live') {
     // Test mode: put back anything not addressed to a test address, untouched.

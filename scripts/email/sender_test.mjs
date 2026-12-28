@@ -115,6 +115,25 @@ console.log('Tournament details');
   ok(/Test Cup/.test(render('welcome', 'en', { name: 'X', player_code: 'OC-1', tournaments: [cup] }).html), 'the welcome email shows what is coming up');
 }
 
+console.log('Daily site check');
+{
+  const site = await import('./site-check.mjs');
+  const web = (o = {}) => async (url) => {
+    const bad = Object.keys(o).find(k => url.includes(k));
+    if (bad && o[bad] === 'throw') throw new Error('down');
+    return { ok: !(bad && o[bad] >= 400), status: bad && o[bad] >= 400 ? o[bad] : 200,
+      text: async () => (bad === '/pages/register.html' ? '' : 'Obsidian Cup authForm legalBody SITE_CONFIG'), json: async () => (Array.isArray(o[bad]) ? o[bad] : []) };
+  };
+  const base = { pause: 0, log: () => {} }, mails = [], transport = { sendMail: async m => { mails.push(m); } };
+  ok(!(await site.run({ ...base, transport, fetchImpl: web() })).length && !mails.length, 'all well: no email');
+  let w = await site.run({ ...base, transport, fetchImpl: web({ '/auth/v1/health': 540, '/rest/v1/': 'throw' }) });
+  ok(w.length === 2 && mails.length === 1 && mails[0].to === 'sender@example.com' && /paused/.test(mails[0].text), 'database paused: one email, to the organisers only');
+  w = await site.run({ ...base, transport, fetchImpl: web({ '/pages/register.html': 200 }) });
+  ok(w.length === 1 && /register/.test(w[0]), 'an empty page is noticed');
+  w = await site.run({ ...base, transport, fetchImpl: web({ email_queue: [{ id: 1 }, { id: 2 }] }) });
+  ok(/^2 email/.test(w[0]), 'emails waiting too long are noticed');
+}
+
 console.log('Addresses');
 {
   const { plainAddress } = await import('./send-emails.mjs');

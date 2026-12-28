@@ -34,6 +34,12 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   Tournament details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
+- Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and waiting emails; if something is wrong, one email to
+  the organisers' own Gmail. It also keeps GitHub from switching the email job off after 60 quiet days.
+- Limits to know (checked 28 Dec): Gmail 500 emails a day, shared by the queue (stops at 300) and confirm/reset emails;
+  Supabase sign-ups 30 per 5 minutes per internet address (phone companies share one address among many people: raise
+  before registration opens); free Supabase has no backups, 500 MB database, 1 GB files. Breach and lost-phone steps:
+  `docs/IF-SOMETHING-GOES-WRONG.md`.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
 - Payment rules (owner, 28 Dec): pay to get a place, no limit on teams, one deadline, another deadline for a team
   that asks, 100 taka per late day, reminder to captain and vice captain a day before. Live: she ran 034

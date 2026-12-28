@@ -1,0 +1,55 @@
+# Once a day: does the site open, does the database answer, are emails going out?
+# If not, one email goes to the organisers' own Gmail (scripts/email/site-check.mjs).
+# The second job keeps the scheduled jobs alive: GitHub switches them off in a public
+# repository after 60 days without activity, which would silently stop all emails.
+name: Site check
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'ObsidianCup/obsidian-cup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install (pinned versions from the lockfile)
+        run: npm ci --prefix scripts/email --ignore-scripts --no-audit --no-fund
+      - name: Check
+        run: node scripts/email/site-check.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+
+  keep-alive:
+    # No secrets here; it may only switch workflows of this repository on.
+    if: github.repository == 'ObsidianCup/obsidian-cup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the scheduled jobs switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in send-emails.yml site-check.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable"
+          done
