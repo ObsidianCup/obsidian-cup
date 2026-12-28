@@ -222,8 +222,13 @@ export const TEMPLATES = {
   parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
   // An organiser has already seen the ID: no photo of it to send (038).
   id_seen: { en: (d) => idSeen(d, 'en'), bn: (d) => idSeen(d, 'bn') },
-  // To the captain and the vice captain (034).
-  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice']
+  // Something has to be sent again, and what waits for the organisers (039).
+  id_again: { en: (d) => sendAgain('id', d, 'en'), bn: (d) => sendAgain('id', d, 'bn') },
+  photo_again: { en: (d) => sendAgain('photo', d, 'en'), bn: (d) => sendAgain('photo', d, 'bn') },
+  organiser_waiting: { en: organiserWaiting },
+  // To the captain and the vice captain (034, 039).
+  ...Object.fromEntries(['team_pay_reminder', 'team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed', 'team_invoice',
+    'team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks']
     .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
 };
 
@@ -245,6 +250,7 @@ function teamLetter(kind, d, lang) {
   const fee = Number(d.late_fee) || 0, late = fee > 0 && last && new Date(d.last) > new Date(d.until);   // can still pay after the deadline
   const over = new Date(d.last || NaN) < new Date();
   const taka = lang === 'bn' ? fee.toLocaleString('bn-BD') : fee.toLocaleString('en-IN');
+  const n = Number(d.n) || 0, lock = dateRange(d.lock, null, lang);
   const words = {
     team_pay_reminder: {
       en: [`Pay the entry fee for ${team} by ${until}`, [
@@ -310,6 +316,56 @@ function teamLetter(kind, d, lang) {
         '[tournament]',
         'টুর্নামেন্টের ৫ দিন আগে পর্যন্ত "দল" ট্যাবে খেলোয়াড় বদলানো যাবে। নতুন খেলোয়াড়ের আইডি আর ছবি আগে যাচাই হওয়া চাই।']],
     },
+    team_requests: {
+      en: [`${n === 1 ? '1 player is' : `${n} players are`} waiting to join ${team}`, [
+        `${n === 1 ? '1 player has' : `${n} players have`} asked to join ${team} (${cat}) and ${n === 1 ? 'is' : 'are'} waiting for an answer.`,
+        'The captain accepts or declines each player in the Team tab. Only accepted players count in the squad.']],
+      bn: [`${team}: ${bnDate(n)} জন যোগ দেওয়ার অপেক্ষায়`, [
+        `${team} (${cat}) দলে যোগ দিতে চেয়ে উত্তরের অপেক্ষায় আছেন ${bnDate(n)} জন।`,
+        'অধিনায়ক "দল" ট্যাবে প্রত্যেককে গ্রহণ বা বাতিল করতে পারবেন। স্কোয়াডে ধরা হবে শুধু গৃহীত খেলোয়াড়দের।']],
+    },
+    team_not_ready: {
+      en: [`${team} is paid but not complete yet`, [
+        `The entry fee for ${team} (${cat}) is in, but the team cannot be confirmed yet.`,
+        n ? `${n === 1 ? '1 player still has' : `${n} players still have`} something missing, such as a checked ID or an approved photo.` : `The squad needs at least ${d.min} accepted players.`,
+        `Team lists lock on ${lock}. Finish it before that day. The Team tab shows what each player is missing.`]],
+      bn: [`${team}: পেমেন্ট হয়েছে, দল এখনো সম্পূর্ণ না`, [
+        `${team} (${cat}) দলের এন্ট্রি ফি পাওয়া গেছে, তবে দল এখনো নিশ্চিত করা যাচ্ছে না।`,
+        n ? `${bnDate(n)} জনের কিছু কাজ বাকি, যেমন আইডি যাচাই বা ছবির অনুমোদন।` : `স্কোয়াডে অন্তত ${bnDate(d.min)} জন গৃহীত খেলোয়াড় লাগবে।`,
+        `দলের তালিকা লক হবে ${lock}। কাজটা তার আগেই শেষ করতে হবে। কার কী বাকি, দেখা যাবে "দল" ট্যাবে।`]],
+    },
+    team_details: {
+      en: [`New dates or venue for ${cup || 'the tournament'}`, [
+        `The dates or the venue changed. These are the details that count now for ${team} (${cat}):`,
+        '[tournament]',
+        'Please tell the whole team. The payment deadline and the day the team lists lock can move with the dates: the Team tab shows them.']],
+      bn: [`${cup || 'টুর্নামেন্ট'}: নতুন তারিখ বা ভেন্যু`, [
+        `তারিখ বা ভেন্যু বদলেছে। ${team} (${cat}) দলের জন্য এখন এটাই ঠিক:`,
+        '[tournament]',
+        'দলের সবাইকে জানিয়ে দিন। তারিখের সঙ্গে পেমেন্টের শেষ সময় আর তালিকা লকের দিনও বদলাতে পারে: দেখা যাবে "দল" ট্যাবে।']],
+    },
+    team_match_day: {
+      en: [`${team}: ready for match day`, [
+        `The tournament is almost here for ${team} (${cat}).`,
+        '[tournament]',
+        "Be at the venue at least 30 minutes before the match. Organisers compare each player's face with their checked profile.",
+        'The rules, and all teams with their players, are in the Team tab. Please pass this on to the whole team.']],
+      bn: [`${team}: সামনে ম্যাচের দিন`, [
+        `${team} (${cat}) দলের টুর্নামেন্ট প্রায় চলে এসেছে।`,
+        '[tournament]',
+        'ম্যাচের অন্তত ৩০ মিনিট আগে ভেন্যুতে পৌঁছাতে হবে। আয়োজকেরা যাচাই করা প্রোফাইলের সঙ্গে খেলোয়াড়ের মুখ মিলিয়ে দেখবেন।',
+        'নিয়ম, আর সব দলের খেলোয়াড়দের তালিকা আছে "দল" ট্যাবে। কথাটা দলের সবাইকে জানিয়ে দিন।']],
+    },
+    team_thanks: {
+      en: [`Thank you, ${team}`, [
+        `${cup || 'The tournament'} is over. Thank you to every player of ${team} for playing.`,
+        `Players can share how it was on the Player stories page: ${SITE}/pages/experiences.html`,
+        'Something to tell us, good or bad? Just reply to this email.']],
+      bn: [`ধন্যবাদ, ${team}`, [
+        `${cup || 'টুর্নামেন্ট'} শেষ। খেলার জন্য ${team}-এর প্রত্যেক খেলোয়াড়কে ধন্যবাদ।`,
+        `অভিজ্ঞতাটা শেয়ার করা যাবে "খেলোয়াড়দের গল্প" পাতায়: ${SITE}/pages/experiences.html`,
+        'ভালো-মন্দ কিছু জানানোর থাকলে এই ইমেইলের রিপ্লাই দিন।']],
+    },
   };
   const [title, body] = words[kind][lang];
   return letter({
@@ -317,6 +373,41 @@ function teamLetter(kind, d, lang) {
     subject: cup ? `${title} | ${cup}` : title,
     link: [`${SITE}/pages/account.html#team`, lang === 'bn' ? 'দল দেখুন' : 'Open my team'],
   });
+}
+
+function sendAgain(what, d, lang) {
+  const name = firstName(d), id = what === 'id';
+  const en = [
+    `${name ? `Hi ${name}. ` : ''}${id ? 'The photo of your ID could not be accepted, so your ID is not checked yet.' : 'Your profile photo could not be accepted, so it was removed.'}`,
+    id ? 'Usually the photo is blurry or cut off, or the name or date of birth does not match the profile. Check both, then send a clear photo in the Profile tab.'
+      : 'Please add a new one in the Profile tab: only you, the face clear and from the front, no sunglasses.',
+    id ? 'The photo you sent before is not kept.' : 'A player needs an approved photo before the team can be confirmed.',
+  ];
+  const bn = [
+    `${name ? `${name}, ` : ''}${id ? 'আইডির ছবিটা গ্রহণ করা যায়নি, তাই আইডি এখনো যাচাই হয়নি।' : 'প্রোফাইল ছবিটা গ্রহণ করা যায়নি, তাই সরানো হয়েছে।'}`,
+    id ? 'সাধারণত ছবি ঝাপসা বা কাটা থাকলে, অথবা নাম বা জন্মতারিখ প্রোফাইলের সঙ্গে না মিললে এমন হয়। দুটোই দেখে নিয়ে "প্রোফাইল" ট্যাবে পরিষ্কার একটা ছবি পাঠান।'
+      : '"প্রোফাইল" ট্যাবে নতুন একটা ছবি দিন: ছবিতে শুধু নিজে, সামনে থেকে মুখ পরিষ্কার, সানগ্লাস ছাড়া।',
+    id ? 'আগের ছবিটা রাখা হয় না।' : 'দল নিশ্চিত হতে প্রত্যেক খেলোয়াড়ের অনুমোদিত ছবি লাগে।',
+  ];
+  const title = lang === 'bn' ? (id ? 'আইডির ছবি আবার পাঠাতে হবে' : 'নতুন প্রোফাইল ছবি লাগবে') : (id ? 'Please send your ID photo again' : 'Please add a new profile photo');
+  return letter({
+    langs: [lang], body: { [lang]: lang === 'bn' ? bn : en }, title, subject: `${title} | Obsidian Cup`,
+    link: [`${SITE}/pages/account.html#profile`, lang === 'bn' ? 'প্রোফাইল খুলুন' : 'Open my profile'],
+  });
+}
+
+// To the organisers: how many, never who.
+function organiserWaiting(d) {
+  const row = (n, one, many) => (Number(n) > 0 ? `${n} ${Number(n) === 1 ? one : many}` : '');
+  const list = [
+    row(d.payments, 'payment to look up in bKash', 'payments to look up in bKash'),
+    row(d.ids, 'ID to check', 'IDs to check'),
+    row(d.photos, 'new photo to approve', 'new photos to approve'),
+    row(d.claims, 'past season or award to confirm', 'past seasons or awards to confirm'),
+    row(d.finish, 'tournament that is over: set it to Finished in Tournaments', 'tournaments that are over: set them to Finished in Tournaments'),
+  ].filter(Boolean);
+  const title = Number(d.payments) > 0 ? `Waiting for you: ${list[0]}` : 'Waiting for you on the organiser page';
+  return letter({ langs: ['en'], title, subject: title, body: { en: [...list, 'This email comes only when something is waiting.'] }, link: [`${SITE}/pages/admin.html`, 'Open the organiser page'] });
 }
 
 function idSeen(d, lang) {

@@ -32,6 +32,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   verifies a known player without an ID photo (`admin_id_seen`; who and when in `id_seen_by`, `id_seen_at`). Email `id_seen`.
   Under 18: verified when the parent step is done. The photo is still approved on its own. "Verified" is the result;
   "ID photo checked" and "ID already seen" are the two ways to get there. Adds one Advisor warning.
+- Automatic reminders (28 Dec): migration 039, NOT RUN YET (one file for her; adds no Advisor warning for players). Hourly 9 to 21 Dhaka
+  (`team_reminders`), each once (`auto_notices`): captain and vice: join requests waiting a day, paid but not complete (12 and 7 days before),
+  new dates or venue (after an hour), match day (1 to 2 days before, needs a venue), thank you. Organisers: how much waits (morning; evening
+  if a payment waits). At once: player whose ID or photo is turned down. A person still accepts players and marks payments.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to
@@ -110,7 +114,7 @@ Older open questions:
 
 Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, rules6-01, 02, the first page of the Bangla rules PDF, stories-29 to 31, acct.cardNoTournament,
 cardGoTeam, sportNoFacts, sportAdd, story form counter in `js/page-experiences.js`.
-Claude drafts she has not checked yet: 28 Dec (delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
+Claude drafts she has not checked yet: 28 Dec (emails of 039: id_again, photo_again, team_requests, team_not_ready, team_details, team_match_day, team_thanks; delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
 errExists, errEmailNotAllowed, levelNeed, codeNeedOk, laterIntro, laterIdWhy, privId, checkId, ppBIdHow, faq-13, 15, 30, 31,
 regopen-1 to 3, acct.inApp*, retry*, slowNote, errDown, linkCancelled, rules3-01, story form messages), under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
 My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
@@ -134,14 +138,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
-- 28 Dec, safety: `docs/IF-SOMETHING-GOES-WRONG.md` (worry about a child, data leak, lost phone, fake payment, backups). Full
-  backup now holds teams, payments and events too (new table = add it to `BACKUP_TABLES` in `js/admin.js`). An ID photo that
-  could not be deleted shows a button. Google Analytics addresses are out of the security policy while it is off.
-- 28 Dec, easier for everyone: Bangla headings get room (line height 1.25, no tightened letters; rule at the end of
-  `css/glass.css`), box borders 3:1 (`--line-control`), hints and errors tied to boxes (`linkHelp` in `js/account.js`), a new
-  step or tab takes focus and the page title, tab bar never covers focus, "Find a rule" list and full-width text on Rules,
-  "For parents" on Questions, to-do items link to the right part of Profile, skip link readable. Test: `ease-checks.js`.
-  Still by hand: TalkBack on a real Android phone.
 - 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
   one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
   Volleyball page banner: enhanced `block-at-net-2.webp`, with the original pixels on the hitter's name and sleeve; the
