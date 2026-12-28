@@ -77,6 +77,7 @@
       if(n==='admin_claim_queue') return {data:scn.claimQueue||[],error:null};
       if(n==='admin_player_teams') return {data:[],error:null};
       if(n==='admin_ask_new_photo'){ (window.__admin=window.__admin||[]).push([n,args]); scn.photoQueue=(scn.photoQueue||[]).filter(x=>x.player_id!==args.p_player); return {data:null,error:null}; }
+      if(n==='admin_id_seen'){ (window.__admin=window.__admin||[]).push([n,args]); const y=(scn.players||[]).find(x=>x.id===args.p_player); if(y){ y.id_seen_at='2026-12-28'; y.legal_name=args.p_legal_name; if(!scn.seenParent) y.verified_at='2026-12-28'; } return {data:scn.seenParent?'parent':'verified',error:null}; }
       if(/^admin_(check_id|reject_id|approve_photo|decide_claim|ban|unlock_level_answers|set_level|set_verified)$/.test(n)){ (window.__admin=window.__admin||[]).push([n,args]); if(n==='admin_check_id'){ scn.idQueue=[]; } if(n==='admin_decide_claim'){ scn.claimQueue=(scn.claimQueue||[]).filter(c=>c.id!==args.p_id); } return {data:null,error:null}; }
       if(n==='my_level') return {data: profile&&profile.lvl_answered_at ? (scn.level||'amateur') : null, error:null};
       if(n==='answer_level_questions'){ window.__lvArgs=args; profile.lvl_answered_at=new Date().toISOString(); profile.lvl_bksp=args.p_bksp; const l=args.p_national||args.p_service?'not_allowed':(args.p_district||['second','first','premier'].includes(args.p_league)||args.p_abroad||args.p_bksp!=='never'?'district':'amateur'); scn.level=l; return {data:l,error:null}; }

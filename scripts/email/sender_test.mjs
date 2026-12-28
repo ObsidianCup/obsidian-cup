@@ -100,6 +100,13 @@ console.log('Emails to captains (034)');
   ok(/can no longer be sent/.test(render('team_payment_not_found', 'en', { ...d, last: '2020-01-04T08:15:00Z' }).text), 'payment not found after the last day: asks for the bKash message');
 }
 
+console.log('ID already seen (038)');
+for (const lang of ['en', 'bn']) for (const parent of [true, false]) for (const photo of [true, false]) {
+  const m = render('id_seen', lang, { name: 'Rina <b>Akter', parent, photo });
+  ok(!/undefined|null|NaN|<b>/.test(m.text + m.html) && !/আপনি|তুমি|আমরা|আপনার|আমাদের/.test(m.text) && /match day|ম্যাচের দিন/.test(m.text), `id_seen (${lang}, parent ${parent}, photo ${photo}) renders safely`);
+  ok(/under 18|১৮-র কম/.test(m.text) === parent && /profile photo|প্রোফাইল ছবি/.test(m.text) === photo, 'it names only the steps that are left');
+}
+
 console.log('Tournament details');
 {
   const cup = { id: 'e1', name: 'Test Cup', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Test Gym <b>' };

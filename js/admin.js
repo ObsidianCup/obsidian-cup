@@ -211,8 +211,10 @@
         <td>${new Date(p.created_at).toLocaleDateString()}</td>
         <td>${lvl(p)}</td>
         <td>${p.verified_at
-          ? `${ocEscape(t('idChecked', { type: t(ID_KEYS[p.id_type] || 'idChecked') }))} <button class="acct-link" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
-          : ocEscape(t(queuedIds.has(p.id) ? 'idSentWait' : 'idNotChecked'))}</td>
+          ? `<strong>${ocEscape(t('idVerified'))}</strong><br><span class="acct-hint">${ocEscape(p.id_seen_at ? t('idBySeen') : t('idByPhoto', { type: t(ID_KEYS[p.id_type] || 'idChecked') }))}</span><br><button class="acct-link" type="button" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
+          : p.id_seen_at ? `${ocEscape(t('idSeenWaits'))}<br><button class="acct-link" type="button" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
+          : queuedIds.has(p.id) ? ocEscape(t('idSentWait'))
+          : `${ocEscape(t('idNotChecked'))}<br><button class="acct-link" type="button" data-seen="${p.id}">${ocEscape(t('idSeenBtn'))}</button>`}</td>
         <td><button class="acct-btn acct-btn-ghost acct-btn-small" data-look="${p.id}">${ocEscape(t('adminLookup'))}</button></td>
       </tr>`).join('');
     showThumbs();
@@ -223,6 +225,7 @@
       if (error) { alert(ocErrorMessage(error)); await load(); return; }
       const pl = players.find(x => x.id === sel.dataset.level); if (pl) pl.playing_level = sel.value || null;
     }));
+    document.querySelectorAll('[data-seen]').forEach(b => b.addEventListener('click', () => { lookUp(b.dataset.seen); const f = $('#seenForm'); if (f) { f.scrollIntoView({ block: 'center' }); f.querySelector('input').focus({ preventScroll: true }); } }));
     document.querySelectorAll('[data-look]').forEach(b => b.addEventListener('click', () => lookUp(b.dataset.look)));
     document.querySelectorAll('[data-verify]').forEach(b => b.addEventListener('click', async () => {
       if (!window.confirm(t('idUndoConfirm'))) return;
@@ -481,6 +484,33 @@
       <button class="acct-link" type="button" id="lvlUnlock">${ocEscape(t('lvlUnlock'))}</button>`;
   }
 
+  // A known player whose real ID an organiser has seen before: verified without a photo of it (038).
+  function seenForm(p) {
+    const g = v => `<option value="${v}"${p.gender === v ? ' selected' : ''}>${ocEscape(t(v === 'female' ? 'genderFemale' : 'genderMale'))}</option>`;
+    return `<form class="adm-lookblock" id="seenForm" novalidate><p class="acct-pc-sub">${ocEscape(t('idSeenTitle'))}</p><p class="acct-hint">${ocEscape(t('idSeenHint'))}</p>
+      <div class="acct-row">
+        <div class="acct-field"><label for="seenName">${ocEscape(t('legalName'))}</label><input class="acct-input" id="seenName" maxlength="120" value="${ocEscape(p.legal_name || '')}" /></div>
+        <div class="acct-field"><label for="seenDob">${ocEscape(t('dob'))}</label><input class="acct-input" type="date" id="seenDob" value="${ocEscape(p.date_of_birth || '')}" /></div></div>
+      <div class="acct-row">
+        <div class="acct-field"><label for="seenGender">${ocEscape(t('gender'))}</label><select class="acct-select" id="seenGender"><option value="">${ocEscape(t('choose'))}</option>${g('female')}${g('male')}</select></div>
+        <div class="acct-field"><label for="seenType">${ocEscape(t('idSeenType'))}</label><select class="acct-select" id="seenType"><option value="">${ocEscape(t('idSeenNoType'))}</option>${Object.keys(ID_KEYS).map(k => `<option value="${k}">${ocEscape(t(ID_KEYS[k]))}</option>`).join('')}</select></div></div>
+      ${sameAs({ player_id: p.id, legal_name: p.legal_name, date_of_birth: p.date_of_birth })}
+      <div id="seenMsg" role="alert"></div>
+      <button class="acct-btn acct-btn-small" type="submit" id="seenSave">${ocEscape(t('idSeenSave'))}</button></form>`;
+  }
+  async function saveSeen(id) {
+    const b = $('#seenSave'); if (ocIsBusy(b)) return;
+    ocBusy(b, true);
+    const r = await db.rpc('admin_id_seen', { p_player: id, p_legal_name: $('#seenName').value.trim(), p_dob: $('#seenDob').value || null, p_gender: $('#seenGender').value, p_type: $('#seenType').value || null });
+    ocBusy(b, false);
+    if (r.error) {
+      $('#seenMsg').innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(r.error.code === 'PGRST202' ? t('idSeenNotYet') : ocErrorMessage(r.error))}</p>`; return;
+    }
+    if (r.data === 'verified') await db.rpc('confirm_ready_teams');   // like a checked ID: a paid team may just have become ready
+    await load(); await loadQueues(); lookUp(id);
+    $('#admLookBody').insertAdjacentHTML('afterbegin', `<p class="acct-msg acct-msg-ok" role="status">${ocEscape(t(r.data === 'parent' ? 'idSeenParentOk' : 'idSeenOk'))}</p>`);
+  }
+
   async function lookUp(id) {
     const p = players.find(x => x.id === id);
     if (!p) return;
@@ -503,6 +533,7 @@
         ${age != null && age < 18 ? `<div><dt>${ocEscape(t('laterGuardian'))}</dt><dd><span class="acct-badge ${p.guardian_consent_at ? 'is-ok' : 'is-wait'}">${ocEscape(t(p.guardian_consent_at ? 'checkGuardianOk' : 'checkGuardianNo'))}</span></dd></div>` : ''}
       </dl>
       <div id="admLookParent"></div>
+      ${p.verified_at || p.id_seen_at || queuedIds.has(p.id) ? '' : seenForm(p)}
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('cardNow'))}</p><div id="admLookTeams"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="acct-pc-now"><p class="acct-pc-sub">${ocEscape(t('lkPast'))}</p><div id="admLookPast"><p class="acct-muted">${ocEscape(t('loading'))}</p></div></div>
       <div class="adm-lookblock"><p class="acct-pc-sub">${ocEscape(t('lvlAnswers'))}</p>${lookAnswers(p)}</div>
@@ -515,6 +546,7 @@
     $('#admLook').hidden = false;
     $('#admLook').scrollIntoView({ block: 'start', behavior: 'auto' });
     parentBox($('#admLookParent'), id);
+    if ($('#seenForm')) $('#seenForm').addEventListener('submit', e => { e.preventDefault(); saveSeen(id); });
     const unlock = $('#lvlUnlock');
     if (unlock) unlock.addEventListener('click', async () => {
       if (!window.confirm(t('lvlUnlockConfirm'))) return;

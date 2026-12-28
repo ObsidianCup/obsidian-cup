@@ -21,17 +21,17 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Levels: only the main national team and service teams are not allowed (027, run 7 Dec).
 - Under-18 "my parent or guardian agrees" tick on the required-details step (migration 029,
   17 Dec). 029 run 18 Dec. Replaced for ID checks by 032 (below).
-- Every profile photo goes to "Waiting for you → New photos" (migration 030, 18 Dec). Before,
-  only photos of ID-checked players went there; a photo added at sign-up was only seen inside an
-  ID check. Organisers can "Ask for a new photo" (in New photos or in a player's look-up): the
-  photo is removed and the player's Profile tab asks for a new one. 030 run 18 Dec; waiting for
-  her to confirm the player shows in New photos.
+- Every profile photo waits in "New photos" for approval (030); organisers can ask for a new one there or in a look-up.
 - Player stories form saves to `player_stories` (migration 028). 028 has been run (its
   table shows in the 25 Dec Security Advisor list).
 - Under 18 + photo ID only: LIVE 25 Dec (032 and 033 run). Player of 13 to 17 ticks "my parent agrees" and gives
   the parent's email in the ID form; the parent gets one email; times in `parent_notices`; organiser button "The
   parent does not agree". Under 13 stays closed. No ID numbers asked for or stored; old ones erased (0, 0, 0).
   Tournament details in emails fill in from the Tournaments tab (`letter()` in `templates.mjs`).
+- ID already seen (owner, 28 Dec; **migration 038: waiting for her to run it**): in the player list, "Mark ID as already seen"
+  verifies a known player without an ID photo (`admin_id_seen`; who and when in `id_seen_by`, `id_seen_at`). Email `id_seen`.
+  Under 18: verified when the parent step is done. The photo is still approved on its own. "Verified" is the result;
+  "ID photo checked" and "ID already seen" are the two ways to get there. Adds one Advisor warning.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to

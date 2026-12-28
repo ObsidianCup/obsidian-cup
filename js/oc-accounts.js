@@ -339,7 +339,7 @@ const OC_TEXT = {
     colGender: 'Gender',
     colPhone: 'Phone',
     colJoined: 'Joined',
-    colStatus: 'ID check',
+    colStatus: "ID",
     adminEmpty: 'No players yet.',
     adminBackup: 'Download full backup',
     adminBackupCount: "In it: {players} players, {teams} teams, {payments} payments. Photos are not part of it.",
@@ -570,7 +570,7 @@ const OC_TEXT = {
     errPhotoLocked: "The photo is locked after the ID check. Use Change photo to ask for a new one.",
     // Organiser page: waiting lists, levels, bans (019)
     aqTitle: "Waiting for you",
-    aqIds: "ID checks",
+    aqIds: "ID photos to check",
     aqPhotos: "New photos",
     aqClaims: "Played before",
     aqNone: "Nothing waiting.",
@@ -612,10 +612,29 @@ const OC_TEXT = {
     banClear: "Remove ban",
     banActive: "Banned until {date}: {reason}",
     banNeedReason: "Write the reason, so it is on record.",
-    idNotChecked: "Not checked",
-    idSentWait: "ID sent, waiting",
-    idUndo: "Undo check",
-    idUndoConfirm: "Undo this ID check? The player has to send the ID again.",
+    idNotChecked: "Not verified yet",
+    idSentWait: "ID photo sent: check it above",
+    idUndo: "Undo",
+    idUndoConfirm: "Undo this? The player is no longer verified until you verify them again.",
+    idVerified: "Verified",
+    idByPhoto: "ID photo checked ({type})",
+    idBySeen: "ID already seen",
+    idSeenWaits: "ID already seen. Waiting for the parent step.",
+    idSeenBtn: "Mark ID as already seen",
+    idSeenTitle: "I have already seen this player's ID",
+    idSeenHint: "Only for a player you know, whose real ID you have seen. Make sure the name, date of birth and gender are exactly as on the ID. The player does not send a photo of the ID and gets an email that says so.",
+    idSeenType: "Which ID was it? (optional)",
+    idSeenNoType: "Not sure",
+    idSeenSave: "Mark as verified",
+    idSeenOk: "Verified. The player gets an email.",
+    idSeenParentOk: "Saved. This player is under 18, so they are verified as soon as the parent step is done. The email tells them how.",
+    idSeenDetails: "Fill in the name, date of birth and gender exactly as on the ID.",
+    idSeenSent: "This player has already sent a photo of the ID. Check it under \"ID photos to check\".",
+    idSeenNotYet: "This does not work yet. Has the latest SQL file been run in Supabase?",
+    idSeenPlayer: "Verified. Obsidian Cup has already seen your ID, so there is no photo to send. Carry the ID on match day, just in case.",
+    idSeenPlayerPhoto: "Please also add a profile photo.",
+    idSeenPlayerParent: "Obsidian Cup has already seen your ID, so there is no photo of it to send. One step is left: your parent or guardian.",
+    idParentSend: "Save",
     errAwardTaken: "Another player already has this award. Turn theirs down first if it was wrong.",
     errPhotoRequired: "The player needs a profile photo first, so the face can be compared on match day.",
     errDetailsRequired: "Fill in the name, date of birth and gender exactly as on the ID.",
@@ -1313,6 +1332,8 @@ function ocErrorMessage(err) {
   if (/parent_email_limit/.test(m)) return t('paErrLimit');
   if (/parent_refused/.test(m)) return t('paRefused');
   if (/parent_first/.test(m)) return t('paFirst');
+  if (/id_waiting/.test(m)) return t('idSeenSent');
+  if (/details_required/.test(m)) return t('idSeenDetails');
   if (/photo_locked/.test(m)) return t('errPhotoLocked');
   if (/claim_decided/.test(m)) return t('hiDecided');
   if (/award_taken/.test(m)) return t('errAwardTaken');

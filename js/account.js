@@ -883,7 +883,7 @@
     $('#f_media_feature').checked = !!profile.media_feature;
     $('#f_show_sport_stats').checked = !!profile.show_sport_stats;
     $('#f_playing_since').max = new Date().getFullYear();
-    const locked = !!profile.verified_at;
+    const locked = !!(profile.verified_at || profile.id_seen_at);
     $('#f_legal_name').disabled = locked;
     $('#f_date_of_birth').disabled = locked;
     $('#f_gender').disabled = locked;          // gender locks with the ID check too (019)
@@ -1228,11 +1228,14 @@
     const p = profile, age = ocAge(p.date_of_birth);
     const state = $('#idState'), form = $('#idForm');
     let text = '', kind = 'info', showForm = false;
-    if (p.verified_at) { text = t('idDone', { type: t(ID_TYPES[p.id_type] || 'idChecked') }); kind = 'ok'; }
+    const seen = !!p.id_seen_at && !p.verified_at && age < 18;   // the ID was already seen, only the parent step is left (038)
+    if (p.verified_at && p.id_seen_at) { text = t('idSeenPlayer') + (p.avatar_version ? '' : ' ' + t('idSeenPlayerPhoto')); kind = 'ok'; }
+    else if (p.verified_at) { text = t('idDone', { type: t(ID_TYPES[p.id_type] || 'idChecked') }); kind = 'ok'; }
     else if (!p.date_of_birth) text = t('idNeedDob');
     else if (age < 13 && !p.guardian_consent_at) text = t('under13');
     else if (asksParent() && !parentReady && !p.guardian_consent_at) text = t('idUnder18');
     else if (asksParent() && parent && parent.refused_at) text = t('paRefused');
+    else if (seen) { text = t('idSeenPlayerParent') + (p.avatar_version ? '' : ' ' + t('idSeenPlayerPhoto')); showForm = parentReady; }
     else if (!p.avatar_version) text = t('idNeedPhoto');
     else if (idSub) text = t('idWaiting', { date: new Date(idSub.submitted_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long' }) });
     else showForm = true;
@@ -1240,6 +1243,8 @@
     if (idSub && !p.verified_at) state.innerHTML += `<p><button class="acct-link" type="button" id="idResend">${ocEscape(t('idResend'))}</button></p>`;
     form.hidden = !showForm;
     $('#idParent').hidden = !(asksParent() && parentReady);
+    $('#idPhotoPart').hidden = seen;
+    $('#idSend').textContent = t(seen ? 'idParentSend' : 'idSend');
     if (parent && !$('#paEmail').value) { $('#paEmail').value = parent.parent_email; $('#paTick').checked = true; }
     const r = $('#idResend'); if (r) r.addEventListener('click', () => { form.hidden = false; r.parentNode.remove(); });
     idTypeView();
@@ -1290,9 +1295,10 @@
         if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(paEmail)) bad('paEmail', t('paErrEmail'), $('#paEmail'));
         else if (paEmail === (profile.email || user.email || '').toLowerCase()) bad('paEmail', t('paErrOwn'), $('#paEmail'));
       }
-      if (!type) bad('type', t('idErrType'), $('#idType'));
-      if (!f1) bad('file1', t('idErrFile'), $('#idFile1'));
-      if (type === 'birth_certificate' && !f2) bad('file2', t('idErrFile'), $('#idFile2'));
+      const seen = $('#idPhotoPart').hidden;
+      if (!seen && !type) bad('type', t('idErrType'), $('#idType'));
+      if (!seen && !f1) bad('file1', t('idErrFile'), $('#idFile1'));
+      if (!seen && type === 'birth_certificate' && !f2) bad('file2', t('idErrFile'), $('#idFile2'));
       if (first) { first.focus(); msg('idMsg', t('reqFix'), 'error'); return; }
       ocBusy(btn, true);
       try {
@@ -1301,6 +1307,13 @@
           if (r.error) throw r.error;
           parent = { parent_email: paEmail, refused_at: null };
           profile.guardian_consent_at = profile.guardian_consent_at || new Date().toISOString();
+        }
+        if (seen) {   // the database verifies the player with the parent's yes (038)
+          const me = await db.from('profiles').select().eq('id', user.id).single();
+          if (me.data) profile = me.data;
+          msg('idMsg', ''); fillForm(); renderIdCard(); renderHome();
+          showStatus(t('saved'));
+          return;
         }
         const files = [[f1, 'id-1.webp']].concat(type === 'birth_certificate' ? [[f2, 'id-2.webp']] : []);
         for (const [f, name] of files) {

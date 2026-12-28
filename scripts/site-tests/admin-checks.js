@@ -5,7 +5,8 @@ const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process
 const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
 const scn={admin:true,profile:{},players:[
  {id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',email:'r@example.com',date_of_birth:'2004-05-01',gender:'female',phone:'+8801711000000',created_at:'2026-11-20T10:00:00Z',lvl_answered_at:'2026-11-30',lvl_national:false,lvl_league:'second',lvl_service:false,lvl_abroad:false,lvl_district:false,lvl_bksp:'never',avatar_version:1},
- {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',old_level:'club'}],
+ {id:'p2',player_code:'OC-SAM12',legal_name:'Sami Khan',email:'s@example.com',date_of_birth:'2001-01-01',gender:'male',created_at:'2026-11-21T10:00:00Z',verified_at:'2026-11-29',id_type:'nid',old_level:'club'},
+ {id:'p4',player_code:'OC-TAS44',legal_name:'Tasnim Noor',email:'t@example.com',date_of_birth:'2003-02-02',gender:'female',created_at:'2026-11-22T10:00:00Z'}],
  idQueue:[{player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',date_of_birth:'2004-05-01',gender:'female',id_type:'birth_certificate',photo_count:2,avatar_version:1,submitted_at:'2026-11-30T09:00:00Z'}],
  photoQueue:[{player_id:'p3',player_code:'OC-NEW01',legal_name:'Nila Rahman',avatar_version:1}],history:[{id:'h1',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',status:'approved'}],awards:[{id:'a1',season_key:'vb-s3',category:'Girls, open age',award:'setter',status:'waiting'}],
  claimQueue:[{kind:'season',id:'c1',player_id:'p1',player_code:'OC-RIN77',legal_name:'Rina Akter',season_key:'vb-s3',category:'Girls, open age',team_name:'Pythons',team_listed:true,award:null,winner_name:null,created_at:'2026-11-30'},
@@ -47,12 +48,21 @@ for(const w of [1280,375]){
  await p.click('[data-look="p2"]');await p.waitForTimeout(300);
  ok(/picked before/.test(await p.textContent('#admLook')),w+' look-up shows the old level');
  ok(/Volleyball Season 3[\s\S]*Pythons/.test(await p.textContent('#admLookPast'))&&/Best setter[\s\S]*Waiting/i.test(await p.textContent('#admLookPast')),w+' look-up shows past seasons and awards',await p.textContent('#admLookPast'));
+ // a known player: the ID was seen before (038)
+ ok(!(await p.$('[data-seen="p2"]'))&&!!(await p.$('[data-seen="p4"]'))&&/ID photo checked \(National ID card\)/.test(await p.textContent('#admRows')),w+' a player who is not verified yet can be marked as seen',await p.textContent('#admRows'));
+ await p.locator('.adm-table-wrap').screenshot({path:`${O}/adm-seen-table-${w}.png`});
+ await p.click('[data-seen="p4"]');await p.waitForTimeout(300);
+ ok(await p.inputValue('#seenName')==='Tasnim Noor'&&await p.inputValue('#seenGender')==='female'&&await p.evaluate(()=>document.activeElement.id)==='seenName',w+' the form opens with the player\'s details');
+ await p.locator('#seenForm').screenshot({path:`${O}/adm-seen-${w}.png`});
+ await p.fill('#seenName','Tasnim Noor Jahan');await p.click('#seenSave');await p.waitForTimeout(500);
+ const sn=(await p.evaluate(()=>window.__admin)).find(x=>x[0]==='admin_id_seen');ok(sn&&sn[1].p_legal_name==='Tasnim Noor Jahan'&&sn[1].p_type===null&&/gets an email/.test(await p.textContent('#admLookBody'))&&!(await p.$('#seenForm')),w+' marking as verified calls the database and says so',sn);
+ ok(/ID already seen/.test(await p.textContent('#admRows'))&&!(await p.$('[data-seen="p4"]')),w+' the list shows it');
  const tr=await p.$('.adm-table-wrap');await tr.screenshot({path:`${O}/adm-table-${w}.png`});
  // the backup holds every table a season needs, and says so when one could not be read
  const save=async()=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click('#admBackup')]);return {name:d.suggestedFilename(),j:JSON.parse(fs.readFileSync(await d.path(),'utf8'))};};
  const b1=await save();
  ok(['profiles','consent_records','parent_notices','id_submissions','events','event_categories','teams','team_members','team_payments','captain_codes','player_history','player_awards','player_stories','email_queue'].every(k=>k in b1.j),w+' backup holds every table',Object.keys(b1.j));
- ok(b1.j.profiles.length===2,w+' backup holds the players');
+ ok(b1.j.profiles.length===3,w+' backup holds the players');
  await p.evaluate(()=>{window.__fail=/^team_payments:/});const b2=await save();
  ok(/NOT-COMPLETE/.test(b2.name)&&/team_payments/.test(await p.textContent('#admMsg')),w+' a backup with a gap says what is missing');
  await p.evaluate(()=>{window.__fail=null});

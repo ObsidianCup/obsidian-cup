@@ -2452,7 +2452,7 @@
  {
   "id": "acct.colStatus",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "ID check",
+  "en": "ID",
   "bn": "পরিচয়পত্র যাচাই",
   "placeholder": false
  },
@@ -4804,7 +4804,7 @@
  {
   "id": "rules3-12",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also adds a photo of a school or college ID card. We may check the certificate on the government's birth registration website. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We do not ask for or keep the ID number, only the type of ID, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
+  "en": "Every player's ID is checked online before the tournament. Upload a clear photo of a national ID card, passport, student ID card or birth certificate that shows the date of birth. If an organiser has already seen the ID, no photo of it is needed. Players under 18 need consent from a parent or guardian first. In age categories, a player using a birth certificate also adds a photo of a school or college ID card. We may check the certificate on the government's birth registration website. After the check, the player's name, date of birth, gender and profile photo are locked, and we delete the ID photo. We do not ask for or keep the ID number, only the type of ID, and who checked it and when. Only checked players can be on a final team list, and every player confirms that their age and level are true.",
   "bn": "",
   "placeholder": false
  },
@@ -5595,7 +5595,7 @@
  {
   "id": "acct.aqIds",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "ID checks",
+  "en": "ID photos to check",
   "bn": "",
   "placeholder": false
  },
@@ -5882,28 +5882,161 @@
  {
   "id": "acct.idNotChecked",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Not checked",
+  "en": "Not verified yet",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.idSentWait",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "ID sent, waiting",
+  "en": "ID photo sent: check it above",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.idUndo",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Undo check",
+  "en": "Undo",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.idUndoConfirm",
   "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
-  "en": "Undo this ID check? The player has to send the ID again.",
+  "en": "Undo this? The player is no longer verified until you verify them again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idVerified",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Verified",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idByPhoto",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "ID photo checked ({type})",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idBySeen",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "ID already seen",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenWaits",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "ID already seen. Waiting for the parent step.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenBtn",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Mark ID as already seen",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenTitle",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "I have already seen this player's ID",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenHint",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Only for a player you know, whose real ID you have seen. Make sure the name, date of birth and gender are exactly as on the ID. The player does not send a photo of the ID and gets an email that says so.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenType",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Which ID was it? (optional)",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenNoType",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Not sure",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenSave",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Mark as verified",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenOk",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Verified. The player gets an email.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenParentOk",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Saved. This player is under 18, so they are verified as soon as the parent step is done. The email tells them how.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenDetails",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Fill in the name, date of birth and gender exactly as on the ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenSent",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "This player has already sent a photo of the ID. Check it under \"ID photos to check\".",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenNotYet",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "This does not work yet. Has the latest SQL file been run in Supabase?",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenPlayer",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Verified. Obsidian Cup has already seen your ID, so there is no photo to send. Carry the ID on match day, just in case.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenPlayerPhoto",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Please also add a profile photo.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idSeenPlayerParent",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Obsidian Cup has already seen your ID, so there is no photo of it to send. One step is left: your parent or guardian.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idParentSend",
+  "section": "Organiser page: waiting lists, levels, bans (30 Nov 2026)",
+  "en": "Save",
   "bn": "",
   "placeholder": false
  },
