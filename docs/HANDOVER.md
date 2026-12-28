@@ -80,8 +80,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 - Late payments (owner, 28 Dec): after the deadline a team can pay any day, 100 taka per day, until the end of the day
   3 days before the first day; then no payment. **Migration 037: waiting for her to run it.** It also registers Payment Policy
-  1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes and closes 5 trigger functions. After it the Advisor shows
-  about 77 warnings instead of 87. `late_days` is no longer used; late charge 0 = no late payments; the form takes whole
+  1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes, closes 5 trigger functions and lets organisers take back a payment marked as received by mistake (`admin_undo_payment`). After it the Advisor shows
+  about 78 warnings instead of 87. `late_days` is no longer used; late charge 0 = no late payments; the form takes whole
   days (23:59:59 Dhaka); no team deadline can be later than that last day; a wrong transaction ID can still be
   corrected for 24 hours, never past the first day. A tournament needs a first day before it can open.
   A late team joins the published list when confirmed and is locked at once (`rules3-15`).

@@ -1271,6 +1271,13 @@ await as(null); x = await one(`select $1::timestamptz = least($1::timestamptz, (
 ok(x.y && m.status === 'forming' && m.pay_until - Date.now() <= 24 * 36e5, 'a wrong transaction ID can be corrected after the last day, until the first day', m);
 await as(B); await expectError(`select public.start_team($1, 'New One')`, [cat], /registration_closed/, 'no new team after the last day');
 await as(A); ok(!!(await one(`select public.submit_payment($1, 'LAST370002') p`, [TA])).p, 'and the corrected ID is accepted');
+// received by mistake
+await as(ADM2, 'aal2'); const q = (await one(`select payment_id from public.admin_payment_queue() where team_id = $1`, [TA])).payment_id; await db.query(`select public.admin_decide_payment($1, true)`, [q]);
+await as(A); await expectError(`select public.admin_undo_payment($1)`, [TA], /not_admin/, 'a captain cannot take a payment back');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_undo_payment($1)`, [TA]);
+ok((await one(`select count(*)::int n from public.admin_payment_queue() where payment_id = $1`, [q])).n === 1 && (await mine()).status === 'submitted' && !(await mine()).paid_at, 'a payment marked as received by mistake waits to be checked again');
+await as(null); ok((await one(`select count(*)::int n from public.email_queue where template = 'team_invoice' and data->>'event' = $1`, [ev])).n === 0, 'and the invoice that was not sent yet is gone');
+await as(ADM2, 'aal2'); await expectError(`select public.admin_undo_payment($1)`, [TA], /not_paid/, 'it can be taken back once'); await as(null);
 // one deadline for a team, too late when the tournament moves forward
 await as(null); await db.query(`update public.events set starts_on = current_date + 20, pay_by = now() + interval '30 days' where id = $1`, [ev]);
 ok((await one(`select public.team_deadline($1) = public.event_last_pay(starts_on) y from public.events where id = $2`, [TA, ev])).y, 'a deadline after the last day counts as the last day');

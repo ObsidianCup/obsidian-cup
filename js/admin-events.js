@@ -124,7 +124,7 @@
       '</th><th>' + esc(T('evDeadline')) + '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
         return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + (coach[x.team_id] ? '<br>' + esc(T('tmCoach') + ': ' + coach[x.team_id]) : '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(x.status === 'withdrawn' && terms[x.team_id] && !terms[x.team_id].pay_until ? 'evWithdrawn' : TEAMST[x.status] || x.status)) +
           '</td><td>' + deadlineCell(x, terms[x.team_id]) + '</td><td>' + x.players + '</td><td>' +
-          esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(/confirmed|withdrawn/.test(x.status) ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) +
+          esc(x.paid_at ? dt(x.paid_at) : '—') + (x.paid_at && x.status !== 'withdrawn' ? '<br><button class="acct-link" type="button" data-unpay="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evUnpay')) + '</button>' : '') + '</td><td>' + esc(/confirmed|withdrawn/.test(x.status) ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) +
           (x.status !== 'withdrawn' && terms[x.team_id] ? (x.status === 'confirmed' ? '' : '<br>') + '<button class="acct-link" type="button" data-withdraw="' + x.team_id + '" data-name="' + esc(x.team_name) + '">' + esc(T('evWithdraw')) + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="acct-muted">' + esc(T('evNoTeams')) + '</p>';
   }
@@ -137,7 +137,7 @@
     var tot = ['#aqIdsN', '#aqPhotosN', '#aqClaimsN', '#aqPaymentsN', '#aqStoriesN'].reduce(function (a, q) { var el = $(q); return a + (el ? Number(el.textContent) || 0 : 0); }, 0);
     var badge = $('#aqCount'); if (badge) { badge.textContent = tot ? T('aqWaitingN', { n: tot }) : T('aqNone'); badge.className = 'acct-badge ' + (tot ? 'is-wait' : 'is-ok'); }
     panel.innerHTML = rows.length ? rows.map(function (p) {
-      return '<article class="adm-qitem" data-pay="' + p.payment_id + '"><div class="adm-qbody"><p><strong>' + esc(p.team_name) + '</strong> · ' + esc(p.event_name) + ' · ' + esc(p.category) + '</p>' +
+      return '<article class="adm-qitem" data-pay="' + p.payment_id + '" data-ask="' + esc(T('evPayOkConfirm', { team: p.team_name, amount: money(p.amount), txid: p.txid })) + '"><div class="adm-qbody"><p><strong>' + esc(p.team_name) + '</strong> · ' + esc(p.event_name) + ' · ' + esc(p.category) + '</p>' +
         '<p>' + esc(T('evTxid')) + ': <code class="adm-idnum">' + esc(p.txid) + '</code> · ' + esc(money(p.amount)) + (p.from_last4 ? ' · ' + esc(T('evFrom', { d: p.from_last4 })) : '') + '</p>' +
         '<p class="acct-hint">' + esc(T('evPayHint')) + ' · ' + esc(dt(p.submitted_at)) + '</p>' +
         '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-pay-ok>' + esc(T('evPayOk')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-pay-no>' + esc(T('evPayNo')) + '</button></div><div class="adm-qmsg"></div></div></article>';
@@ -173,6 +173,8 @@
       var due = e.target.closest('[data-due]'); if (due) deadlineForm(due);
       if (e.target.closest('[data-due-cancel]')) e.target.closest('form').remove();
       if (e.target.closest('[data-due-general]')) saveDeadline(e.target.closest('form'), null);
+      var up = e.target.closest('[data-unpay]');
+      if (up && window.confirm(T('evUnpayConfirm', { team: up.dataset.name }))) { var u = await db.rpc('admin_undo_payment', { p_team: up.dataset.unpay }); if (u.error) msg(err(u.error)); else { msg(T('evUnpaid', { team: up.dataset.name }), 'ok'); loadTeams(id); payments(); } }
       if (e.target.closest('[data-ev-confirm]')) { var c = await db.rpc('confirm_ready_teams'); if (c.error) msg(err(c.error)); else { msg(T('evConfirmed', { n: c.data || 0 }), 'ok'); loadTeams(id); } }
       if (e.target.closest('[data-ev-release]') && window.confirm(T('evReleaseConfirm'))) { var rl = await db.rpc('release_unpaid_teams'); if (rl.error) msg(err(rl.error)); else { msg(T('evReleased', { n: rl.data || 0 }), 'ok'); loadTeams(id); } }
     });
@@ -233,7 +235,7 @@
     document.addEventListener('click', async function (e) {
       var item = e.target.closest('[data-pay]'); if (!item) return;
       var ok = !!e.target.closest('[data-pay-ok]'), no = !!e.target.closest('[data-pay-no]'); if (!ok && !no) return;
-      if (no && !window.confirm(T('evPayNoConfirm'))) return;
+      if (!window.confirm(ok ? item.dataset.ask : T('evPayNoConfirm'))) return;
       var r = await db.rpc('admin_decide_payment', { p_payment: item.dataset.pay, p_received: ok, p_note: null });
       if (r.error) { item.querySelector('.adm-qmsg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(err(r.error)) + '</p>'; return; }
       payments(); if (openEv) loadTeams(openEv);

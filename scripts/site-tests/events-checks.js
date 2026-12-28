@@ -14,13 +14,13 @@ const scn={admin:true,profile:{},players:[],
 for(const w of [1280,375]){
  const c=await b.newContext({viewport:{width:w,height:900}});await c.addInitScript(s=>{window.__scn=s},scn);
  await c.route('**/supabase-js-2.118.0.js',r=>r.fulfill({contentType:'application/javascript',body:fake}));
- const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const asked=[];p.on('dialog',d=>{asked.push(d.message());d.accept()});
  await p.goto('http://localhost:8765/pages/admin.html');await p.waitForSelector('#admApp:not([hidden])');await p.waitForTimeout(1000);
  ok((await p.textContent('#aqPaymentsN'))==='1'&&/1/.test(await p.textContent('#aqCount')),w+' payments count, also in the waiting total');
  await p.click('[data-qtab="payments"]');await p.waitForTimeout(200);
  ok(/9AB3KD82LQ/.test(await p.textContent('[data-qpanel="payments"]')),w+' payment shows the transaction ID');
  await p.screenshot({path:`${O}/adm-pay-${w}.png`});
- await p.click('[data-pay-ok]');await p.waitForTimeout(300);
+ await p.click('[data-pay-ok]');await p.waitForTimeout(300);ok(/bKash app/.test(asked.join())&&/৳/.test(asked.join()),w+' Received asks first, with team, amount and transaction ID',asked);
  ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='admin_decide_payment'&&x[1].p_payment==='pay1'&&x[1].p_received===true),w+' Received calls the database');
  ok(/Season 5/.test(await p.textContent('#evList')),w+' tournament listed');
  await p.click('[data-ev-open]');await p.waitForTimeout(400);

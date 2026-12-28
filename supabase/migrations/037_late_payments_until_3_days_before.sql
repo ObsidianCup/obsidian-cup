@@ -11,6 +11,7 @@
 -- * A payment sent in time but not found: the captain still gets 24 hours to correct the
 --   transaction ID (035), also after the last day, but never past the first day.
 -- * No first day set: nobody loses a place until there is one.
+-- * A payment marked as received by mistake can be taken back: it waits in the list again.
 -- Also: Payment Policy 1.3, five indexes, and trigger functions closed to visitors.
 -- =====================================================================
 
@@ -178,6 +179,28 @@ end;
 $$;
 revoke all on function public.release_unpaid_teams() from public, anon;
 grant execute on function public.release_unpaid_teams() to authenticated;
+
+-- ---------- a payment marked as received by mistake ----------
+-- The payment goes back to the organisers' list and the team keeps its place while it waits.
+create or replace function public.admin_undo_payment(p_team uuid)
+returns void language plpgsql volatile security definer set search_path = '' as $$
+declare tm public.teams; pay uuid;
+begin
+  if not public.is_admin() then raise exception 'not_admin'; end if;
+  select * into tm from public.teams where id = p_team for update;
+  if tm.id is null then raise exception 'not_found'; end if;
+  select id into pay from public.team_payments where team_id = p_team and status = 'received' order by decided_at desc limit 1 for update;
+  if tm.paid_at is null or tm.status = 'withdrawn' or pay is null then raise exception 'not_paid'; end if;
+  update public.team_payments set status = 'waiting', decided_by = null, decided_at = null, note = null where id = pay;
+  update public.teams set paid_at = null, status = 'submitted' where id = p_team;
+  -- emails that have not gone out yet are not sent
+  delete from public.email_queue
+   where sent_at is null and claimed_at is null and template in ('team_invoice', 'team_confirmed')
+     and data ->> 'event' = tm.event_id::text and data ->> 'team' = tm.name;
+end;
+$$;
+revoke all on function public.admin_undo_payment(uuid) from public, anon;
+grant execute on function public.admin_undo_payment(uuid) to authenticated;
 
 -- ---------- Payment Policy 1.3 ----------
 insert into public.legal_documents (key, version, lang, title, sha256, url) values

@@ -7905,7 +7905,35 @@
  {
   "id": "acct.evPayHint",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Find this transaction ID in the bKash statement before you confirm.",
+  "en": "Open the bKash app and find the payment there. The transaction ID, the amount and the date must all match. Never accept an SMS or a screenshot as proof: both can be faked.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evPayOkConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Is {amount} from {team} in the bKash app, with transaction ID {txid}? The captain gets an invoice, and the team can be confirmed.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evUnpay",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Undo payment",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evUnpayConfirm",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Take back the payment of {team}? It goes back to Payments to be checked again, and the team is no longer confirmed. An invoice that has already been sent cannot be called back.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.evUnpaid",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "The payment of {team} is waiting to be checked again.",
   "bn": "",
   "placeholder": false
  },
