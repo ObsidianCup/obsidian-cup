@@ -47,8 +47,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Critical review (29 Dec), organiser side: a photo sent again showed as the OLD one until a reload, only the newest 1,000 accounts were listed,
   typed corrections were lost after each approval (all fixed). New: "Show players", "Match-day list" to print, emergency contact in the look-up,
   payment policy at `legal.html?doc=payment`. "I agree" step LIVE 29 Dec (Nur: "put all live"): tick boxes when starting or joining
-  a team, saved in `consent_records`; all texts readable at `legal.html`. WAITS: Nur runs `supabase/run-once/2026-12-29-agree.sql` (040, 041, texts),
-  THEN raise `terms` to 1.3 in `js/oc-accounts.js` and `fake-supabase.js` (never before: logins would stop). Turned-down ID now needs a reason, which the player reads (040; works without it, minus the reason).
+  a team, saved in `consent_records`; all texts readable at `legal.html`. `supabase/run-once/2026-12-29-agree.sql` (040, 041, texts) run
+  29 Dec and checked with `site-check.yml`; Terms 1.3 (13 or older) live, everyone agrees again at log in. Turned-down ID now needs a reason, which the player reads (040; works without it, minus the reason).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Daily site check (28 Dec, `site-check.yml`): pages, log-in, database and the email job; if something is wrong, one email to

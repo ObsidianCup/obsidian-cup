@@ -8,7 +8,7 @@
 // Bump a version here (and in docs/legal + scripts/split_legal.py output)
 // to make every player agree again.
 const OC_LEGAL = {
-  terms: '1.2',   // 1.3 (13 or older) is written; raise it once supabase/run-once/2026-12-29-agree.sql has been run
+  terms: '1.3',
   privacy: '1.5',
   media: '1.0',
   dob_declaration: '1.2',

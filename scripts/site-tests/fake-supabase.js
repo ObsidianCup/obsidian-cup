@@ -3,7 +3,7 @@
   const scn = Object.assign({ session:true, profile:{}, consents:'current', emailTaken:'taken@example.com' }, window.__scn||{});
   const base = {id:'u1',email:'rina@example.com',player_code:null,legal_name:null,display_name:null,date_of_birth:null,gender:null,phone:null,sports:[],positions:{},language:'en',avatar_version:0,playing_level:null,deletion_requested_at:null,dob_changes:0,code_changes:0,lvl_answered_at:'2026-11-30T00:00:00Z',lvl_bksp:'never',played_before:false,photo_ok:false};
   let profile = scn.profile===null ? null : Object.assign({}, base, scn.profile);
-  let consents = scn.consents==='current' ? [['terms','1.2'],['privacy','1.5'],['dob_declaration','1.2']].map(([k,v])=>({doc_key:k,doc_version:v,choice:'accepted'})) : (scn.consents||[]);
+  let consents = scn.consents==='current' ? [['terms','1.3'],['privacy','1.5'],['dob_declaration','1.2']].map(([k,v])=>({doc_key:k,doc_version:v,choice:'accepted'})) : (scn.consents||[]);
   const log = window.__log = [];
   const HS=[{key:'vb-s3',sport:'volleyball',number:3,name:'Obsidian Volleyball Super Cup',starts_on:'2026-04-03',ends_on:'2026-04-04',venue:'National Volleyball Stadium'},
             {key:'fs-s1',sport:'futsal',number:1,name:'Obsidian Futsal Cup',starts_on:'2026-06-23',ends_on:'2026-06-23',venue:'JAFF Arena'}];
