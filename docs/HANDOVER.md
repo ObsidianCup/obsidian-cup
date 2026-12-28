@@ -78,18 +78,17 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
   `pages/register.html` say it is open and link to My account → Team. Off until then. Test: `quality-checks.js`.
 
-- Supabase Advisor 28 Dec: 87 warnings = the baseline now, compared by name with the migrations, nothing unexpected. Functions
-  visitors "can call": 5, all trigger functions that refuse a direct call. More than 87 or a new name: look again.
-  Performance items (19 missing indexes, 5 double read policies): not needed at our size (1,320 joins in under a second
-  on the copy). Next time she must run SQL anyway, add: indexes on team_members(player_id), teams(event_id),
-  teams(captain_id), team_payments(team_id), consent_records(user_id), and revoke execute on those 5 from public.
+- Late payments (owner, 28 Dec): after the deadline a team can pay any day, 100 taka per day, until the end of the day
+  3 days before the first day; then no payment. **Migration 037: waiting for her to run it.** It also registers Payment Policy
+  1.3 (live file `legal/en/payment-1.3.md`), adds 5 indexes and closes 5 trigger functions. After it the Advisor shows
+  about 77 warnings instead of 87. `late_days` is no longer used; late charge 0 = no late payments; the form takes whole
+  days (23:59:59 Dhaka); no team deadline can be later than that last day; a wrong transaction ID can still be
+  corrected for 24 hours, never past the first day. A tournament needs a first day before it can open.
+  A late team joins the published list when confirmed and is locked at once (`rules3-15`).
 
 ## Decisions waiting for her (ask one at a time)
 
-- **How many days late can a team still pay before its place is gone?** Asked 28 Dec in the project chat. It is a
-  box in the tournament form (`late_days`), no code change. Working number 3, not confirmed. Once
-  confirmed: publish Payment Policy 1.3, drafted in the Library, `season-5/` (1.2 still says
-  48 hours, waitlist, late price; captains do not see it yet) and add the number to the Rules page.
+- Nothing on late payments any more. Match dates, venue, deadline and bKash number: see older open questions.
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 

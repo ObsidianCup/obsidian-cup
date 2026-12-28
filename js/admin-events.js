@@ -14,10 +14,17 @@
   var dt = function (d) { return d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : '—'; };
   var local = function (d) { if (!d) return ''; var x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
   var iso = function (v) { return v ? new Date(v).toISOString() : null; };
+  // payment deadlines are whole days in Dhaka, until 23:59:59; the last day to pay is 3 days before the first day (037)
+  var day = function (d) { return d ? new Date(new Date(d).getTime() + 6 * 36e5).toISOString().slice(0, 10) : ''; };
+  var endOf = function (v) { return v ? new Date(v + 'T23:59:59+06:00').toISOString() : null; };
+  var lastPayDay = function (starts) { return new Date(new Date(starts + 'T00:00:00Z').getTime() - 3 * 864e5).toISOString().slice(0, 10); };
+  var showDay = function (v) { return new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
   var num = function (v) { return v === '' || v == null ? null : Number(v); };
   function msg(text, kind) { $('#evMsg').innerHTML = text ? '<p class="acct-msg acct-msg-' + (kind || 'error') + '">' + esc(text) + '</p>' : ''; }
   function err(e) {
     var m = String(e && e.message), own = { deadline_past: 'evErrPast', category_has_teams: 'evCatHasTeams', payment_waiting: 'evErrWaiting', team_name_taken: 'evErrName', captain_in_other_team: 'evErrCaptain', pay_by: 'evNotReady', fee_bdt: 'evNotReady' };
+    var ev = events.find(function (x) { return x.id === openEv; });
+    if (m.indexOf('deadline_after_last_day') >= 0 && ev && ev.starts_on) return T('evErrLastDay', { last: showDay(lastPayDay(ev.starts_on)) });
     for (var k in own) if (m.indexOf(k) >= 0) return T(own[k]);
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : m;
   }
@@ -38,9 +45,8 @@
       f('venue', 'evVenue', 'text', e.venue, ' maxlength="160"') +
       '<div class="acct-row">' + f('registration_opens_at', 'evRegOpens', 'datetime-local', local(e.registration_opens_at)) + f('registration_closes_at', 'evRegCloses', 'datetime-local', local(e.registration_closes_at)) + '</div>' +
       '<div class="acct-row">' + f('price_early', 'evPriceEarly', 'number', e.price_early, ' min="0"') + f('early_until', 'evEarlyUntil', 'datetime-local', local(e.early_until)) + '</div>' +
-      '<div class="acct-row">' + f('fee_bdt', 'evPriceRegular', 'number', e.fee_bdt, ' min="0"') + f('pay_by', 'evPayBy', 'datetime-local', local(e.pay_by)) + '</div>' +
-      '<div class="acct-row">' + f('late_fee_per_day', 'evLateFee', 'number', e.id && e.late_fee_per_day != null && e.pay_by ? e.late_fee_per_day : 100, ' min="0"') +
-      f('late_days', 'evLateDays', 'number', e.pay_by ? e.late_days : '', ' min="0" max="60"') + '</div>' +
+      '<div class="acct-row">' + f('fee_bdt', 'evPriceRegular', 'number', e.fee_bdt, ' min="0"') + f('pay_by', 'evPayBy', 'date', day(e.pay_by)) + '</div>' +
+      '<div class="acct-row">' + f('late_fee_per_day', 'evLateFee', 'number', e.id && e.late_fee_per_day != null && e.pay_by ? e.late_fee_per_day : 100, ' min="0"') + '</div>' +
       '<p class="acct-hint">' + esc(T('evPayByHint')) + '</p>' +
       f('payment_number', 'evPayNumber', 'tel', e.payment_number, ' inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"') +
       '<p class="acct-hint">' + esc(T('evPayNumberHint')) + '</p>' +
@@ -97,7 +103,7 @@
     var old = $('.ev-dueform'); if (old) old.remove();
     var box = b.closest('.ev-teams'), at = b.dataset.at && new Date(b.dataset.at) > new Date() ? b.dataset.at : '';
     box.insertAdjacentHTML('beforeend', '<form class="ev-dueform" data-team="' + b.dataset.due + '" data-name="' + esc(b.dataset.name) + '" novalidate><div class="acct-field"><label for="evDueAt">' + esc(T('evNewDeadline', { team: b.dataset.name })) +
-      '</label><input class="acct-input" id="evDueAt" name="at" type="datetime-local" value="' + local(at) + '" /></div><div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evSave')) + '</button>' +
+      '</label><input class="acct-input" id="evDueAt" name="at" type="date" value="' + day(at) + '" /></div><div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T('evSave')) + '</button>' +
       (b.dataset.own ? '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-due-general>' + esc(T('evGeneral')) + '</button>' : '') +
       '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-due-cancel>' + esc(T('cancel')) + '</button></div><div class="tm-msg"></div></form>');
     $('#evDueAt').focus();
@@ -177,6 +183,7 @@
       var need = [];
       if (e.target.value === 'open' && cur) {
         if (cur.fee_bdt == null && (cur.event_categories || []).some(function (c) { return !c.fee_bdt; })) need.push(T('evFeeNeed'));   // each category's own fee, or one for all (036)
+        if (!cur.starts_on) need.push(T('evStarts'));   // the last day to pay follows from it (037)
         if ('pay_by' in cur && !cur.pay_by) need.push(T('evPayBy'));
         if (!cur.payment_number) need.push(T('evPayNumber'));
         if (!(cur.event_categories || []).length) need.push(T('evNeedCat'));
@@ -192,10 +199,12 @@
         var v = function (n) { return f.elements[n].value.trim(); };
         if (!v('name')) { msg(T('evNeedName')); return; }
         if (v('payment_number') && !/^01[3-9]\d{8}$/.test(v('payment_number'))) { msg(T('evBadNumber')); return; }
-        if (v('pay_by') && v('late_days') === '') { msg(T('evNeedLateDays')); return; }
+        var was = events.find(function (x) { return x.id === f.dataset.ev; });
+        if (was && was.status === 'open' && !v('starts_on')) { msg(T('evNeedMore', { list: T('evStarts') })); return; }   // the last day to pay follows from it (037)
+        if (v('pay_by') && v('starts_on') && v('pay_by') > lastPayDay(v('starts_on'))) { msg(T('evErrLastDay', { last: showDay(lastPayDay(v('starts_on'))) })); return; }
         var row = { name: v('name'), sport: v('sport'), starts_on: v('starts_on') || null, ends_on: v('ends_on') || null, venue: v('venue') || null,
           registration_opens_at: iso(v('registration_opens_at')), registration_closes_at: iso(v('registration_closes_at')),
-          price_early: num(v('price_early')), early_until: iso(v('early_until')), fee_bdt: num(v('fee_bdt')), pay_by: iso(v('pay_by')), late_fee_per_day: num(v('late_fee_per_day')) || 0, late_days: num(v('late_days')) || 0,
+          price_early: num(v('price_early')), early_until: iso(v('early_until')), fee_bdt: num(v('fee_bdt')), pay_by: endOf(v('pay_by')), late_fee_per_day: num(v('late_fee_per_day')) || 0,
           price_late: null, late_from: null, payment_number: v('payment_number') || null };
         var r;
         if (f.dataset.ev) r = await db.from('events').update(row).eq('id', f.dataset.ev);
@@ -205,7 +214,9 @@
       }
       if (f.classList.contains('ev-dueform')) {
         if (!f.elements.at.value) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('evErrPast')) + '</p>'; return; }
-        saveDeadline(f, iso(f.elements.at.value));
+        var ev = events.find(function (x) { return x.id === openEv; });
+        if (ev && ev.starts_on && f.elements.at.value > lastPayDay(ev.starts_on)) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('evErrLastDay', { last: showDay(lastPayDay(ev.starts_on)) })) + '</p>'; return; }
+        saveDeadline(f, endOf(f.elements.at.value));
       }
       if (f.classList.contains('cat-form')) {
         var g = function (n) { return f.elements[n].value.trim(); };

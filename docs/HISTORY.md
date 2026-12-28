@@ -692,3 +692,5 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   About: huddle on the right with the words beside it on wide screens, photo above the words on upright ones. Sideways
   scrollbar on About, Past seasons and Volleyball gone (partner strip uses 100vw; `.v2p main` clips it). Partner logos can
   be swiped on phones (`swipe` in `js/flair.js`, test `swipe-checks.js`).
+- 28 Dec: late payments until 3 days before the tournament (037), Payment Policy 1.3. Bangla drafts for her: rules-17, rules3-15,
+  faq-31, reg3-15, tmPayByLate, tmReleased, tmErrPayOver, evLateFee, evPayByHint, evErrLastDay, `teamLetter` reminder. Database 473, emails 96.

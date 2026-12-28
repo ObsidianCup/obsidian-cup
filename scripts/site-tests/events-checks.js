@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const fake=fs.readFileSync(__dirname+'/fake-supabase.js','utf8');const O=process.argv[2]||'.';
 const out=[];const ok=(c,n,x)=>out.push((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x||'')));
 const scn={admin:true,profile:{},players:[],
- events:[{id:'e1',name:'Obsidian Volleyball Cup Season 5',sport:'volleyball',status:'open',starts_on:'2027-02-12',venue:'National Volleyball Stadium',fee_bdt:null,price_early:3500,payment_number:'01700000000',pay_by:null,late_fee_per_day:0,late_days:0,
+ events:[{id:'e1',name:'Obsidian Volleyball Cup Season 5',sport:'volleyball',status:'open',starts_on:'2027-02-12',venue:'National Volleyball Stadium',fee_bdt:null,price_early:3500,payment_number:'01700000000',pay_by:null,late_fee_per_day:0,
   event_categories:[{id:'c1',name:'Girls, open age',gender:'female',max_age:null,min_players:6,max_players:12,team_slots:8},{id:'c2',name:'U19 boys',gender:'male',max_age:19,min_players:6,max_players:12,team_slots:6}]}],
  evTeams:[{team_id:'t1',team_name:'Night Owls',category:'Girls, open age',status:'forming',players:7,paid_at:null,slot_held_until:'2027-01-10T10:00:00Z',ready_problem:'not_paid'},{team_id:'t2',team_name:'Old Hawks',category:'U19 boys',status:'withdrawn',players:0,paid_at:null,slot_held_until:'2026-12-01T10:00:00Z',ready_problem:'not_paid'}],
  teamRows:[{id:'t1',coach_name:'Coach Kamal'}],
@@ -28,14 +28,14 @@ for(const w of [1280,375]){
  ok(/U19 boys/.test(body)&&/Night Owls/.test(body),w+' manage shows categories and teams');
  // deadlines (034)
  const dl=await p.textContent('.ev-teams');ok(/Coach: Coach Kamal/.test(dl)&&/own deadline/.test(dl)&&/200/.test(dl)&&/Give more time/.test(dl),w+' team list shows the own deadline, the late charge and more time for a released team',dl);
- await p.click('[data-due=t1]');await p.fill('#evDueAt','2030-01-20T18:00');await p.click('.ev-dueform [type=submit]');await p.waitForTimeout(300);
+ await p.click('[data-due=t1]');await p.fill('#evDueAt','2027-02-10');await p.click('.ev-dueform [type=submit]');ok(/3 days before the first day.*9 February 2027/.test(await p.textContent('.ev-dueform .tm-msg')),w+' no deadline after the last day to pay');await p.fill('#evDueAt','2027-02-09');await p.click('.ev-dueform [type=submit]');await p.waitForTimeout(300);
  await p.click('[data-due=t1]');await p.click('[data-due-general]');await p.waitForTimeout(300);
  await p.click('[data-due=t2]');await p.click('.ev-dueform [type=submit]');ok((await p.textContent('.ev-dueform .tm-msg')).length>5,w+' an empty deadline is refused');await p.screenshot({path:`${O}/adm-deadline-${w}.png`,fullPage:true});await p.click('[data-due-cancel]');
  await p.click('[data-withdraw=t1]');await p.waitForTimeout(200);ok((await p.evaluate(()=>window.__admin||[])).some(x=>x[0]==='withdraw_team'&&x[1].p_team==='t1'),w+' an organiser can withdraw a team');
  await p.click('[data-cat-edit=c2]');ok(await p.inputValue('.cat-form [name=name]')==='U19 boys'&&await p.inputValue('.cat-form [name=max_age]')==='19',w+' a category opens for editing, filled in');await p.fill('.cat-form [name=fee_bdt]','2500');await p.click('.cat-form [type=submit]');await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__ev||[])).some(x=>x[0]==='event_categories'&&x[1]==='update'&&x[2].fee_bdt===2500),w+' and is saved, not added again',await p.evaluate(()=>window.__ev));
  const due=(await p.evaluate(()=>window.__admin||[])).filter(x=>x[0]==='admin_set_team_deadline').map(x=>x[1]);
- ok(due.length===2&&due[0].p_team==='t1'&&/^2030/.test(due[0].p_at)&&due[1].p_at===null,w+' one team gets its own deadline, and goes back to the general one',due);
+ ok(due.length===2&&due[0].p_team==='t1'&&due[0].p_at==='2027-02-09T17:59:59.000Z'&&due[1].p_at===null,w+' one team gets its own deadline, and goes back to the general one',due);
  await p.selectOption('.ev-status','draft');await p.waitForTimeout(200);await p.selectOption('.ev-status','open');await p.waitForTimeout(200);
  ok(/still needs: .*deadline/.test(await p.textContent('#evMsg'))&&await p.inputValue('.ev-status')==='draft',w+' a tournament without a payment deadline cannot open',await p.textContent('#evMsg'));
  await p.fill('.cat-form [name=name]','Boys, open age');await p.click('.cat-form button[type=submit]');await p.waitForTimeout(300);

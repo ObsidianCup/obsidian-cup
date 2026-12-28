@@ -96,7 +96,7 @@ console.log('Emails to captains (034)');
   }
   const d = { team: 'Owls', category: 'U19 boys', event_name: 'Test Cup', until: '2026-12-30T08:15:00Z', last: '2027-01-04T08:15:00Z', late_fee: 100, late_days: 5 };
   ok(/late charge of 100 taka/.test(render('team_pay_reminder', 'en', d).text) && /4 January 2027/.test(render('team_pay_reminder', 'en', d).text) && /১০০ টাকা/.test(render('team_pay_reminder', 'bn', d).text), 'the reminder says 100 taka a day and the last day to pay');
-  ok(!/late charge/.test(render('team_pay_reminder', 'en', { ...d, late_days: 0 }).text), 'no late days: no late charge in the reminder');
+  ok(!/late charge/.test(render('team_pay_reminder', 'en', { ...d, last: d.until }).text), 'no late payments: no late charge in the reminder');
   ok(/can no longer be sent/.test(render('team_payment_not_found', 'en', { ...d, last: '2020-01-04T08:15:00Z' }).text), 'payment not found after the last day: asks for the bKash message');
 }
 

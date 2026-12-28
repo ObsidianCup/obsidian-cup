@@ -3166,7 +3166,7 @@
  {
   "id": "rules-17",
   "section": "Rules page",
-  "en": "A team's place is confirmed only after we receive its bKash payment and check it. There is no limit on teams, but registering early without paying does not hold a place. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka, and a team that still does not pay loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
+  "en": "A team's place is confirmed only after we receive its bKash payment and check it. There is no limit on teams, but registering early without paying does not hold a place. Every tournament has a payment deadline, shown in the Team tab. After it, every day of delay adds a late charge of 100 taka. The last day to pay is 3 days before the tournament starts. After that day no payments are accepted, and a team that has not paid loses its place. Once we have checked the payment, we confirm the place and send an invoice within 3 days.",
   "bn": "",
   "placeholder": false
  },
@@ -4825,7 +4825,7 @@
  {
   "id": "rules3-15",
   "section": "Rules page: eligibility and levels (30 Nov 2026)",
-  "en": "Team lists are published 5 days before the tournament and are then locked. A player can be replaced only for an injury, with the organisers' approval.",
+  "en": "Team lists are published 5 days before the tournament and are then locked. A team that pays late is added once it is confirmed, and its list is then locked too. A player can be replaced only for an injury, with the organisers' approval.",
   "bn": "",
   "placeholder": false
  },
@@ -6393,7 +6393,7 @@
  {
   "id": "reg3-15",
   "section": "Register page (30 Nov 2026)",
-  "en": "There is no limit on teams: every team that pays gets a place. Registering early without paying does not hold one. After the payment deadline, every day of delay adds 100 taka.",
+  "en": "There is no limit on teams: every team that pays gets a place. Registering early without paying does not hold one. After the payment deadline, every day of delay adds 100 taka. The last day to pay is 3 days before the tournament.",
   "bn": "",
   "placeholder": false
  },
@@ -6617,7 +6617,7 @@
  {
   "id": "acct.tmReleased",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The time to pay ran out, so the place was released. Still want to play? Email us and ask for a new deadline. Already paid? Email us the bKash message.",
+  "en": "The time to pay ran out, so the place was released. Already paid? Email us the bKash message.",
   "bn": "",
   "placeholder": false
  },
@@ -6946,7 +6946,7 @@
  {
   "id": "acct.tmPayByLate",
   "section": "Team tab (30 Nov 2026)",
-  "en": "Pay by {when}. After that, every day of delay adds {fee}, until {last}. Then the place is gone.",
+  "en": "Pay by {when}. After that, every day of delay adds {fee}. You can pay until {last}. Then no payment is accepted and the place is gone.",
   "bn": "",
   "placeholder": false
  },
@@ -6988,7 +6988,7 @@
  {
   "id": "acct.tmErrPayOver",
   "section": "Team tab (30 Nov 2026)",
-  "en": "The last day to pay has passed. Email us to ask for a new deadline.",
+  "en": "The last day to pay has passed. No more payments are accepted for this tournament.",
   "bn": "",
   "placeholder": false
  },
@@ -7338,28 +7338,21 @@
  {
   "id": "acct.evLateFee",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Late charge per day (BDT)",
-  "bn": "",
-  "placeholder": false
- },
- {
-  "id": "acct.evLateDays",
-  "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Days a team can still pay late (0 = none)",
+  "en": "Late charge per day (BDT, 0 = no late payments)",
   "bn": "",
   "placeholder": false
  },
  {
   "id": "acct.evPayByHint",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "One day before the deadline, captains and vice captains who have not paid get a reminder. After the late days, the place is released. You can give one team another deadline in the team list.",
+  "en": "The deadline runs until the end of that day. One day before, captains and vice captains who have not paid get a reminder. After it, teams can still pay with the late charge, up to and including the day that is 3 days before the first day. Then unpaid places are released. You can give one team another deadline in the team list.",
   "bn": "",
   "placeholder": false
  },
  {
-  "id": "acct.evNeedLateDays",
+  "id": "acct.evErrLastDay",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
-  "en": "Write how many days late a team can still pay (0 = none).",
+  "en": "Payments close 3 days before the first day. Choose a deadline on or before {last}.",
   "bn": "",
   "placeholder": false
  },
@@ -8227,7 +8220,7 @@
  {
   "id": "faq-31",
   "section": "Questions page",
-  "en": "The payment deadline is shown on the team's page. After it, every day of delay adds 100 taka, for a limited number of days. If the fee is still unpaid after that, the team's place is released.",
+  "en": "The payment deadline is shown on the team's page. After it, every day of delay adds 100 taka. The last day to pay is 3 days before the tournament starts. After that day no payments are accepted, and the team's place is released.",
   "bn": "",
   "placeholder": false
  },

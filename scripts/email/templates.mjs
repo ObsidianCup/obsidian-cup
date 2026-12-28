@@ -240,20 +240,20 @@ export function deadline(iso, lang) {
 function teamLetter(kind, d, lang) {
   const team = String(d.team || '').trim(), cat = String(d.category || '').trim(), cup = String(d.event_name || '').trim();
   const until = deadline(d.until, lang), last = deadline(d.last, lang);
-  const fee = Number(d.late_fee) || 0, late = fee > 0 && Number(d.late_days) > 0 && last;   // can still pay after the deadline
+  const fee = Number(d.late_fee) || 0, late = fee > 0 && last && new Date(d.last) > new Date(d.until);   // can still pay after the deadline
   const over = new Date(d.last || NaN) < new Date();
   const taka = lang === 'bn' ? fee.toLocaleString('bn-BD') : fee.toLocaleString('en-IN');
   const words = {
     team_pay_reminder: {
       en: [`Pay the entry fee for ${team} by ${until}`, [
         `The payment deadline for ${team} (${cat}) is ${until} (Bangladesh time). The entry fee has not come in yet.`,
-        late ? `From that point, every day of delay adds a late charge of ${taka} taka if the team wishes to play. The last moment to pay is ${last}. After that, the place is gone.`
+        late ? `From that point, every day of delay adds a late charge of ${taka} taka if the team wishes to play. Payments are accepted until ${last}. After that, no payment is taken and the place is gone.`
           : 'After that, the place is gone.',
         'The amount and the bKash number are in the Team tab. Pay only to the number shown there. The captain then enters the transaction ID.',
         'This email goes to the captain and the vice captain.']],
       bn: [`${team}: এন্ট্রি ফি দেওয়ার শেষ সময় ${until}`, [
         `${team} (${cat}) দলের পেমেন্টের শেষ সময় ${until}। এন্ট্রি ফি এখনো আসেনি।`,
-        late ? `খেলতে চাইলে এরপর প্রতিদিন দেরির জন্য ${taka} টাকা করে লেট ফি যোগ হবে। পেমেন্ট নেওয়া হবে সর্বোচ্চ ${last} পর্যন্ত। তারপর জায়গাটা আর থাকবে না।`
+        late ? `খেলতে চাইলে এরপর প্রতিদিন দেরির জন্য ${taka} টাকা করে লেট ফি যোগ হবে। পেমেন্ট নেওয়া হবে ${last} পর্যন্ত। তারপর আর পেমেন্ট নেওয়া হবে না, জায়গাটাও থাকবে না।`
           : 'এরপর জায়গাটা আর থাকবে না।',
         'টাকার পরিমাণ আর bKash নম্বর আছে "দল" ট্যাবে। পেমেন্ট শুধু সেখানে দেওয়া নম্বরেই করুন। এরপর অধিনায়ককে ট্রানজেকশন আইডি দিতে হবে।',
         'ইমেইলটা যাচ্ছে অধিনায়ক আর সহ-অধিনায়ক, দুজনের কাছেই।']],
@@ -283,11 +283,9 @@ function teamLetter(kind, d, lang) {
     team_released: {
       en: [`The place for ${team} was released`, [
         `The time to pay for ${team} (${cat}) ran out, so its place was released.`,
-        'Still want to play? Reply to this email and ask for a new payment deadline.',
         'Already paid? Reply to this email with a screenshot of the bKash message.']],
       bn: [`${team}: জায়গা ছেড়ে দেওয়া হয়েছে`, [
         `পেমেন্টের সময় শেষ, তাই ${cat} বিভাগে ${team}-এর জায়গা ছেড়ে দেওয়া হয়েছে।`,
-        'এখনো খেলার ইচ্ছা থাকলে এই ইমেইলের রিপ্লাইয়ে পেমেন্টের নতুন সময় চাওয়া যাবে।',
         'পেমেন্ট আগেই করা থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন।']],
     },
     team_invoice: {
