@@ -47,7 +47,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   once, races at the deadline, phone mistakes. Database fixes are in 036, page and email-job fixes are live.
 - Opening day emails: Gmail allows about 500 a day, sign-up emails included (100 an hour in Supabase). 036 counts them and
   lets welcome emails wait. More than about 400 sign-ups in one day needs a bigger sender (her choice, not asked yet).
-- **Migration 036 waits for her to run it** (28 Dec): each category can have its own fee; a team can name a coach (only
+- Migration 036, she ran it 28 Dec (her word): each category can have its own fee; a team can name a coach (only
   a name, optional, not in the squad count; erased when the tournament is Finished). 36 adds `captain_set_coach`: 87
   warnings. The Season 5 fees are known but not announced: keep the amounts out of the repo and public pages. At most
   12 players with the captain (already the default and in the Rules). Form values: project Library, `season-5/`. `events.pay_by / late_fee_per_day / late_days`; `teams.slot_held_until`
@@ -73,7 +73,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 ## Decisions waiting for her (ask one at a time)
 
 - **How many days late can a team still pay before its place is gone?** Asked 28 Dec in the project chat. It is a
-  box in the tournament form (`late_days`), no code change. Once known: write Payment Policy 1.3 (1.2 still says
+  box in the tournament form (`late_days`), no code change. Working number 3, not confirmed. Once
+  confirmed: publish Payment Policy 1.3, drafted in the Library, `season-5/` (1.2 still says
   48 hours, waitlist, late price; captains do not see it yet) and add the number to the Rules page.
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
