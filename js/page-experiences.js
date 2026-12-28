@@ -68,8 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = SITE_CONFIG.supabaseUrl, key = SITE_CONFIG.supabasePublishableKey;
     if (!url || !key || !window.fetch) { byEmail(); return; }
     btn.disabled = true;
+    const stop = window.AbortController ? new AbortController() : null;   // no answer in 20 seconds: use email
+    const slow = setTimeout(() => { if (stop) stop.abort(); }, 20000);
     fetch(`${url}/rest/v1/player_stories`, {
       method: 'POST',
+      signal: stop ? stop.signal : undefined,
       headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ name: name.slice(0, 120) || null, email: email || null, tournament: tourney, message: message.slice(0, 4000) }),
     }).then(r => {
@@ -77,6 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
       form.reset();
       showCount();
       note(say(MSG.done));
-    }).catch(byEmail).finally(() => { btn.disabled = false; });
+    }).catch(byEmail).finally(() => { clearTimeout(slow); btn.disabled = false; });
   });
 });

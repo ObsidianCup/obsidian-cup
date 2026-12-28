@@ -18,6 +18,7 @@
     const q = new URLSearchParams(location.search);
     return {
       error: h.get('error_description') || q.get('error_description') || h.get('error') || q.get('error'),
+      expired: /expired|invalid/i.test((h.get('error_code') || q.get('error_code') || '') + ' ' + (h.get('error_description') || q.get('error_description') || '')),
       fromEmail: !!(h.get('type') || q.get('code') || h.get('access_token')),
       recovery: h.get('type') === 'recovery' || q.get('type') === 'recovery',
     };
@@ -85,8 +86,11 @@
     // so the page does not jump sideways when the account appears.
     if (typeof ocSignedIn === 'function' && ocSignedIn()) $('#main').classList.add('acct-wrap-app');
     db = ocClient();
-    if (!db) { show('off'); return; }
-    if (SITE_CONFIG.googleLogin) { $('#googleBtn').hidden = false; $('#googleOr').hidden = false; }
+    $('[data-reload]').addEventListener('click', (e) => { e.preventDefault(); location.reload(); });
+    $('#retryBtn').addEventListener('click', () => { if (user) route(); else location.reload(); });
+    window.addEventListener('online', () => { if (user && !$('[data-view="retry"]').hidden) route(); });
+    if (!db) { show(window.supabase ? 'off' : 'retry'); return; }   // no login library: it did not arrive
+    if (SITE_CONFIG.googleLogin) { $('#googleBtn').hidden = !!ocInApp(); $('#googleOr').hidden = false; renderInApp(); }
     wireAuth();
     loadCaptcha();
     wireConsent();
@@ -104,9 +108,12 @@
     // The organiser switches the live card on at the gate: open pages pick it up
     // within about 20 seconds, without a reload (owner, 30 Nov 2026).
     setInterval(() => { if (!document.hidden && profile && !$('[data-view="app"]').hidden) { liveOn = null; renderLive(); } }, 20000);
-    $$('[data-action="signout"]').forEach(b => b.addEventListener('click', async () => { await db.auth.signOut(); }));
+    $$('[data-action="signout"]').forEach(b => b.addEventListener('click', async () => {
+      const { error } = await db.auth.signOut();
+      if (error) showStatus(ocErrorMessage(error), true);   // no internet: say so, the button did nothing before
+    }));
     $$('[data-go]').forEach(b => b.addEventListener('click', () => { msg('authMsg', ''); clearAuthErr(); show(b.dataset.go); }));
-    document.addEventListener('oc:language', () => { renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); renderStory(); renderIdCard(); if (!$('[data-view="level"]').hidden && !$('#lvForm').hidden) fillLevelForm(); if (!$('#hiPickWrap').hidden && HIST) renderSeasonPicker(); renderNotSure(); } renderPositions(); setAuthMode(authMode); });
+    document.addEventListener('oc:language', () => { renderInApp(); renderConsentTexts(); if (profile) { renderHome(); renderDobInfo(); fillShirtSizes(); renderMySports(); renderLevel(); renderStory(); renderIdCard(); if (!$('[data-view="level"]').hidden && !$('#lvForm').hidden) fillLevelForm(); if (!$('#hiPickWrap').hidden && HIST) renderSeasonPicker(); renderNotSure(); } renderPositions(); setAuthMode(authMode); });
 
     // A reset-password link: always ask for the new password first, even if
     // the login library's "recovery" signal arrives late or not at all.
@@ -130,13 +137,26 @@
     });
   });
 
+  // Inside Instagram's own browser Google refuses to log in: say so before the tap, with a way out.
+  function renderInApp() {
+    const app = ocInApp();
+    $('#inAppNote').hidden = !app || !SITE_CONFIG.googleLogin;
+    if (!app) return;
+    $('#inAppText').textContent = t(app === 'android' ? 'inAppGoogle' : 'inAppGoogleIos');
+    const a = $('#inAppOpen');
+    a.hidden = app !== 'android';
+    // Android opens this kind of address in the phone's real browser. A team link keeps its code.
+    const code = window.ocTeamInvite ? ocTeamInvite() : '';
+    a.href = 'intent://' + location.host + location.pathname + (code ? '?join=' + encodeURIComponent(code) : '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+
   async function route() {
     if (!user) {
       profile = null; setAuthMode(authMode); show('auth');
       if (authNotice) { msg('authMsg', authNotice, 'info'); authNotice = null; return; }
       if (!linkNoticeShown && (LINK.error || LINK.fromEmail)) {
         linkNoticeShown = true;
-        msg('authMsg', LINK.error ? t('linkExpired') : t('emailConfirmed'), LINK.error ? 'error' : 'ok');
+        msg('authMsg', LINK.error ? t(LINK.expired ? 'linkExpired' : 'linkCancelled') : t('emailConfirmed'), LINK.error ? 'error' : 'ok');
         history.replaceState(null, '', location.pathname);
       } else if (window.ocHasTeamInvite && ocHasTeamInvite() && !$('#authMsg').textContent) msg('authMsg', t('tmJoinLogin'), 'info');
       return;
@@ -144,7 +164,7 @@
     if (LINK.error || LINK.fromEmail) history.replaceState(null, '', location.pathname);
     show('loading');
     const ok = await loadEverything();
-    if (!ok) { show('auth'); msg('authMsg', t('genericError'), 'error'); return; }
+    if (!ok) { show('retry'); return; }   // still logged in: no log-in form, only another try
     // Logging in again within the 14 days keeps the account.
     let welcomeBack = false;
     if (profile.deletion_requested_at && !deleting) {
@@ -333,13 +353,14 @@
   // Player code + password: a small server function finds the email, so the
   // page never sees anyone's email (supabase/functions/login-with-code).
   async function loginWithCode(code, password, captchaTok) {
-    const res = await fetch(SITE_CONFIG.supabaseUrl + '/functions/v1/login-with-code', {
+    const res = await ocFetch(SITE_CONFIG.supabaseUrl + '/functions/v1/login-with-code', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: SITE_CONFIG.supabasePublishableKey },
       body: JSON.stringify({ code, password, captchaToken: captchaTok }),
     });
     const body = await res.json().catch(() => ({}));
     if (res.status === 429) throw new Error('too many');
+    if (res.status >= 500) throw Object.assign(new Error('server'), { status: res.status });
     if (!res.ok || !body.access_token) throw new Error('invalid');
     const { error } = await db.auth.setSession({ access_token: body.access_token, refresh_token: body.refresh_token });
     if (error) throw error;
@@ -387,7 +408,7 @@
       } catch (err) {
         const m = (err && err.message) || '';
         formMsg('authErr', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : /email_domain_not_allowed|database error saving new user/i.test(m) ? t('errEmailNotAllowed') : /already registered|exists/i.test(m) ? t('errExists')
-          : byCode ? t('errLoginCode') : authMode === 'login' ? t('errLogin') : t('genericError'), 'error');
+          : ocIsDown(err) ? ocErrorMessage(err) : byCode ? t('errLoginCode') : authMode === 'login' ? t('errLogin') : t('genericError'), 'error');
       } finally { ocBusy(btn, false); captchaReset('captchaAuth'); }
     });
 
@@ -413,8 +434,8 @@
       captchaReset('captchaForgot');
       // Same message either way, so nobody can test which emails have accounts.
       const m = (error && error.message) || '';
-      formMsg('forgotMsg', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : t('resetSent'),
-        /captcha|rate|too many/i.test(m) ? 'error' : 'ok');
+      formMsg('forgotMsg', /captcha_unavailable/.test(m) ? t('errCaptchaLoad') : /captcha/i.test(m) ? t('errCaptcha') : /rate|too many/i.test(m) ? t('errRateLimit') : ocIsDown(error) ? ocErrorMessage(error) : t('resetSent'),
+        /captcha|rate|too many/i.test(m) || ocIsDown(error) ? 'error' : 'ok');
     });
 
     $('#newpassForm').addEventListener('submit', async (e) => {
@@ -470,7 +491,7 @@
       }));
       const { error } = await db.from('consent_records').insert(rows);
       ocBusy(btn, false);
-      if (error) { formMsg('consentMsg', t('genericError'), 'error'); return; }
+      if (error) { formMsg('consentMsg', ocErrorMessage(error), 'error'); return; }
       msg('consentMsg', '');
       await route();
     });
@@ -524,7 +545,7 @@
     saving = false;
     if (error) {
       const keys = Object.keys(payload);
-      if (error.code && error.code !== 'PGRST301') {
+      if (error.code && error.code !== 'PGRST301' && !ocIsDown(error)) {
         // A rule in the database said no: show it next to the field, do not retry.
         keys.forEach(k => fieldErr(k, ocErrorMessage(error)));
         if ('date_of_birth' in payload) { $('#f_date_of_birth').value = profile.date_of_birth || ''; renderDobInfo(); }
@@ -1196,14 +1217,30 @@
     const bc = $('#idType').value === 'birth_certificate';
     $('#idFile2Wrap').hidden = !bc;
   }
+  // Older phones have no createImageBitmap: an ordinary picture element does the same job.
+  function readImage(file) {
+    if (window.createImageBitmap) return createImageBitmap(file);
+    return new Promise((res, rej) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('not_image')); };
+      img.src = url;
+    });
+  }
   async function shrinkId(file) {
     // Readable but small: longest side 1600 px, WebP (about 300 KB).
-    const img = await createImageBitmap(file).catch(() => null);
+    const img = await readImage(file).catch(() => null);
     if (!img) throw new Error('not_image');
     const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
     const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('not_image')), 'image/webp', 0.85));
+    // iPhones cannot make WebP and quietly hand back a huge PNG, which the store refuses: JPEG there.
+    const make = (type, q) => new Promise(res => c.toBlob(res, type, q));
+    let blob = await make('image/webp', 0.85);
+    if (!blob || blob.type !== 'image/webp') blob = await make('image/jpeg', 0.85);
+    if (blob && blob.size > 1400000) blob = await make('image/jpeg', 0.6);   // the store takes up to 1.5 MB
+    if (!blob) throw new Error('not_image');
+    return blob;
   }
   function wireIdCard() {
     $('#idType').addEventListener('change', () => { idErr('type', ''); idTypeView(); });
@@ -1237,7 +1274,7 @@
         const files = [[f1, 'id-1.webp']].concat(type === 'birth_certificate' ? [[f2, 'id-2.webp']] : []);
         for (const [f, name] of files) {
           const blob = await shrinkId(f);
-          const up = await db.storage.from('id-docs').upload(user.id + '/' + name, blob, { upsert: true, contentType: 'image/webp', cacheControl: '0' });
+          const up = await db.storage.from('id-docs').upload(user.id + '/' + name, blob, { upsert: true, contentType: blob.type, cacheControl: '0' });
           if (up.error) throw up.error;
         }
         const { error } = await db.rpc('send_id_for_check', { p_type: type, p_number: '', p_photos: files.length });
@@ -1582,7 +1619,7 @@
 
   // Square crop from the middle, 512 x 512, WebP (JPEG where the browser cannot make WebP).
   async function shrinkPhoto(file) {
-    const bmp = await createImageBitmap(file);
+    const bmp = await readImage(file);
     const side = Math.min(bmp.width, bmp.height);
     const c = document.createElement('canvas');
     c.width = c.height = 512;
@@ -1615,7 +1652,7 @@
       renderIdCard();   // the ID form opens once there is a photo
       msg('photoMsg', t('photoSaved'), 'ok');
     } catch (e) {
-      msg('photoMsg', /guardian_required_under_13|row-level/.test(String(e && e.message)) ? t('errUnder13Save') : t('photoError'), 'error');
+      msg('photoMsg', /guardian_required_under_13|row-level/.test(String(e && e.message)) ? t('errUnder13Save') : ocIsDown(e) ? ocErrorMessage(e) : t('photoError'), 'error');
     }
     $('#photoInput').value = '';
   }

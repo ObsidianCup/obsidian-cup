@@ -44,3 +44,7 @@ layout and page weight on every page, and the registration switch
 larger phone text, English and Bangla: script errors, sideways scroll, words cut off or outside their card,
 buttons too small for a thumb, form boxes that make an iPhone zoom in, the name under the Log in button.
 Second argument: only the steps whose name matches, e.g. `'team|my-'`. Must end with 0 findings.
+
+`bad-day-checks.js <folder> [filter]`: what could go wrong for real visitors: no internet, a database that does not
+answer, a missing script, Instagram's browser, blocked storage, an iPhone's ID photo, very long names, switching
+language halfway, the Back button, expired links, an old browser. Must end with 0 failed.

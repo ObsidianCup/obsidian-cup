@@ -58,6 +58,8 @@ const look = () => {
   const brand = box('.g-brand span'), btn = box('.g-header .g-login', 1) || box('.g-menu-btn', 1);
   if (brand && btn && brand.right > btn.left - 6) R.over.push('name under the button ' + Math.round(brand.right) + '>' + Math.round(btn.left));
   document.querySelectorAll('.acctx-bar a > span').forEach(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1) R.over.push('tab word too wide: ' + e.textContent); });
+  const menu = document.querySelector('.g-menu[data-open="true"]');
+  if (menu && menu.querySelector('.g-lang').getBoundingClientRect().height < 40) R.over.push('language buttons squeezed in the menu');
   R.wide = document.documentElement.scrollWidth - W; return R;
 };
 (async () => {

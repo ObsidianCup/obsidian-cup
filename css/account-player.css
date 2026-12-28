@@ -342,3 +342,6 @@ body.pp .acctx-next > .acctx-part + .acctx-part:not([hidden]) { margin-top: 28px
 body.pp .acctx-next > .acctx-part[hidden] + .acctx-part { margin-top: 8px !important; }
 body.pp .acctx-part-title { font-family: var(--font-body, 'Figtree', sans-serif); font-weight: 500; font-size: 1.0625rem; margin: 12px 0 6px; color: var(--soft, #c9cfd0); }
 .acctx-next:not(:has(> .acctx-part:not([hidden]))) { display: none; }
+
+/* one very long word in a name breaks onto the next line instead of pushing the page wide */
+#welcomeTitle, .acct-title, .acct-card h2, .acct-card h3, .tm-roster, .acct-pc-name { overflow-wrap: anywhere; }

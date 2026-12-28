@@ -163,5 +163,5 @@ for(const lang of ['en','bn']){
  ok(/National ID card|জাতীয় পরিচয়পত্র/.test(await txt(p,'#idState'))&&await p.$eval('#photoRemove',e=>e.hidden)&&await p.$eval('#f_gender',e=>e.disabled),`${lang} after the check: ID shown, photo cannot be removed, gender locked`);await p.context().close();
 }
 // broken profile load
-{const p=await open(b,{scn:{profile:null}});await p.waitForSelector('[data-view="auth"]:not([hidden])',{timeout:8000});ok((await txt(p,'#authMsg')).length>5,'missing profile falls back to log in with a message');await p.context().close();}
+{const p=await open(b,{scn:{profile:null}});await p.waitForSelector('[data-view="retry"]:not([hidden])',{timeout:8000});await p.locator('[data-view="retry"] [data-action="signout"]').click();await p.waitForSelector('[data-view="auth"]:not([hidden])',{timeout:8000});ok(true,'missing profile: try again or log out, never stuck');await p.context().close();}
 console.log(out.join('\n'));await b.close()})().catch(e=>{console.log(out.join('\n'));console.log('CRASH',e.message.slice(0,400))})

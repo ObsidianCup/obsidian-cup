@@ -8258,5 +8258,75 @@
   "en": "Team registration",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.errDown",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "The site is not answering right now. Wait a minute and try again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.retryTitle",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Could not open the account",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.retryBody",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Nothing is lost. Check the internet and try again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.retryBtn",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Try again",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.slowNote",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "This is taking long. The internet may be slow.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.linkCancelled",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "The log in was not finished. Try again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.inAppGoogle",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Google log in does not work inside this app. Open this page in Chrome to use Google, or log in below with email.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.inAppGoogleIos",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Google log in does not work inside this app. Tap the menu at the top, choose the option to open in a browser, or log in below with email.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.inAppOpen",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Open in Chrome",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.inAppSave",
+  "section": "Account: bad internet and in-app browsers",
+  "en": "Pictures cannot be saved inside this app. Take a screenshot, or open this page in Chrome or Safari.",
+  "bn": "",
+  "placeholder": false
  }
 ]

@@ -121,6 +121,7 @@
   .br .g-menu-head { min-height: 52px; margin-bottom: clamp(16px, 5vh, 40px); }
   .br .g-menu-head span { color: #a7b0b2; font-size: 0.875rem; }
   .br .g-menu ul { counter-reset: fl-m; margin-bottom: 28px; }
+  .br.theme-glass .g-menu > * { flex-shrink: 0; }   /* short phones: the menu scrolls; the language buttons used to be squeezed to nothing */
   .br.theme-glass .g-menu .g-lang { align-self: flex-start; }
   .br.theme-glass .g-menu li a { counter-increment: fl-m; display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(215, 233, 236, 0.1);
     font-family: var(--font-display, 'Unbounded', sans-serif); font-weight: 600; font-size: clamp(1.75rem, 8.4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; color: #eeeae3; }

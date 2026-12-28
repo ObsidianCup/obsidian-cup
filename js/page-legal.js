@@ -32,14 +32,15 @@
     if (!$('legalTitle').textContent) $('legalTitle').textContent = TITLES[doc];
     try {
       const res = await fetch(`/legal/${lang}/${doc}-${VERSIONS[doc]}.md`, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok) throw Object.assign(new Error('missing'), { status: res.status });
       const md = await res.text();
       if (window.marked) body.replaceChildren(clean(marked.parse(md)));
       else { const pre = document.createElement('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = md; body.replaceChildren(pre); }
       shape(body);
     } catch (e) {
-      $('legalTitle').textContent = t('legalNotFound');
-      body.innerHTML = '';
+      // no internet or the site is not answering: say that, the document is still there
+      body.innerHTML = ocIsDown(e) ? `<p class="acct-msg acct-msg-error">${ocEscape(ocErrorMessage(e))}</p>` : '';
+      if (!ocIsDown(e)) $('legalTitle').textContent = t('legalNotFound');
       $('legalTocWrap').hidden = true;
     }
   }

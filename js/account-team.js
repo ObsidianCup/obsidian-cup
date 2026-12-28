@@ -24,6 +24,7 @@
   function joinFromAddress() { return (new URLSearchParams(location.search).get('join') || '').trim().toUpperCase().slice(0, 20); }
   if (joinFromAddress()) joinSave(joinFromAddress());   // before anyone logs in
   window.ocHasTeamInvite = function () { return !!(joinFromAddress() || joinRead()); };   // account.js says so on the log-in screen
+  window.ocTeamInvite = function () { return joinFromAddress() || joinRead(); };
   var STATUS = { forming: 'tmStForming', submitted: 'tmStSubmitted', confirmed: 'tmStConfirmed', waitlist: 'tmStWaitlist', withdrawn: 'tmStWithdrawn' };
   var READY = { not_paid: 'tmRdNotPaid', too_few_players: 'tmRdTooFew', players_not_ready: 'tmRdPlayers' };
   var WHY = { gender: 'tmWhyGender', too_old: 'tmWhyTooOld', too_young: 'tmWhyTooYoung', level: 'tmWhyLevel', level_not_allowed: 'tmWhyNotAllowed',

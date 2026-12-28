@@ -735,6 +735,16 @@ const OC_TEXT = {
     tmCoachSave: "Save coach",
     tmCoachSaved: "Coach saved.",
     tmErrCoach: "Write the coach's full name, or leave it empty.",
+    errDown: "The site is not answering right now. Wait a minute and try again.",
+    retryTitle: "Could not open the account",
+    retryBody: "Nothing is lost. Check the internet and try again.",
+    retryBtn: "Try again",
+    slowNote: "This is taking long. The internet may be slow.",
+    linkCancelled: "The log in was not finished. Try again.",
+    inAppGoogle: "Google log in does not work inside this app. Open this page in Chrome to use Google, or log in below with email.",
+    inAppGoogleIos: "Google log in does not work inside this app. Tap the menu at the top, choose the option to open in a browser, or log in below with email.",
+    inAppOpen: "Open in Chrome",
+    inAppSave: "Pictures cannot be saved inside this app. Take a screenshot, or open this page in Chrome or Safari.",
     errOffline: "No connection. Check the internet and try again.",
     tmErrNoRequest: "This player is no longer asking to join. The list is up to date now.",
     tmWhyGender: "This category is for girls only.",
@@ -1194,6 +1204,33 @@ function ocApplyText(root) {
 })();
 
 let OC_DB = null;
+// On a bad phone connection a request can hang for ever, and the page with it. Give up after
+// 30 seconds (photo uploads: 2 minutes) with the same error as no connection at all.
+function ocFetch(url, opts) {
+  const o = opts || {};
+  if (!window.AbortController || o.signal) return fetch(url, o);
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), /\/storage\//.test(String(url && url.url || url)) ? 120000 : 30000);
+  return fetch(url, Object.assign({}, o, { signal: stop.signal }))
+    .catch(e => { throw stop.signal.aborted ? new TypeError('Failed to fetch') : e; })
+    .finally(() => clearTimeout(timer));
+}
+function ocIsOffline(err) {
+  return /failed to fetch|load failed|networkerror|network request failed/i.test((err && err.message) || '');   // Chrome, Safari, Firefox
+}
+// The database is there but not answering right now (busy, restarting): worth trying again.
+function ocIsDown(err) {
+  return ocIsOffline(err) || /^(PGRST00|08|53|57)/.test((err && err.code) || '') || (err && err.status >= 500);
+}
+// Inside Instagram, Facebook, Messenger, TikTok and other apps, pages open in a small browser that
+// belongs to the app. Google refuses to log anyone in there ("disallowed_useragent"), and files
+// cannot be saved. Returns 'android', 'ios' or ''.
+function ocInApp() {
+  const ua = navigator.userAgent || '';
+  if (!/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|; wv\)/i.test(ua)) return '';
+  return /Android/i.test(ua) ? 'android' : 'ios';
+}
+
 function ocClient() {
   if (OC_DB) return OC_DB;
   if (!window.supabase || !SITE_CONFIG.supabaseUrl || !SITE_CONFIG.supabasePublishableKey) return null;
@@ -1201,6 +1238,7 @@ function ocClient() {
     // 'implicit' lets a confirmation or reset link work on any device or browser,
     // not only the one where the account was created.
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' },
+    global: { fetch: ocFetch },
   });
   return OC_DB;
 }
@@ -1249,7 +1287,8 @@ function ocErrorMessage(err) {
   if (/phone/.test(m) && /check/.test(m)) return t('errPhone');
   if (/instagram/.test(m) && /check/.test(m)) return t('errInstagram');
   if (/date_of_birth/.test(m) && /check/.test(m)) return t('errDob');
-  if (/failed to fetch|load failed|networkerror|network request failed/i.test(m)) return t('errOffline');   // Chrome, Safari, Firefox
+  if (ocIsOffline(err)) return t('errOffline');
+  if (ocIsDown(err)) return t('errDown');
   if (/rate limit|too many/i.test(m)) return t('errRateLimit');
   if (/sports_required/.test(m)) return t('errSportsRequired');
   if (/level_locked/.test(m)) return t('lvLocked');

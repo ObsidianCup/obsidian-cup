@@ -181,11 +181,13 @@
       enableGyro();
       fill(); lastFocus = document.activeElement;
       ov.hidden = false; document.documentElement.classList.add('idc-on');
+      if (typeof ocLayerOpened === 'function') ocLayerOpened(hide);   // the phone's Back button closes the card
       ov.scrollTop = 0;
       $('#idcClose').focus({ preventScroll: true });   // start at the top of the card, not at the button
     }
     function hide() {
       ov.hidden = true; document.documentElement.classList.remove('idc-on');
+      if (typeof ocLayerClosed === 'function') ocLayerClosed();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     open.addEventListener('click', show);
@@ -309,7 +311,10 @@
         var name = 'obsidian-cup-' + (txt('#pcCode') || 'card').toLowerCase() + '.png';
         var file = window.File ? new File([blob], name, { type: 'image/png' }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] }) && window.matchMedia('(pointer: coarse)').matches) {
-          await navigator.share({ files: [file] }).catch(function () {});
+          var gone = await navigator.share({ files: [file] }).then(function () { return false; }, function (e) { return e && e.name === 'AbortError'; });
+          if (gone) { msg.textContent = ''; return; }   // closed the share sheet
+        } else if (typeof ocInApp === 'function' && ocInApp()) {
+          msg.textContent = t('inAppSave'); return;      // Instagram's browser cannot save files
         } else {
           var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
           document.body.appendChild(a); a.click(); a.remove();

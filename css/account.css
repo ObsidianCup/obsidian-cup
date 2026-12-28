@@ -490,3 +490,12 @@ html[lang="bn"] .legal-body, html[lang="bn"] .acct-intro, html[lang="bn"] .acct-
   .acct-hint > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
   .acct-link { min-width: 44px; }
 }
+
+/* Loading for more than 8 seconds: say so and offer another try (no script needed). */
+.acct-slow { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; max-width: 34rem; margin: 0 auto; padding: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; color: #eeeae3; background: #151c1f; border: 1px solid rgba(215,233,236,0.2); border-radius: 16px;
+  visibility: hidden; animation: acct-slow-in 0s 8s forwards; }
+@keyframes acct-slow-in { to { visibility: visible; } }
+.acct-inapp .acct-hint { margin: 0 0 0.75rem; }
+.acctx .acct-inapp a.acct-btn { color: var(--cream); margin: 0 0 0.75rem; width: 100%; }
+.acctx .acct-slow a.acct-btn { margin: 0; }

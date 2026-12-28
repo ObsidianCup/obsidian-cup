@@ -132,6 +132,26 @@ function glassLinks() {
 // login library, so read what it keeps in the browser: a saved session with a
 // refresh token means the account page will open logged in. Nothing is sent
 // anywhere; this only changes the words on the menu button.
+// The phone's Back button closes what is open on top of the page (the menu, the ID card)
+// instead of leaving the page. Opening adds one step to the history; closing takes it away.
+let ocLayer = null;
+function ocLayerOpened(close) {
+  if (ocLayer) return;
+  ocLayer = close;
+  history.pushState({ ocLayer: 1 }, '');
+}
+function ocLayerClosed() {
+  if (!ocLayer) return;
+  ocLayer = null;
+  if (history.state && history.state.ocLayer) history.back();
+}
+function ocLayerForget() {   // true when a history step is there to be replaced
+  const had = !!(ocLayer && history.state && history.state.ocLayer);
+  ocLayer = null;
+  return had;
+}
+window.addEventListener('popstate', () => { const close = ocLayer; if (close && !(history.state && history.state.ocLayer)) { ocLayer = null; close(); } });
+
 // Logged in on this device: the menu bar shows the player's initial in a circle
 // instead of "My account". The account page saves just that one letter.
 function ocHeaderInitial() {
@@ -236,6 +256,7 @@ function injectGlassChrome() {
     scrim.setAttribute('data-open', String(open));
     btn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open) ocLayerOpened(() => setOpen(false, true)); else ocLayerClosed();
     if (open) menu.focus();   // the panel itself, so the close button's tooltip does not pop up on phones
     else if (returnFocus) btn.focus();
   };
@@ -253,7 +274,13 @@ function injectGlassChrome() {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false, false); });
+  menu.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    // An ordinary link takes the place of the open menu in the history, so Back returns to this page in one press.
+    if (!a.target && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && ocLayerForget()) { e.preventDefault(); location.replace(a.href); }
+    setOpen(false, false);
+  });
   // Leaving phone width with the menu open: close it.
   window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches && isOpen()) setOpen(false, false); });
 
