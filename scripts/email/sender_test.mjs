@@ -107,6 +107,26 @@ for (const lang of ['en', 'bn']) for (const parent of [true, false]) for (const 
   ok(/under 18|১৮-র কম/.test(m.text) === parent && /profile photo|প্রোফাইল ছবি/.test(m.text) === photo, 'it names only the steps that are left');
 }
 
+console.log('Automatic reminders (039)');
+{
+  const cup = { id: 'e1', name: 'Test Cup', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Test Gym' };
+  const pronoun = /আপনি|তুমি|আমরা|আপনার|আমাদের/;
+  for (const lang of ['en', 'bn']) for (const n of [0, 1, 3]) {
+    for (const k of ['team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks']) {
+      const m = render(k, lang, { name: 'Rina', team: 'Night <b>Owls', category: 'U19 boys', event: 'e1', event_name: 'Test Cup', n, min: 6, lock: '2027-02-07', tournaments: [cup] });
+      ok(m.subject && !m.html.includes('<b>Owls') && !/undefined|null|NaN|\[tournament\]/.test(m.html + m.text) && !(lang === 'bn' && pronoun.test(m.text)), `${k} (${lang}, ${n}) renders safely`);
+      if (/details|match_day/.test(k)) ok(/Test Gym/.test(m.text), `${k} (${lang}) has the venue`);
+      if (k === 'team_not_ready') ok(/7 February 2027|৭ ফেব্রুয়ারি ২০২৭/.test(m.text), `it names the day the lists lock (${lang})`);
+    }
+  }
+  for (const k of ['id_again', 'photo_again']) for (const lang of ['en', 'bn']) {
+    const m = render(k, lang, { name: 'Rina <b>Akter' });
+    ok(m.subject && m.text.includes('#profile') && !/undefined|<b>Akter/.test(m.html) && !(lang === 'bn' && pronoun.test(m.text)), `${k} (${lang}) renders safely`);
+  }
+  const m = render('organiser_waiting', 'en', { payments: 2, ids: 1, photos: 0, claims: 0, finish: 0 });
+  ok(/2 payments/.test(m.subject) && /1 ID to check/.test(m.text) && !/photo|season|undefined/.test(m.text), 'the organiser email lists only what waits');
+}
+
 console.log('Tournament details');
 {
   const cup = { id: 'e1', name: 'Test Cup', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Test Gym <b>' };

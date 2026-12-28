@@ -708,3 +708,14 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
   Not in our migrations: `rls_auto_enable` (Supabase's own). The story form is open on purpose, 40 an hour;
   leaked password protection is off.
 - 28 Dec: "ID already seen" (038). Bangla drafts for her: idVerified to idParentSend, rules3-12, the `id_seen` email. Database 494, emails 118.
+
+## Moved from HANDOVER.md on 28 Dec 2026
+
+- 28 Dec, safety: `docs/IF-SOMETHING-GOES-WRONG.md` (worry about a child, data leak, lost phone, fake payment, backups). Full
+  backup now holds teams, payments and events too (new table = add it to `BACKUP_TABLES` in `js/admin.js`). An ID photo that
+  could not be deleted shows a button. Google Analytics addresses are out of the security policy while it is off.
+- 28 Dec, easier for everyone: Bangla headings get room (line height 1.25, no tightened letters; rule at the end of
+  `css/glass.css`), box borders 3:1 (`--line-control`), hints and errors tied to boxes (`linkHelp` in `js/account.js`), a new
+  step or tab takes focus and the page title, tab bar never covers focus, "Find a rule" list and full-width text on Rules,
+  "For parents" on Questions, to-do items link to the right part of Profile, skip link readable. Test: `ease-checks.js`.
+  Still by hand: TalkBack on a real Android phone.

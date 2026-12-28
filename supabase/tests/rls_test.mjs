@@ -1327,5 +1327,87 @@ await as(ADM2, 'aal2'); await db.query(`select public.admin_set_verified($1, fal
 p = await pr(Y); ok(!p.verified_at && !p.id_seen_at && !p.id_seen_by, 'Undo forgets that the ID was seen');
 }
 
+console.log('\nAutomatic reminders (039)');
+{
+await as(null);
+await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/039_automatic_reminders.sql'), 'utf8'));   // older files were run again above
+const one = async (q, a = []) => (await db.query(q, a)).rows[0];
+const run = async (h = 10) => { await as(null); await db.query(`select public.team_reminders($1)`, [h]); };
+const count = async (k, t) => (await one(`select count(*)::int n from public.email_queue where template = $1 and ($2::text is null or data->>'team' = $2)`, [k, t ?? null])).n;
+const dhaka = `(now() at time zone 'Asia/Dhaka')::date`;
+await run(); await db.query(`delete from public.email_queue`); await db.query(`delete from public.auto_notices`);   // left over from the tests above
+await db.query(`update public.events set status = 'done', starts_on = null, ends_on = null where status <> 'draft'`);
+await db.query(`delete from public.team_payments where status = 'waiting'`);
+const ev = (await one(`insert into public.events (slug, name, sport, starts_on, ends_on, venue, status, fee_bdt, payment_number, pay_by) values ('auto39', 'Auto Cup', 'volleyball', ${dhaka} + 30, ${dhaka} + 31, 'Old Gym', 'open', 3000, '01700000000', now() + interval '10 days') returning id`)).id;
+const cat = (await one(`insert into public.event_categories (event_id, name, gender, min_players, max_players) values ($1, 'Boys', 'male', 2, 4) returning id`, [ev])).id;
+const [C, V, W] = [await mkp('c39@example.com', 'Cap Auto', '2003-03-03', 'male'), await mkp('v39@example.com', 'Vic Auto', '2003-03-03', 'male'), await mkp('w39@example.com', 'Wai Auto', '2003-03-03', 'male')];
+await as(C); const T = (await one(`select public.start_team($1, 'Auto Team') t`, [cat])).t;
+const code = (await one(`select join_code c from public.my_teams() where team_id = $1`, [T])).c;
+await as(V); await db.query(`select public.request_join($1)`, [code]);
+await as(C); await db.query(`select public.captain_decide($1, $2, true)`, [T, V]);
+await as(null); await db.query(`update public.teams set vice_id = $2 where id = $1`, [T, V]);
+await as(W); await db.query(`select public.request_join($1)`, [code]);
+
+await run(); ok(await count('team_requests') === 0, 'a new join request: no email yet');
+await as(null); await db.query(`update public.team_members set requested_at = now() - interval '25 hours' where player_id = $1`, [W]);
+await run(3); await run(22); ok(await count('team_requests') === 0, 'nothing is sent at night');
+await run(); await run(11);
+ok(await count('team_requests') === 2 && (await one(`select data->>'n' n from public.email_queue where template = 'team_requests' limit 1`)).n === '1', 'after a day: captain and vice captain get one email each');
+await db.query(`update public.auto_notices set sent_at = now() - interval '4 days', key = key || 'x' where kind = 'team_requests'`);
+await run(); ok(await count('team_requests') === 4, 'still waiting after 3 days: one more');
+ok(!(await one(`select string_agg(data::text, '') d from public.email_queue where template = 'team_requests'`)).d.includes('Wai'), 'the waiting player is not named in the email');
+
+await run(); ok(await count('team_not_ready') === 0, 'not paid: no email about missing players');
+await db.query(`update public.teams set paid_at = now() - interval '2 days', status = 'submitted' where id = $1`, [T]);
+await db.query(`update public.events set starts_on = ${dhaka} + 11, ends_on = ${dhaka} + 12, details_changed_at = null where id = $1`, [ev]);
+await run(); await run(); ok(await count('team_not_ready') === 2, 'paid, not complete, 11 days before: one email each');
+await db.query(`update public.events set starts_on = ${dhaka} + 7, details_changed_at = null where id = $1`, [ev]); await run(); ok(await count('team_not_ready') === 4, 'and once more 7 days before');
+await db.query(`update public.events set starts_on = ${dhaka} + 5, details_changed_at = null where id = $1`, [ev]); await run(); ok(await count('team_not_ready') === 4, 'not after the lists lock');
+
+await db.query(`update public.teams set created_at = now() - interval '3 days' where id = $1`, [T]);
+await db.query(`update public.events set starts_on = ${dhaka} + 20, ends_on = ${dhaka} + 21, details_changed_at = null, details_told = null where id = $1`, [ev]);
+await db.query(`update public.events set details_changed_at = null, details_told = null where id = $1`, [ev]);
+await db.query(`update public.events set venue = 'New Gym' where id = $1`, [ev]);
+await run(); ok(await count('team_details') === 0, 'a new venue waits an hour first');
+const older = () => db.query(`update public.events set details_changed_at = now() - interval '2 hours' where id = $1`, [ev]);
+await older(); await run(); await run(); ok(await count('team_details') === 2, 'then every team is told once');
+await db.query(`update public.events set venue = 'Typo' where id = $1`, [ev]); await db.query(`update public.events set venue = 'New Gym' where id = $1`, [ev]);
+await older(); await run(); ok(await count('team_details') === 2, 'changed and changed back: no email');
+await db.query(`update public.events set fee_bdt = 3100 where id = $1`, [ev]); ok(!(await one(`select details_changed_at d from public.events where id = $1`, [ev])).d, 'other settings do not count as a change');
+
+await db.query(`alter table public.teams disable trigger user`); await db.query(`update public.teams set status = 'confirmed' where id = $1`, [T]); await db.query(`alter table public.teams enable trigger user`);
+await db.query(`update public.events set starts_on = ${dhaka} + 2, ends_on = ${dhaka} + 3, venue = null where id = $1`, [ev]); await db.query(`update public.events set details_changed_at = null where id = $1`, [ev]);
+await run(); ok(await count('team_match_day') === 0, 'no venue: no match day email');
+await db.query(`update public.events set venue = 'New Gym' where id = $1`, [ev]); await db.query(`update public.events set details_changed_at = null where id = $1`, [ev]);
+await run(); await run(); ok(await count('team_match_day') === 2, 'match day email two days before, once');
+await db.query(`update public.events set starts_on = ${dhaka} - 2, ends_on = ${dhaka} - 1 where id = $1`, [ev]); await db.query(`update public.events set details_changed_at = null where id = $1`, [ev]);
+await run(); await run(); ok(await count('team_thanks') === 2, 'thank you the day after, once');
+
+await db.query(`delete from public.email_queue where template = 'organiser_waiting'`); await db.query(`delete from public.auto_notices where kind = 'organiser_waiting'`);
+await db.query(`delete from public.id_submissions`); await db.query(`update public.player_history set status = 'approved' where status = 'waiting'`); await db.query(`update public.player_awards set status = 'rejected' where status = 'waiting'`); await db.query(`update public.profiles set avatar_version = 0`);
+await run(); ok(await count('organiser_waiting') === 0, 'nothing waits: no email to the organisers');
+await db.query(`insert into public.id_submissions (player_id, id_type) values ($1, 'nid')`, [W]);
+await run(); await run(12); await run(19);
+const admins = (await one(`select count(*)::int n from public.admins`)).n;
+ok(admins > 0 && await count('organiser_waiting') === admins, 'an ID waits: one email a day to each organiser');
+await db.query(`insert into public.team_payments (team_id, txid, amount) values ($1, 'AUTO390001', 3000)`, [T]);
+await run(19); await run(20); const w = await one(`select data from public.email_queue where template = 'organiser_waiting' order by id desc limit 1`);
+ok(await count('organiser_waiting') === admins * 2 && Object.values(w.data).every(v => typeof v === 'number'), 'a payment waits: also in the evening, and only numbers', w);
+
+await as(W); await expectError(`select public.admin_reject_id($1)`, [W], /not_admin/, 'a player cannot turn down an ID');
+await as(ADM2, 'aal2'); await db.query(`select public.admin_reject_id($1)`, [W]); await db.query(`select public.admin_reject_id($1)`, [W]);
+await as(null); ok(await count('id_again') === 1, 'an ID that is turned down: one email to the player');
+await db.query(`update public.profiles set avatar_version = 1 where id = $1`, [W]);
+await as(ADM2, 'aal2'); await db.query(`select public.admin_ask_new_photo($1)`, [W]); await db.query(`select public.admin_ask_new_photo($1)`, [W]);
+await as(null); ok(await count('photo_again') === 1, 'a new photo is asked for: one email');
+
+const got = new Set((await db.query(`select template from public.email_claim(500, 100000)`)).rows.map(r => r.template));
+ok(['team_requests', 'team_not_ready', 'team_details', 'team_match_day', 'team_thanks', 'organiser_waiting', 'id_again', 'photo_again'].every(k => got.has(k)), 'the email job sends them all', [...got]);
+for (const who of [C, 'anon']) { await as(who); await expectError(`select * from public.auto_notices`, [], /permission denied/, 'the list of sent reminders is closed'); await expectError(`select public.team_reminders()`, [], /permission denied/, 'and nobody can start the reminders'); }
+await as(null);
+const open = await one(`select bool_or(has_function_privilege(r, p.oid, 'execute')) y from pg_proc p, unnest(array['anon', 'authenticated']) r where p.pronamespace = 'public'::regnamespace and p.proname in ('notice_once', 'queue_team_note', 'team_reminders', 'event_details', 'events_details_changed')`);
+ok(!open.y, 'the inside functions are closed to everybody');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
