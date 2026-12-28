@@ -4,7 +4,7 @@
 vercel.json stays the one place where redirects and security headers are
 written. This script copies them into:
 
-  _headers, _redirects   Cloudflare Pages and Netlify
+  _headers, _redirects   Cloudflare and Netlify
   .htaccess              Hostinger and other Apache / LiteSpeed hosts
 
 So the same repo works on any of these hosts with no changes.
@@ -20,7 +20,9 @@ NOTE = "Made by scripts/build_host_files.py from vercel.json. Do not edit by han
 
 def load():
     cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
-    return cfg.get("redirects", []), cfg.get("headers", [])
+    # Rules with "has" only send Vercel's own old address to the new one (move_site.py
+    # --redirect-old). Another host never sees that address, so it does not need them.
+    return [r for r in cfg.get("redirects", []) if "has" not in r], cfg.get("headers", [])
 
 
 def glob_paths(source):

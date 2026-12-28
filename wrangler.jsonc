@@ -1,4 +1,4 @@
-// Cloudflare Workers settings (the site moved here from Vercel, Nov 2026).
+// Cloudflare Workers settings: the spare copy of the site, updated on every push to main.
 // The repo is published as plain files: no build step, no Worker code.
 // Files that are not part of the website are listed in .assetsignore.
 // Redirects and security headers come from _redirects and _headers,

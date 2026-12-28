@@ -7,8 +7,10 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 ## State today
 
 - Live: https://obsidiancup.vercel.app (Vercel, every push to `main`). Cloudflare Worker copy
-  ready at obsidian-cup.obsidiancup-official.workers.dev; the "Workers Builds" check fails on
-  every push (old problem, look at it before moving hosts).
+  at obsidian-cup.obsidiancup-official.workers.dev is up to date with `main`. The red "Workers Builds" check is a
+  second build of each commit (it seems to be the `redesign` preview); the main one succeeds.
+- Movable to any domain (28 Dec): rehearsed on a local copy, every page worked. `address-check.yml` guards it on every
+  push. Steps in order: `docs/MOVING-HOSTS.md`. Log-in on a new address can only be tested once a domain exists.
 - Look: dark "Obsidian Glass", soft corners everywhere (tokens `--r-s/--r-m/--r-l` in
   `css/glass.css`), bold public pages (`css/brand.css`), showy motion on public pages.
 - Phone users come first (28 Dec, see `CLAUDE.md`): checked at 320 to 412px with larger phone text; run `phone-checks.js`.
@@ -89,7 +91,7 @@ From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
 1. bKash: Personal Retail Account (free to receive, Tk 30,000 a day limit) or Merchant account.
    Depends on fee × number of teams paying on one day.
-2. Finish the move off Vercel (free plan is for non-commercial use) and buy the domain.
+2. Buy the domain and leave the free Vercel plan (non-commercial only) before teams pay. She has not chosen a name.
 
 Safety, in this order (28 Dec): backup file and recovery codes; second organiser; named adult for child safety; first aid person and
 hospital for match day; should a parent answer yes before the ID check (today the player says it, the parent can say no)?

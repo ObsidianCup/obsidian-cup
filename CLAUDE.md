@@ -78,11 +78,13 @@ Instagram's own browser). Design and test every change there first, then on lapt
 
 ## Hosting
 
-The site must stay easy to move between hosts. The address lives only in `site.json`;
-`python3 scripts/move_site.py <new address>` changes it everywhere. Redirects and security
-headers live in `vercel.json`; after editing it run `python3 scripts/build_host_files.py`.
-In page scripts use `location.origin`, never a hard-coded address. Add nothing that works on
-only one host. A Cloudflare Worker copy is ready (`wrangler.jsonc`); steps in `docs/MOVING-HOSTS.md`.
+The site must always stay movable to another domain or host (owner, 28 Dec 2026). The address is
+set in `site.json`; `python3 scripts/move_site.py <new address>` changes it everywhere, and
+`--check` (also run on every push, `address-check.yml`) fails if it is written where the script
+would miss it. In page scripts use `location.origin`, never a hard-coded address. Redirects and
+security headers live in `vercel.json`; after editing it run `python3 scripts/build_host_files.py`.
+Add nothing that works on only one host. A Cloudflare Worker copy is updated on every push
+(`wrangler.jsonc`). Moving, step by step: `docs/MOVING-HOSTS.md`.
 
 ## Privacy
 
