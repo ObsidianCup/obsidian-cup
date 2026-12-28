@@ -51,3 +51,5 @@ language halfway, the Back button, expired links, an old browser. Must end with 
 
 `ease-checks.js`: what scanners do not see: box borders strong enough to notice, hints and errors read with their
 box, new steps and tabs announced, nothing hidden behind the bottom tab bar, Bangla headings with room, Find a rule.
+
+`hub-checks.js`: the team dashboard as captain, vice captain, player, waiting player, paid, match week and after; saves pictures (`hub-*.png`).

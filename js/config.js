@@ -43,6 +43,12 @@ const SITE_CONFIG = {
   facebookUrl: "https://www.facebook.com/share/1Cb8jWH5Gy/",
   contactEmail: "obsidiancup.official@gmail.com",
 
+  // ---- BKASH ----
+  // How players pay the official number. "send" = Send Money (a personal account).
+  // "payment" = Payment (a Personal Retail or merchant account: Send Money does not
+  // reach those). The picture guide in My account -> Team follows this.
+  bkashWay: "send",
+
   // ---- MOTION ----
   // "calm" or "showy" is set in js/motion-boot.js (MOTION_DEFAULT), because it
   // has to be read before the page is drawn. Preview the other mode on any
