@@ -37,7 +37,7 @@ function injectNav() {
     <div class="lang-toggle" role="group" aria-label="Language toggle">
       <button class="lang-btn" data-lang="en" aria-label="Switch to English">EN</button>
       <span class="lang-sep">|</span>
-      <button class="lang-btn" data-lang="bn" aria-label="বাংলায় পরিবর্তন করুন">বাংলা</button>
+      <button class="lang-btn" data-lang="bn" aria-label="বাংলায় দেখুন">বাংলা</button>
     </div>
     <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
@@ -68,7 +68,7 @@ function injectNav() {
     <div class="lang-toggle lang-toggle-mobile" role="group" aria-label="Language toggle">
       <button class="lang-btn" data-lang="en" aria-label="Switch to English">EN</button>
       <span class="lang-sep">|</span>
-      <button class="lang-btn" data-lang="bn" aria-label="বাংলায় পরিবর্তন করুন">বাংলা</button>
+      <button class="lang-btn" data-lang="bn" aria-label="বাংলায় দেখুন">বাংলা</button>
     </div>
   `;
   document.body.appendChild(mobile);

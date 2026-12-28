@@ -15,16 +15,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const MSG = {
     email: ['Check the email address, for example name@gmail.com.', 'ইমেইল ঠিকানাটা দেখে নিন, যেমন name@gmail.com।'],
     tourney: ['Choose the tournament you were at.', 'কোন টুর্নামেন্টের গল্প, সেটা বেছে নিন।'],
-    message: ['Write at least 20 characters so we know what it was like.', 'অন্তত ২০টি অক্ষর লিখুন, যাতে অভিজ্ঞতাটা বোঝা যায়।'],
+    message: ['Write at least 20 characters so we know what it was like.', 'গল্পটা আরেকটু বড় করে লিখুন, অন্তত ২০ অক্ষর।'],
     done: ['Thanks. Your story reached the organisers.', 'ধন্যবাদ, গল্পটা আয়োজকদের কাছে পৌঁছে গেছে।'],
-    mail: to => [`Could not send it from here, so your email app should open with the message ready. If it does not, email it to ${to}.`, `এখান থেকে পাঠানো গেল না, তাই ইমেইল অ্যাপে মেসেজটা তৈরি অবস্থায় খোলার কথা। না খুললে ${to} ঠিকানায় ইমেইল করুন।`],
+    mail: to => [`Could not send it from here, so your email app should open with the message ready. If it does not, email it to ${to}.`, `এখান থেকে পাঠানো গেল না। ইমেইল অ্যাপ খুলে যাবে, লেখাটাও সেখানে থাকবে। অ্যাপ না খুললে ${to} ঠিকানায় ইমেইল করুন।`],
   };
   const say = m => m[bn() ? 1 : 0];
   const bnDigits = n => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const showCount = () => {
     const len = textarea.value.trim().length;
     count.textContent = document.documentElement.lang === 'bn'
-      ? (len < 20 ? `অন্তত ২০টি অক্ষর${len ? `, আর বাকি ${bnDigits(20 - len)}টি` : ''}` : '')
+      ? (len < 20 ? `অন্তত ২০ অক্ষর${len ? `, আরও ${bnDigits(20 - len)}টা লাগবে` : ''}` : '')
       : (len < 20 ? `At least 20 characters${len ? `, ${20 - len} to go` : ''}` : '');
     return len;
   };

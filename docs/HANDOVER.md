@@ -111,13 +111,10 @@ Older open questions:
 
 ## Bangla for her to read
 
-Added 28 Dec (for parents, find a rule, empty states): par-1 to par-7, rules5-01, rules6-01, 02, "13 or older" (rules3-01, reg3-07, par-3, acct.signupAge, reqU13, under13, errUnder13Save), the first page of the Bangla rules PDF, stories-29 to 31, acct.cardNoTournament,
-cardGoTeam, sportNoFacts, sportAdd, story form counter in `js/page-experiences.js`.
-Claude drafts she has not checked yet: 28 Dec (emails of 039: id_again, photo_again, team_requests, team_not_ready, team_details, team_match_day, team_thanks; delete* account box, unfinished*, missing*, signupName, errName, errCaptchaLoad,
-errExists, errEmailNotAllowed, levelNeed, codeNeedOk, laterIntro, laterIdWhy, privId, checkId, ppBIdHow, faq-13, 15, 30, 31,
-regopen-1 to 3, acct.inApp*, retry*, slowNote, errDown, linkCancelled, rules3-01, story form messages), under-18 tick (acct.pa*, under18, idUnder18, laterGuardianWhy, checkGuardianOk), photo ID (idPhotoHint, idDone, aqSame, aqEverify*, rules3-12) and the parent email (`scripts/email/templates.mjs`), home new look (home-v2-01..06), acct.aqPhotoHint, aqAskNew, aqAskNewConfirm, aqAskedNew, photoRedo (030), Home "Season 5 so far" steps (gStep*, gNextBody2),
-My account Home / Trophy room / Next steps (secHome, secTrophies), privPhoto, aboutPartnerAsk,
-stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PLAN.md`.
+All of the site's Bangla was rewritten on 28 Dec so it no longer reads like a translation (her request): about 900 lines
+on the pages, the account, errors, emails and the Bangla privacy page. She has not read it all yet; ask her to look at the Rules page,
+the level questions and the parent email first. How it is written now: `docs/translation/BANGLA-VOICE.md`, rules 5 to 9.
+The Terms, media, payment and guardian texts still have no Bangla. Registration-day posts are in `docs/REGISTRATION-DAY-PLAN.md`.
 
 ## Things that expire
 

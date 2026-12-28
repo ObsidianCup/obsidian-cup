@@ -1507,7 +1507,7 @@
     const actionable = items.filter(i => i.state !== 'soon');
     const done = actionable.filter(i => i.state === 'done').length;
     $('#progressBar').style.width = Math.round(done / actionable.length * 100) + '%';
-    $('#progressText').textContent = t('progress', { done, total: actionable.length });
+    $('#progressText').textContent = t('progress', { done, total: actionable.length }).replace(/\d/g, d => ocLang() === 'bn' ? '০১২৩৪৫৬৭৮৯'[d] : d);
     renderCard(age);
     const later = [['laterTeam', 'laterTeamWhy'], ['laterAgreement', 'laterAgreementWhy']];
     if (age === null || (age >= 13 && age < 18 && !profile.guardian_consent_at)) later.push(['laterGuardian', 'laterGuardianWhy']);

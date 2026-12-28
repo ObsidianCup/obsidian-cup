@@ -11,7 +11,7 @@
   const AVAILABLE = { en: DOCS, bn: DOCS.filter(d => BN[d] === VERSIONS[d]) };
   // Short names for the document switcher (the full title comes from the document itself).
   const SHORT = {
-    terms: ['Terms of use', 'ব্যবহারের শর্তাবলি'], privacy: ['Privacy', 'গোপনীয়তা'], media: ['Media consent', 'মিডিয়া সম্মতি'],
+    terms: ['Terms of use', 'ব্যবহারের শর্তাবলি'], privacy: ['Privacy', 'গোপনীয়তা'], media: ['Media consent', 'ছবি ও ভিডিওতে সম্মতি'],
   };
   // Full titles shown before the document arrives, so the heading does not grow and push the page.
   // The document's own first line still wins (shape below), so keep these in step with legal/en/.
