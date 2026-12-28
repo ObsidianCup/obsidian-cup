@@ -387,6 +387,8 @@
     }
     b.disabled = false;
     if (res.error) { say(ocErrorMessage(res.error)); return; }
+    // the last player of a paid team may just have become ready: confirm now, not at the hourly check
+    if (ok && (kind === 'id' || kind === 'photo')) await db.rpc('confirm_ready_teams');
     await load();
     await loadQueues();
     $('#aqMsg').innerHTML = `<p class="acct-msg acct-msg-ok">${ocEscape(t(ok ? 'aqApproved' : kind === 'photo' ? 'aqAskedNew' : 'aqRejected'))}</p>`;

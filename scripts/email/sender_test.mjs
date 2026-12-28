@@ -66,6 +66,18 @@ for (const name of ['welcome', 'code_changed', 'deletion_requested', 'deletion_c
 }
 ok(render('deletion_requested', 'bn', { delete_on: '27 November 2026' }).text.includes('২৭ নভেম্বর ২০২৬'), 'Bangla emails write the date in Bangla');
 
+console.log('Emails to captains (034)');
+{
+  const { deadline } = await import('./templates.mjs');
+  ok(deadline('2026-12-30T08:15:00Z', 'en') === '30 December 2026, 2:15 PM' && deadline('2026-12-30T08:15:00Z', 'bn') === '৩০ ডিসেম্বর ২০২৬, দুপুর ২:১৫', 'the deadline is in Bangladesh time');
+  ok(/12:05 AM/.test(deadline('2026-12-29T18:05:00Z', 'en')) && deadline(null, 'en') === '', 'midnight and a missing time are fine');
+  for (const k of ['team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed']) for (const lang of ['en', 'bn']) for (const until of ['2026-12-30T08:15:00Z', null]) {
+    const m = render(k, lang, { team: 'Night <b>Owls</b>', category: 'U19 boys', event_name: 'Test Cup', event: 'e1', until });
+    ok(m.subject.includes('Test Cup') && !m.html.includes('<b>Owls') && m.text.includes('#team') && !/undefined|null|NaN|\[tournament\]/.test(m.html + m.text), `${k} (${lang}${until ? '' : ', no deadline'}) renders safely`);
+    if (lang === 'bn') ok(!/আপনি|তুমি|আমরা|আপনার|আমাদের/.test(m.text), `${k} (bn) has no pronouns`);
+  }
+}
+
 console.log('Tournament details');
 {
   const cup = { id: 'e1', name: 'Test Cup', sport: 'volleyball', starts_on: '2027-02-12', ends_on: '2027-02-14', venue: 'Test Gym <b>' };

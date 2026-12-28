@@ -620,3 +620,11 @@ bKash payment with transaction ID, ID check. Build order: teams → parent conse
 
 - 25 Dec 2026: parent consent built three times: a parent page with a one-time link, then a phone call by the
   organiser (both turned down as too complicated), then the live one: the player's tick plus an email to the parent.
+
+## Moved from the handover, 28 Dec 2026
+
+- 18 Dec: design review given to her (page by page, vs award-winning sites of any kind). Polish
+  live (end of `css/brand.css`): brighter page-top photos on laptops (phones kept darker for
+  reading), bigger/lighter small labels, visible season numbers, grain no longer flickers.
+  Next: home page sample for a new look (big bright photos, one signature colour, calmer
+  headings, her drawings as a feature, less repetition) — sample only, live after her yes.

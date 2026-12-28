@@ -1345,6 +1345,7 @@
       if (!d || isNaN(d) || d < new Date('1940-01-01T00:00:00') || d > new Date()) bad('dob', t('errDob'), $('#r_dob'));
       if (!gender) bad('gender', t('reqNeed'), $('#r_gender'));
       const payload = { legal_name: name, gender };
+      if (ocLang() === 'bn' && profile.language !== 'bn') payload.language = 'bn';   // signed up in Bangla: emails in Bangla too
       if (dob !== profile.date_of_birth) payload.date_of_birth = dob;
       if (!isYoung(dob || null)) {
         const ph = phoneRead('rphone');

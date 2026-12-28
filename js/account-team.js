@@ -70,7 +70,7 @@
     }
     for (var i = 0; i < mine.length; i++) html += await teamCard(mine[i]);
     // a category the player already has a team in is not offered again
-    open = open.filter(function (c) { return !mine.some(function (m) { return m.event_name === c.event_name && m.category === c.category; }); });
+    open = open.filter(function (c) { return !mine.some(function (m) { return m.status !== 'withdrawn' && m.event_name === c.event_name && m.category === c.category; }); });
     if (open.length) {
       html += '<section class="acct-card tm-start"><h2>' + esc(T('tmStartTitle')) + '</h2><p class="acct-muted">' + esc(T('tmStartIntro')) + '</p>' +
         '<form id="tmStartForm" novalidate><div class="acct-field"><label for="tmCat">' + esc(T('tmCategory')) + '</label><select class="acct-select" id="tmCat">' +
@@ -91,6 +91,9 @@
   }
 
   async function teamCard(m) {
+    // the time to pay ran out: say so, instead of the team just disappearing (034)
+    if (m.status === 'withdrawn') return '<section class="acct-card tm-team" data-team="' + m.team_id + '"><div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) +
+      '</p><h2>' + esc(m.team_name) + '</h2></div><span class="tm-st tm-st-withdrawn">' + esc(T(STATUS.withdrawn)) + '</span></div><p class="tm-need">' + esc(T('tmReleased')) + '</p></section>';
     var roster = (await db.rpc('team_roster', { p_team: m.team_id })).data || [];
     var link = m.join_code ? location.origin + '/pages/account.html?join=' + m.join_code : '';
     var st = '<span class="tm-st tm-st-' + m.status + '">' + esc(T(STATUS[m.status] || 'tmStForming')) + '</span>';
@@ -98,7 +101,7 @@
       '<div class="tm-head"><div><p class="tm-kicker">' + esc(m.event_name + ' · ' + m.category) + '</p><h2>' + esc(m.team_name) + '</h2></div>' + st + '</div>';
     if (m.my_status === 'requested') h += '<p class="acct-msg acct-msg-info">' + esc(T('tmWaitingCaptain')) + '</p>';
     // what is still missing
-    var need = m.status === 'confirmed' ? T('tmAllSet') : m.status === 'waitlist' ? T('tmWaitlistNote') : T(READY[m.ready_problem] || 'tmRdNotPaid', { min: num(m.min_players) });
+    var need = m.status === 'confirmed' ? T('tmAllSet') : m.status === 'waitlist' ? T('tmWaitlistNote') : T(READY[m.ready_problem] || (m.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'), { min: num(m.min_players) });
     var unpaid = !m.paid_at && m.status !== 'confirmed' && m.status !== 'waitlist', sent = m.payment_status === 'waiting';
     if (unpaid && !m.is_captain) need = sent ? T('tmPayWaiting') : T('tmRdCaptainPays');
     if (!(unpaid && m.is_captain && sent)) h += '<p class="tm-need">' + esc(need) + '</p>';   // the payment box already says it was sent

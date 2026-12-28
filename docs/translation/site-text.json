@@ -6615,6 +6615,13 @@
   "placeholder": false
  },
  {
+  "id": "acct.tmReleased",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "The time to pay ran out, so the place was released. If registration is still open, start the team again below. Already paid? Email us the bKash message.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.tmWaitingCaptain",
   "section": "Team tab (30 Nov 2026)",
   "en": "Waiting for the captain to accept you.",
@@ -6653,6 +6660,13 @@
   "id": "acct.tmRdTooFew",
   "section": "Team tab (30 Nov 2026)",
   "en": "Paid. The team needs at least {min} accepted players.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.tmRdSoon",
+  "section": "Team tab (30 Nov 2026)",
+  "en": "Paid, and every player is ready. The team is confirmed within an hour.",
   "bn": "",
   "placeholder": false
  },

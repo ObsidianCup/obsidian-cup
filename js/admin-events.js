@@ -84,7 +84,7 @@
       '</th><th>' + esc(T('evPlayers')) + '</th><th>' + esc(T('evPaid')) + '</th><th>' + esc(T('evMissing')) + '</th></tr></thead><tbody>' + rows.map(function (x) {
         return '<tr><td>' + esc(x.team_name) + '<br><span class="acct-hint">' + esc(x.captain_code || '') + '</span></td><td>' + esc(x.category) + '</td><td>' + esc(T(TEAMST[x.status] || x.status)) +
           (x.slot_held_until && !x.paid_at ? '<br><span class="acct-hint">' + esc(T('evUntil', { when: dt(x.slot_held_until) })) + '</span>' : '') + '</td><td>' + x.players + '</td><td>' +
-          esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(x.status === 'confirmed' ? '' : T(READY[x.ready_problem] || 'tmRdNotPaid')) + '</td></tr>';
+          esc(x.paid_at ? dt(x.paid_at) : '—') + '</td><td>' + esc(x.status === 'confirmed' ? '' : T(READY[x.ready_problem] || (x.paid_at ? 'tmRdSoon' : 'tmRdNotPaid'))) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="acct-muted">' + esc(T('evNoTeams')) + '</p>';
   }
 

@@ -1047,5 +1047,45 @@ const w = (await db.query(`select id_type, id_number from public.id_submissions 
 ok(w && w.id_type === 'nid' && w.id_number === null, 'a waiting ID stays in the list, without its number');
 }
 
+console.log('\nEmails to captains and released teams (034)');
+{
+await as(null);
+const m34 = fs.readFileSync(path.join(root, 'supabase/migrations/034_captain_emails_and_released_teams.sql'), 'utf8');
+await db.exec(m34); await db.exec(m34);   // older files were run again above
+const ev = (await db.query(`insert into public.events (slug, name, sport, starts_on, status, fee_bdt, payment_number) values ('mail34', 'Mail Cup', 'volleyball', current_date + 30, 'open', 3000, '01700000000') returning id`)).rows[0].id;
+const cat = (await db.query(`insert into public.event_categories (event_id, name, gender, min_players, max_players, team_slots) values ($1, 'Boys', 'male', 1, 12, 1) returning id`, [ev])).rows[0].id;
+const X = await mkp('x34@example.com', 'Xavi One', '2003-03-03', 'male'), Y = await mkp('y34@example.com', 'Yusuf Two', '2003-03-03', 'male'), Z = await mkp('z34@example.com', 'Zaid Three', '2003-03-03', 'male');
+await db.query(`update public.profiles set avatar_version = 1, photo_ok = true, verified_at = now() where id = any($1)`, [[X, Y, Z]]);
+const mails = async (tpl) => { await as(null); return (await db.query(`select to_email, data from public.email_queue where template = $1 and data->>'event' = $2`, [tpl, ev])).rows; };
+await as(X); const TX = (await db.query(`select public.start_team($1, 'Falcons') t`, [cat])).rows[0].t;
+const jc = (await db.query(`select join_code c from public.my_teams() where team_id = $1`, [TX])).rows[0].c;
+await as(Z); await db.query(`select public.request_join($1)`, [jc]);
+await as(Y); const TY = (await db.query(`select public.start_team($1, 'Hawks') t`, [cat])).rows[0].t;
+// a payment that is not found, after the time ran out
+await as(X); const p1 = (await db.query(`select public.submit_payment($1, 'WRONG12345') p`, [TX])).rows[0].p;
+await as(null); await db.query(`update public.teams set slot_held_until = now() - interval '1 hour' where id = $1`, [TX]);
+await as(ADM2, 'aal2'); await db.query(`select public.admin_decide_payment($1, false)`, [p1]); await db.query(`select public.admin_decide_payment($1, false)`, [p1]);
+const nf = await mails('team_payment_not_found');
+ok(nf.length === 1 && nf[0].to_email === 'x34@example.com' && nf[0].data.team === 'Falcons' && nf[0].data.until, 'payment not found: one email to the captain, even after two presses');
+ok((await db.query(`select slot_held_until > now() + interval '23 hours' y from public.teams where id = $1`, [TX])).rows[0].y, 'and at least 24 hours to correct it');
+// released, and the waitlist moves up
+await db.query(`update public.teams set slot_held_until = now() - interval '1 minute' where id = $1`, [TX]);
+await db.query(`select public.release_unpaid_teams()`);
+ok((await mails('team_released')).length === 1 && (await mails('team_place_offered')).map(r => r.to_email).join() === 'y34@example.com', 'released: the captain is told, and the next captain gets the offer');
+await as(X); ok((await db.query(`select status from public.my_teams() where team_id = $1`, [TX])).rows[0]?.status === 'withdrawn', 'the captain still sees the released team');
+await as(Z); ok((await db.query(`select * from public.my_teams() where team_id = $1`, [TX])).rows.length === 0, 'its other players do not');
+ok((await db.query(`select public.start_team($1, 'Free Again') t`, [cat])).rows[0].t, 'its players are free to start or join another team');
+await as(X); const T2 = (await db.query(`select public.start_team($1, 'falcons') t`, [cat])).rows[0].t;
+ok(!!T2 && !(await db.query(`select team_id from public.my_teams()`)).rows.some(r => r.team_id === TX), 'the captain can start again with the same name, and the old team leaves the view');
+// paid and confirmed
+await as(Y); const p2 = (await db.query(`select public.submit_payment($1, 'RIGHT12345') p`, [TY])).rows[0].p;
+await as(ADM2, 'aal2'); await db.query(`select public.admin_decide_payment($1, true)`, [p2]); await db.query(`select public.admin_decide_payment($1, false)`, [p2]);
+ok((await mails('team_confirmed')).length === 1, 'confirmed: one email to the captain');
+ok((await db.query(`select status from public.team_payments where id = $1`, [p2])).rows[0].status === 'received' && (await mails('team_payment_not_found')).length === 1, 'a payment already accepted cannot be turned down by an old page');
+const cl = (await db.query(`select template from public.email_claim(500, 100000)`)).rows.map(r => r.template);
+ok(['team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed'].every(k => cl.includes(k)), 'the email job picks all four up');
+await as(X); await expectError(`select public.queue_captain_email($1, 'team_confirmed')`, [T2], /permission denied/, 'players cannot send these emails'); await as(null);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

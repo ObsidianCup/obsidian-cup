@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 25 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 28 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -32,6 +32,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
   the job logs 25 Dec: every run works, last real email sent 14 Dec). No parent email has gone out yet.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
+- Emails to captains (28 Dec): place offered, payment not found, place released, team confirmed. The email
+  words are live; they start once **034 is run** (waits for the decision below). 034 also frees the players
+  and the team name after a place is released; before it, they were blocked from the category.
 - Rules in the menu (`rulesVisible: true`). Analytics off. No cookies.
 - Tests last all passing 14 to 15 Dec: site tests, axe 0 issues, page jumps under 0.05.
 
@@ -46,12 +49,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 ## Decisions waiting for her (ask one at a time)
 
-From the 23 Dec practice run:
-
-- Next step to offer (same `letter()` layout): no email tells a captain that a waitlist place is offered (24 hours to pay), a payment was turned
-  down, or a place was released. A released team just disappears from the Team tab.
-- A payment turned down after the 48 hours are over: the place can be released within minutes, with
-  no time to correct the transaction ID. Suggest 24 more hours.
+- **24 more hours after a payment is not found? Asked 28 Dec (card in the registration thread).**
+  Migration 034 is written with "yes". Do NOT give her 034 to run before she answers; if "no", take the
+  `slot_held_until = greatest(...)` part out first (and its test).
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
 
@@ -97,6 +97,10 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
 
 ## Log
 
+- 28 Dec: practice run again, now with an under-18 player: sign up to confirmed works. Pages: a paid team is
+  confirmed as soon as the last ID is approved (was: hourly) and no longer says "pay the entry fee"; signing
+  up in Bangla sets emails to Bangla. Tests: database 399, emails 74, site checks pass. Bangla drafts for
+  her: acct.tmReleased, tmRdSoon and the four captain emails (`teamLetter` in `templates.mjs`).
 - 25 Dec: log in, sign up, reset and agreement messages now show right above the button (`formMsg` in
   `js/account.js`; #authMsg at the top is only for notices). Test: `login-error-checks.js`.
 
@@ -121,12 +125,6 @@ stories-25/26, acct.aqStor*, registration-day posts in `docs/REGISTRATION-DAY-PL
   `.ux-profile.md` "Home page, warm gold". `css/home-v2.css`; home.css, page-home.js and hero.js no
   longer load on the home page. Volleyball panel uses her new photo `set-at-net.webp`. New Bangla
   lines home-v2-01..06 (Claude drafts, for her to read). Next: offer the warm look for other pages.
-
-- 18 Dec: design review given to her (page by page, vs award-winning sites of any kind). Polish
-  live (end of `css/brand.css`): brighter page-top photos on laptops (phones kept darker for
-  reading), bigger/lighter small labels, visible season numbers, grain no longer flickers.
-  Next: home page sample for a new look (big bright photos, one signature colour, calmer
-  headings, her drawings as a feature, less repetition) — sample only, live after her yes.
 
 - 18 Dec: profile photo fix (030): every photo waits for an organiser; "Ask for a new photo".
   Tests: database 355 pass, admin-checks and account-flows all ok.

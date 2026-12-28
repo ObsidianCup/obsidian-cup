@@ -220,7 +220,75 @@ export const TEMPLATES = {
   },
   // To the parent of a player under 18 (032): both languages in one email, the player's language first.
   parent_notice: { en: (d) => parentNotice(d, false), bn: (d) => parentNotice(d, true) },
+  // To the captain (034).
+  ...Object.fromEntries(['team_place_offered', 'team_payment_not_found', 'team_released', 'team_confirmed']
+    .map((k) => [k, { en: (d) => teamLetter(k, d, 'en'), bn: (d) => teamLetter(k, d, 'bn') }])),
 };
+
+// "30 December 2026, 2:15 PM" in Bangladesh time; Bangla says the part of the day instead of AM or PM.
+export function deadline(iso, lang) {
+  const at = new Date(iso || NaN);
+  if (isNaN(at)) return '';
+  const v = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(at).map((x) => [x.type, x.value]));
+  const h = Number(v.hour), clock = `${h % 12 || 12}:${v.minute}`, day = `${v.day} ${v.month} ${v.year}`;
+  if (lang !== 'bn') return `${day}, ${clock} ${h < 12 ? 'AM' : 'PM'}`;
+  const part = h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকেল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
+  return bnDate(`${day}, ${part} ${clock}`);
+}
+
+function teamLetter(kind, d, lang) {
+  const team = String(d.team || '').trim(), cat = String(d.category || '').trim(), cup = String(d.event_name || '').trim();
+  const until = deadline(d.until, lang);
+  const words = {
+    team_place_offered: {
+      en: [`A place is free for ${team}`, [
+        `Good news: a place has opened in ${cat}, and ${team} is next on the waitlist.`,
+        until ? `Pay the entry fee by ${until} (Bangladesh time) to take it. After that, the place goes to the next team.` : 'Pay the entry fee within 24 hours to take it. After that, the place goes to the next team.',
+        'The amount and the bKash number are in the Team tab of your account. Pay only to the number shown there.']],
+      bn: [`${team}: জায়গা খালি হয়েছে`, [
+        `সুখবর: ${cat} বিভাগে একটা জায়গা খালি হয়েছে, আর অপেক্ষমাণ তালিকায় এবার ${team}-এর পালা।`,
+        until ? `জায়গাটা নিতে এন্ট্রি ফি পেমেন্ট করতে হবে ${until}-এর মধ্যে। এরপর জায়গা চলে যাবে পরের দলের কাছে।` : 'জায়গাটা নিতে ২৪ ঘণ্টার মধ্যে এন্ট্রি ফি পেমেন্ট করতে হবে। এরপর জায়গা চলে যাবে পরের দলের কাছে।',
+        'টাকার পরিমাণ আর bKash নম্বর আছে অ্যাকাউন্টের "দল" ট্যাবে। পেমেন্ট শুধু সেখানে দেওয়া নম্বরেই করুন।']],
+    },
+    team_payment_not_found: {
+      en: [`We could not find the payment for ${team}`, [
+        `We looked for the transaction ID sent for ${team} (${cat}) and could not find the payment.`,
+        `Check the ID in the bKash message and send it again in the Team tab${until ? ` by ${until} (Bangladesh time)` : ''}. A wrong letter or number is the usual reason.`,
+        'Do not pay a second time. If the ID is right, reply to this email with a screenshot of the bKash message.']],
+      bn: [`${team}: পেমেন্ট খুঁজে পাওয়া যায়নি`, [
+        `${team} (${cat}) দলের জন্য পাঠানো ট্রানজেকশন আইডি দিয়ে পেমেন্টটা খুঁজে পাওয়া যায়নি।`,
+        `bKash মেসেজের সঙ্গে আইডিটা মিলিয়ে "দল" ট্যাবে আবার পাঠান${until ? `, ${until}-এর মধ্যে` : ''}। সাধারণত একটা অক্ষর বা সংখ্যা ভুল হলেই এমন হয়।`,
+        'দ্বিতীয়বার টাকা পাঠানোর দরকার নেই। আইডি ঠিক থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন।']],
+    },
+    team_released: {
+      en: [`The place for ${team} was released`, [
+        `The time to pay for ${team} (${cat}) ran out, so its place was released.`,
+        'If registration is still open, you can start the team again in the Team tab. If the category is full, the team joins the waitlist.',
+        'Already paid? Reply to this email with a screenshot of the bKash message.']],
+      bn: [`${team}: জায়গা ছেড়ে দেওয়া হয়েছে`, [
+        `পেমেন্টের সময় শেষ, তাই ${cat} বিভাগে ${team}-এর জায়গা ছেড়ে দেওয়া হয়েছে।`,
+        'রেজিস্ট্রেশন খোলা থাকলে "দল" ট্যাবে দলটা আবার তৈরি করা যাবে। বিভাগ পূর্ণ থাকলে দল অপেক্ষমাণ তালিকায় যাবে।',
+        'পেমেন্ট আগেই করা থাকলে bKash মেসেজের স্ক্রিনশটসহ এই ইমেইলের রিপ্লাই দিন।']],
+    },
+    team_confirmed: {
+      en: [`${team} is confirmed`, [
+        `The payment is in and every player is ready: ${team} is confirmed for ${cat}.`,
+        '[tournament]',
+        'The squad is now locked. If a player has to change, reply to this email.']],
+      bn: [`${team}: দল নিশ্চিত`, [
+        `পেমেন্ট পাওয়া গেছে, সব খেলোয়াড়ও তৈরি। ${cat} বিভাগে ${team} এখন নিশ্চিত।`,
+        '[tournament]',
+        'স্কোয়াডে এখন আর বদল করা যাবে না। কোনো খেলোয়াড় বদলাতে হলে এই ইমেইলের রিপ্লাই দিন।']],
+    },
+  };
+  const [title, body] = words[kind][lang];
+  return letter({
+    langs: [lang], body: { [lang]: body }, tournaments: tournamentsFor(d), title,
+    subject: cup ? `${title} | ${cup}` : title,
+    link: [`${SITE}/pages/account.html#team`, lang === 'bn' ? 'দল দেখুন' : 'Open my team'],
+  });
+}
 
 function parentNotice(d, bnFirst) {
   const name = String(d.name || '').trim();
