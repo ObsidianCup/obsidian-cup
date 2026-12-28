@@ -8,12 +8,14 @@
 // Bump a version here (and in docs/legal + scripts/split_legal.py output)
 // to make every player agree again.
 const OC_LEGAL = {
-  terms: '1.2',
+  terms: '1.3',
   privacy: '1.5',
   media: '1.0',
   dob_declaration: '1.2',
   media_feature: '1.0',
   payment: '1.3',
+  participation: '1.1',
+  captain_declaration: '1.0',
 };
 const OC_SIGNUP_REQUIRED = ['terms', 'privacy', 'dob_declaration'];
 
@@ -715,6 +717,13 @@ const OC_TEXT = {
     stepThen: "After these steps your account opens, with your profile and your team.",
     tmCategory: "Tournament and category",
     tmTeamName: "Team name",
+    agPlay: "I have read and agree to the {doc}. It covers injuries and risks, first aid, fair play, and photos and videos at the event.",
+    agPlayDoc: "taking-part agreement",
+    agPay: "As captain, I have read and agree to the {doc1} and the {doc2}. If the team withdraws, half the fee comes back, and only until 24 hours before the event.",
+    agCapDoc: "captain declaration",
+    agPayDoc: "payment and refund rules",
+    agUnder18: "Under 18? Read it with your parent or guardian first.",
+    agNeed: "Tick the box to go on.",
     tmStartBtn: "Start the team",
     tmStarted: "Team started. Now add your players: share the team link.",
     tmPlacesLeft: "{n} places left",

@@ -5,6 +5,7 @@
 // are shown inside team registration when that is built, to the people they apply to.
 (function () {
   const DOCS = ['terms', 'privacy', 'media', 'payment'];
+  const MORE = ['participation', 'captain_declaration'];   // opened from the tick box in the Team tab, not listed as tabs
   const VERSIONS = OC_LEGAL;
   // Bangla documents that exist, by version (legal/bn/). English is the one players agree to.
   const BN = { privacy: '1.5' };
@@ -17,14 +18,15 @@
   // Full titles shown before the document arrives, so the heading does not grow and push the page.
   // The document's own first line still wins (shape below), so keep these in step with legal/en/.
   const TITLES = { terms: 'Obsidian Cup Account Terms of Use', privacy: 'Obsidian Cup Privacy Notice', media: 'Obsidian Cup Media Consent',
-    payment: 'Obsidian Cup Payment, Refund and Event Change Policy' };
+    payment: 'Obsidian Cup Payment, Refund and Event Change Policy',
+    participation: 'Obsidian Cup Event Participation Agreement', captain_declaration: 'Captain Declaration' };
   const $ = id => document.getElementById(id);
   const slug = (s, i) => 'sec-' + (i + 1) + '-' + s.toLowerCase().replace(/[^a-z0-9ঀ-৿]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
   async function render() {
     ocApplyText();
     const asked = new URLSearchParams(location.search).get('doc');
-    const doc = DOCS.includes(asked) ? asked : 'terms';
+    const doc = DOCS.concat(MORE).includes(asked) ? asked : 'terms';
     const body = $('legalBody');
     const bn = ocLang() === 'bn';
     $('legalDocs').innerHTML = DOCS.map(d =>

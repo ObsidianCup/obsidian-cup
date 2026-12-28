@@ -18,7 +18,10 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  // start a team
  p=await open(b,{openCats:OPEN});await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(150);
  ok((await p.textContent('#tmStartMsg')).length>5,'starting without a category says so');
- await p.selectOption('#tmCat','c1');await p.fill('#tmName','Night Owls');await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(400);
+ await p.selectOption('#tmCat','c1');await p.fill('#tmName','Night Owls');await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(300);
+ ok(/Tick/.test(await p.textContent('#tmStartMsg'))&&!(await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='start_team'),'a captain cannot start a team without agreeing');
+ for(const x of await p.$$('#tmStartForm [data-agree]'))await x.check();await p.click('#tmStartForm button[type=submit]');await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>['participation','captain_declaration','payment'].every(k=>(window.__agreed||[]).includes(k+' '+OC_LEGAL[k]))),'what the captain agreed to is saved with its version');
  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='start_team'&&x[1].p_team_name==='Night Owls'),'a team is started with the chosen category and name');
  ok(p.__e.length===0,'start: no script errors',p.__e);await p.context().close();
  // captain view: link, squad, payment
@@ -52,7 +55,9 @@ async function open(b,scn,o,url){const c=await b.newContext(o||{viewport:{width:
  // join with a link
  p=await open(b,{joinTeam:{team_name:'Night Owls',event_name:'Season 5',category:'Girls, open age',status:'forming'}},null,'?join=T-ABC234');
  ok(/Night Owls/.test(await p.textContent('.tm-join')),'the team link shows which team');
- await p.click('[data-tm="join"]');await p.waitForTimeout(400);
+ await p.click('[data-tm="join"]');await p.waitForTimeout(300);
+ ok(/Tick/.test(await p.textContent('#tmJoinMsg'))&&!(await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='request_join'),'a player cannot ask to join without agreeing');
+ await p.check('.tm-join [data-agree]');await p.click('[data-tm="join"]');await p.waitForTimeout(400);
  ok((await p.evaluate(()=>window.__team||[])).some(x=>x[0]==='request_join'&&x[1].p_join_code==='T-ABC234'),'joining sends the request');
  ok(p.__e.length===0,'join: no script errors',p.__e);await p.context().close();
  // a team link opened before logging in is kept until the player has an account (23 Dec 2026)

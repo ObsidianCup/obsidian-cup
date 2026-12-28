@@ -107,7 +107,7 @@ for(const lang of ['en','bn']){
  ok(await over(p)===0,`${lang} level questions no sideways scroll`);
  await p.click('#lvBtn');await p.waitForTimeout(150);
  ok(await p.evaluate(()=>[...document.querySelectorAll('#lvQuestions [data-lverr]')].filter(e=>e.textContent.trim()).length)===7&&(await txt(p,'[data-lverr="promise"]')).length>3,`${lang} every unanswered question and the promise say so`);
- const pick=async(k,v)=>p.locator(`input[name="lv_${k}"][value="${v}"]`).check({force:true});
+ const pick=async(k,v)=>p.locator(`label:has(input[name="lv_${k}"][value="${v}"])`).click();   // the label, as a person taps it; waits until the page stops scrolling
  await pick('national','false');await pick('league','second');await pick('service','false');await pick('district','false');await pick('bksp','never');await pick('abroad','false');await pick('former','true');
  ok(await p.isVisible('#lvLeftOn'),`${lang} "played for a not-allowed team before" asks for the date`);
  await p.check('#lvPromise');await p.click('#lvBtn');await p.waitForTimeout(150);
