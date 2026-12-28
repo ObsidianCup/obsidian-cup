@@ -9877,5 +9877,61 @@
   "en": "Read the full payment and refund rules",
   "bn": "",
   "placeholder": false
+ },
+ {
+  "id": "acct.idWhy_blurry",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "The photo is blurry or too dark to read.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idWhy_cut_off",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "Part of the ID is cut off. All four corners must show.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idWhy_differs",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "The name, date of birth or gender in the profile is not the same as on the ID.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idWhy_no_dob",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "The ID does not show a date of birth. Send another ID that does.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idWhy_wrong_type",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "This kind of document is not accepted. Send a national ID card, passport, student ID card or birth certificate.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.idRedo",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "The ID you sent was not accepted. Please send it again.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqWhy",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "If you turn it down: why? The player reads this",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.aqWhyFirst",
+  "section": "ID turned down: the reason (29 Dec 2026)",
+  "en": "Choose the reason first, so that the player knows what to fix.",
+  "bn": "",
+  "placeholder": false
  }
 ]

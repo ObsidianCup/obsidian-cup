@@ -1250,6 +1250,7 @@
     else if (idSub) text = t('idWaiting', { date: new Date(idSub.submitted_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long' }) });
     else showForm = true;
     state.innerHTML = text ? `<p class="acct-msg acct-msg-${kind === 'ok' ? 'ok' : 'info'}">${ocEscape(text)}</p>` : '';
+    if (p.id_redo_at && !p.verified_at && !idSub) state.innerHTML = `<p class="acct-msg acct-msg-error">${ocEscape(t('idRedo') + (p.id_redo_why ? ' ' + t('idWhy_' + p.id_redo_why) : ''))}</p>` + state.innerHTML;   // 040
     if (idSub && !p.verified_at) state.innerHTML += `<p><button class="acct-link" type="button" id="idResend">${ocEscape(t('idResend'))}</button></p>`;
     form.hidden = !showForm;
     $('#idParent').hidden = !(asksParent() && parentReady);

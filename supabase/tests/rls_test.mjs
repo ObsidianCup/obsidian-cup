@@ -744,6 +744,17 @@ await as(DUP); await db.query(`select public.send_id_for_check('nid', '', 1)`);
 await as(ADM2, 'aal2');
 await db.query(`select public.admin_reject_id($1)`, [DUP]);
 ok((await db.query(`select * from public.id_submissions where player_id = $1`, [DUP])).rows.length === 0, 'an ID can be turned down');
+{ // 040: the reason
+  const p = async () => (await db.query(`select id_redo_at, id_redo_why from public.profiles where id = $1`, [DUP])).rows[0];
+  ok((await p()).id_redo_at && !(await p()).id_redo_why, 'a turned-down ID leaves a note in the account');
+  await as(DUP); await expectError(`update public.profiles set id_redo_at = null where id = $1`, [DUP], /permission denied/, 'a player cannot clear it');
+  await db.query(`select public.send_id_for_check('nid', '', 1)`); await as(ADM2, 'aal2');
+  ok(!(await p()).id_redo_at, 'a new ID clears the note');
+  await expectError(`select public.admin_reject_id($1, 'ugly')`, [DUP], /bad_reason/, 'only the known reasons');
+  await db.query(`select public.admin_reject_id($1, 'cut_off')`, [DUP]);
+  ok((await p()).id_redo_why === 'cut_off', 'the reason is kept for the player');
+  await as(null); ok((await db.query(`select data->>'why' w from public.email_queue where template = 'id_again' order by id desc limit 1`)).rows[0].w === 'cut_off', 'and goes into the email');
+}
 // locks after the check
 await as(LV);
 await expectError(`update public.profiles set gender = 'male' where id = $1`, [LV], /locked_after_verification/, 'gender locks after the ID check');

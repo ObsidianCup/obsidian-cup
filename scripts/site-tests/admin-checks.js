@@ -35,6 +35,9 @@ for(const w of [1280,375]){
  ok(/newer photo/.test(await p.textContent('#aqMsg'))&&!(await p.evaluate(()=>window.__admin)).some(x=>x[0]==='admin_check_id'),w+' a photo that changed in the meantime is not decided on');
  ok(await p.inputValue('[data-qpanel="ids"] [data-f="name"]')==='Rina Akter Mim',w+' what was typed stays when the list is drawn again');
  await p.fill('[data-qpanel="ids"] [data-f="name"]','Rina Akter');await p.evaluate(()=>{window.__resent=null});
+ const no=async()=>(await p.evaluate(()=>window.__admin)).filter(x=>x[0]==='admin_reject_id');
+ await p.click('[data-qpanel="ids"] [data-q="reject"]');await p.waitForTimeout(200);ok(!(await no()).length&&/Choose the reason/.test(await p.textContent('[data-qpanel="ids"] .adm-qmsg')),w+' an ID is not turned down without a reason');
+ await p.selectOption('[data-why]','cut_off');await p.locator('[data-qpanel="ids"] .adm-qitem').first().screenshot({path:`${O}/adm-why-${w}.png`});await p.click('[data-qpanel="ids"] [data-q="reject"]');await p.waitForTimeout(400);ok((await no()).some(x=>x[1].p_why==='cut_off'),w+' the reason goes to the database');
  await p.evaluate(()=>{window.__removeFails=true});
  await p.click('[data-qtab="ids"]');await p.click('[data-qpanel="ids"] [data-q="approve"]');await p.waitForTimeout(300);
  const ck=(await p.evaluate(()=>window.__admin)).find(x=>x[0]==='admin_check_id');ok(ck&&ck[1].p_dob==='2004-05-01'&&ck[1].p_gender==='female',w+' ID approval sends name, DOB and gender');

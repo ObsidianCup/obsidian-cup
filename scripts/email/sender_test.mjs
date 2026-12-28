@@ -123,6 +123,7 @@ console.log('Automatic reminders (039)');
     const m = render(k, lang, { name: 'Rina <b>Akter' });
     ok(m.subject && m.text.includes('#profile') && !/undefined|<b>Akter/.test(m.html) && !(lang === 'bn' && pronoun.test(m.text)), `${k} (${lang}) renders safely`);
   }
+  for (const [lang, re] of [['en', /not the same as on the ID/], ['bn', /আইডির সঙ্গে মেলে না/]]) ok(re.test(render('id_again', lang, { name: 'Rina', why: 'differs' }).text), `a turned-down ID says why (${lang})`);
   const m = render('organiser_waiting', 'en', { payments: 2, ids: 1, photos: 0, claims: 0, finish: 0 });
   ok(/2 payments/.test(m.subject) && /1 ID to check/.test(m.text) && !/photo|season|undefined/.test(m.text), 'the organiser email lists only what waits');
 }

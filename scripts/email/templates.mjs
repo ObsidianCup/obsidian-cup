@@ -375,17 +375,42 @@ function teamLetter(kind, d, lang) {
   });
 }
 
+// why an ID was turned down (040); the same words as idWhy_* in the account
+const ID_WHY = {
+  "blurry": {
+    "en": "The photo is blurry or too dark to read.",
+    "bn": "ছবি ঝাপসা বা অন্ধকার, লেখা পড়া যাচ্ছে না।"
+  },
+  "cut_off": {
+    "en": "Part of the ID is cut off. All four corners must show.",
+    "bn": "আইডির কিছু অংশ কাটা পড়েছে। চার কোনাই দেখা যেতে হবে।"
+  },
+  "differs": {
+    "en": "The name, date of birth or gender in the profile is not the same as on the ID.",
+    "bn": "প্রোফাইলের নাম, জন্মতারিখ বা জেন্ডার আইডির সঙ্গে মেলে না।"
+  },
+  "no_dob": {
+    "en": "The ID does not show a date of birth. Send another ID that does.",
+    "bn": "এই আইডিতে জন্মতারিখ নেই। জন্মতারিখ আছে এমন আইডি পাঠান।"
+  },
+  "wrong_type": {
+    "en": "This kind of document is not accepted. Send a national ID card, passport, student ID card or birth certificate.",
+    "bn": "এ ধরনের কাগজ নেওয়া হয় না। জাতীয় পরিচয়পত্র, পাসপোর্ট, স্টুডেন্ট আইডি কার্ড বা জন্ম নিবন্ধন সনদ পাঠান।"
+  }
+};
 function sendAgain(what, d, lang) {
   const name = firstName(d), id = what === 'id';
   const en = [
     `${name ? `Hi ${name}. ` : ''}${id ? 'The photo of your ID could not be accepted, so your ID is not checked yet.' : 'Your profile photo could not be accepted, so it was removed.'}`,
-    id ? 'Usually the photo is blurry or cut off, or the name or date of birth does not match the profile. Check both, then send a clear photo in the Profile tab.'
+    id && ID_WHY[d.why] ? `Reason: ${ID_WHY[d.why].en} Then send it again in the Profile tab.`
+      : id ? 'Usually the photo is blurry or cut off, or the name or date of birth does not match the profile. Check both, then send a clear photo in the Profile tab.'
       : 'Please add a new one in the Profile tab: only you, the face clear and from the front, no sunglasses.',
     id ? 'The photo you sent before is not kept.' : 'A player needs an approved photo before the team can be confirmed.',
   ];
   const bn = [
     `${name ? `${name}, ` : ''}${id ? 'আইডির ছবিটা নেওয়া যায়নি, তাই আইডি যাচাই এখনো বাকি।' : 'প্রোফাইল ছবিটা অনুমোদন পায়নি, তাই সরিয়ে দেওয়া হয়েছে।'}`,
-    id ? 'ছবি ঝাপসা হলে বা কোনো অংশ কাটা পড়লে সাধারণত এমন হয়। নাম বা জন্মতারিখ প্রোফাইলের সঙ্গে না মিললেও হয়। দুটোই দেখে নিয়ে "প্রোফাইল" ট্যাবে পরিষ্কার একটা ছবি পাঠান।'
+    id && ID_WHY[d.why] ? `কারণ: ${ID_WHY[d.why].bn} ঠিক করে "প্রোফাইল" ট্যাব থেকে আবার পাঠান।`
+      : id ? 'ছবি ঝাপসা হলে বা কোনো অংশ কাটা পড়লে সাধারণত এমন হয়। নাম বা জন্মতারিখ প্রোফাইলের সঙ্গে না মিললেও হয়। দুটোই দেখে নিয়ে "প্রোফাইল" ট্যাবে পরিষ্কার একটা ছবি পাঠান।'
       : '"প্রোফাইল" ট্যাবে নতুন একটা ছবি দিন। ছবিতে আর কেউ থাকবে না, সামনে থেকে মুখ পরিষ্কার দেখা যাবে, চোখে সানগ্লাস থাকবে না।',
     id ? 'আগের ছবিটা রেখে দেওয়া হয়নি।' : 'সব খেলোয়াড়ের ছবি অনুমোদন পেলে তবেই দলের জায়গা নিশ্চিত হয়।',
   ];

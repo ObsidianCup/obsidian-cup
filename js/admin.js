@@ -250,6 +250,7 @@
 
   const LEVEL_KEYS = { amateur: 'lvlAmateur', district: 'lvlDistrict', not_allowed: 'lvlNotAllowed' };
   const ID_KEYS = { nid: 'idNid', passport: 'idPassport', student_id: 'idStudent', birth_certificate: 'idBirth' };
+  const ID_WHY = ['blurry', 'cut_off', 'differs', 'no_dob', 'wrong_type'];   // the same list as in 040
   const AWARD_KEYS = { mvp: 'awMvp', spiker: 'awSpiker', setter: 'awSetter', receiver: 'awReceiver' };
   // The level shown in the list, worked out like the database does (level_calc
   // in migrations 019 and 027); the database alone decides who may play.
@@ -342,6 +343,7 @@
           </div>
           <p class="acct-hint">${ocEscape(t('aqAsOnId'))}</p>
           <div data-parent="${x.player_id}"></div>
+          <div class="acct-field"><label for="why-${x.player_id}">${ocEscape(t('aqWhy'))}</label><select class="acct-select" id="why-${x.player_id}" data-why><option value="">${ocEscape(t('choose'))}</option>${ID_WHY.map(k => `<option value="${k}">${ocEscape(t('idWhy_' + k))}</option>`).join('')}</select></div>
           <div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="button" data-q="approve">${ocEscape(t('aqApprove'))}</button>
             <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-q="reject">${ocEscape(t('aqReject'))}</button></div>
           <div class="adm-qmsg"></div>
@@ -419,6 +421,8 @@
     const b = e.target.closest('[data-q]'); if (!b) return;
     const item = b.closest('.adm-qitem'), kind = item.dataset.kind, id = item.dataset.qid, ok = b.dataset.q === 'approve';
     const say = (text, k) => { item.querySelector('.adm-qmsg').innerHTML = `<p class="acct-msg acct-msg-${k || 'error'}">${ocEscape(text)}</p>`; };
+    const why = kind === 'id' && !ok ? item.querySelector('[data-why]') : null;
+    if (why && !why.value) { say(t('aqWhyFirst')); why.focus(); return; }
     if (!ok && !window.confirm(t(kind === 'photo' ? 'aqAskNewConfirm' : 'aqRejectConfirm'))) return;
     b.disabled = true;
     if ((kind === 'id' || kind === 'photo') && !(await sameAsShown(item, kind, id))) {
@@ -433,7 +437,10 @@
       if (ok) {
         const f = k => item.querySelector(`[data-f="${k}"]`).value;
         res = await db.rpc('admin_check_id', { p_player: id, p_legal_name: f('name').trim(), p_dob: f('dob') || null, p_gender: f('gender') });
-      } else res = await db.rpc('admin_reject_id', { p_player: id });
+      } else {
+        res = await db.rpc('admin_reject_id', { p_player: id, p_why: why.value });
+        if (res.error && res.error.code === 'PGRST202') res = await db.rpc('admin_reject_id', { p_player: id });   // 040 not run yet
+      }
       if (!res.error && !(await removeIdPhotos(files))) left = files;   // the ID photo is deleted either way
     } else if (kind === 'photo') {
       res = ok ? await db.rpc('admin_approve_photo', { p_player: id, p_ok: true }) : await askNewPhoto(id);
