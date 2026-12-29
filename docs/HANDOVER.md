@@ -69,6 +69,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - SPONSORS (29 Dec): partner pitch (slides and PDF), brand list and ready messages are done, in the project Library (`sponsors/`) and
   Claude Docs, not in this public repo. Nobody has been contacted; she sends them herself. The pitch says 48 team entries, 20 of them
   girls' teams, and leaves out "575+ players" (close to 48 x 12, people may be counted twice).
+  30 Dec: letterhead with the OC logo (Word, PDF, Canva background), A4 portfolio, pitch with real site photos and a sponsor letter,
+  all in the Library under `sponsors/`. Photos are the ones already on the site; no amounts of money in this repo.
 - LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
   `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043).
 - READY FIRST (044, Nur 29 Dec): pay only when min. players are in and all are ready (ID, photo, consent, level); first to finish and pay gets
