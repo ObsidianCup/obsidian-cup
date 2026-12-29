@@ -70,6 +70,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   Claude Docs, not in this public repo. Nobody has been contacted; she sends them herself. The pitch says 48 team entries, 20 of them
   girls' teams, and leaves out "575+ players" (close to 48 x 12, people may be counted twice).
   30 Dec: letterhead with the OC logo (Word, PDF, Canva background), A4 portfolio, pitch with real site photos and a sponsor letter,
+  Portfolio remade 30 Dec after feedback: no pink anywhere (photos muted), no stone header on its pages (stone stays for letters), one idea per page, partner post views shown as past results only.
   all in the Library under `sponsors/`. Photos are the ones already on the site; no amounts of money in this repo.
 - LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
   `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043).
