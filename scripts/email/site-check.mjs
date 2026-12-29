@@ -45,6 +45,14 @@ export async function check({ fetchImpl = fetch, site, dbUrl, key, repo, token, 
     if (lost.length) wrong.push(`Signing up does not work: the database does not know ${lost.join(', ')}. A database file still has to be run.`);
     // Not an alarm: texts written but not registered yet. Look here before switching the site to a new version.
     const waiting = texts.filter(x => !rows.some(r => r.key === x.key && r.version === x.version && r.sha256 === x.sha256));
+    // What a stranger with the public key must never be able to read.
+    const shut = [], see = async (q) => (await fetchImpl(`${dbUrl}/rest/v1/${q}&limit=1`, { method: 'GET', headers: { apikey: pub }, signal: AbortSignal.timeout(wait) })).status;
+    for (const q of ['events?select=payment_number', 'profiles?select=id', 'team_payments?select=id', 'id_submissions?select=player_id']) {
+      const n = await see(q);
+      if (n >= 200 && n < 300) wrong.push(`Strangers may read something private in the database: ${q.replace('?select=', ', ')}.`);
+      else shut.push(`${q.replace('?select=', '.')} ${n}`);
+    }
+    log(`Tournaments readable: ${await see('events?select=slug')}. Closed to strangers: ${shut.join(', ')}.`);
     log(`Texts in use: ${inUse.join(', ')}. Not registered yet: ${waiting.map(x => `${x.key} ${x.version}`).join(', ') || 'none'}.`);
   } catch (e) { wrong.push(`The terms and privacy versions could not be checked (${e.message}).`); }
   if (repo) {

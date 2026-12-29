@@ -151,6 +151,7 @@ console.log('Daily site check');
 {
   const site = await import('./site-check.mjs');
   const web = (o = {}) => async (url) => {
+    if (/payment_number|profiles\?|team_payments|id_submissions/.test(url)) return { ok: !!o.leak, status: o.leak ? 200 : 401 };
     const bad = Object.keys(o).find(k => url.includes(k));
     if (bad && o[bad] === 'throw') throw new Error('down');
     return { ok: !(bad && o[bad] >= 400), status: bad && o[bad] >= 400 ? o[bad] : 200,
@@ -167,6 +168,8 @@ console.log('Daily site check');
   ok(w.length === 1 && /email job/.test(w[0]), 'an email job that stopped is noticed');
   w = await site.run({ ...base, transport, fetchImpl: web({ 'api.github.com': 503 }) });
   ok(!w.length, 'GitHub itself not answering is no alarm');
+  w = await site.run({ ...base, transport, fetchImpl: web({ leak: true }) });
+  ok(w.length === 4 && /Strangers may read/.test(w[0]), 'private things open to strangers are noticed');
   w = await site.run({ ...base, transport, fetchImpl: web({ docs: ['1.4'] }) });
   ok(w.length === 1 && /does not know privacy 1\.5/.test(w[0]), 'a text the database does not know is noticed');
 }
