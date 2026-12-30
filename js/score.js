@@ -72,9 +72,11 @@ const pn=(s,n)=>TEAMS[s].p[n]||'';
 const chip=(s,x,at,on)=>`<button class="pl" ${at} ${on!=null?`aria-pressed="${on}"`:''}><strong>${num(x)}</strong><span>${pn(s,x)}</span></button>`;
 const LE=[4,3,5,2,0,1],RI=[1,0,2,5,3,4];
 function court(six,srv,left,cls,go){const g=(s,o)=>`<div class="h k${s}">${o.map(i=>{const n=six[s][i],l=TEAMS[s].lib.includes(n),v=i==0&&srv==s;return`<button class="pl ${v?'sv':''} ${l?'lb':''}" data-${go}="${s},${n}" data-who="${s},${n}" ${cls?'tabindex="-1"':''}><strong>${num(n)}</strong><span>${pn(s,n)}</span>${v?`<span class="tg">${t('serve')}</span>`:l?`<span class="tg">${t('lib')}</span>`:''}</button>`}).join('')}</div>`;return`<div class="ct ${cls||''}">${g(left,LE)}${g(1-left,RI)}</div>`}
-const left=m=>(m.flip!=!!ls.get('ocs:flip',false))?1:0;
-function scores(m,cls,tap){const s=m.set,a=left(m);return`<div class="two ${cls}">${[a,1-a].map(x=>`<${tap?'button':'div'} class="bg k${x} ${pop===x?'pop':''}" ${tap?`data-one="${x}" aria-label="${f(t('add'),{t:tn(x)})}, ${num(s.score[x])}"`:''}><b>${tn(x)}</b><span class="n">${num(s.score[x])}</span><small>${f(t('won'),{n:num(m.sets[x])})}${s.serve==x?` · <u>${t('serve')}</u>`:''}</small></${tap?'button':'div'}>`).join('')}</div>`}
-const touts=m=>{const a=left(m);return`<div class="two" style="margin-top:8px">${[a,1-a].map(x=>`<button class="to" data-to="${x}" aria-label="${f(t('tleft'),{t:tn(x),n:num(m.set.to[x])})}">${t('tout')} <i class="${m.set.to[x]>0?'x':''}"></i><i class="${m.set.to[x]>1?'x':''}"></i></button>`).join('')}</div>`};
+/* which team is on the left: the match knows when ends are changed, and this phone can swap them for whoever stands on the other side */
+const FK=()=>CK(cur)+'!flip',left=m=>(m.flip!=!!ls.get(FK(),false))?1:0;
+const ARR='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg>',swap=()=>`<button class="to sw" data-a="flip">${ARR}${t('swap')}</button>`;
+function scores(m,cls,tap){const s=m.set,a=left(m);return`<div class="two ${cls}">${[a,1-a].map(x=>`<${tap?'button':'div'} class="bg k${x} ${pop===x?'pop':''}" ${tap?`data-one="${x}" aria-label="${f(t('add'),{t:tn(x)})}, ${num(s.score[x])}"`:''} data-who="t${x}"><b>${tn(x)}</b><span class="n">${num(s.score[x])}</span><small>${f(t('won'),{n:num(m.sets[x])})}${s.serve==x?` · <u>${t('serve')}</u>`:''}</small></${tap?'button':'div'}>`).join('')}</div>`}
+const touts=m=>{const a=left(m),b=x=>`<button class="to" data-to="${x}" aria-label="${f(t('tleft'),{t:tn(x),n:num(m.set.to[x])})}">${t('tout')} <i class="${m.set.to[x]>0?'x':''}"></i><i class="${m.set.to[x]>1?'x':''}"></i></button>`;return`<div class="two mid">${b(a)}<button class="to" data-a="flip" aria-label="${t('swap')}" title="${t('swap')}">${ARR}</button>${b(1-a)}</div>`};
 /* rules form, for a new match and for changes */
 function form(x,m){const o=(k,v,l)=>`<button data-r="${k},${v}" aria-pressed="${x[k]==v}">${l}</button>`,step=(k)=>`<div class="st"><button data-st="${k},-1" aria-label="−">−</button><output>${num(x[k])}</output><button data-st="${k},1" aria-label="+">+</button><div class="op" style="margin:0 0 0 6px">${(k=='goal'?[25,21,15]:[15,10]).map(v=>o(k,v,num(v))).join('')}</div></div>`;
  return`<h2>${t('sets')}</h2><div class="op">${[1,3,5].map(v=>o('best',v,t('b'+v))).join('')}</div><h2>${t('goal')}</h2>${step('goal')}${x.best>1?`<h2>${t('last')}</h2>${step('last')}`:''}<h2>${t('cap')}</h2><div class="op">${o('cap',0,t('cap0'))}${o('cap',x.goal+2,f(t('cap1'),{n:num(x.goal+2)}))}</div>${x.best!=3||x.goal!=25||x.last!=15||x.cap?`<p class="nt">${t('site')}</p>`:''}`}
@@ -94,7 +96,7 @@ wait(){return`<p class="m" style="padding:40px 0;text-align:center" role="status
 login(){return`<h1 style="margin-top:32px">${t('login')}</h1><p class="s">${t('logind')}</p><a class="go" href="account.html">${t('logb')}</a><button class="tx u" style="margin-top:16px" data-a="lang">${t('lang')}</button>`},
 code(){return`<h1 style="margin-top:32px">${t('two2')}</h1><p class="s">${t(factor?'two2d':'setup')}</p>${warn()}${factor?`<form data-form="mfa">${fd('c','<span class="vh">'+t('two2d')+'</span>',`<input id="mc" inputmode="numeric" autocomplete="one-time-code" maxlength="6">`)}<button class="go">${t('two2b')}</button></form>`:`<a class="go" href="admin.html">${t('org')}</a>`}<button class="go g2" data-a="skipm">${t('skipm')}</button>`},
 list(){const over=x=>(x.res||'').includes('|'),now=dhaka(Date.now()),live=x=>!over(x)&&(x.started||(x.at&&dhaka(x.at)<=now)),g=[['now',list.filter(live)],['soon',list.filter(x=>!live(x)&&!over(x))],['past',list.filter(over).reverse()]];
- const one=x=>`<button class="li" data-open="${esc(x.id)}"><b>${esc(x.teams[0].name)} – ${esc(x.teams[1].name)}</b><span class="m">${[x.practice?t('pr'):'',x.at?day(x.at,{weekday:'short',day:'numeric',month:'short'})+', '+clock12(x.at):x.practice?'':t('nodate'),x.court,x.label,x.cat].filter(Boolean).map(esc).join(' · ')}</span>${x.res?.split('|')[0]?`<span class="s">${num(esc(x.res.split('|')[0]))}</span>`:''}${ready(x)}</button>`;
+ const one=x=>`<div class="lc"><button class="li" data-open="${esc(x.id)}"><b>${esc(x.teams[0].name)} – ${esc(x.teams[1].name)}</b><span class="m">${[x.practice?t('pr'):'',x.at?day(x.at,{weekday:'short',day:'numeric',month:'short'})+', '+clock12(x.at):x.practice?'':t('nodate'),x.court,x.label,x.cat].filter(Boolean).map(esc).join(' · ')}</span>${x.res?.split('|')[0]?`<span class="s">${num(esc(x.res.split('|')[0]))}</span>`:''}${ready(x)}</button>${x.lvl=='org'?`<button class="tx rm" data-rmv="${esc(x.id)}" aria-label="${t('del1')}: ${esc(x.teams[0].name)} – ${esc(x.teams[1].name)}">${t('del1')}</button>`:''}</div>`;
  return`<div class="hd"><span></span><button class="tx" data-a="lang">${t('lang')}</button></div><h1 style="margin-top:0">${t('title')}</h1>${warn()}${stale?`<p class="nt">${t(navigator.onLine?'down':'off2')}</p>`:''}${list.length?'':`<p class="s">${t(isOrg||helper?'none':'nonec')}</p>`}${isOrg?`<button class="go" data-ed="">${t('nw')}</button><div class="two" style="margin-top:8px"><button class="to" data-a="prac">${t('pr')}</button><button class="to" data-a="helpers">${t('help')}</button></div>`:''}
  ${g.map(([k,l])=>l.length?`<h2>${t(k)}</h2>${l.map(one).join('')}`:'').join('')}${isOrg?'':`<h2>${t('havec')}</h2><form data-form="join">${fd('c',t('codel'),`<input id="jc" autocomplete="off" autocapitalize="characters" maxlength="14" placeholder="S-">`)}<button class="go g2">${t('join')}</button></form>`}`},
 /* organiser: a new match, or changing one */
@@ -124,15 +126,15 @@ function main(m,role,ro){const s=m.set;let h=clash(m);if(note)h+=`<p class="nt" 
  const a=left(m),q=m.need[0],tip=x=>`<p class="m" style="padding:10px 2px 0">${x}</p>`;
  const lq=quick(m);if(role=='score')return h+scores(m,'tall',1)+touts(m)+court(s.six,s.serve,a,'ro','p')+tip(t('tips'));
  if(role=='players'){h+=scores(m,'flat',0);
-  if(q&&!subNow){const b=[...q.score];return h+`<div class="nt" role="status"><b>${f(t('who'),{a:num(b[0]),b:num(b[1]),t:tn(q.w)})}</b>${m.need.length>1?`<br><span class="m">${f(t('more'),{n:num(m.need.length-1)})}</span>`:''}</div>${court(q.six,q.srv,a,'','w')}<div class="two" style="margin-top:8px"><button class="to" data-a="skip">${t('skip')}</button><button class="to" data-a="subnow">${t('subn')}</button></div>`}
-  return h+court(s.six,s.serve,a,'','p')+lq+(q?`<button class="go g2" data-a="subnow">${t('backw')}</button>`:'')+tip(t('tipp'))}
+  if(q&&!subNow){const b=[...q.score];return h+`<div class="nt" role="status"><b>${f(t('who'),{a:num(b[0]),b:num(b[1]),t:tn(q.w)})}</b>${m.need.length>1?`<br><span class="m">${f(t('more'),{n:num(m.need.length-1)})}</span>`:''}</div>${court(q.six,q.srv,a,'','w')}<div class="two" style="margin-top:8px"><button class="to" data-a="skip">${t('skip')}</button><button class="to" data-a="subnow">${t('subn')}</button></div>${swap()}`}
+  return h+court(s.six,s.serve,a,'','p')+lq+swap()+(q?`<button class="go g2" data-a="subnow">${t('backw')}</button>`:'')+tip(t('tipp'))}
  return h+scores(m,'',1)+touts(m)+court(s.six,s.serve,a,'','p')+lq+tip(t('tip'))}
 function quick(m){return[0,1].flatMap(x=>{if(m.set.lib[x])return[];const l=m.rows.filter(r=>r.st=='ok'&&r.e.k=='B'&&r.e.n==m.set.n&&r.e.s==x).map(r=>r.e).reverse(),o=l[0]&&m.set.six[x][(m.set.six[x].indexOf(l[0].out)+3)%6],e=l.find(e=>libFor(m,x,e.out).includes(e.in))||(m.set.six[x].includes(l[0]?.out)&&libFor(m,x,o).includes(l[0].in)&&{out:o,in:l[0].in});return e?[`<button class="go g2" data-lib="${x},${e.out},${e.in}">${f(t('lq'),{l:nm(x,e.in),p:nm(x,e.out)})}</button>`]:[]}).join('')}
 /* a captain's own phone: only that team's line-up, never the other one before both are locked */
 function capt(m,role){const x=+role[3],s=m.set,n=s.over?s.n+1:s.n,six=s.over?[null,null]:s.six,prev=s.over?s.start:s.prev,c=(m.sent[n]||[])[x];
  if(edit)return pick(m);if(m.over)return main(m,'all');
  const map=l=>`<div class="lu k${x}" data-net="${t('net')}">${[3,2,1,4,5,0].map(i=>`<div class="pl"><span>${num(i+1)}</span><strong>${num(l[i])}</strong><span>${pn(x,l[i])}</span></div>`).join('')}</div>`;
- if(six[0]&&six[1]&&s.serve!=null)return scores(m,'',0)+court(s.six,s.serve,left(m),'ro','x')+`<p class="m" style="padding-top:10px">${t('capl')}</p>`;
+ if(six[0]&&six[1]&&s.serve!=null)return scores(m,'',0)+court(s.six,s.serve,left(m),'ro','x')+swap()+`<p class="m" style="padding-top:10px">${t('capl')}</p>`;
  let h=`<h1>${f(t('lu'),{n:num(n)})}</h1><p class="s">${tn(x)}</p>`+(n==1?`<p class="m">${t('capd')}</p>`:'');
  if(six[x])return h+map(six[x])+`<p class="nt">${t('caplock')}</p>`;
  if(c?.six)return h+map(c.six)+`<p class="nt">${t('capsent')}</p><button class="go g2" data-en="${x}">${t('chg')}</button>`;
@@ -201,7 +203,7 @@ function clock(){const r=Math.max(0,Math.ceil((tEnd-Date.now())/1000)),c=$('#ck'
 document.addEventListener('click',ev=>{if(Date.now()-dropAt<400)return;const b=ev.target.closest('button');if(!b){if(ev.target==dg)dg.close();return}const d=b.dataset,k=Object.keys(d)[0];if(!k)return;const v=d[k],N=v.split(',').map(x=>isNaN(x)?x:+x);
  const top=()=>{draw();scrollTo(0,0)};
  switch(k){
- case'open':return open(v);case'ros':return roster(N[0]);case'ed':return former(v);case'lt':rowsIn();rl.rows[N[0]].l=!rl.rows[N[0]].l;return draw();case'hc':case'hx':return helpers(k,v);
+ case'open':return open(v);case'rmv':return askDel(list.find(x=>x.id==v));case'ros':return roster(N[0]);case'ed':return former(v);case'lt':rowsIn();rl.rows[N[0]].l=!rl.rows[N[0]].l;return draw();case'hc':case'hx':return helpers(k,v);
  case'tab':tab=N[0];edit=null;rf=null;note='';return top();
  case'f':filt=N[0];return draw();
  case'r':rf[N[0]]=N[1];if(N[0]=='goal'&&rf.cap)rf.cap=rf.goal+2;{const y=scrollY;draw();return scrollTo(0,y)}
@@ -235,7 +237,7 @@ document.addEventListener('click',ev=>{if(Date.now()-dropAt<400)return;const b=e
  case'skip':{const q=state().need[0];return q&&say({k:'D',n:q.e.n,r:q.e.r,s:q.w,h:'only',p:null})}case'subnow':subNow=!subNow;return draw();
  case'line':{const e=edit,s=state().set;if(e.six.includes(null))return;edit=null;return say({k:e.k,s:e.s,six:e.six,...(e.k=='Q'&&{n:s.over?s.n+1:s.n,r:0})})}case'lagain':edit.six=blank();return draw();case'lcancel':edit=null;return draw();
  case'both':{const s=state().set,o={n:s.over?s.n+1:s.n,r:0},st=s.over?s.start:s.prev;say({k:'L',...o,s:0,six:[...st[0]]});return say({k:'L',...o,s:1,six:[...st[1]]})}
- case'flip':ls.set('ocs:flip',!ls.get('ocs:flip',false));tab=0;return top();
+ case'flip':ls.set(FK(),!ls.get(FK(),false));if(tab){tab=0;return top()}navigator.vibrate?.(10);{const y=scrollY;draw();return scrollTo(0,y)}
  case'give':return show(`<h1>${t('giv')}</h1><p class="s">${t('giq')}</p>${[[0,'gs'],[1,'gm']].map(([a,l])=>`<div class="sec"><b>${t(l)}</b><div class="hw">${[0,1].map(x=>`<button data-gw="${a},${x}">${f(t('gt'),{t:tn(x)})}</button>`).join('')}</div></div>`).join('')}<button class="go g2" data-a="close">${t('close')}</button>`);
  case'fsave':return say({k:'C',n:fx.r.e.n,r:fx.r.e.r,s:fx.w,h:fx.p!=null&&fx.h?fx.h:'only',p:fx.h?fx.p:null});case'frm':return say({k:'X',ids:fx.r.ids});
  }
@@ -243,15 +245,15 @@ document.addEventListener('click',ev=>{if(Date.now()-dropAt<400)return;const b=e
 /* ---------- drawing ---------- */
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 /* When a team rotates, every player is seen walking to the next place; a player who comes on slides in. */
-function spots(){const o={};for(const e of document.querySelectorAll('#app .ct [data-who],#app .lu [data-who],#app .pool [data-who]')){const b=e.getBoundingClientRect();o[e.dataset.who]=[b.left,b.top+scrollY]}if(held)o[held[0]]=held.slice(1);return o}
-function walk(old){if(calm.matches||!document.body.animate||!Object.keys(old).length)return;for(const e of document.querySelectorAll('#app .ct [data-who],#app .lu [data-who]')){const b=e.getBoundingClientRect(),w=old[e.dataset.who];
-  if(!w){if($('#app .ct'))e.animate([{opacity:0,transform:'translateY(26px) rotate(-14deg) scale(.7)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});continue}
+function spots(){const o={};for(const e of document.querySelectorAll('#app [data-who]')){const b=e.getBoundingClientRect();o[e.dataset.who]=[b.left,b.top+scrollY]}if(held)o[held[0]]=held.slice(1);return o}
+function walk(old){if(calm.matches||!document.body.animate||!Object.keys(old).length)return;for(const e of document.querySelectorAll('#app .ct [data-who],#app .lu [data-who],#app .bg')){const b=e.getBoundingClientRect(),w=old[e.dataset.who];
+  if(!w){if(e.matches('.ct .pl')&&$('#app .ct'))e.animate([{opacity:0,transform:'translateY(26px) rotate(-14deg) scale(.7)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});continue}
   const x=w[0]-b.left,y=w[1]-b.top-scrollY;if(Math.abs(x)+Math.abs(y)>4)e.animate([{transform:`translate(${x}px,${y}px)`,zIndex:2},{transform:'none',zIndex:2}],{duration:$('#app .ct')?700:200,easing:'cubic-bezier(.45,0,.2,1)'})}}
 function draw(){stop=false;const a=document.activeElement,k=a?.dataset&&Object.keys(a.dataset)[0],v=k&&a.dataset[k],old=spots(),same=draw.p==page+cur+tab;document.documentElement.lang=L;document.title=t('title')+' | Obsidian Cup';
  $('#app').innerHTML=PG[page]();$('#bar').innerHTML=bar();$('#app').classList.toggle('has',page=='match');pop=null;draw.p=page+cur+tab;if(same)walk(old);
  if(k&&document.activeElement==document.body)[...document.querySelectorAll('button,input,select')].find(e=>e.dataset[k]==v)?.focus({preventScroll:true})}
 /* news from the other phone: never pull the page away from someone who is typing, dragging or reading */
-function softDraw(){if(dr){stop=true;return}if(!['match','list'].includes(page)||(page=='match'&&(tab==3||edit))||(page=='list'&&document.activeElement?.id=='jc'))return;const y=scrollY;draw();scrollTo(0,y)}
+function softDraw(){if(page=='list'&&dg.open)return;if(dr){stop=true;return}if(!['match','list'].includes(page)||(page=='match'&&(tab==3||edit))||(page=='list'&&document.activeElement?.id=='jc'))return;const y=scrollY;draw();scrollTo(0,y)}
 /* ---------- the list, and the organiser's pages ---------- */
 const LK=()=>`ocs:list:${uid}`;
 async function loadList(){if(!db)return;const r=await db.rpc('score_list',{}).then(x=>x,e=>({error:e}));if(r.error){stale=true;const l=ls.get(LK());if(l&&!list.length)({matches:list,org:isOrg,helper}=l)}
@@ -266,7 +268,9 @@ function roster(s){msg='';if(card.teams[s].hidden)return;const o=card.teams[s];c
 function rowsIn(){for(const e of document.querySelectorAll('[data-rn]')){const v=e.value.trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));rl.rows[+e.dataset.rn].n=/^\d{1,2}$/.test(v)?+v:null}for(const e of document.querySelectorAll('[data-rp]'))rl.rows[+e.dataset.rp].name=e.value.trim()}
 async function helpers(k,v){if(k){const[e,u]=v.split('|');if(await rpc(k=='hc'?'score_code':'score_helper_remove',k=='hc'?{p_event:e,p_new:true}:{p_event:e,p_user:u})==null)return}else{msg='';hp=null}page='helpers';if(!hp)draw();evs=null;await events_();const l=[];for(const e of evs){const x=await rpc('score_code',{p_event:e.id});if(!x)return;l.push({id:e.id,name:e.name,x})}hp=l;if(page=='helpers')draw()}
 /* after a change by the organiser the match is read again */
-const again=()=>{page='match';rev=0;kick();draw();scrollTo(0,0)};let saving=false;
+const again=()=>{page='match';rev=0;kick();draw();scrollTo(0,0)};let saving=false,delId=null;
+function askDel(x){if(!x)return;delId=x.id;show(`<h1>${f(t('delq'),{a:esc(x.teams[0].name),b:esc(x.teams[1].name)})}</h1><p class="s">${t(x.practice?'delp':'deld')}</p><button class="go" data-a="delyes">${t('dely')}</button><button class="go g2" data-a="close">${t('cancel')}</button>`)}
+
 async function act(v,b){if(saving)return;saving=true;try{switch(v){
  case'skipm':msg='';page='wait';draw();return await loadList();
  case'helpers':return await helpers();
@@ -274,8 +278,8 @@ async function act(v,b){if(saving)return;saving=true;try{switch(v){
  case'prac':{const id=await rpc('score_save',{p:{practice:true,...RULES}});if(id){await loadList();open(id)}return}
  case'mksave':{if(!mf.practice&&!mf.started&&(!mf.a||!mf.b||mf.a==mf.b)){msg=t('same2');draw();return scrollTo(0,0)}
   const id=await rpc('score_save',{p:{...(mf.id&&{id:mf.id}),practice:!!mf.practice,team_a:mf.a||null,team_b:mf.b||null,label:mf.label,court:mf.court,at:mf.at?mf.at+':00+06:00':null,...rf}});if(!id)return;const was=mf.id;mf=rf=null;if(was)return again();await loadList();msg=t('saved');page='list';draw();return scrollTo(0,0)}
- case'del':return show(`<h1>${f(t('delq'),{a:tn(0),b:tn(1)})}</h1><p class="s">${t('deld')}</p><button class="go" data-a="delyes">${t('dely')}</button><button class="go g2" data-a="close">${t('cancel')}</button>`);
- case'delyes':dg.close();if(await rpc('score_remove',{p_match:cur})){ls.del(CK(cur));cur=null;page='list';await loadList();draw();scrollTo(0,0)}return;
+ case'del':return askDel(card);
+ case'delyes':dg.close();if(await rpc('score_remove',{p_match:delId})){for(const k of ls.keys(CK(delId)))ls.del(k);const y=page=='list'?scrollY:0;cur=null;page='list';msg='';await loadList();draw();scrollTo(0,y)}return;
  case'radd':rowsIn();rl.rows.push({n:null,name:'',l:false,id:null});draw();return[...document.querySelectorAll('[data-rn]')].at(-1).focus();
  case'rweb':if(await rpc('score_roster',{p_match:cur,p_side:rl.s,p_players:null}))again();return;
  case'rsave':{rowsIn();const l=rl.rows.filter(x=>x.n!=null||x.id||x.name),no=l.filter(x=>x.n==null&&!x.id),d=l.find((x,i)=>x.n!=null&&l.findIndex(y=>y.n==x.n)!=i);if(no.length||d){msg=d?f(t('dupn'),{n:num(d.n)}):t('fewn');draw();return scrollTo(0,0)}

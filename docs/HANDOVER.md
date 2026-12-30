@@ -123,8 +123,9 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
 - MATCHES AND SCORING (046, 30 Dec): `pages/score.html` for organisers, helpers (join with a code) and captains; not in the menu, linked from the
   organiser page and, for a captain with a match, from the Team tab. Rules of the score: `js/score-engine.js` (every tap is a note that is never changed;
-  undo and corrections are notes too). NEEDS `046_match_scoring.sql` run in Supabase. Before that the page shows no matches. Tests: `score-engine-test.js`,
-  `score-checks.js`. After it runs: add the six `match*` tables to `site-check.yml`; real phones still to be tried. No public results yet.
+  undo and corrections are notes too). `046_match_scoring.sql` has been run (practice match seen working 30 Dec). Swap sides (this phone, this match only) sits beside the scores;
+  organisers delete any match, also one going on, from the list. Tests: `score-engine-test.js`,
+  `score-checks.js`. Still to do: add the six `match*` tables to `site-check.yml`; real phones still to be tried. No public results yet.
 
 ## Decisions waiting for her (ask one at a time)
 
