@@ -115,6 +115,7 @@
     events: ['id'], event_categories: ['id'], teams: ['id'], team_members: ['team_id', 'player_id'],
     team_payments: ['id'], captain_codes: ['code'], player_history: ['id'], player_awards: ['id'],
     player_stories: ['id'], email_queue: ['id'],
+    matches: ['id'], match_players: ['match_id', 'side', 'num'], match_notes: ['match_id', 'seq'], match_helpers: ['event_id', 'user_id'],
   };
   async function backup() {
     const btn = $('#admBackup'); if (ocIsBusy(btn)) return;

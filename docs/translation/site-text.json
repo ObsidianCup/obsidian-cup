@@ -7595,6 +7595,27 @@
   "placeholder": false
  },
  {
+  "id": "acct.scOrg",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Matches and scoring",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scCap",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Match line-ups",
+  "bn": "",
+  "placeholder": false
+ },
+ {
+  "id": "acct.scCapNote",
+  "section": "Organiser: tournaments and payments (30 Nov 2026)",
+  "en": "Set the starting line-up for a match before match day.",
+  "bn": "",
+  "placeholder": false
+ },
+ {
   "id": "acct.evTitle",
   "section": "Organiser: tournaments and payments (30 Nov 2026)",
   "en": "Tournaments",

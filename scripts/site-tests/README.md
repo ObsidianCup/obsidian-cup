@@ -56,3 +56,6 @@ language halfway, the Back button, expired links, an old browser. Must end with 
 box, new steps and tabs announced, nothing hidden behind the bottom tab bar, Bangla headings with room, Find a rule.
 
 `hub-checks.js`: the team dashboard as captain, vice captain, player, waiting player, paid, match week and after; saves pictures (`hub-*.png`).
+
+`score-engine-test.js` (300 matches on two phones with late messages, no browser) and `score-checks.js <folder> [pages-en|pages-bn|duo|captains]`:
+courtside scoring with the real database rules in memory (`PGLITE=<folder with @electric-sql/pglite>`). The parts can run side by side.

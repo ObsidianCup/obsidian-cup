@@ -542,3 +542,6 @@ html.has-sheet { overflow: hidden; }
 }
 /* the table scrolls sideways on a phone: the players stay in view under it */
 .ev-squad ul { position: sticky; left: 0.8rem; width: min(560px, calc(100vw - 9.75rem)); }
+/* a way to the scoring page (046) */
+.adm-score, .tm-score { margin: 0 0 1rem; }
+.tm-score .acct-hint { display: block; margin-top: 0.5rem; }

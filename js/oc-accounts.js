@@ -995,6 +995,7 @@ const OC_TEXT = {
     aqStoryRemove: "Remove",
     aqStoryRemoveConfirm: "Remove this story? It cannot be brought back.",
     aqStoriesNotReady: "Stories could not load. Has migration 028 been run in Supabase?",
+    scOrg: "Matches and scoring", scCap: "Match line-ups", scCapNote: "Set the starting line-up for a match before match day.",
     evTitle: "Tournaments",
     evNew: "New tournament",
     evNotReady: "Tournaments could not load or save. Has the latest SQL file been run in Supabase?",

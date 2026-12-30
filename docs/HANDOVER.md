@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 29 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 30 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -121,6 +121,11 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   corrected for 24 hours, never past the first day. A tournament needs a first day before it can open.
   A late team joins the published list when confirmed and is locked at once (`rules3-15`).
 
+- MATCHES AND SCORING (046, 30 Dec): `pages/score.html` for organisers, helpers (join with a code) and captains; not in the menu, linked from the
+  organiser page and, for a captain with a match, from the Team tab. Rules of the score: `js/score-engine.js` (every tap is a note that is never changed;
+  undo and corrections are notes too). NEEDS `046_match_scoring.sql` run in Supabase. Before that the page shows no matches. Tests: `score-engine-test.js`,
+  `score-checks.js`. After it runs: add the six `match*` tables to `site-check.yml`; real phones still to be tried. No public results yet.
+
 ## Decisions waiting for her (ask one at a time)
 
 From the 17 Dec rules review (doc: "Obsidian Cup: rules review and new ideas"):
@@ -135,6 +140,7 @@ hospital for match day; should a parent answer yes before the ID check (today th
 Older open questions:
 
 - Season 5 dates, venue, payment deadline.
+- Rules page: a line about shortened sets, and match points for a one-set match (suggested 3 and 0).
 - Season 4 team lists (U19 boys 5 teams, girls open age 6 teams).
 - Does Instagram number volleyball seasons 1 to 4 like the site?
 - Super Cup (Season 3) boys runner-up: Zenith?
@@ -148,6 +154,8 @@ Older open questions:
    (`supabase/seed/legal_documents.sql`).
 
 ## Bangla for her to read
+
+New 30 Dec: the whole scoring page (`js/score-words.js`) and `scOrg`, `scCap`, `scCapNote`.
 
 All of the site's Bangla was rewritten on 28 Dec so it no longer reads like a translation (her request): about 900 lines
 on the pages, the account, errors, emails and the Bangla privacy page. She has not read it all yet; ask her to look at the Rules page,

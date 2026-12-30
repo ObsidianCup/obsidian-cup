@@ -93,6 +93,12 @@
 
   // drawn once at a time: a slower, older answer never replaces a newer one, or what is being typed
   var turn = 0, drawnIn = null, me = null;
+  // Captains and vice captains with a match: a way to the line-up page (046). Quiet while there is none.
+  var hasMatch = null;
+  async function matchLink(box) {
+    if (hasMatch === null) { var r = await ocClient().rpc('score_list'); hasMatch = !!(r && r.data && (r.data.matches || []).some(function (m) { return /^cap/.test(m.lvl); })); }
+    if (hasMatch && !$('.tm-score', box)) box.insertAdjacentHTML('afterbegin', '<p class="tm-score"><a class="acct-btn" href="score.html">' + esc(T('scCap')) + '</a><span class="acct-hint">' + esc(T('scCapNote')) + '</span></p>');
+  }
   async function render() {
     if (!box || !db) return;
     var mineTurn = ++turn; drawnIn = typeof ocLang === 'function' ? ocLang() : 'en';
@@ -159,7 +165,7 @@
         '<ol class="acctx-steps"><li>' + esc(T('tmHow1')) + '</li><li>' + esc(T('tmHow2')) + '</li><li>' + esc(T('tmHow3')) + '</li></ol>' +
         '<a class="acct-btn acct-btn-small" href="/pages/register.html">' + esc(T('tmHowLink')) + '</a></section>';
     }
-    if (mineTurn === turn) box.innerHTML = html;
+    if (mineTurn === turn) { box.innerHTML = html; matchLink(box); }
   }
 
   // the bKash number and the team code are typed into another app: copy them instead
