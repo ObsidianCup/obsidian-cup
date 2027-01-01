@@ -124,7 +124,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - NIGHTLY BACKUP (047, Nur's yes 1 Jan): `backup.yml` runs at night, the database locks the copy itself (password in Vault, `backup_password`;
   nobody but the organiser has it written down), `backup.mjs` mails it to the organisers' own Gmail, removes copies older than 14 days, and
   `site-check.yml` warns after 2 days without one. Never store a copy in this public repo or as a GitHub artifact. 047 run and first real copy sent
-  1 Jan (log). `backup.yml` by hand with `only_clean` runs just the clean-up. GMAIL_USER has a stray word in front; `own-address.mjs` copes. Restore: `supabase/restore/`.
+  1 Jan (log). Advisor after it, as worked out from the files: 0 errors, 91 warnings, 9 suggestions. `backup.yml` by hand with `only_clean` runs just the clean-up. GMAIL_USER has a stray word in front; `own-address.mjs` copes. Restore: `supabase/restore/`.
   Privacy Notice: add "locked backup copies: 14 days" to the next version. Ideas list with the next automations: thread of 1 Jan (tests on
   every push, alarm for the reminder timers, results from the scoring page, timetable maker).
 - MATCHES AND SCORING (046, 30 Dec): `pages/score.html` for organisers, helpers (join with a code) and captains; not in the menu, linked from the
