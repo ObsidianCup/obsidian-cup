@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "41 20 * * *"   # 2:41 at night in Dhaka; GitHub may start it a few hours late
   workflow_dispatch:
+    inputs:
+      only_clean:
+        description: Only remove old copies, make no new one
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,3 +41,4 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ONLY_CLEAN: ${{ inputs.only_clean }}

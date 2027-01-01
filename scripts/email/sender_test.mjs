@@ -209,7 +209,7 @@ console.log('Nightly backup');
       for (const c of `${r}${tag} ${/LOGIN/.test(line) ? login : 'OK'} done\r\n`.match(/[\s\S]{1,9}/g)) s.push(c); cb(); } });
     s.setTimeout = () => {}; s.push('* OK Gimap ready\r\n'); return { s, said }; };
   let g = box({ all: [7, 9], bin: [3] });
-  ok(await removeOld({ user: 'sender@example.com', pass: 'ab cd', connect: () => g.s }) === 2, 'old copies are found');
+  ok(await removeOld({ user: ' sender@example.com ', pass: 'ab cd', connect: () => g.s }) === 2, 'old copies are found');
   ok(g.said.some((x) => /UID STORE 7,9 \+X-GM-LABELS \(\\Trash\)/.test(x)) && g.said.some((x) => /UID EXPUNGE 3$/.test(x)), 'they go to the bin, and from the bin for good');
   ok(g.said.filter((x) => /SEARCH/.test(x)).every((x) => /from:sender@example\.com to:sender@example\.com subject:\\"Obsidian Cup backup\\" has:attachment older_than:14d/.test(x)), 'only our own backup emails older than 14 days are looked for');
   g = box({ all: [], bin: [] }); await removeOld({ user: 'a', pass: 'b', connect: () => g.s });

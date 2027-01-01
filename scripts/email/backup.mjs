@@ -24,6 +24,11 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
     }
     throw Object.assign(new Error(`${fn}: ${last}`), { status: last });
   };
+  const tidy = async () => {
+    try { log(`Old copies removed: ${await clean({ user, pass })}.`); }
+    catch (e) { log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`); }
+  };
+  if (env.ONLY_CLEAN === 'true') { await tidy(); return { cleaned: true }; }
   let file;
   try { file = await rpc('backup_locked'); }
   catch (e) {
@@ -46,13 +51,13 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
   await rpc('backup_done', { p_bytes: file.length });
   log(`Locked copy sent (${Math.ceil(file.length / 1024)} KB).`);
   // The copy is safe by now, so trouble here is not an alarm.
-  try { log(`Old copies removed: ${await clean({ user, pass })}.`); }
-  catch (e) { log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`); }
+  await tidy();
   return { sent: true };
 }
 
 // A very small mail reader (IMAP), only for our own backup emails: from us, to us, with our subject, older than 14 days.
-export async function removeOld({ user, pass, connect = () => tls.connect({ host: 'imap.gmail.com', port: 993, servername: 'imap.gmail.com' }) }) {
+export async function removeOld({ user: name, pass, connect = () => tls.connect({ host: 'imap.gmail.com', port: 993, servername: 'imap.gmail.com' }) }) {
+  const user = name.trim();   // sending accepts a space around the address, the mailbox does not
   const sock = connect(); sock.setEncoding('utf8');
   let buf = '', wake, dead;
   sock.on('data', (d) => { buf += d; wake?.(); });
