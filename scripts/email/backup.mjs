@@ -47,7 +47,7 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
   log(`Locked copy sent (${Math.ceil(file.length / 1024)} KB).`);
   // The copy is safe by now, so trouble here is not an alarm.
   try { log(`Old copies removed: ${await clean({ user, pass })}.`); }
-  catch (e) { log(`Old copies were not removed (${String(e.message).slice(0, 60)}). Tried again tomorrow.`); }
+  catch (e) { log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`); }
   return { sent: true };
 }
 
@@ -70,7 +70,8 @@ export async function removeOld({ user, pass, connect = () => tls.connect({ host
   const say = async (cmd) => {
     const tag = `a${++n}`; sock.write(`${tag} ${cmd}\r\n`);
     const [got, m] = await until(new RegExp(`^${tag} (OK|NO|BAD)[^\\r\\n]*\\r\\n`, 'm'));
-    if (m[1] !== 'OK') throw new Error(`mailbox said ${m[1]} to ${cmd.split(' ')[0]}`);   // never the command itself: it may hold the password
+    // Never the command itself (it may hold the password), and no address in Gmail's own words: the log is public.
+    if (m[1] !== 'OK') throw new Error(`mailbox said ${m[1]} to ${cmd.split(' ')[0]}: ${m[0].replace(/^\S+ \S+ ?/, '').replace(/\S*@\S*/g, '').trim()}`);
     return got;
   };
   const q = (s) => `"${String(s).replace(/[\\"]/g, '\\$&')}"`;
