@@ -1050,12 +1050,12 @@
           <span class="hi-season-when">${ocEscape(seasonWhen(s))} · ${ocEscape(s.venue || '')}</span>${locked ? `<span class="hi-season-when">${ocEscape(t('hiAlready'))}</span>` : ''}</span></label>
         <div class="hi-season-body"${mine ? '' : ' hidden'}>
           <div class="acct-row">
-            <div class="acct-field"><label>${ocEscape(t('hiCategory'))}</label>
-              <select class="acct-select" data-hi-cat>${cats.length > 1 ? `<option value="">${ocEscape(t('choose'))}</option>` : ''}${cats.map(c => `<option${mine && mine.category === c ? ' selected' : ''}>${ocEscape(c)}</option>`).join('')}</select></div>
-            <div class="acct-field"><label>${ocEscape(t('hiTeam'))}</label><select class="acct-select" data-hi-team></select></div>
+            <div class="acct-field"><label for="hiCat-${s.key}">${ocEscape(t('hiCategory'))}</label>
+              <select id="hiCat-${s.key}" class="acct-select" data-hi-cat>${cats.length > 1 ? `<option value="">${ocEscape(t('choose'))}</option>` : ''}${cats.map(c => `<option${mine && mine.category === c ? ' selected' : ''}>${ocEscape(c)}</option>`).join('')}</select></div>
+            <div class="acct-field"><label for="hiTeamSel-${s.key}">${ocEscape(t('hiTeam'))}</label><select id="hiTeamSel-${s.key}" class="acct-select" data-hi-team></select></div>
           </div>
-          <div class="acct-field" data-hi-otherwrap hidden><label>${ocEscape(t('hiTeamName'))}</label><input class="acct-input" data-hi-other maxlength="60" /></div>
-          <div class="acct-field"><label>${ocEscape(t('hiAward'))}</label><select class="acct-select" data-hi-award></select></div>
+          <div class="acct-field" data-hi-otherwrap hidden><label for="hiOther-${s.key}">${ocEscape(t('hiTeamName'))}</label><input id="hiOther-${s.key}" class="acct-input" data-hi-other maxlength="60" /></div>
+          <div class="acct-field"><label for="hiAwardSel-${s.key}">${ocEscape(t('hiAward'))}</label><select id="hiAwardSel-${s.key}" class="acct-select" data-hi-award></select></div>
           <span class="acct-err" data-hi-err></span>
         </div></div>`;
     }).join('');

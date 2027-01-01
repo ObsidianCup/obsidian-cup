@@ -545,3 +545,10 @@ html.has-sheet { overflow: hidden; }
 /* a way to the scoring page (046) */
 .adm-score, .tm-score { margin: 0 0 1rem; }
 .tm-score .acct-hint { display: block; margin-top: 0.5rem; }
+/* Organiser page: both buttons sit on one line; the last column (Look up) stays in view while the table slides */
+.adm-head-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.acct-btn:is(a) { text-decoration: none; }
+.adm-table th::first-letter { text-transform: uppercase; }
+.adm-table-wrap > .adm-table > thead th:last-child, #admRows td:last-child:not([colspan]) { position: sticky; right: 0; background: #0d1315; }
+#admRows .adm-level { min-width: 13.5rem; }
+#admEvents .acct-hint + .acct-field { margin-top: 1rem; }

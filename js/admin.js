@@ -221,7 +221,7 @@
         <td>${ocAge(p.date_of_birth) ?? '—'}</td>
         <td>${ocEscape(p.gender ? t('gender' + p.gender[0].toUpperCase() + p.gender.slice(1)) : '—')}</td>
         <td>${ocEscape(p.phone || '—')}</td>
-        <td>${new Date(p.created_at).toLocaleDateString()}</td>
+        <td>${new Date(p.created_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
         <td>${lvl(p)}</td>
         <td>${p.verified_at
           ? `<strong>${ocEscape(t('idVerified'))}</strong><br><span class="acct-hint">${ocEscape(p.id_seen_at ? t('idBySeen') : t('idByPhoto', { type: t(ID_KEYS[p.id_type] || 'idChecked') }))}</span><br><button class="acct-link" type="button" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
@@ -335,9 +335,9 @@
           ${sameAs(x)}
           ${x.id_type === 'birth_certificate' ? `<p><a href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener">${ocEscape(t('aqEverify'))}</a><br><span class="acct-hint">${ocEscape(t('aqEverifyHint'))}</span></p>` : ''}
           <div class="acct-row">
-            <div class="acct-field"><label>${ocEscape(t('legalName'))}</label><input class="acct-input" data-f="name" value="${ocEscape(x.legal_name || '')}" maxlength="120" /></div>
-            <div class="acct-field"><label>${ocEscape(t('dob'))}</label><input class="acct-input" type="date" data-f="dob" value="${ocEscape(x.date_of_birth || '')}" /></div>
-            <div class="acct-field"><label>${ocEscape(t('gender'))}</label><select class="acct-select" data-f="gender">
+            <div class="acct-field"><label for="qn-${x.player_id}">${ocEscape(t('aqLegalName'))}</label><input class="acct-input" id="qn-${x.player_id}" data-f="name" value="${ocEscape(x.legal_name || '')}" maxlength="120" /></div>
+            <div class="acct-field"><label for="qd-${x.player_id}">${ocEscape(t('dob'))}</label><input class="acct-input" id="qd-${x.player_id}" type="date" data-f="dob" value="${ocEscape(x.date_of_birth || '')}" /></div>
+            <div class="acct-field"><label for="qg-${x.player_id}">${ocEscape(t('gender'))}</label><select class="acct-select" id="qg-${x.player_id}" data-f="gender">
               <option value="">${ocEscape(t('choose'))}</option>
               <option value="female"${x.gender === 'female' ? ' selected' : ''}>${ocEscape(t('genderFemale'))}</option>
               <option value="male"${x.gender === 'male' ? ' selected' : ''}>${ocEscape(t('genderMale'))}</option></select></div>
@@ -539,7 +539,7 @@
     const g = v => `<option value="${v}"${p.gender === v ? ' selected' : ''}>${ocEscape(t(v === 'female' ? 'genderFemale' : 'genderMale'))}</option>`;
     return `<form class="adm-lookblock" id="seenForm" novalidate><p class="acct-pc-sub">${ocEscape(t('idSeenTitle'))}</p><p class="acct-hint">${ocEscape(t('idSeenHint'))}</p>
       <div class="acct-row">
-        <div class="acct-field"><label for="seenName">${ocEscape(t('legalName'))}</label><input class="acct-input" id="seenName" maxlength="120" value="${ocEscape(p.legal_name || '')}" /></div>
+        <div class="acct-field"><label for="seenName">${ocEscape(t('aqLegalName'))}</label><input class="acct-input" id="seenName" maxlength="120" value="${ocEscape(p.legal_name || '')}" /></div>
         <div class="acct-field"><label for="seenDob">${ocEscape(t('dob'))}</label><input class="acct-input" type="date" id="seenDob" value="${ocEscape(p.date_of_birth || '')}" /></div></div>
       <div class="acct-row">
         <div class="acct-field"><label for="seenGender">${ocEscape(t('gender'))}</label><select class="acct-select" id="seenGender"><option value="">${ocEscape(t('choose'))}</option>${g('female')}${g('male')}</select></div>

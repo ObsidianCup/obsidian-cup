@@ -454,7 +454,7 @@ html.oc-bn-wait #main { visibility: hidden; animation: oc-bn-show 0s 2.5s forwar
 
 /* Numbered steps (a real sequence) */
 .g-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s6); }
-.g-flow li { border-top: 2px solid var(--line-strong); padding-top: var(--s6); display: grid; gap: var(--s2); }
+.g-flow li { border-top: 2px solid var(--line-strong); padding-top: var(--s6); display: grid; align-content: start; gap: var(--s2); }
 .g-flow li:first-child { border-top-color: var(--ice); }
 .g-flow b { font-family: var(--font-display); font-weight: 600; font-size: 2.5rem; line-height: 1; color: var(--line-strong); }
 .g-flow h3 { font-family: var(--font-text); font-weight: 500; font-size: 1.25rem; margin-top: var(--s2); }

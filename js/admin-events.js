@@ -35,12 +35,13 @@
     events = r.data || [];
     render();
   }
+  var fid = 0;   // every box gets its own id, so its label belongs to it
   function eventForm(e) {
     e = e || {};
-    var f = function (name, label, type, val, extra) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><input class="acct-input" name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '"' + (extra || '') + ' /></div>'; };
+    var f = function (name, label, type, val, extra) { fid += 1; return '<div class="acct-field"><label for="evf' + fid + '">' + esc(T(label)) + '</label><input class="acct-input" id="evf' + fid + '" name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '"' + (extra || '') + ' /></div>'; };
     return '<form class="ev-form" data-ev="' + (e.id || '') + '" novalidate>' +
       '<div class="acct-row">' + f('name', 'evName', 'text', e.name, ' maxlength="120"') +
-      '<div class="acct-field"><label>' + esc(T('evSport')) + '</label><select class="acct-select" name="sport"><option value="volleyball"' + (e.sport === 'football' ? '' : ' selected') + '>Volleyball</option><option value="football"' + (e.sport === 'football' ? ' selected' : '') + '>Futsal</option></select></div></div>' +
+      '<div class="acct-field"><label for="evfSport">' + esc(T('evSport')) + '</label><select id="evfSport" class="acct-select" name="sport"><option value="volleyball"' + (e.sport === 'football' ? '' : ' selected') + '>Volleyball</option><option value="football"' + (e.sport === 'football' ? ' selected' : '') + '>Futsal</option></select></div></div>' +
       '<div class="acct-row">' + f('starts_on', 'evStarts', 'date', e.starts_on) + f('ends_on', 'evEnds', 'date', e.ends_on) + '</div>' +
       f('venue', 'evVenue', 'text', e.venue, ' maxlength="160"') +
       '<div class="acct-row">' + f('registration_opens_at', 'evRegOpens', 'datetime-local', local(e.registration_opens_at)) + f('registration_closes_at', 'evRegCloses', 'datetime-local', local(e.registration_closes_at)) + '</div>' +
@@ -54,8 +55,8 @@
   }
   function catForm(evId, c) {
     var edit = !!c; c = c || { gender: 'male', min_players: 6, max_players: 12, special_role: 'libero', max_special: 2, team_slots: 6 };
-    var f = function (name, label, type, extra) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><input class="acct-input" name="' + name + '" type="' + type + '" value="' + esc(c[name] == null ? '' : c[name]) + '"' + extra + ' /></div>'; };
-    var sel = function (name, label, val, opts) { return '<div class="acct-field"><label>' + esc(T(label)) + '</label><select class="acct-select" name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>'; };
+    var f = function (name, label, type, extra) { fid += 1; return '<div class="acct-field"><label for="evf' + fid + '">' + esc(T(label)) + '</label><input class="acct-input" id="evf' + fid + '" name="' + name + '" type="' + type + '" value="' + esc(c[name] == null ? '' : c[name]) + '"' + extra + ' /></div>'; };
+    var sel = function (name, label, val, opts) { fid += 1; return '<div class="acct-field"><label for="evf' + fid + '">' + esc(T(label)) + '</label><select class="acct-select" id="evf' + fid + '" name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>'; };
     var lv = (c.allowed_levels || []).join(','), levels = [['', T('evLevelsDefault')], ['amateur', T('evLevelsAmateur')], ['amateur,district', T('evLevelsBoth')]];
     if (!levels.some(function (o) { return o[0] === lv; })) levels.push([lv, lv]);
     return '<form class="cat-form" data-ev="' + evId + '" data-cat="' + (edit ? c.id : '') + '" novalidate><h4>' + esc(T(edit ? 'evEditCatTitle' : 'evAddCat')) + '</h4>' +
@@ -75,7 +76,7 @@
       var cats = (e.event_categories || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
       var open = openEv === e.id;
       return '<article class="ev-item" data-id="' + e.id + '"><div class="ev-head"><div><strong>' + esc(e.name) + '</strong><br><span class="acct-hint">' +
-        esc((e.starts_on || '—') + ' · ' + (e.venue || '') + (e.fee_bdt == null ? '' : ' · ' + T('evPriceNow') + ' ' + money(e.fee_bdt))) + '</span></div>' +
+        esc((e.starts_on ? showDay(e.starts_on) : '—') + ' · ' + (e.venue || '') + (e.fee_bdt == null ? '' : ' · ' + T('evPriceNow') + ' ' + money(e.fee_bdt))) + '</span></div>' +
         '<div class="adm-qbtns"><select class="acct-select ev-status" aria-label="' + esc(T('evStatus')) + '">' + STATUS.map(function (s) { return '<option value="' + s + '"' + (e.status === s ? ' selected' : '') + '>' + esc(T('evSt_' + s)) + '</option>'; }).join('') + '</select>' +
         '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-open>' + esc(T(open ? 'adminClose' : 'evManage')) + '</button></div></div>' +
         (open ? '<div class="ev-body"><details><summary>' + esc(T('evEdit')) + '</summary>' + eventForm(e) + '</details>' +
@@ -172,7 +173,7 @@
               '</td><td>' + esc(ocAge(p.date_of_birth) == null ? '—' : ocAge(p.date_of_birth)) + '</td><td>' + esc(p.phone || '—') + '</td><td>' + (emergency(p, true) || '<em>' + esc(T('lkNoEmergency')) + '</em>') + '</td></tr>';
           }).join('') + '</tbody></table></section>';
       }).join('');
-      document.body.insertAdjacentHTML('beforeend', '<div id="evSheetBox" class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(T('evSheet')) + '" tabindex="-1"><div class="sheet-bar"><button class="acct-btn acct-btn-small" type="button" data-sheet-print>' + esc(T('evSheetPrint')) + '</button> <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-sheet-close>' + esc(T('adminClose')) + '</button></div><h2>' + esc(ev.name || '') + '</h2><p>' + esc([ev.starts_on, ev.venue].filter(Boolean).join(' · ')) + '</p><p>' + esc(T('evSheetPrivate')) + '</p>' + html + '</div>');
+      document.body.insertAdjacentHTML('beforeend', '<div id="evSheetBox" class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(T('evSheet')) + '" tabindex="-1"><div class="sheet-bar"><button class="acct-btn acct-btn-small" type="button" data-sheet-print>' + esc(T('evSheetPrint')) + '</button> <button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-sheet-close>' + esc(T('adminClose')) + '</button></div><h2>' + esc(ev.name || '') + '</h2><p>' + esc([ev.starts_on && showDay(ev.starts_on), ev.venue].filter(Boolean).join(' · ')) + '</p><p>' + esc(T('evSheetPrivate')) + '</p>' + html + '</div>');
       var box = document.getElementById('evSheetBox'); document.documentElement.classList.add('has-sheet'); box.focus();
       box.addEventListener('click', function (e) { if (e.target.closest('[data-sheet-print]')) window.print(); if (e.target.closest('[data-sheet-close]')) shut(); });
       box.addEventListener('keydown', function (e) {

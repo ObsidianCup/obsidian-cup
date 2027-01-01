@@ -2093,6 +2093,13 @@
   "placeholder": false
  },
  {
+  "id": "acct.aqLegalName",
+  "section": "Player account pages (log in, profile, admin)",
+  "en": "Full name (as on the ID)",
+  "bn": "পুরো নাম (আইডিতে যেমন আছে)",
+  "placeholder": false
+ },
+ {
   "id": "acct.legalName",
   "section": "Player account pages (log in, profile, admin)",
   "en": "Full name (as on your ID)",
@@ -2473,7 +2480,7 @@
  {
   "id": "acct.adminCount",
   "section": "Player account pages (log in, profile, admin)",
-  "en": "{n} players",
+  "en": "Players: {n}",
   "bn": "{n} জন খেলোয়াড়",
   "placeholder": false
  },

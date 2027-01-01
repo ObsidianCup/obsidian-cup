@@ -194,3 +194,5 @@ The Terms, media, payment and guardian texts still have no Bangla. Registration-
   Volleyball page banner: enhanced `block-at-net-2.webp`, original pixels on the hitter's name and sleeve (Nur told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
   behind the net, so those three spots are the original photo's own pixels. Check every enhanced photo for changed
   names and numbers before using it.
+- 1 Jan 2027: critical round on what exists. Scoring: 800 simulated matches, no wrong score. Fixed: repeated fake-ID sentence in the rules,
+  register steps lined up, About reads in order, organiser page (Look up always in view, clear dates, every box has its label).
