@@ -26,7 +26,10 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
   };
   const tidy = async () => {
     try { log(`Old copies removed: ${await clean({ user, pass })}.`); }
-    catch (e) { log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`); }
+    catch (e) {
+      log(`The saved address: ${/@/.test(user) ? 'complete' : 'without @'}, ${/@gmail\.com\s*$/i.test(user) ? 'Gmail' : 'not Gmail'}, ${/\s/.test(user.trim()) ? 'a space inside' : 'no space inside'}, ${/[^\x20-\x7e]/.test(user) ? 'odd characters' : 'plain characters'}, ${/["'<>]/.test(user) ? 'quotes or brackets' : 'no quotes'}.`);
+      log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`);
+    }
   };
   if (env.ONLY_CLEAN === 'true') { await tidy(); return { cleaned: true }; }
   let file;
