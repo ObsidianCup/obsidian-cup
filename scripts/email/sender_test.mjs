@@ -2,7 +2,7 @@
 // Run from scripts/email after `npm ci`:   node sender_test.mjs
 process.env.SUPABASE_URL = 'https://example.supabase.co';
 process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
-process.env.GMAIL_USER = 'sen der@example.com ';   // a space in the saved address must never change who gets a mail
+process.env.GMAIL_USER = 'Word sender@example.com ';   // a stray word in the setting must not matter
 process.env.GMAIL_APP_PASSWORD = 'x';
 process.env.EMAIL_MODE = 'test';
 process.env.EMAIL_TEST_TO = 'tester@example.com';
@@ -209,7 +209,7 @@ console.log('Nightly backup');
       for (const c of `${r}${tag} ${/LOGIN/.test(line) ? login : 'OK'} done\r\n`.match(/[\s\S]{1,9}/g)) s.push(c); cb(); } });
     s.setTimeout = () => {}; s.push('* OK Gimap ready\r\n'); return { s, said }; };
   let g = box({ all: [7, 9], bin: [3] });
-  ok(await removeOld({ user: ' sender@example.com ', pass: 'ab cd', connect: () => g.s }) === 2, 'old copies are found');
+  ok(await removeOld({ user: 'sender@example.com', pass: 'ab cd', connect: () => g.s }) === 2, 'old copies are found');
   ok(g.said.some((x) => /UID STORE 7,9 \+X-GM-LABELS \(\\Trash\)/.test(x)) && g.said.some((x) => /UID EXPUNGE 3$/.test(x)), 'they go to the bin, and from the bin for good');
   ok(g.said.filter((x) => /SEARCH/.test(x)).every((x) => /from:sender@example\.com to:sender@example\.com subject:\\"Obsidian Cup backup\\" has:attachment older_than:14d/.test(x)), 'only our own backup emails older than 14 days are looked for');
   g = box({ all: [], bin: [] }); await removeOld({ user: 'a', pass: 'b', connect: () => g.s });
@@ -219,6 +219,7 @@ console.log('Nightly backup');
 }
 
 console.log('Addresses');
+ok(w.sentMail.every((m) => m.from.address === 'sender@example.com'), 'players get mail from our plain address');
 {
   const { plainAddress } = await import('./send-emails.mjs');
   ok(plainAddress('rina.akter+cup@example.com') && plainAddress('a@sub.example.co.uk'), 'ordinary addresses are accepted');

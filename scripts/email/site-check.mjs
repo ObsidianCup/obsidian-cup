@@ -3,6 +3,7 @@
 // Nothing goes to players. Nothing personal is logged: this repository and its logs are public.
 import { readFileSync } from 'node:fs';
 import nodemailer from 'nodemailer';
+import { ownAddress } from './own-address.mjs';
 
 const PAGES = [['/', 'Obsidian Cup'], ['/pages/account.html', 'authForm'], ['/pages/register.html', 'Obsidian Cup'],
   ['/pages/legal.html', 'legalBody'], ['/js/config.js', 'SITE_CONFIG']];
@@ -77,7 +78,7 @@ export async function check({ fetchImpl = fetch, site, dbUrl, key, repo, token, 
 export async function run({ transport, log = console.log, ...opts } = {}) {
   const { SUPABASE_URL: dbUrl, SUPABASE_SECRET_KEY: key, GMAIL_USER: saved, GMAIL_APP_PASSWORD: pass, GITHUB_REPOSITORY: repo, GH_TOKEN: token } = process.env;
   if (!dbUrl || !key || !saved || !pass) throw new Error('missing secrets');
-  const user = saved.replace(/\s/g, '');   // a space in it would send the alarm to somebody else
+  const user = ownAddress(saved);
   const site = JSON.parse(readFileSync(new URL('../../site.json', import.meta.url), 'utf8')).url;
   const seed = readFileSync(new URL('../../supabase/seed/legal_documents.sql', import.meta.url), 'utf8');
   const texts = [...seed.matchAll(/\('(\w+)', '([\d.]+)', 'en', '(?:[^']|'')*', '([0-9a-f]{64})'/g)].map(m => ({ key: m[1], version: m[2], sha256: m[3] }));

@@ -3,6 +3,7 @@
 // The file is locked inside the database: this job cannot open it. Nothing about it is logged except its size.
 import tls from 'node:tls';
 import nodemailer from 'nodemailer';
+import { ownAddress } from './own-address.mjs';
 
 export const SUBJECT = 'Obsidian Cup backup';
 const KEEP_DAYS = 14, BIGGEST = 17e6;   // Gmail takes 25 MB, and a file grows by a third on the way
@@ -10,7 +11,7 @@ const KEEP_DAYS = 14, BIGGEST = 17e6;   // Gmail takes 25 MB, and a file grows b
 export async function run({ fetchImpl = fetch, transport, clean = removeOld, log = console.log, env = process.env, now = new Date(), pause = 20000 } = {}) {
   const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key, GMAIL_USER: saved, GMAIL_APP_PASSWORD: pass } = env;
   if (!url || !key || !saved || !pass) throw new Error('missing secrets');
-  const user = saved.replace(/\s/g, '');   // a space in the saved address once cut off its first half (1 Jan 2027)
+  const user = ownAddress(saved);
   const headers = { 'Content-Type': 'application/json', apikey: key };
   if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
   const rpc = async (fn, body = {}) => {
@@ -31,18 +32,7 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
       log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`);
     }
   };
-  if (env.ONLY_CLEAN === 'true') {
-    // Yes or no only: this log is public.
-    const OFFICIAL = 'obsidiancup.official@gmail.com', low = (x) => String(x).toLowerCase(), yes = (x) => (x ? 'yes' : 'no');
-    const { envelope } = await nodemailer.createTransport({ jsonTransport: true }).sendMail({ from: user, to: saved, subject: 'x', text: 'x' });
-    log(`Without spaces it is the official address: ${yes(low(user) === OFFICIAL)}. Mail went to one address: ${yes(envelope.to.length === 1)}, the official one: ${yes(low(envelope.to[0]) === OFFICIAL)}, the one without spaces: ${yes(low(envelope.to[0]) === low(user))}.`);
-    log(`It contains the official address: ${yes(low(saved).includes(OFFICIAL))}. Words: ${saved.trim().split(/\s+/).length}. Words with @: ${saved.split(/\s+/).filter((x) => x.includes('@')).length}. Space before the @: ${yes(/\s\S*@/.test(saved.trim()))}.`);
-    for (const [what, who] of [['as saved', saved], ['without spaces', user], ['official', OFFICIAL]]) {
-      const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: who, pass } });
-      log(`Sending, ${what}: ${await t.verify().then(() => 'login works', (e) => `refused ${e.responseCode || e.code}`)}.`);
-      log(`Mailbox, ${what}: ${await clean({ user: who, pass, lookOnly: true }).then(() => 'login works', (e) => String(e.message).slice(0, 80))}.`);
-    }
- await tidy(); return { cleaned: true }; }
+  if (env.ONLY_CLEAN === 'true') { await tidy(); return { cleaned: true }; }
   let file;
   try { file = await rpc('backup_locked'); }
   catch (e) {
@@ -70,8 +60,7 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
 }
 
 // A very small mail reader (IMAP), only for our own backup emails: from us, to us, with our subject, older than 14 days.
-export async function removeOld({ user: name, pass, lookOnly, connect = () => tls.connect({ host: 'imap.gmail.com', port: 993, servername: 'imap.gmail.com' }) }) {
-  const user = name.trim();   // sending accepts a space around the address, the mailbox does not
+export async function removeOld({ user, pass, connect = () => tls.connect({ host: 'imap.gmail.com', port: 993, servername: 'imap.gmail.com' }) }) {
   const sock = connect(); sock.setEncoding('utf8');
   let buf = '', wake, dead;
   sock.on('data', (d) => { buf += d; wake?.(); });
@@ -97,7 +86,6 @@ export async function removeOld({ user: name, pass, lookOnly, connect = () => tl
   try {
     await until(/^\* OK[^\r\n]*\r\n/m);
     await say(`LOGIN ${q(user)} ${q(pass.replace(/\s/g, ''))}`);
-    if (lookOnly) return 0;
     const list = await say('LIST "" "*"');
     const box = (flag) => (list.match(new RegExp(`^\\* LIST \\([^)]*\\\\${flag}\\b[^)]*\\) "[^"]*" ("(?:[^"\\\\]|\\\\.)*"|\\S+)`, 'm')) || [])[1];
     const all = box('All'), trash = box('Trash');

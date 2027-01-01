@@ -3,10 +3,11 @@
 // Never logs email addresses or names: the repository and its logs are public.
 import nodemailer from 'nodemailer';
 import { render } from './templates.mjs';
+import { ownAddress } from './own-address.mjs';
 
 const URL_ = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SECRET_KEY;
-const GMAIL_USER = (process.env.GMAIL_USER || '').replace(/\s/g, '');
+const GMAIL_USER = ownAddress(process.env.GMAIL_USER);
 const GMAIL_PASS = process.env.GMAIL_APP_PASSWORD;
 const BATCH = Number(process.env.EMAIL_BATCH || 50);
 // Gmail takes 500 emails a day, and the confirm-email and reset-password emails go through the same
