@@ -130,7 +130,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - THE SITE WATCHES ITSELF (1 Jan, Uri): `tests.yml` runs every test after each push and on Mondays; a test that fails twice on main = one email.
   It warns, it does not hold a push back. `site-check.yml` now also asks: timers in the database and stuck emails (`system_health`, 048),
   sign-ups nobody can confirm, live site older than the repo, match tables closed to strangers. Every 3 hours while a tournament is open.
-  If our Gmail refuses to send the alarm, it opens an issue in the repo, which GitHub emails to the owner. Waits for her to run 048.
+  If our Gmail refuses to send the alarm, it opens an issue in the repo, which GitHub emails to the owner. 048 run 1 Jan, checked in the log: 0 timers with trouble.
 - MATCHES AND SCORING (046, 30 Dec): `pages/score.html` for organisers, helpers (join with a code) and captains; not in the menu, linked from the
   organiser page and, for a captain with a match, from the Team tab. Rules of the score: `js/score-engine.js` (every tap is a note that is never changed;
   undo and corrections are notes too). `046_match_scoring.sql` has been run (practice match seen working 30 Dec). Swap sides (this phone, this match only) sits beside the scores;
