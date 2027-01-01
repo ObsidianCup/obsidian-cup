@@ -51,11 +51,12 @@ This only works if the recovery codes were saved **before** the phone was lost, 
 ## 5. Data was deleted, or the database is broken
 
 1. Stop: do not run more SQL. Tell Claude what happened and when.
-2. **Free Supabase plan:** there are no daily backups to go back to. The file from the organiser page ("Download full backup") is
-   the only copy. **Pro plan:** daily backups for the last 7 days.
-3. Photos are not in either kind of backup. Players would add theirs again.
+2. **The nightly copy** (since file 047 was run): every night a locked file goes to the organisers' Gmail, "Obsidian Cup backup";
+   the newest 14 are kept. It opens only with the backup password written down that day. How to put data back:
+   `supabase/restore/README.md`. The file from the organiser page ("Download full backup") is a second copy.
+3. Photos are not in any backup. Players would add theirs again.
 
-**When to download a backup:** once a week, the evening before registration opens, on each payment deadline, and the day
+**When to download one yourself as well:** the evening before registration opens, on each payment deadline, and the day
 team lists lock. Keep it only in the organiser Google Drive, never on WhatsApp, and delete copies older than 3 months.
 
 ## 6. Someone writes about a security problem

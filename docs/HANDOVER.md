@@ -1,6 +1,6 @@
 # Handover: where things stand now
 
-Last updated 30 Dec 2026. Keep this file under 150 lines: what is true today, what is next,
+Last updated 1 Jan 2027. Keep this file under 150 lines: what is true today, what is next,
 what she still has to answer. When something is finished, move its note to `docs/HISTORY.md`.
 Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 
@@ -59,7 +59,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
 - Limits to know (checked 28 Dec): Gmail 500 emails a day, shared by the queue (stops at 300) and confirm/reset emails;
   Supabase rate limits per internet address per 5 minutes, raised 28 Dec (her word): sign-ups and recovery 150, password
   sign-ins 150, confirm links 100. Emails stay at 100 an hour, so at most 100 email sign-ups an hour;
-  free Supabase has no backups, 500 MB database, 1 GB files. Breach and lost-phone steps:
+  free Supabase has no backups of its own (ours: 047 below), 500 MB database, 1 GB files. Breach and lost-phone steps:
   `docs/IF-SOMETHING-GOES-WRONG.md`.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
 - SEASON 5 PLAN (Nur, 29 Dec; NOT announced, never on the site): boys, girls, U19; at most 6 teams each (18). Every match best of 3 (25, 25, 15).
@@ -121,6 +121,12 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   corrected for 24 hours, never past the first day. A tournament needs a first day before it can open.
   A late team joins the published list when confirmed and is locked at once (`rules3-15`).
 
+- NIGHTLY BACKUP (047, Nur's yes 1 Jan): `backup.yml` runs at night, the database locks the copy itself (password in Vault, `backup_password`;
+  nobody but the organiser has it written down), `backup.mjs` mails it to the organisers' own Gmail, removes copies older than 14 days, and
+  `site-check.yml` warns after 2 days without one. Never store a copy in this public repo or as a GitHub artifact. Waits for her to run 047; then
+  start `backup.yml` by hand once and read its log (the clean-up in the real Gmail has never been tried). Restore: `supabase/restore/`.
+  Privacy Notice: add "locked backup copies: 14 days" to the next version. Ideas list with the next automations: thread of 1 Jan (tests on
+  every push, alarm for the reminder timers, results from the scoring page, timetable maker).
 - MATCHES AND SCORING (046, 30 Dec): `pages/score.html` for organisers, helpers (join with a code) and captains; not in the menu, linked from the
   organiser page and, for a captain with a match, from the Team tab. Rules of the score: `js/score-engine.js` (every tap is a note that is never changed;
   undo and corrections are notes too). `046_match_scoring.sql` has been run (practice match seen working 30 Dec). Swap sides (this phone, this match only) sits beside the scores;

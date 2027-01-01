@@ -32,6 +32,15 @@ export async function check({ fetchImpl = fetch, site, dbUrl, key, repo, token, 
   // A read-only question the email job may ask: the tables themselves are closed to its key.
   try { await get(`${dbUrl}/rest/v1/rpc/email_tournaments`, { ...headers, 'Content-Type': 'application/json' }, 'POST'); }
   catch (e) { wrong.push(`The database does not answer (${e.message}).`); }
+  // Is the newest nightly copy fresh? (047; before that file is run the question does not exist: no alarm)
+  try {
+    const r = await fetchImpl(`${dbUrl}/rest/v1/rpc/backup_age`, { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(wait) });
+    const hours = r.ok ? await r.json() : null;
+    if (typeof hours === 'number') {
+      log(`Newest backup: ${hours} hours old.`);
+      if (hours > 50) wrong.push(`There has been no new backup for ${Math.floor(hours / 24)} days.`);
+    } else log('Backup is not switched on yet.');
+  } catch { log('Could not ask about the backup.'); }   // a database that is down is reported above
   // Sign-up saves which version of each text was agreed to, and the database refuses a version it does
   // not know. Asked with the public key, as a visitor: these texts are open to everyone.
   if (!wrong.some(w => /Supabase|database/.test(w))) try {   // one alarm is enough when the database is down

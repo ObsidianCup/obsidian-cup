@@ -172,6 +172,50 @@ console.log('Daily site check');
   ok(w.length === 4 && /Strangers may read/.test(w[0]), 'private things open to strangers are noticed');
   w = await site.run({ ...base, transport, fetchImpl: web({ docs: ['1.4'] }) });
   ok(w.length === 1 && /does not know privacy 1\.5/.test(w[0]), 'a text the database does not know is noticed');
+  const aged = (h) => async (url, o) => (/backup_age/.test(url) ? { ok: h !== 404, status: h === 404 ? 404 : 200, json: async () => h } : web()(url, o));
+  w = await site.run({ ...base, transport, fetchImpl: aged(74) });
+  ok(w.length === 1 && /no new backup for 3 days/.test(w[0]), 'a backup that stopped is noticed');
+  ok(!(await site.run({ ...base, transport, fetchImpl: aged(26) })).length && !(await site.run({ ...base, transport, fetchImpl: aged(404) })).length, 'a fresh one, or one not switched on yet, is no alarm');
+}
+
+console.log('Nightly backup');
+{
+  const { run: backup, removeOld } = await import('./backup.mjs');
+  const LOCKED = '-----BEGIN PGP MESSAGE-----\n\nabc\n=x\n-----END PGP MESSAGE-----\n';
+  const go = async (o = {}) => {
+    const mails = [], logs = [], done = [];
+    const fetchImpl = async (url, q) => { if (/backup_done/.test(url)) { done.push(JSON.parse(q.body)); return { ok: true, status: 204 }; }
+      return { ok: !o.status, status: o.status || 200, json: async () => o.file ?? LOCKED }; };
+    const transport = { sendMail: async (m) => { if (o.mailFails) throw new Error('no'); mails.push(m); } };
+    let error = null; try { await backup({ fetchImpl, transport, pause: 0, now: new Date('2027-01-01T20:41:00Z'), log: (l) => logs.push(l), clean: async () => { if (o.cleanFails) throw new Error('x'); return 1; } }); } catch (e) { error = e; }
+    return { mails, logs, done, error };
+  };
+  let b = await go();
+  ok(b.mails.length === 1 && b.mails[0].to === 'sender@example.com' && b.mails[0].attachments[0].filename === 'obsidian-cup-backup-2027-01-02.asc' && b.done.length === 1, 'the locked copy goes to our own mailbox only, with the Dhaka date');
+  ok(!b.logs.join().includes('abc') && !b.logs.join().includes('@'), 'nothing of it in the public log');
+  b = await go({ file: '{"tables":{}}' }); ok(b.error && !b.mails.length, 'a copy that is not locked is never sent');
+  b = await go({ status: 500 }); ok(b.error && !b.done.length, 'no copy: the job fails');
+  b = await go({ status: 404 }); ok(!b.error && !b.mails.length, 'not switched on yet: quiet');
+  b = await go({ mailFails: true }); ok(b.error && !b.done.length, 'not delivered: not counted as a backup');
+  b = await go({ cleanFails: true }); ok(!b.error && b.done.length === 1, 'trouble with removing old copies is no alarm');
+
+  // a pretend Gmail mailbox, answering in small pieces
+  const { Duplex } = await import('node:stream');
+  const box = (found, { login = 'OK' } = {}) => { const said = []; let sel = '';
+    const s = new Duplex({ read() {}, write(d, _, cb) { const line = String(d).trim(); said.push(line); const tag = line.split(' ')[0]; let r = '';
+      if (/LIST/.test(line)) r = '* LIST (\\HasNoChildren) "/" "INBOX"\r\n* LIST (\\HasNoChildren \\All) "/" "[Gmail]/All Mail"\r\n* LIST (\\HasNoChildren \\Trash) "/" "[Gmail]/Bin"\r\n';
+      if (/ SELECT /.test(line)) sel = line;
+      if (/SEARCH/.test(line)) r = `* SEARCH${(/All Mail/.test(sel) ? found.all : found.bin).map((x) => ' ' + x).join('')}\r\n`;
+      for (const c of `${r}${tag} ${/LOGIN/.test(line) ? login : 'OK'} done\r\n`.match(/[\s\S]{1,9}/g)) s.push(c); cb(); } });
+    s.setTimeout = () => {}; s.push('* OK Gimap ready\r\n'); return { s, said }; };
+  let g = box({ all: [7, 9], bin: [3] });
+  ok(await removeOld({ user: 'sender@example.com', pass: 'ab cd', connect: () => g.s }) === 2, 'old copies are found');
+  ok(g.said.some((x) => /UID STORE 7,9 \+X-GM-LABELS \(\\Trash\)/.test(x)) && g.said.some((x) => /UID EXPUNGE 3$/.test(x)), 'they go to the bin, and from the bin for good');
+  ok(g.said.filter((x) => /SEARCH/.test(x)).every((x) => /from:sender@example\.com to:sender@example\.com subject:\\"Obsidian Cup backup\\" has:attachment older_than:14d/.test(x)), 'only our own backup emails older than 14 days are looked for');
+  g = box({ all: [], bin: [] }); await removeOld({ user: 'a', pass: 'b', connect: () => g.s });
+  ok(!g.said.some((x) => /STORE|EXPUNGE/.test(x)), 'nothing old: nothing is touched');
+  g = box({ all: [1], bin: [1] }, { login: 'NO' }); let err = ''; try { await removeOld({ user: 'a', pass: 'topsecret', connect: () => g.s }); } catch (e) { err = e.message; }
+  ok(/LOGIN/.test(err) && !/topsecret/.test(err), 'a refused login never shows the password');
 }
 
 console.log('Addresses');
