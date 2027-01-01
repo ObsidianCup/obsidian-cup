@@ -32,9 +32,17 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
     }
   };
   if (env.ONLY_CLEAN === 'true') {
-    const was = nodemailer.createTransport({ jsonTransport: true });
-    const { envelope } = await was.sendMail({ from: user, to: saved, subject: 'x', text: 'x' });
-    log(`Until now copies went to ${envelope.to.length === 1 && envelope.to[0] === user ? 'our own address' : 'ANOTHER address'}.`); await tidy(); return { cleaned: true }; }
+    // Yes or no only: this log is public.
+    const OFFICIAL = 'obsidiancup.official@gmail.com', low = (x) => String(x).toLowerCase(), yes = (x) => (x ? 'yes' : 'no');
+    const { envelope } = await nodemailer.createTransport({ jsonTransport: true }).sendMail({ from: user, to: saved, subject: 'x', text: 'x' });
+    log(`Without spaces it is the official address: ${yes(low(user) === OFFICIAL)}. Mail went to one address: ${yes(envelope.to.length === 1)}, the official one: ${yes(low(envelope.to[0]) === OFFICIAL)}, the one without spaces: ${yes(low(envelope.to[0]) === low(user))}.`);
+    log(`It contains the official address: ${yes(low(saved).includes(OFFICIAL))}. Words: ${saved.trim().split(/\s+/).length}. Words with @: ${saved.split(/\s+/).filter((x) => x.includes('@')).length}. Space before the @: ${yes(/\s\S*@/.test(saved.trim()))}.`);
+    for (const [what, who] of [['as saved', saved], ['without spaces', user], ['official', OFFICIAL]]) {
+      const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: who, pass } });
+      log(`Sending, ${what}: ${await t.verify().then(() => 'login works', (e) => `refused ${e.responseCode || e.code}`)}.`);
+      log(`Mailbox, ${what}: ${await clean({ user: who, pass, lookOnly: true }).then(() => 'login works', (e) => String(e.message).slice(0, 80))}.`);
+    }
+ await tidy(); return { cleaned: true }; }
   let file;
   try { file = await rpc('backup_locked'); }
   catch (e) {
@@ -62,7 +70,7 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
 }
 
 // A very small mail reader (IMAP), only for our own backup emails: from us, to us, with our subject, older than 14 days.
-export async function removeOld({ user: name, pass, connect = () => tls.connect({ host: 'imap.gmail.com', port: 993, servername: 'imap.gmail.com' }) }) {
+export async function removeOld({ user: name, pass, lookOnly, connect = () => tls.connect({ host: 'imap.gmail.com', port: 993, servername: 'imap.gmail.com' }) }) {
   const user = name.trim();   // sending accepts a space around the address, the mailbox does not
   const sock = connect(); sock.setEncoding('utf8');
   let buf = '', wake, dead;
@@ -89,6 +97,7 @@ export async function removeOld({ user: name, pass, connect = () => tls.connect(
   try {
     await until(/^\* OK[^\r\n]*\r\n/m);
     await say(`LOGIN ${q(user)} ${q(pass.replace(/\s/g, ''))}`);
+    if (lookOnly) return 0;
     const list = await say('LIST "" "*"');
     const box = (flag) => (list.match(new RegExp(`^\\* LIST \\([^)]*\\\\${flag}\\b[^)]*\\) "[^"]*" ("(?:[^"\\\\]|\\\\.)*"|\\S+)`, 'm')) || [])[1];
     const all = box('All'), trash = box('Trash');
