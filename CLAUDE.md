@@ -97,7 +97,7 @@ Add nothing that works on only one host. A Cloudflare Worker copy is updated on 
 ## Before saying a change is done
 
 1. Serve the site on `localhost:8765` and run the matching tests in `scripts/site-tests/`
-   (see its README). Database changes: run `supabase/tests/rls_test.mjs`.
+   (see its README). All of them run again by themselves after the push (`tests.yml`): look at the result. Database changes: run `supabase/tests/rls_test.mjs`.
 2. UI changes: check 375px and 1280px, English and Bangla; run `ux-audit`.
 3. Test logged out as well as logged in.
 4. After a database change, ask her to open Supabase → Advisors → Security Advisor and send a

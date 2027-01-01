@@ -1,0 +1,70 @@
+# Runs the site, account, email and database tests after every change, and once a week (some things
+# break only because time passes). Everything runs on a copy inside the job: the real database, Google
+# and Cloudflare are blocked. If something really fails on main, one email goes to the organisers' own Gmail.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md", "assets/rules/**"]
+  pull_request:
+  schedule:
+    - cron: "37 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [rules, pages, phones, account, quality, scoring]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install the test tools (pinned versions from the lockfiles)
+        run: |
+          npm ci --prefix scripts/site-tests --ignore-scripts --no-audit --no-fund
+          npm ci --prefix scripts/email --ignore-scripts --no-audit --no-fund
+      - name: Install the browser
+        if: matrix.group != 'rules'
+        run: node scripts/site-tests/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Keep the tests away from the real services
+        run: |
+          db=$(grep -oE '[a-z0-9]+\.supabase\.co' js/config.js | head -1)
+          test -n "$db"
+          for h in "$db" challenges.cloudflare.com www.googletagmanager.com www.google-analytics.com; do echo "127.0.0.1 $h" | sudo tee -a /etc/hosts; done
+      - name: Test
+        run: node scripts/site-tests/run-all.js "$RUNNER_TEMP/shots" ${{ matrix.group }}
+
+  warn:
+    needs: test
+    if: failure() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'ObsidianCup/obsidian-cup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: npm ci --prefix scripts/email --ignore-scripts --no-audit --no-fund
+      - name: Tell the organisers
+        run: node scripts/email/tests-failed.mjs
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

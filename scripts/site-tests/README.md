@@ -3,6 +3,17 @@
 Browser tests that run against a local copy of the site. They never touch the
 real database: `fake-supabase.js` stands in for it.
 
+**All of them run by themselves** after every push to `main` and every Monday (`.github/workflows/tests.yml`, in six groups side by side);
+a test that fails twice sends one email to the organisers' Gmail. By hand, with its own web server:
+
+```
+npm ci --prefix scripts/site-tests && npm ci --prefix scripts/email
+node scripts/site-tests/run-all.js /tmp/oc-shots            # everything, or one group: rules, pages, phones, account, quality, scoring
+```
+
+A new test file must be added to `GROUPS` in `run-all.js`, print `FAIL` or end with an error when something is wrong, and never reach the
+real database. One at a time, as before:
+
 ```
 python3 -m http.server 8765            # in the repo folder, leave running
 mkdir -p /tmp/oc-shots/shots2

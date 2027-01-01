@@ -1,0 +1,10 @@
+{
+  "name": "obsidian-cup-site-tests",
+  "private": true,
+  "description": "Tools for the tests only (run-all.js, .github/workflows/tests.yml). Nothing here is part of the website.",
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

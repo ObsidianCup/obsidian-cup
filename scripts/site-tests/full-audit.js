@@ -35,4 +35,8 @@ fs.writeFileSync(S+'/full.json',JSON.stringify({problems,dead,links:links.size},
 const key=x=>JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>!['lang','w'].includes(k))));const seen={};
 for(const x of problems){const k=key(x);(seen[k]=seen[k]||[]).push(x.lang+x.w);}
 for(const k in seen)console.log(seen[k].join(','),k.slice(0,420));
-console.log('links checked',links.size,'dead',dead);await b.close()})()
+console.log('links checked',links.size,'dead',dead);
+// The lines above are for reading. These are never right:
+for(const x of problems)for(const k of ['errs','bad','over','h1','headingSkip','noAlt','unlabelled','dupIds','lang','title'])if(x[k]){process.exitCode=1;console.log('FAIL ',x.u,x.lang,x.w,k,JSON.stringify(x[k]).slice(0,200))}
+if(dead.length){process.exitCode=1;console.log('FAIL  dead links',dead.join(' '))}
+await b.close()})()

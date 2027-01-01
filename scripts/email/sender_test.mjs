@@ -151,7 +151,7 @@ console.log('Daily site check');
 {
   const site = await import('./site-check.mjs');
   const web = (o = {}) => async (url) => {
-    if (/payment_number|profiles\?|team_payments|id_submissions/.test(url)) return { ok: !!o.leak, status: o.leak ? 200 : 401 };
+    if (/payment_number|profiles\?|team_payments|id_submissions|match|parent_notices|consent_records/.test(url)) return { ok: !!o.leak, status: o.leak ? 200 : 401 };
     const bad = Object.keys(o).find(k => url.includes(k));
     if (bad && o[bad] === 'throw') throw new Error('down');
     return { ok: !(bad && o[bad] >= 400), status: bad && o[bad] >= 400 ? o[bad] : 200,
@@ -169,13 +169,33 @@ console.log('Daily site check');
   w = await site.run({ ...base, transport, fetchImpl: web({ 'api.github.com': 503 }) });
   ok(!w.length, 'GitHub itself not answering is no alarm');
   w = await site.run({ ...base, transport, fetchImpl: web({ leak: true }) });
-  ok(w.length === 4 && /Strangers may read/.test(w[0]), 'private things open to strangers are noticed');
+  ok(w.length === 12 && /Strangers may read/.test(w[0]), 'private things open to strangers are noticed');
   w = await site.run({ ...base, transport, fetchImpl: web({ docs: ['1.4'] }) });
   ok(w.length === 1 && /does not know privacy 1\.5/.test(w[0]), 'a text the database does not know is noticed');
   const aged = (h) => async (url, o) => (/backup_age/.test(url) ? { ok: h !== 404, status: h === 404 ? 404 : 200, json: async () => h } : web()(url, o));
   w = await site.run({ ...base, transport, fetchImpl: aged(74) });
   ok(w.length === 1 && /no new backup for 3 days/.test(w[0]), 'a backup that stopped is noticed');
   ok(!(await site.run({ ...base, transport, fetchImpl: aged(26) })).length && !(await site.run({ ...base, transport, fetchImpl: aged(404) })).length, 'a fresh one, or one not switched on yet, is no alarm');
+  const well = { timers: [], emails_failed: 0, emails_stuck: 0, signups: 9, signups_confirmed: 5, email_start_refused: 0 };
+  const sick = (o) => async (url, q) => (/system_health/.test(url) ? { ok: true, status: 200, json: async () => ({ ...well, ...o }) } : web()(url, q));
+  ok(!(await site.run({ ...base, transport, fetchImpl: sick({}) })).length, 'timers and emails work: no alarm');
+  w = await site.run({ ...base, transport, fetchImpl: sick({ timers: [{ timer: 'oc-team-reminders', why: 'failing or stopped' }], emails_stuck: 3, signups: 5, signups_confirmed: 0, email_start_refused: 2 }) });
+  ok(w.length === 4 && /emails to captains and organisers stopped/.test(w[0]), 'a stopped timer, stuck emails, sign-ups nobody can confirm and a refused key are all told');
+  const fresh = { files: [['/js/config.js', 'NEW']], changedAt: Date.now() - 5 * 36e5 };
+  const live = (t) => async (url, q) => { const r = await web()(url, q); return /config\.js/.test(url) ? { ...r, text: async () => t } : r; };
+  const look = (t, o = {}) => site.check({ ...base, ...fresh, ...o, site: 'https://x.test', dbUrl: 'https://example.supabase.co', key: 'k', repo: null, fetchImpl: live(t) });
+  ok((await look('SITE_CONFIG old')).some((x) => /newest version/.test(x)), 'a live site that stayed old is noticed');
+  ok(!(await look('SITE_CONFIG old', { changedAt: Date.now() })).some((x) => /newest version/.test(x)), 'but not in the first two hours after a change');
+  // the alarm cannot be emailed: one note on GitHub, without anything private
+  const notes = []; const noMail = { sendMail: async () => { throw Object.assign(new Error('no'), { responseCode: 535 }); } };
+  const hub = (open) => async (url, q = {}) => (/\/issues/.test(url) ? (q.method === 'POST' ? (notes.push(q.body), { ok: true }) : { ok: true, json: async () => open }) : web({ '/pages/register.html': 200 })(url, q));
+  process.env.GITHUB_REPOSITORY = 'a/b';
+  await site.run({ ...base, transport: noMail, fetchImpl: hub([]) }); await site.run({ ...base, transport: noMail, fetchImpl: hub([{ title: 'The website cannot send emails' }]) });
+  ok(notes.length === 1 && !/example|sender/.test(notes[0]), 'when Gmail refuses, one note on GitHub instead, never twice and with no address');
+  process.env.ONLY_IF_OPEN = 'true';
+  const ev = (rows) => async (url, q) => (/events\?select=status/.test(url) ? { ok: true, json: async () => rows } : web({ '/pages/register.html': 200 })(url, q));
+  ok(!(await site.run({ ...base, transport, fetchImpl: ev([]) })).length && (await site.run({ ...base, transport, fetchImpl: ev([{ status: 'open' }]) })).length === 1, 'the extra rounds work only while a tournament is open');
+  delete process.env.ONLY_IF_OPEN;
 }
 
 console.log('Nightly backup');

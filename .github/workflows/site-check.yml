@@ -7,6 +7,8 @@ name: Site check
 on:
   schedule:
     - cron: "23 4 * * *"
+    # While a tournament is open, every 3 hours as well (GitHub may start them late)
+    - cron: "53 0,7,10,13,16,19,22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,7 @@ jobs:
     permissions:
       contents: read
       actions: read      # when did the email job last work?
+      issues: write      # only when our Gmail itself refuses to send the alarm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,17 +37,18 @@ jobs:
       - name: Install (pinned versions from the lockfile)
         run: npm ci --prefix scripts/email --ignore-scripts --no-audit --no-fund
       - name: Check
-        run: node scripts/email/site-check.mjs
+        run: CHANGED_AT=$(git log -1 --format=%ct) node scripts/email/site-check.mjs
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GH_TOKEN: ${{ github.token }}
+          ONLY_IF_OPEN: ${{ github.event_name == 'schedule' && github.event.schedule != '23 4 * * *' }}
 
   keep-alive:
     # No secrets here; it may only switch workflows of this repository on.
-    if: github.repository == 'ObsidianCup/obsidian-cup'
+    if: github.repository == 'ObsidianCup/obsidian-cup' && github.event.schedule != '53 0,7,10,13,16,19,22 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -54,6 +58,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for w in send-emails.yml site-check.yml backup.yml; do
+          for w in send-emails.yml site-check.yml backup.yml tests.yml; do
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable"
           done
