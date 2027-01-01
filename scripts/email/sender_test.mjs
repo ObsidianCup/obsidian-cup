@@ -2,7 +2,7 @@
 // Run from scripts/email after `npm ci`:   node sender_test.mjs
 process.env.SUPABASE_URL = 'https://example.supabase.co';
 process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
-process.env.GMAIL_USER = 'sender@example.com';
+process.env.GMAIL_USER = 'sen der@example.com ';   // a space in the saved address must never change who gets a mail
 process.env.GMAIL_APP_PASSWORD = 'x';
 process.env.EMAIL_MODE = 'test';
 process.env.EMAIL_TEST_TO = 'tester@example.com';
@@ -161,7 +161,7 @@ console.log('Daily site check');
   const base = { repo: 'a/b', token: 'x', pause: 0, log: () => {} }, mails = [], transport = { sendMail: async m => { mails.push(m); } };
   ok(!(await site.run({ ...base, transport, fetchImpl: web() })).length && !mails.length, 'all well: no email');
   let w = await site.run({ ...base, transport, fetchImpl: web({ '/auth/v1/health': 540, '/rest/v1/': 'throw' }) });
-  ok(w.length === 2 && mails.length === 1 && mails[0].to === 'sender@example.com' && /paused/.test(mails[0].text), 'database paused: one email, to the organisers only');
+  ok(w.length === 2 && mails.length === 1 && mails[0].to.address === 'sender@example.com' && /paused/.test(mails[0].text), 'database paused: one email, to the organisers only');
   w = await site.run({ ...base, transport, fetchImpl: web({ '/pages/register.html': 200 }) });
   ok(w.length === 1 && /register/.test(w[0]), 'an empty page is noticed');
   w = await site.run({ ...base, transport, fetchImpl: web({ lastRun: '2026-01-01T00:00:00Z' }) });
@@ -191,7 +191,7 @@ console.log('Nightly backup');
     return { mails, logs, done, error };
   };
   let b = await go();
-  ok(b.mails.length === 1 && b.mails[0].to === 'sender@example.com' && b.mails[0].attachments[0].filename === 'obsidian-cup-backup-2027-01-02.asc' && b.done.length === 1, 'the locked copy goes to our own mailbox only, with the Dhaka date');
+  ok(b.mails.length === 1 && b.mails[0].to.address === 'sender@example.com' && b.mails[0].attachments[0].filename === 'obsidian-cup-backup-2027-01-02.asc' && b.done.length === 1, 'the locked copy goes to our own mailbox only, with the Dhaka date');
   ok(!b.logs.join().includes('abc') && !b.logs.join().includes('@'), 'nothing of it in the public log');
   b = await go({ file: '{"tables":{}}' }); ok(b.error && !b.mails.length, 'a copy that is not locked is never sent');
   b = await go({ status: 500 }); ok(b.error && !b.done.length, 'no copy: the job fails');

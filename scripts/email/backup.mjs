@@ -8,8 +8,9 @@ export const SUBJECT = 'Obsidian Cup backup';
 const KEEP_DAYS = 14, BIGGEST = 17e6;   // Gmail takes 25 MB, and a file grows by a third on the way
 
 export async function run({ fetchImpl = fetch, transport, clean = removeOld, log = console.log, env = process.env, now = new Date(), pause = 20000 } = {}) {
-  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key, GMAIL_USER: user, GMAIL_APP_PASSWORD: pass } = env;
-  if (!url || !key || !user || !pass) throw new Error('missing secrets');
+  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key, GMAIL_USER: saved, GMAIL_APP_PASSWORD: pass } = env;
+  if (!url || !key || !saved || !pass) throw new Error('missing secrets');
+  const user = saved.replace(/\s/g, '');   // a space in the saved address once cut off its first half (1 Jan 2027)
   const headers = { 'Content-Type': 'application/json', apikey: key };
   if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
   const rpc = async (fn, body = {}) => {
@@ -27,11 +28,13 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
   const tidy = async () => {
     try { log(`Old copies removed: ${await clean({ user, pass })}.`); }
     catch (e) {
-      log(`The saved address: ${/@/.test(user) ? 'complete' : 'without @'}, ${/@gmail\.com\s*$/i.test(user) ? 'Gmail' : 'not Gmail'}, ${/\s/.test(user.trim()) ? 'a space inside' : 'no space inside'}, ${/[^\x20-\x7e]/.test(user) ? 'odd characters' : 'plain characters'}, ${/["'<>]/.test(user) ? 'quotes or brackets' : 'no quotes'}.`);
       log(`Old copies were not removed (${String(e.message).slice(0, 160)}). Tried again tomorrow.`);
     }
   };
-  if (env.ONLY_CLEAN === 'true') { await tidy(); return { cleaned: true }; }
+  if (env.ONLY_CLEAN === 'true') {
+    const was = nodemailer.createTransport({ jsonTransport: true });
+    const { envelope } = await was.sendMail({ from: user, to: saved, subject: 'x', text: 'x' });
+    log(`Until now copies went to ${envelope.to.length === 1 && envelope.to[0] === user ? 'our own address' : 'ANOTHER address'}.`); await tidy(); return { cleaned: true }; }
   let file;
   try { file = await rpc('backup_locked'); }
   catch (e) {
@@ -44,7 +47,7 @@ export async function run({ fetchImpl = fetch, transport, clean = removeOld, log
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(now);
   const mailer = transport || nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
   await mailer.sendMail({
-    from: { name: 'Obsidian Cup website', address: user }, to: user, subject: `${SUBJECT} ${day}`,
+    from: { name: 'Obsidian Cup website', address: user }, to: { name: '', address: user }, subject: `${SUBJECT} ${day}`,
     text: `The locked copy of the database from ${day}. Nothing to do: keep this email.\n\n`
       + `It opens only with the backup password. Never send that password to anyone.\nThe newest ${KEEP_DAYS} copies are kept, older ones are removed by themselves.\n\n`
       + 'Something was lost? Tell Claude: "get data back from the backup". The steps are in supabase/restore/README.md.',

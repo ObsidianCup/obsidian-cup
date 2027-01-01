@@ -75,8 +75,9 @@ export async function check({ fetchImpl = fetch, site, dbUrl, key, repo, token, 
 }
 
 export async function run({ transport, log = console.log, ...opts } = {}) {
-  const { SUPABASE_URL: dbUrl, SUPABASE_SECRET_KEY: key, GMAIL_USER: user, GMAIL_APP_PASSWORD: pass, GITHUB_REPOSITORY: repo, GH_TOKEN: token } = process.env;
-  if (!dbUrl || !key || !user || !pass) throw new Error('missing secrets');
+  const { SUPABASE_URL: dbUrl, SUPABASE_SECRET_KEY: key, GMAIL_USER: saved, GMAIL_APP_PASSWORD: pass, GITHUB_REPOSITORY: repo, GH_TOKEN: token } = process.env;
+  if (!dbUrl || !key || !saved || !pass) throw new Error('missing secrets');
+  const user = saved.replace(/\s/g, '');   // a space in it would send the alarm to somebody else
   const site = JSON.parse(readFileSync(new URL('../../site.json', import.meta.url), 'utf8')).url;
   const seed = readFileSync(new URL('../../supabase/seed/legal_documents.sql', import.meta.url), 'utf8');
   const texts = [...seed.matchAll(/\('(\w+)', '([\d.]+)', 'en', '(?:[^']|'')*', '([0-9a-f]{64})'/g)].map(m => ({ key: m[1], version: m[2], sha256: m[3] }));
@@ -85,7 +86,7 @@ export async function run({ transport, log = console.log, ...opts } = {}) {
   wrong.forEach(w => log(w));
   const mailer = transport || nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
   await mailer.sendMail({
-    from: { name: 'Obsidian Cup website', address: user }, to: user,
+    from: { name: 'Obsidian Cup website', address: user }, to: { name: '', address: user },
     subject: 'The website needs a look',
     text: `The daily check found:\n\n- ${wrong.join('\n- ')}\n\nSite: ${site}\nSend this email to Claude to get it fixed.`,
     disableFileAccess: true, disableUrlAccess: true,

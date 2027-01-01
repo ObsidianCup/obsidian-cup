@@ -6,7 +6,7 @@ import { render } from './templates.mjs';
 
 const URL_ = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SECRET_KEY;
-const GMAIL_USER = process.env.GMAIL_USER;
+const GMAIL_USER = (process.env.GMAIL_USER || '').replace(/\s/g, '');
 const GMAIL_PASS = process.env.GMAIL_APP_PASSWORD;
 const BATCH = Number(process.env.EMAIL_BATCH || 50);
 // Gmail takes 500 emails a day, and the confirm-email and reset-password emails go through the same
