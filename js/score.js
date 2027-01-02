@@ -54,7 +54,9 @@ function open(id){cur=id;arrived=null;tab=0;edit=rf=null;note=msg='';subNow=fals
  const c=ls.get(CK(id)),x=list.find(m=>m.id==id);if(c?.card){setCard(c.card);seq=c.seq;rev=c.rev;phones=c.phones||[];for(const e of c.ev)pile.set(e.id,e)}else if(x)setCard(x);
  for(const k of ls.keys(CK(id)+':'))for(const e of ls.get(k,[])||[])if(!out.some(o=>o.id==e.id)){out.push(e);pile.set(e.id,e)}
  myRole=ls.get(RK(),'all');page=!lvl.startsWith('cap')&&!ls.get(RK())?'job':'match';kick();draw();scrollTo(0,0);wake()}
-async function wake(){try{await navigator.wakeLock?.request('screen')}catch{}}
+/* the screen stays on during a match; some phones only allow it after a tap, and let go of it when another app comes in front */
+let lamp=null;async function wake(){if(lamp&&!lamp.released||document.hidden)return;try{lamp=await navigator.wakeLock?.request('screen')}catch{}}
+addEventListener('pointerup',()=>{if(cur&&page=='match')wake()});
 /* ---------- adding a note ---------- */
 function put(e){const m=state(),x={id:me+'-'+Date.now().toString(36)+rid().slice(0,3),by:me,at:Math.round(Date.now()+skew),n:m.set.n,r:m.set.rally,...e};pile.set(x.id,x);out.push(x);keepOut()}
 function say(e){put(e);note='';if(e.k=='P'){pop=e.s;navigator.vibrate?.(15)}kick();if(dg.open)dg.close();draw()}
@@ -290,8 +292,9 @@ document.addEventListener('submit',async e=>{e.preventDefault();if(saving)return
  else{const c=$('#mc').value.replace(/\D/g,''),r=c.length==6?await db.auth.mfa.challengeAndVerify({factorId:factor,code:c}):{error:1};if(r.error){msg=t('two2x');draw();$('#mc').focus()}else{msg='';page='wait';draw();await loadList()}}}finally{saving=false}});
 /* ---------- start ---------- */
 async function boot(){db=ocClient();const who=ls.get('ocs:who'),old=()=>{uid=who;const l=ls.get(LK());if(l){({matches:list,org:isOrg,helper}=l)}stale=true;page='list';draw()};
- const s=db&&await Promise.race([db.auth.getSession().then(r=>r.data?.session,()=>null),new Promise(r=>setTimeout(()=>r(null),navigator.onLine?12000:2500))]);
- if(!s){if(who&&!navigator.onLine)return old();page='login';return draw()}
+ let dead=!navigator.onLine;   // no answer, or Wi-Fi without internet: the log-in cannot be renewed now, but the matches on this phone stay open
+ const s=db&&await Promise.race([db.auth.getSession().then(r=>{if(r.error&&/fetch|network|timeout/i.test(r.error.name+r.error.message))dead=true;return r.data?.session},()=>{dead=true;return null}),new Promise(r=>setTimeout(()=>{dead=true;r(null)},navigator.onLine?12000:2500))]);
+ if(!s){if(who&&dead)return old();page='login';return draw()}
  uid=s.user.id;ls.set('ocs:who',uid);for(const k of ls.keys('ocs:'))if(/^ocs:[0-9a-f-]{36}[:!]|^ocs:list:/.test(k)&&!k.includes(uid)&&!/^ocs:[0-9a-f-]{36}:[0-9a-f-]{36}:/.test(k))ls.del(k);   // another person's matches do not stay on this phone, only taps that were never sent
  const a=await Promise.race([db.rpc('is_admin_email').then(x=>x,()=>({})),new Promise(r=>setTimeout(()=>r({}),6000))]);
  if(a.data){const{data:l}=await db.auth.mfa.getAuthenticatorAssuranceLevel();if(l?.currentLevel!='aal2'){const{data:x}=await db.auth.mfa.listFactors();factor=(x?.totp||[]).find(z=>z.status=='verified')?.id||null;page='code';return draw()}}

@@ -217,17 +217,17 @@
       <tr>
         <td><code>${ocEscape(p.player_code || '—')}</code></td>
         <td><div class="adm-name"><span class="adm-thumb"${p.avatar_version ? ` data-thumb="${p.id}" data-v="${Number(p.avatar_version)}"` : ''}><span aria-hidden="true">${ocEscape(initialsOf(p))}</span></span><div>${ocEscape(p.legal_name || '—')}${p.display_name ? `<br><span class="acct-hint">${ocEscape(p.display_name)}</span>` : ''}</div></div></td>
-        <td>${ocEscape(p.email || '')}</td>
-        <td>${ocAge(p.date_of_birth) ?? '—'}</td>
-        <td>${ocEscape(p.gender ? t('gender' + p.gender[0].toUpperCase() + p.gender.slice(1)) : '—')}</td>
-        <td>${ocEscape(p.phone || '—')}</td>
-        <td>${new Date(p.created_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
-        <td>${lvl(p)}</td>
         <td>${p.verified_at
           ? `<strong>${ocEscape(t('idVerified'))}</strong><br><span class="acct-hint">${ocEscape(p.id_seen_at ? t('idBySeen') : t('idByPhoto', { type: t(ID_KEYS[p.id_type] || 'idChecked') }))}</span><br><button class="acct-link" type="button" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
           : p.id_seen_at ? `${ocEscape(t('idSeenWaits'))}<br><button class="acct-link" type="button" data-verify="${p.id}">${ocEscape(t('idUndo'))}</button>`
           : queuedIds.has(p.id) ? ocEscape(t('idSentWait'))
           : `${ocEscape(t('idNotChecked'))}<br><button class="acct-link" type="button" data-seen="${p.id}">${ocEscape(t('idSeenBtn'))}</button>`}</td>
+        <td>${lvl(p)}</td>
+        <td>${ocEscape(p.email || '')}</td>
+        <td>${ocAge(p.date_of_birth) ?? '—'}</td>
+        <td>${ocEscape(p.gender ? t('gender' + p.gender[0].toUpperCase() + p.gender.slice(1)) : '—')}</td>
+        <td>${ocEscape(p.phone || '—')}</td>
+        <td>${new Date(p.created_at).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
         <td><button class="acct-btn acct-btn-ghost acct-btn-small" data-look="${p.id}">${ocEscape(t('adminLookup'))}</button></td>
       </tr>`).join('');
     showThumbs();
@@ -272,7 +272,7 @@
 
   // ---------- Waiting for you: ID checks, new photos, played before (019) ----------
   let queuedIds = new Set(), seasonsByKey = {};
-  const fmtTime = d => new Date(d).toLocaleString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const fmtTime = d => new Date(d).toLocaleString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dhaka' });
   const fmtDate = d => new Date(d).toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   function wireQueues() {
     document.querySelectorAll('[data-qtab]').forEach(b => b.addEventListener('click', () => {

@@ -5,12 +5,12 @@
 const { spawn } = require('child_process'), fs = require('fs'), http = require('http'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), OUT = path.resolve(process.argv[2] || '/tmp/oc-shots'), ONLY = process.argv[3] || '';
 const GROUPS = {
-  rules: ['db:rls_test', 'db:backup_test', 'db:health_test', 'mail:sender_test', 'score-engine-test'],
+  rules: ['db:rls_test', 'db:backup_test', 'db:health_test', 'db:contract_test', 'mail:sender_test', 'score-engine-test'],
   pages: ['full-audit', 'motion-checks', 'cookie-checks', 'swipe-checks', 'tilt-checks'],
   phones: ['phone-checks', 'bad-day-checks', 'signup-checks', 'login-error-checks'],
-  account: ['account-flows', 'more-checks', 'team-checks', 'hub-checks', 'ease-checks', 'stories-checks', 'admin-checks', 'events-checks'],
-  quality: ['quality-checks', 'parent-checks'],
-  scoring: ['score-checks pages-en', 'score-checks pages-bn', 'score-checks duo', 'score-checks captains'],
+  account: ['account-flows', 'more-checks', 'team-checks', 'hub-checks', 'ease-checks', 'stories-checks', 'admin-checks', 'events-checks', 'real-checks en'],
+  quality: ['quality-checks', 'parent-checks', 'real-checks bn'],
+  scoring: ['score-checks pages-en', 'score-checks pages-bn', 'score-checks duo', 'score-checks captains', 'offline-checks'],
 };
 if (ONLY && !GROUPS[ONLY]) { console.log('No such group: ' + ONLY + '. Groups: ' + Object.keys(GROUPS).join(', ')); process.exit(1); }
 const MODULES = process.env.TEST_MODULES || path.join(__dirname, 'node_modules');

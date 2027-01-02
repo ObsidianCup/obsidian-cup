@@ -11,9 +11,9 @@
   var TEAMST = { forming: 'tmStForming', submitted: 'tmStSubmitted', confirmed: 'tmStConfirmed', waitlist: 'tmStWaitlist', withdrawn: 'tmStWithdrawn' };
   var READY = { not_paid: 'tmRdNotPaid', too_few_players: 'evRdTooFew', players_not_ready: 'evRdPlayers' };
   var money = function (n) { return n == null ? '—' : '৳' + Number(n).toLocaleString('en-IN'); };
-  var dt = function (d) { return d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : '—'; };
-  var local = function (d) { if (!d) return ''; var x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
-  var iso = function (v) { return v ? new Date(v).toISOString() : null; };
+  var dt = function (d) { return d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Dhaka' }) : '—'; };   // every time on this page is Dhaka time
+  var local = function (d) { return d ? new Date(Date.parse(d) + 6 * 36e5).toISOString().slice(0, 16) : ''; };
+  var iso = function (v) { return v ? new Date(v.slice(0, 16) + ':00+06:00').toISOString() : null; };
   // payment deadlines are whole days in Dhaka, until 23:59:59; the last day to pay is 5 days before the first day (043)
   var day = function (d) { return d ? new Date(new Date(d).getTime() + 6 * 36e5).toISOString().slice(0, 10) : ''; };
   var endOf = function (v) { return v ? new Date(v + 'T23:59:59+06:00').toISOString() : null; };
@@ -29,11 +29,37 @@
     return typeof ocErrorMessage === 'function' ? ocErrorMessage(e) : m;
   }
 
-  async function load() {
+  async function load(done) {
     var r = await db.from('events').select('*, event_categories(*)').order('starts_on', { ascending: false, nullsFirst: true });
     if (r.error) { msg(T('evNotReady'), 'info'); return; }
     events = r.data || [];
-    render();
+    render(done);
+  }
+  // A list that arrives late is drawn again around what is being typed, never over it. `done` is the form that was just saved.
+  function typed(done) {
+    return [].filter.call(document.querySelectorAll('#evList .ev-form, #evList .cat-form'), function (f) {
+      return f !== done && [].some.call(f.elements, function (x) { return x.name && (x.options ? [].some.call(x.options, function (o, i) { return o.selected !== (o.defaultSelected || (!x.querySelector('[selected]') && !i)); }) : x.value !== x.defaultValue); });
+    }).map(function (f) {
+      var a = document.activeElement, item = f.closest('.ev-item'), box = f.closest('details');
+      return { item: item.id ? '' : item.dataset.id, cat: f.dataset.cat || '', kind: f.classList.contains('cat-form') ? '.cat-form' : '.ev-form', open: !!(box && box.open), node: item.id ? item : null,
+        vals: [].filter.call(f.elements, function (x) { return x.name; }).map(function (x) { return [x.name, x.value]; }), at: f.contains(a) ? a.name : '' };
+    });
+  }
+  function putBack(list) {
+    list.forEach(function (t) {
+      if (t.node) { $('#evList').prepend(t.node); if (t.at) $('[name=' + t.at + ']', t.node).focus({ preventScroll: true }); return; }
+      var item = $('.ev-item[data-id="' + t.item + '"]'), f = item && $(t.kind, item); if (!f) return;
+      if (t.cat) { var e = events.find(function (x) { return x.id === t.item; }), c = e && e.event_categories.find(function (x) { return x.id === t.cat; }); if (!c) return; f.outerHTML = catForm(t.item, c); f = $(t.kind, item); }
+      t.vals.forEach(function (v) { if (f.elements[v[0]]) f.elements[v[0]].value = v[1]; });
+      if (t.open && f.closest('details')) f.closest('details').open = true;
+      if (t.at && f.elements[t.at]) f.elements[t.at].focus({ preventScroll: true });
+    });
+  }
+  // one press, one save: a slow answer is no reason for a second tournament with the same name
+  async function once(f, job) {
+    if (f.dataset.busy) return; f.dataset.busy = '1';
+    var b = $('[type=submit]', f); if (b) b.setAttribute('aria-disabled', 'true');
+    try { await job(); } finally { delete f.dataset.busy; if (b) b.removeAttribute('aria-disabled'); }
   }
   var fid = 0;   // every box gets its own id, so its label belongs to it
   function eventForm(e) {
@@ -69,9 +95,9 @@
       '<div class="adm-qbtns"><button class="acct-btn acct-btn-small" type="submit">' + esc(T(edit ? 'evSave' : 'evAddCatBtn')) + '</button>' +
       (edit ? '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-cancel>' + esc(T('cancel')) + '</button>' : '') + '</div></form>';
   }
-  function render() {
-    var list = $('#evList');
-    if (!events.length) { list.innerHTML = '<p class="acct-muted">' + esc(T('evNone2')) + '</p>'; return; }
+  function render(done) {
+    var list = $('#evList'), keep = typed(done);
+    if (!events.length) { list.innerHTML = '<p class="acct-muted">' + esc(T('evNone2')) + '</p>'; putBack(keep); return; }
     list.innerHTML = events.map(function (e) {
       var cats = (e.event_categories || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
       var open = openEv === e.id;
@@ -89,6 +115,7 @@
           '<button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-release>' + esc(T('evRelease')) + '</button><button class="acct-btn acct-btn-ghost acct-btn-small" type="button" data-ev-sheet>' + esc(T('evSheet')) + '</button></div><p class="acct-hint">' + esc(T('evSheetHint')) + '</p><div class="ev-teams" data-ev-teams="' + e.id + '"><p class="acct-muted">' + esc(T('loading')) + '</p></div></div>' : '') +
         '</article>';
     }).join('');
+    putBack(keep);
     if (openEv) loadTeams(openEv);
   }
   // the deadline of one team; organisers can change it, also after the place was released (034)
@@ -230,7 +257,7 @@
     $('#admEvents').addEventListener('click', async function (e) {
       var item = e.target.closest('.ev-item'), id = item && item.dataset.id;
       if (e.target.closest('[data-ev-open]')) { openEv = openEv === id ? null : id; render(); }
-      if (e.target.closest('[data-ev-cancel]')) { if (item.id === 'evNewForm') item.remove(); else render(); }
+      if (e.target.closest('[data-ev-cancel]')) { if (item.id === 'evNewForm') item.remove(); else { item.querySelector('.ev-form').reset(); render(); } }
       var del = e.target.closest('[data-cat-del]');
       if (del && window.confirm(T('evRemoveConfirm'))) { var r = await db.from('event_categories').delete().eq('id', del.dataset.catDel); if (r.error) msg(err(r.error)); else load(); }
       var ce = e.target.closest('[data-cat-edit]');
@@ -269,9 +296,8 @@
       var r = await db.from('events').update({ status: e.target.value }).eq('id', id);
       if (r.error) { msg(err(r.error)); load(); } else { if (cur) cur.status = e.target.value; msg(T('evSaved'), 'ok'); }
     });
-    $('#admEvents').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var f = e.target;
+    $('#admEvents').addEventListener('submit', function (e) { e.preventDefault(); once(e.target, function () { return save(e.target); }); });
+    async function save(f) {
       if (f.classList.contains('ev-form')) {
         var v = function (n) { return f.elements[n].value.trim(); };
         if (!v('name')) { msg(T('evNeedName')); return; }
@@ -287,13 +313,13 @@
         if (f.dataset.ev) r = await db.from('events').update(row).eq('id', f.dataset.ev);
         else { row.slug = (v('name').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36)).slice(0, 40).replace(/^-+/, ''); if (row.slug.length < 3) row.slug = 'event-' + Date.now().toString(36); row.status = 'draft'; r = await db.from('events').insert(row); }
         if (r.error) { msg(err(r.error)); return; }
-        msg(T('evSaved'), 'ok'); var nf = $('#evNewForm'); if (nf) nf.remove(); load();
+        msg(T('evSaved'), 'ok'); var nf = $('#evNewForm'); if (nf && nf.contains(f)) nf.remove(); await load(f);
       }
       if (f.classList.contains('ev-dueform')) {
         if (!f.elements.at.value) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('evErrPast')) + '</p>'; return; }
         var ev = events.find(function (x) { return x.id === openEv; });
         if (ev && ev.starts_on && f.elements.at.value > lastPayDay(ev.starts_on)) { f.querySelector('.tm-msg').innerHTML = '<p class="acct-msg acct-msg-error">' + esc(T('evErrLastDay', { last: showDay(lastPayDay(ev.starts_on)) })) + '</p>'; return; }
-        saveDeadline(f, endOf(f.elements.at.value));
+        await saveDeadline(f, endOf(f.elements.at.value));
       }
       if (f.classList.contains('cat-form')) {
         var g = function (n) { return f.elements[n].value.trim(); };
@@ -307,9 +333,9 @@
         if (g('fee_bdt') || f.dataset.cat) cr.fee_bdt = num(g('fee_bdt'));
         var r2 = f.dataset.cat ? await db.from('event_categories').update(cr).eq('id', f.dataset.cat) : await db.from('event_categories').insert(cr);
         if (r2.error) { msg(err(r2.error)); return; }
-        msg(T('evSaved'), 'ok'); load();
+        msg(T('evSaved'), 'ok'); await load(f);
       }
-    });
+    }
     document.addEventListener('click', async function (e) {
       var item = e.target.closest('[data-pay]'); if (!item) return;
       var ok = !!e.target.closest('[data-pay-ok]'), no = !!e.target.closest('[data-pay-no]'); if (!ok && !no) return;

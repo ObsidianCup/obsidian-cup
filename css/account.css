@@ -552,3 +552,11 @@ html.has-sheet { overflow: hidden; }
 .adm-table-wrap > .adm-table > thead th:last-child, #admRows td:last-child:not([colspan]) { position: sticky; right: 0; background: #0d1315; }
 #admRows .adm-level { min-width: 13.5rem; }
 #admEvents .acct-hint + .acct-field { margin-top: 1rem; }
+/* very large phone text: long addresses break, boxes shrink with the screen, the tab names stay inside the bar */
+.legal-doc a, .acct-legal a, main a[href^="mailto:"] { overflow-wrap: anywhere; }
+@media (max-width: 18em) {
+  .acct-row { grid-template-columns: minmax(0, 1fr); }
+  :is(.acct-card, .acct-row, form, fieldset), :is(.acct-card, .acct-row, form, fieldset) > * { min-width: 0; max-width: 100%; }
+  .acct-field > *, .acct-chips > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .acctx-tabs a, .acctx-tabs span { font-size: 0.6875em; }
+}

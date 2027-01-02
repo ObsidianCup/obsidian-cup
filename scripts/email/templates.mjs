@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 function frame(title, bodyHtml, lang = 'en') {
   const bn = lang === 'bn';
-  return `<!doctype html><html lang="${bn ? 'bn' : 'en'}"><body style="margin:0;background:#f4f2ee;">
+  return `<!doctype html><html lang="${bn ? 'bn' : 'en'}"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="color-scheme" content="light" /><meta name="supported-color-schemes" content="light" /><title>${esc(title)}</title></head><body style="margin:0;background:#f4f2ee;">
 <div style="margin:0;padding:32px 16px;background:#f4f2ee;font-family:${bn ? "'Noto Sans Bengali','Hind Siliguri',Vrinda," : ''}Arial,Helvetica,sans-serif;color:#1a1a1a;">
   <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e4e0d8;">
     <div style="background:#0b1012;padding:28px 24px;text-align:center;">
@@ -17,8 +17,8 @@ function frame(title, bodyHtml, lang = 'en') {
       <h1 style="margin:0 0 16px;font-size:22px;font-weight:bold;color:#0b1012;">${esc(title)}</h1>
       ${bodyHtml}
     </div>
-    <div style="padding:18px 28px;border-top:1px solid #eee;font-size:12px;line-height:1.6;color:#777;">
-      Obsidian Cup, ${bn ? 'বাংলাদেশ' : 'Bangladesh'}. <a href="https://www.instagram.com/obsidian.volleyball/" style="color:#777;">@obsidian.volleyball</a> · <a href="https://www.instagram.com/obsidian.futsal/" style="color:#777;">@obsidian.futsal</a><br />
+    <div style="padding:18px 28px;border-top:1px solid #eee;font-size:12px;line-height:1.6;color:#666;">
+      Obsidian Cup, ${bn ? 'বাংলাদেশ' : 'Bangladesh'}. <a href="https://www.instagram.com/obsidian.volleyball/" style="color:#666;">@obsidian.volleyball</a> · <a href="https://www.instagram.com/obsidian.futsal/" style="color:#666;">@obsidian.futsal</a><br />
       ${bn ? 'প্রশ্ন থাকলে এই ইমেইলের রিপ্লাই দিন, অথবা লিখুন obsidiancup.official@gmail.com ঠিকানায়।' : 'Questions? Reply to this email or write to obsidiancup.official@gmail.com'}
     </div>
   </div>
@@ -444,7 +444,7 @@ function teamLetter(kind, d, lang) {
   const [title, body] = words[kind][lang];
   return letter({
     langs: [lang], body: { [lang]: body }, tournaments: tournamentsFor(d), title,
-    subject: cup ? `${title} | ${cup}` : title,
+    subject: cup && !title.includes(cup) ? `${title} | ${cup}` : title,
     link: [`${SITE}/pages/account.html#team`, lang === 'bn' ? 'দল দেখুন' : 'Open my team'],
   });
 }

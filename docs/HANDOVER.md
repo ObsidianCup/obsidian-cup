@@ -49,7 +49,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   inside My account after the 5 sign-up steps; logged-in people also find them in the menu on every page (`.g-menu-acc`).
 - Critical review (29 Dec), organiser side: a photo sent again showed as the OLD one until a reload, only the newest 1,000 accounts were listed,
   typed corrections were lost after each approval (all fixed). New: "Show players", "Match-day list" to print, emergency contact in the look-up,
-  payment policy at `legal.html?doc=payment`. "I agree" step LIVE 29 Dec (Nur: "put all live"): tick boxes when starting or joining
+  payment policy at `legal.html?doc=payment`. "I agree" step LIVE 29 Dec (Uri: "put all live"): tick boxes when starting or joining
   a team, saved in `consent_records`; all texts readable at `legal.html`. `supabase/run-once/2026-12-29-agree.sql` (040, 041, texts) run
   29 Dec and checked with `site-check.yml`; Terms 1.3 (13 or older) live, everyone agrees again at log in. Turned-down ID now needs a reason, which the player reads (040; works without it, minus the reason).
 - Emails: GitHub Action `send-emails.yml`, `EMAIL_MODE` = live since 18 Nov (checked in
@@ -62,7 +62,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   free Supabase has no backups of its own (ours: 047 below), 500 MB database, 1 GB files. Breach and lost-phone steps:
   `docs/IF-SOMETHING-GOES-WRONG.md`.
 - Reset link (25 Dec): the new-password page also asks for the 6-digit app code, only if the account has two-step login.
-- SEASON 5 PLAN (Nur, 29 Dec; NOT announced, never on the site): boys, girls, U19; at most 6 teams each (18). Every match best of 3 (25, 25, 15).
+- SEASON 5 PLAN (Uri, 29 Dec; NOT announced, never on the site): boys, girls, U19; at most 6 teams each (18). Every match best of 3 (25, 25, 15).
   2 groups of 3, semi-finals, final: 27 matches. Days 1 and 2 on 2 courts (12 + 12), day 3 only the 3 finals on 1 court. 7:30 am to daylight.
   Prize money at least for boys; sponsors wanted. Venue: Shaheed Noor Hossain National Volleyball Stadium, Purana Paltan, Dhaka-1000
   (https://maps.app.goo.gl/5cMZ5oJNz7iorQJm8). Still open: dates, booking, fees.
@@ -74,8 +74,8 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   A sheet with 99 brands to ask ("Season 5 sponsor list") is ready; the founder writes to them.
   all in the Library under `sponsors/`. Photos are the ones already on the site; no amounts of money in this repo.
 - LIMIT (042): a place is taken when the payment is SENT; unpaid teams go on the waitlist when a category is full; an offer holds 24 h.
-  `2026-12-29-places.sql` run 29 Dec. Nur, 29 Dec: last day to pay AND half refund both until 5 days before (043).
-- READY FIRST (044, Nur 29 Dec): pay only when min. players are in and all are ready (ID, photo, consent, level); first to finish and pay gets
+  `2026-12-29-places.sql` run 29 Dec. Uri, 29 Dec: last day to pay AND half refund both until 5 days before (043).
+- READY FIRST (044, Uri 29 Dec): pay only when min. players are in and all are ready (ID, photo, consent, level); first to finish and pay gets
   the place. IDs sent before the deadline but checked later: no late charge, 24 h after the last check. ID asked again and missing at the lock:
   player off, others play; too few left: place lost, half back; fake ID: disqualified, no refund. `2026-12-29-ready-first.sql` is run
   (site-check, 29 Dec 04:27: nothing left to register), Payment Policy 1.5 in use. Must-read pages live in the Team tab (`mustRead` in
@@ -106,7 +106,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   players and team name after a release. A tournament cannot be opened without a deadline.
 - Rules in the menu (`rulesVisible: true`). Rules PDF (28 Dec): `/assets/rules/obsidian-cup-rules.pdf` and `-bn.pdf`,
   built from the Rules page by `scripts/build_rules_pdf.py`; `rules-pdf.yml` builds them again when the rules change.
-- GOOGLE ANALYTICS: ON since 29 Dec (Nur's yes), only after a visitor presses Allow; never logged in, never on account or legal pages. Test: `cookie-checks.js`.
+- GOOGLE ANALYTICS: ON since 29 Dec (Uri's yes), only after a visitor presses Allow; never logged in, never on account or legal pages. Test: `cookie-checks.js`.
   Still to check: her Realtime report shows a visit (the real Google cannot be reached from the cloud session).
 - **Opening registration:** set `registrationOpen: true` and `foundingUntil: "<that day>"` in `js/config.js` at the same
   time as "Open for registration" on the organiser page. Then Register shows in the menu, and the home page and
@@ -121,7 +121,7 @@ Rules live in `CLAUDE.md`, `.claude/rules/` and `.ux-profile.md`, not here.
   corrected for 24 hours, never past the first day. A tournament needs a first day before it can open.
   A late team joins the published list when confirmed and is locked at once (`rules3-15`).
 
-- NIGHTLY BACKUP (047, Nur's yes 1 Jan): `backup.yml` runs at night, the database locks the copy itself (password in Vault, `backup_password`;
+- NIGHTLY BACKUP (047, Uri's yes 1 Jan): `backup.yml` runs at night, the database locks the copy itself (password in Vault, `backup_password`;
   nobody but the organiser has it written down), `backup.mjs` mails it to the organisers' own Gmail, removes copies older than 14 days, and
   `site-check.yml` warns after 2 days without one. Never store a copy in this public repo or as a GitHub artifact. 047 run and first real copy sent
   1 Jan (log). Advisor after it, as worked out from the files: 0 errors, 91 warnings, 9 suggestions. `backup.yml` by hand with `only_clean` runs just the clean-up. GMAIL_USER has a stray word in front; `own-address.mjs` copes. Restore: `supabase/restore/`.
@@ -189,10 +189,14 @@ The Terms, media, payment and guardian texts still have no Bangla. Registration-
   English only), no match list. Needs the Season 5 dates first.
 
 ## Log
-- 28 Dec: banner photos, Nur's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
-  one redrew faces and is removed); girls' futsal uses Nur's enhanced `futsal-team-2.webp` (original kept beside it).
-  Volleyball page banner: enhanced `block-at-net-2.webp`, original pixels on the hitter's name and sleeve (Nur told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
+- 28 Dec: banner photos, Uri's decision, do not swap again: volleyball stays the ORIGINAL `set-at-net.webp` (the enhanced
+  one redrew faces and is removed); girls' futsal uses Uri's enhanced `futsal-team-2.webp` (original kept beside it).
+  Volleyball page banner: enhanced `block-at-net-2.webp`, original pixels on the hitter's name and sleeve (Uri told). Huddle: enhanced `huddle-2.webp`; the tool had rewritten the lettering on two shirts and the banner
   behind the net, so those three spots are the original photo's own pixels. Check every enhanced photo for changed
   names and numbers before using it.
 - 1 Jan 2027: critical round on what exists. Scoring: 800 simulated matches, no wrong score. Fixed: repeated fake-ID sentence in the rules,
   register steps lined up, About reads in order, organiser page (Look up always in view, clear dates, every box has its label).
+- 2 Jan 2027: five-layer check (works, goes wrong, accessibility, speed, design), then every finding doubted. Real faults fixed: the security header
+  forbade keeping the screen on while scoring (`screen-wake-lock`); the scoring page opened offline only from the second visit; an old log-in on dead
+  Wi-Fi showed "Log in first"; a double press on Save in the organiser page; deadlines now always Dhaka time; very large phone text; emails say they are light.
+  New tests: `real-checks` (whole registration, real pages + real database rules), `offline-checks`, `contract_test` (site and database agree on every call).

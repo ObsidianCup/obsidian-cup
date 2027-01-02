@@ -50,11 +50,12 @@
     if (!d) return '';
     var o = withTime ? { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true } : { day: 'numeric', month: 'long', year: 'numeric' };
     if (withTime && typeof ocLang === 'function' && ocLang() === 'bn') {   // "২ জানু, সকাল ৯:২৬", the same parts of the day as the emails
-      var x = new Date(d), h = x.getHours();
-      return x.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) + ', ' + (h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকেল' : h < 20 ? 'সন্ধ্যা' : 'রাত') + ' ' +
-        num(h % 12 || 12) + ':' + (num(100 + x.getMinutes())).slice(1);
+      var x = new Date(Date.parse(d) + 6 * 36e5), h = x.getUTCHours();   // always the time in Dhaka, also on a phone abroad
+      return x.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', timeZone: 'UTC' }) + ', ' + (h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকেল' : h < 20 ? 'সন্ধ্যা' : 'রাত') + ' ' +
+        num(h % 12 || 12) + ':' + (num(100 + x.getUTCMinutes())).slice(1);
     }
-    return new Date(d.length === 10 ? d + 'T00:00:00' : d).toLocaleString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-GB', o);
+    o.timeZone = 'Asia/Dhaka';
+    return new Date(d.length === 10 ? d + 'T00:00:00+06:00' : d).toLocaleString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-GB', o);
   }
   function num(n) { return typeof ocLang === 'function' && ocLang() === 'bn' ? Number(n).toLocaleString('bn-BD') : String(n); }
   function money(n) { return n == null ? '—' : '৳' + Number(n).toLocaleString(typeof ocLang === 'function' && ocLang() === 'bn' ? 'bn-BD' : 'en-IN'); }

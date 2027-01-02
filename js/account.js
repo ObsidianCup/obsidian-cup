@@ -842,7 +842,7 @@
     if (!value) { el.value = profile.date_of_birth || ''; return; }   // cannot clear it
     const verdict = RULES.date_of_birth(value);
     if (verdict !== true) { fieldErr('date_of_birth', verdict); return; }
-    const pretty = new Date(value + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+    const pretty = new Date(value + 'T00:00:00').toLocaleDateString(ocLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const left = 2 - (profile.dob_changes || 0);
     if (profile.date_of_birth && left <= 0) { fieldErr('date_of_birth', t('errDobLimit')); el.value = profile.date_of_birth; return; }
     const question = profile.date_of_birth ? t('dobConfirmChange', { date: pretty }) : t('dobConfirmFirst', { date: pretty });
