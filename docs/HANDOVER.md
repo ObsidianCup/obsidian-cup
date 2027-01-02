@@ -200,3 +200,4 @@ The Terms, media, payment and guardian texts still have no Bangla. Registration-
   forbade keeping the screen on while scoring (`screen-wake-lock`); the scoring page opened offline only from the second visit; an old log-in on dead
   Wi-Fi showed "Log in first"; a double press on Save in the organiser page; deadlines now always Dhaka time; very large phone text; emails say they are light.
   New tests: `real-checks` (whole registration, real pages + real database rules), `offline-checks`, `contract_test` (site and database agree on every call).
+- 2 Jan 2027: Uri: nobody counted spectators in Season 4. Never write a spectator number; say families and friends came to watch.
